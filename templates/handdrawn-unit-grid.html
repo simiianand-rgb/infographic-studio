@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hand-drawn — Unit Grid</title>
+<!-- HAND-DRAWN MODE. The WBW "one unit, tiled to scale" mechanic. Clean cells + handwriting + a rough.js callout ring.
+     Newsletter-wide (1200x700). Numbers here are REAL (elapsed weeks of 2026) — never fabricate a count. -->
+<link rel="stylesheet" href="../brand/tokens.css">
+<link rel="stylesheet" href="../brand/handdrawn.css">
+<style>
+  .hd-canvas{width:1200px;height:700px;padding:46px 54px}
+  .hd-title{font-size:58px}
+  .hd-sub{font-size:30px;margin-top:14px}
+  .ug{grid-template-columns:repeat(13,1fr);width:820px;margin:30px 0 0}
+  .legend{display:flex;gap:34px;margin-top:30px;align-items:center}
+  .legend .sw{display:inline-block;width:26px;height:26px;border-radius:5px;vertical-align:middle;margin-right:10px}
+  .legend .note{font-size:32px}
+  .kicker{position:absolute;right:60px;top:150px;width:300px;text-align:right}
+  .kicker .note{font-size:44px;line-height:1.05}
+  #youare{position:absolute;z-index:6;font-family:'Caveat',cursive;font-weight:700;font-size:34px;color:var(--ink-pink)}
+</style>
+</head>
+<body>
+<div class="hd-canvas" id="cv">
+  <svg class="hd-svg" id="svg" width="1200" height="700" viewBox="0 0 1200 700"></svg>
+  <div class="hd-layer">
+    <h1 class="hd-title">Your year, in <span class="accent">weeks</span></h1>
+    <div class="hd-sub">52 boxes. One year. Here is where 2026 actually is.</div>
+    <div class="ug" id="grid"></div>
+    <div class="legend">
+      <span class="note"><span class="sw" style="background:var(--ink-blue)"></span>32 weeks gone</span>
+      <span class="note"><span class="sw" style="border:3px solid #cfcfcf"></span>20 weeks left</span>
+    </div>
+  </div>
+  <div class="kicker"><span class="note pink">It is August.<br>20 boxes left.</span></div>
+  <svg class="hd-svg-top" id="svgtop" width="1200" height="700" viewBox="0 0 1200 700"></svg>
+  <div id="youare">you are here</div>
+  <div class="hd-foot"><b>Simi Anand</b> · simianand.com</div>
+</div>
+
+<script src="../assets/js/rough.js"></script>
+<script>
+  const ELAPSED = 32, TOTAL = 52;           // real: week ~32 of 2026
+  const grid = document.getElementById('grid');
+  for (let i = 0; i < TOTAL; i++) {
+    const c = document.createElement('div');
+    c.className = 'ug-cell' + (i < ELAPSED ? ' fill blue' : '');
+    grid.appendChild(c);
+  }
+  document.fonts.ready.then(() => requestAnimationFrame(() => {
+    const svgtop = document.getElementById('svgtop');
+    const cv = document.getElementById('cv').getBoundingClientRect();
+    const target = grid.children[ELAPSED - 1].getBoundingClientRect(); // current week (last filled)
+    const cx = target.left - cv.left + target.width / 2;
+    const cy = target.top - cv.top + target.height / 2;
+    const rc = rough.svg(svgtop);
+    const PINK = getComputedStyle(document.querySelector('.hd-canvas')).getPropertyValue('--ink-pink').trim() || '#9a0103';
+    // hand-drawn ring around the current week (ON TOP of cells)
+    svgtop.appendChild(rc.ellipse(cx, cy, target.width + 30, target.height + 30, { stroke: PINK, strokeWidth: 4, roughness: 1.5 }));
+    // short arrow from the "you are here" note up to the ring
+    const nx = cx + 40, ny = cy + 96;                 // note anchor (below-right of ring)
+    document.getElementById('youare').style.left = (nx) + 'px';
+    document.getElementById('youare').style.top = (ny) + 'px';
+    const ex = cx + 14, ey = cy + 22;                 // ring edge
+    svgtop.appendChild(rc.line(nx + 6, ny - 2, ex, ey, { stroke: PINK, strokeWidth: 3, roughness: 1.6 }));
+    const ang = Math.atan2(ey - (ny - 2), ex - (nx + 6)), h = 16;
+    svgtop.appendChild(rc.line(ex, ey, ex - h * Math.cos(ang - 0.5), ey - h * Math.sin(ang - 0.5), { stroke: PINK, strokeWidth: 3, roughness: 1.6 }));
+    svgtop.appendChild(rc.line(ex, ey, ex - h * Math.cos(ang + 0.5), ey - h * Math.sin(ang + 0.5), { stroke: PINK, strokeWidth: 3, roughness: 1.6 }));
+    window.__drawn = true;
+  }));
+</script>
+</body>
+</html>

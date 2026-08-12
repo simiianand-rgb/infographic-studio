@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hand-drawn — Struck List</title>
+<!-- ARCHETYPE: struck list (what was lost, hand strike-through). Content: Gen Z Loneliness, the 5 belonging spaces. -->
+<link rel="stylesheet" href="../brand/tokens.css">
+<link rel="stylesheet" href="../brand/handdrawn.css">
+<style>
+  .hd-canvas{width:1080px;height:1350px;padding:60px 64px}
+  .hd-title{font-size:64px}
+  .hd-sub{font-size:31px;margin-top:12px;max-width:900px}
+</style>
+</head>
+<body>
+<div class="hd-canvas col" id="cv">
+  <svg class="hd-svg-top" id="svgtop" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="hd-body">
+    <div>
+      <h1 class="hd-title">Five places that made <span class="accent">friends</span></h1>
+      <div class="hd-sub">Every one has been digitized, optimized, or quietly removed.</div>
+    </div>
+    <div class="struck" id="struck"></div>
+  </div>
+  <div class="hd-foot"><b>Simi Anand</b> · simianand.com</div>
+</div>
+
+<script src="../assets/js/rough.js"></script>
+<script>
+  const ROWS = [
+    { name: "School",          note: "now online, hybrid, homeschooled" },
+    { name: "Work",            note: "now remote, async, distributed" },
+    { name: "Church",          note: "now a YouTube feed" },
+    { name: "The neighborhood",note: "now only people you already chose" },
+    { name: "Clubs & teams",   note: "now a custom niche of one" },
+  ];
+  const host = document.getElementById('struck');
+  ROWS.forEach(r => {
+    const row = document.createElement('div'); row.className = 'struck-row';
+    row.innerHTML = `<span class="struck-name">${r.name}</span><div class="struck-note">${r.note}</div>`;
+    host.appendChild(row);
+  });
+  document.fonts.ready.then(() => requestAnimationFrame(() => {
+    const svg = document.getElementById('svgtop');
+    const cv = document.getElementById('cv').getBoundingClientRect();
+    const rc = rough.svg(svg);
+    const PINK = getComputedStyle(document.querySelector('.hd-canvas')).getPropertyValue('--ink-pink').trim() || '#9a0103';
+    document.querySelectorAll('.struck-name').forEach(el => {
+      const r = el.getBoundingClientRect();
+      const x1 = r.left - cv.left - 8, x2 = r.right - cv.left + 8;
+      const y = r.top - cv.top + r.height * 0.48;
+      svg.appendChild(rc.line(x1, y + 4, x2, y - 4, { stroke: PINK, strokeWidth: 5, roughness: 1.8 }));
+    });
+    window.__drawn = true;
+  }));
+</script>
+</body>
+</html>

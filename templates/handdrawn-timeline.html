@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hand-drawn — Timeline</title>
+<!-- ARCHETYPE: timeline / progression across time (WBW historical arc). Content: Gen Z Loneliness (emptying neighborhood). -->
+<link rel="stylesheet" href="../brand/tokens.css">
+<link rel="stylesheet" href="../brand/handdrawn.css">
+<style>
+  .hd-canvas{width:1200px;height:660px;padding:46px 54px}
+  .hd-title{font-size:56px}
+  .hd-sub{font-size:29px;margin-top:12px;max-width:900px}
+  .tl{grid-template-columns:repeat(5,1fr);margin-top:44px}
+  .tl-node{height:46px;width:100%}
+</style>
+</head>
+<body>
+<div class="hd-canvas" id="cv">
+  <svg class="hd-svg-top" id="svgtop" width="1200" height="720" viewBox="0 0 1200 720"></svg>
+  <div class="hd-layer">
+    <h1 class="hd-title">How a neighborhood <span class="accent">empties out</span></h1>
+    <div class="hd-sub">Same houses. Same street. Fifty years. We just stopped sitting on the porch.</div>
+    <div class="tl" id="tl"></div>
+  </div>
+  <div class="hd-foot"><b>Simi Anand</b> · simianand.com</div>
+</div>
+
+<script src="../assets/js/rough.js"></script>
+<script>
+  const COLS = [
+    { year: "1970s", people: 12, cap: "Kids on bikes. Neighbors over fences." },
+    { year: "1990s", people: 8,  cap: "The bowling alley closes. More cars." },
+    { year: "2005",  people: 5,  cap: "Screens start glowing in the windows." },
+    { year: "2020",  people: 2,  cap: "COVID. Everything just stops." },
+    { year: "2025",  people: 1,  cap: "Same street. Nobody left outside." },
+  ];
+  const tl = document.getElementById('tl');
+  COLS.forEach(c => {
+    const col = document.createElement('div'); col.className = 'tl-col';
+    const dots = document.createElement('div'); dots.className = 'tl-dots';
+    for (let i = 0; i < c.people; i++) { const d = document.createElement('div'); d.className = 'tl-person'; dots.appendChild(d); }
+    const node = document.createElement('div'); node.className = 'tl-node';
+    const y = document.createElement('div'); y.className = 'tl-year'; y.textContent = c.year;
+    const cap = document.createElement('div'); cap.className = 'tl-cap'; cap.textContent = c.cap;
+    col.append(dots, node, y, cap); tl.appendChild(col);
+  });
+  document.fonts.ready.then(() => requestAnimationFrame(() => {
+    const svg = document.getElementById('svgtop');
+    const cv = document.getElementById('cv').getBoundingClientRect();
+    const rc = rough.svg(svg);
+    const BLUE = getComputedStyle(document.querySelector('.hd-canvas')).getPropertyValue('--ink-blue').trim() || '#0a0d27';
+    const cols = document.querySelectorAll('.tl-col');
+    const pts = [...cols].map(col => {
+      const nd = col.querySelector('.tl-node').getBoundingClientRect();
+      return { x: nd.left - cv.left + nd.width / 2, y: nd.top - cv.top + nd.height / 2 };
+    });
+    // baseline through the node points
+    svg.appendChild(rc.line(pts[0].x, pts[0].y, pts[pts.length - 1].x, pts[pts.length - 1].y, { stroke: BLUE, strokeWidth: 4, roughness: 1.6 }));
+    // a ring at each node
+    pts.forEach(p => svg.appendChild(rc.ellipse(p.x, p.y, 26, 26, { stroke: BLUE, strokeWidth: 3, roughness: 1.4, fill: '#fff', fillStyle: 'solid' })));
+    window.__drawn = true;
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "infographic-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simi Anand's infographic generator: prompt -> KEEL-seeded HTML -> QA -> 1080x1350 PNG.",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "audit": "node scripts/audit.mjs",
+    "qa": "node scripts/audit.mjs",
+    "qa-legacy": "node scripts/qa-check.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^24.0.0"
+  }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>feed-timeline</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:96px 90px 64px;display:flex;flex-direction:column;justify-content:center}
+  .eye{font-family:var(--tz-body),serif;font-style:italic;font-weight:500;font-size:28px;color:var(--ink-soft);margin-bottom:20px}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:70px;line-height:1.0;letter-spacing:-.03em;color:var(--ink);margin:0 0 48px}
+  .h .tz-hi{background:var(--peri);padding:.02em .1em;border-radius:8px}
+  .step{display:grid;grid-template-columns:70px 1fr;gap:26px;align-items:start;min-height:132px}
+  .node{width:34px;height:34px;margin-left:18px}
+  .yr{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:40px;color:var(--ink);line-height:1}
+  .cap{font-family:var(--tz-body),serif;font-size:28px;color:var(--ink-soft);margin-top:6px;line-height:1.25}
+</style></head>
+<body>
+<div class="tz-canvas" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer">
+    <div class="eye">fifty years · same street</div>
+    <h1 class="h">How a neighborhood <span class="tz-hi" id="hot">empties out</span></h1>
+    <div id="steps">
+      <div class="step"><div class="node"></div><div><div class="yr">1970s</div><div class="cap">Kids on bikes. Neighbors over fences.</div></div></div>
+      <div class="step"><div class="node"></div><div><div class="yr">1990s</div><div class="cap">The bowling alley closes. More cars.</div></div></div>
+      <div class="step"><div class="node"></div><div><div class="yr">2005</div><div class="cap">Screens start glowing in the windows.</div></div></div>
+      <div class="step"><div class="node"></div><div><div class="yr">2020</div><div class="cap">COVID. Everything just stops.</div></div></div>
+      <div class="step"><div class="node"></div><div><div class="yr">2025</div><div class="cap">Same street. Nobody left outside.</div></div></div>
+    </div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script>document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const s=document.getElementById('svg'),c=document.getElementById('cv').getBoundingClientRect(),rc=rough.svg(s);
+  const P='#5b66c4';
+  const nodes=[...document.querySelectorAll('.node')].map(n=>{const r=n.getBoundingClientRect();return{x:r.left-c.left+r.width/2,y:r.top-c.top+r.height/2};});
+  s.appendChild(rc.line(nodes[0].x,nodes[0].y,nodes[nodes.length-1].x,nodes[nodes.length-1].y,{stroke:P,strokeWidth:4,roughness:1.5}));
+  nodes.forEach(p=>s.appendChild(rc.ellipse(p.x,p.y,30,30,{stroke:P,strokeWidth:3,roughness:1.3,fill:'#f5f0e6',fillStyle:'solid'})));
+  // highlight underline
+  const r=document.getElementById('hot').getBoundingClientRect();
+  s.appendChild(rc.line(r.left-c.left-2,r.bottom-c.top+8,r.right-c.left+2,r.bottom-c.top+10,{stroke:P,strokeWidth:6,roughness:1.5}));
+  window.__drawn=true;
+}));</script>
+</body></html>

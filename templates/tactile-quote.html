@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tactile — Quote Card (on-spec)</title>
+<!-- KEEL v5 quote card per Visual-Engine-Spec: cream + grain, Bricolage 800 display, Fraunces byline,
+     ONE pillar pastel (culture -> pink) as the pink-HIGHLIGHT signature mark on the key word. No red (alarm/CT color). -->
+<link rel="stylesheet" href="../brand/tactile.css">
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:100px 96px 60px;display:flex;flex-direction:column;justify-content:center}
+  .qeyebrow{font-family:var(--tz-body),serif;font-style:italic;font-weight:500;font-size:30px;color:var(--ink-soft);margin-bottom:34px}
+  .qquote{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:86px;line-height:1.02;letter-spacing:-.025em;color:var(--ink);margin:0}
+  .qquote .tz-hi{background:var(--pink);padding:.02em .12em;border-radius:8px}
+  .qby{font-family:var(--tz-body),serif;font-style:italic;font-weight:500;font-size:34px;color:var(--ink-soft);margin-top:52px}
+</style>
+</head>
+<body>
+<div class="tz-canvas" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer">
+    <div class="qeyebrow">on being the loneliest generation</div>
+    <p class="qquote">Every generation before was lonely from lack of access. Gen&nbsp;Z is lonely from lack of <span class="tz-hi" id="hot">tolerance</span>.</p>
+    <div class="qby">Simi Anand · The Loneliness Generation</div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script>
+  document.fonts.ready.then(() => requestAnimationFrame(() => {
+    const svg = document.getElementById('svg'), cv = document.getElementById('cv').getBoundingClientRect();
+    const rc = rough.svg(svg);
+    // her signature: a loose pink hand underline under the highlighted word
+    const r = document.getElementById('hot').getBoundingClientRect();
+    const x1 = r.left - cv.left - 2, x2 = r.right - cv.left + 2, y = r.bottom - cv.top + 12;
+    svg.appendChild(rc.line(x1, y, x2, y + 2, { stroke: '#e491b3', strokeWidth: 6, roughness: 1.5 }));
+    window.__drawn = true;
+  }));
+</script>
+</body>
+</html>

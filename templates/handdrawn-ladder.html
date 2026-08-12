@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hand-drawn — Escalating Bars</title>
+<!-- ARCHETYPE: escalating bars (things that get worse). Content: Gen Z Loneliness, the 3 traps.
+     Bar FILLS are real DOM backgrounds (so contrast is measurable); rough.js draws the wobbly BORDER on a top SVG. -->
+<link rel="stylesheet" href="../brand/tokens.css">
+<link rel="stylesheet" href="../brand/handdrawn.css">
+<style>
+  .hd-canvas{width:1080px;height:1350px;padding:56px 60px}
+  .hd-title{font-size:66px}
+  .hd-sub{font-size:31px;margin-top:12px}
+  .bar{box-sizing:border-box;position:absolute;display:flex;flex-direction:column;justify-content:center;padding:24px 30px;z-index:2}
+  .bar .bk{font-family:'Shantell Sans',sans-serif;font-weight:700;font-size:26px}
+  .bar .bt{font-family:'Shantell Sans',sans-serif;font-weight:700;font-size:46px;line-height:1;margin-top:2px}
+  .bar .bd{font-family:'Caveat',cursive;font-weight:600;font-size:30px;margin-top:8px;line-height:1.05}
+</style>
+</head>
+<body>
+<div class="hd-canvas" id="cv">
+  <div class="hd-layer">
+    <h1 class="hd-title">The three <span class="accent">traps</span></h1>
+    <div class="hd-sub">Modern loneliness does not hit all at once. It escalates.</div>
+  </div>
+  <div id="bars"></div>
+  <svg class="hd-svg-top" id="svgtop" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="hd-foot"><b>Simi Anand</b> · simianand.com</div>
+
+<script src="../assets/js/rough.js"></script>
+<script>
+  const V = (n, d) => (getComputedStyle(document.querySelector('.hd-canvas')).getPropertyValue(n).trim() || d);
+  const BLUE = V('--blue', '#c3dbff'), PINK = V('--pink', '#ffb8fc'), DARK = '#292826';
+  const X = 60, Y0 = 400, H = 210, GAP = 42;
+  const BARS = [
+    { w: 560, fill: BLUE, txt: '#0a0d27', k: '1 · intellectual', t: 'Performance', d: 'You learned to perform instead of connect.' },
+    { w: 780, fill: PINK, txt: '#5a0102', k: '2 · emotional', t: 'Overstimulation', d: 'Visible all day. Nobody actually gets you.' },
+    { w: 960, fill: DARK, txt: '#ffffff', k: '3 · existential', t: 'Replacement', d: 'Your face, voice, and skills can be faked. So what is left?' },
+  ];
+  const svgtop = document.getElementById('svgtop');
+  const rc = rough.svg(svgtop);
+  const host = document.getElementById('bars');
+  BARS.forEach((b, i) => {
+    const y = Y0 + i * (H + GAP);
+    // solid FILL as a real DOM background (measurable contrast)
+    const div = document.createElement('div');
+    div.className = 'bar';
+    div.style.cssText = `left:${X}px;top:${y}px;width:${b.w}px;height:${H}px;color:${b.txt};background:${b.fill};border-radius:4px`;
+    div.innerHTML = `<div class="bk" style="opacity:.82">${b.k}</div><div class="bt">${b.t}</div><div class="bd" style="opacity:.95">${b.d}</div>`;
+    host.appendChild(div);
+    // hand-drawn wobble BORDER on top
+    svgtop.appendChild(rc.rectangle(X, y, b.w, H, { fill: 'none', stroke: '#1a1a1a', strokeWidth: 3.5, roughness: 1.4 }));
+  });
+  // "it gets worse" marker note (escalation already shown by increasing length)
+  const note = document.createElement('div');
+  note.style.cssText = `position:absolute;left:${X + 620}px;top:${Y0 - 66}px;font-family:'Caveat',cursive;font-weight:700;font-size:42px;color:#9a0103;z-index:3`;
+  note.textContent = 'it gets worse';
+  host.appendChild(note);
+  window.__drawn = true;
+</script>
+</div>
+</body>
+</html>

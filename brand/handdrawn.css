@@ -1,0 +1,154 @@
+/* ============================================================
+   handdrawn.css — the HAND-DRAWN / explainer MODE (WBW-inspired).
+   A second mode alongside the sharp KEEL posters. White background,
+   handwriting type (Shantell Sans + Caveat), rough.js wobble for diagrams.
+   Newsletter-native: size is set per-template, variable aspect ratio.
+   Reuses color tokens from tokens.css; the hand-drawn feel comes from
+   the fonts + rough.js, not the palette.
+   ============================================================ */
+
+/* border-box so a canvas is EXACTLY its stated width/height (padding inside).
+   Critical: the SVG viewBox = the canvas px size, so rough.js coords map 1:1 to the DOM. */
+.hd-canvas, .hd-canvas *{box-sizing:border-box}
+
+.hd-canvas{
+  position:relative; overflow:hidden;
+  background:#faf6ee; color:#241f19;   /* warm paper off-white + warm near-black. NEVER stark #fff (reads AI-generated). */
+  font-family:'Shantell Sans', system-ui, sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  /* width/height set inline per template (newsletter-friendly, variable) */
+}
+
+/* ============================================================
+   VARIATION THEMES — add a class to .hd-canvas. Compose freely (e.g. "editorial grain").
+   ============================================================ */
+
+/* PAPER GRAIN — a faint self-contained noise overlay so the surface reads hand-made, not flat-digital */
+.hd-canvas.grain::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* RULED — faint notebook rules */
+.hd-canvas.ruled{background:
+  repeating-linear-gradient(to bottom, transparent 0 63px, rgba(36,31,25,.05) 63px 64px), #faf6ee}
+/* DOT GRID — faint engineering-paper dots */
+.hd-canvas.dotgrid{background:
+  radial-gradient(rgba(36,31,25,.10) 1.4px, transparent 1.5px) 0 0 / 34px 34px, #faf6ee}
+
+/* EDITORIAL — refined muted palette on warm ivory (dusty rose / slate / sage / ochre instead of bright candy) */
+.hd-canvas.editorial{background:#f5efe4; color:#2b2721;
+  --blue:#b3c2d1; --pink:#e4bcbf; --lime:#c4cba6; --yellow:#e8d3a3;
+  --ink-blue:#42556b; --ink-pink:#8f4a52; --ink-green:#5a6247; --ink-yellow:#7c5a2f}
+.hd-canvas.editorial .hd-title{color:var(--ink-blue)}
+.hd-canvas.editorial .hd-title .accent, .hd-canvas.editorial .accent{color:var(--ink-pink)}
+
+/* HIGHLIGHTER — the accent word gets a hand-marker swipe instead of a color; warm + energetic */
+.hd-canvas.highlighter .accent, .hd-canvas.highlighter .hot{color:inherit;
+  background:linear-gradient(104deg, transparent .3%, #ffe27a 1.2%, #ffe27a 96%, transparent 99%);
+  -webkit-box-decoration-break:clone; box-decoration-break:clone; padding:0 .08em; border-radius:2px}
+
+/* INK — a single warm-ink monochrome (no candy); one restrained accent. Most editorial-restraint. */
+.hd-canvas.ink{--ink-blue:#2b2721; --ink-pink:#9a3b2e; --ink-green:#2b2721; --ink-yellow:#2b2721;
+  --blue:#e9e2d4; --pink:#e9e2d4; --lime:#e9e2d4; --yellow:#e9e2d4}
+
+/* ---------- MORE PAPER MODES ---------- */
+/* GRAPH — faint engineering graph paper */
+.hd-canvas.graph{background:
+  linear-gradient(rgba(36,31,25,.06) 1px, transparent 1px) 0 0/36px 36px,
+  linear-gradient(90deg, rgba(36,31,25,.06) 1px, transparent 1px) 0 0/36px 36px, #faf6ee}
+/* LEGAL PAD — warm yellow paper, blue rules, red margin */
+.hd-canvas.legal{background:
+  repeating-linear-gradient(to bottom, transparent 0 63px, rgba(58,86,150,.16) 63px 64px), #fbf2c9}
+.hd-canvas.legal::before{content:"";position:absolute;left:66px;top:0;bottom:0;width:2px;background:rgba(190,60,55,.35);z-index:0}
+/* KRAFT — tan craft paper, darker warm ink */
+.hd-canvas.kraft{background:#d8c3a1; color:#2b2013}
+/* AGED — cream with a soft vignette */
+.hd-canvas.aged{background:radial-gradient(125% 120% at 50% 38%, #faf3e3 58%, #e9d9bd 100%)}
+
+/* ---------- DARK PAPER MODES (light ink) ---------- */
+/* BLUEPRINT — deep blue, light lines */
+.hd-canvas.blueprint{background:#123a60; color:#eaf2fb;
+  --ink-blue:#c3dbff; --ink-pink:#ffd6a6; --ink-green:#c6e6cb; --ink-yellow:#ffe6a6;
+  --blue:#1e4c78; --pink:#1e4c78; --lime:#1e4c78; --yellow:#1e4c78}
+.hd-canvas.blueprint .hd-sub{color:#a9c6e2} .hd-canvas.blueprint .hd-foot{color:#7fa3c8} .hd-canvas.blueprint .hd-foot b{color:#dbe9f8}
+.hd-canvas.blueprint.graph{background:
+  linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px) 0 0/36px 36px,
+  linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px) 0 0/36px 36px, #123a60}
+/* CHALK — dark board, light chalk */
+.hd-canvas.chalk{background:#2c2f2c; color:#f1eee5;
+  --ink-blue:#bcd0e8; --ink-pink:#f0b8bf; --ink-green:#c6d8a8; --ink-yellow:#f0dca8;
+  --blue:#3a3f3a; --pink:#3a3f3a; --lime:#3a3f3a; --yellow:#3a3f3a}
+.hd-canvas.chalk .hd-sub{color:#c2bfb4} .hd-canvas.chalk .hd-foot{color:#8f8c82} .hd-canvas.chalk .hd-foot b{color:#e8e5dc}
+
+/* ---------- MORE PALETTES ---------- */
+/* EARTH — terracotta / olive / clay / mustard on warm sand */
+.hd-canvas.earth{background:#f5eddd;
+  --blue:#cdbb98; --pink:#dd9b79; --lime:#b7bf88; --yellow:#e2b667;
+  --ink-blue:#5b4a2d; --ink-pink:#a9583a; --ink-green:#5a6236; --ink-yellow:#8a5827}
+.hd-canvas.earth .hd-title{color:var(--ink-pink)} .hd-canvas.earth .accent{color:var(--ink-green)}
+/* JEWEL — deep emerald / plum / teal on warm ivory */
+.hd-canvas.jewel{background:#f3eee4;
+  --blue:#a7c4d3; --pink:#c7a4c2; --lime:#a6c6ad; --yellow:#e0c689;
+  --ink-blue:#2b5566; --ink-pink:#6d3a62; --ink-green:#2f5a43; --ink-yellow:#7a5a1a}
+.hd-canvas.jewel .hd-title{color:var(--ink-green)} .hd-canvas.jewel .accent{color:var(--ink-pink)}
+
+/* ---- title: bold hand-drawn sans (WBW = bold title, one accent word) ---- */
+.hd-title{font-family:'Shantell Sans', sans-serif;font-weight:700;line-height:1.0;letter-spacing:-.01em;
+  color:var(--ink-blue); margin:0}
+.hd-title .accent{color:var(--ink-pink)}
+.hd-sub{font-family:'Caveat', cursive;font-weight:600;color:#444;line-height:1.15;margin-top:10px}
+
+/* ---- marker annotations / callout labels (Caveat) ---- */
+.note{font-family:'Caveat', cursive;font-weight:700;line-height:1.05;color:var(--ink-blue)}
+.note.pink{color:var(--ink-pink)} .note.green{color:var(--ink-green)} .note.yellow{color:var(--ink-yellow)}
+
+/* ---- wordmark footer ---- */
+.hd-foot{position:absolute;right:34px;bottom:24px;font-family:'Caveat',cursive;font-weight:700;font-size:26px;color:#8c8c90}
+.hd-foot b{color:var(--ink-blue)}
+
+/* ---- UNIT GRID (clean cells; WBW "life in weeks" mechanic) ---- */
+.ug{display:grid;gap:9px}
+.ug-cell{aspect-ratio:1/1;border:3px solid #cfcfcf;border-radius:5px;background:#fff}
+.ug-cell.fill{background:var(--tint,#0a0d27);border-color:var(--tint,#0a0d27)}
+.ug-cell.fill.pink{background:var(--ink-pink);border-color:var(--ink-pink)}
+.ug-cell.fill.blue{background:var(--ink-blue);border-color:var(--ink-blue)}
+.ug-cell.fill.lime{background:var(--ink-green);border-color:var(--ink-green)}
+.ug-cell.zone-blue{background:var(--blue)} .ug-cell.zone-pink{background:var(--pink)}
+.ug-cell.zone-lime{background:var(--lime)} .ug-cell.zone-yellow{background:var(--yellow)}
+
+/* ---- SVG layers for rough.js shapes + leader lines ---- */
+.hd-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}      /* behind content (backgrounds, boxes) */
+.hd-svg-top{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5} /* above content (callout rings, arrows) */
+.hd-layer{position:relative;z-index:2}
+
+/* label chip sitting on a diagram */
+.hd-chip{font-family:'Shantell Sans',sans-serif;font-weight:700;font-size:26px;color:inherit;background:transparent;padding:2px 4px}
+
+/* ---- TIMELINE (progression across time; WBW historical arc) ---- */
+.tl{display:grid;align-items:end;margin-top:18px}
+.tl-col{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6px}
+.tl-dots{display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:7px;width:120px;margin-bottom:16px}
+.tl-person{width:15px;height:15px;border-radius:50%;background:var(--ink-blue)}
+.tl-year{font-family:'Shantell Sans',sans-serif;font-weight:700;font-size:30px;color:var(--ink-blue);margin-top:16px}
+.tl-cap{font-family:'Caveat',cursive;font-weight:600;font-size:26px;color:#555;line-height:1.05;margin-top:6px;max-width:150px}
+
+/* ---- ESCALATING LADDER (things that get worse; WBW escalation) ---- */
+.ladder{position:relative;height:820px;margin-top:20px}
+.rung{position:absolute;bottom:0;display:flex;flex-direction:column;justify-content:flex-start;padding:26px 24px}
+.rung .rk{font-family:'Shantell Sans',sans-serif;font-weight:700;font-size:30px;color:#fff}
+.rung .rt{font-family:'Shantell Sans',sans-serif;font-weight:700;font-size:38px;color:#fff;line-height:1.0;margin-top:6px}
+.rung .rd{font-family:'Caveat',cursive;font-weight:600;font-size:28px;color:rgba(255,255,255,.92);margin-top:10px;line-height:1.05}
+
+/* ---- STRUCK LIST (what was lost; hand strike-through) ---- */
+.struck{display:flex;flex-direction:column;justify-content:space-between;flex:1 1 auto;margin-top:16px}
+.struck-row{padding:14px 0}
+.struck-name{position:relative;display:inline-block;font-family:'Shantell Sans',sans-serif;font-weight:700;font-size:52px;color:inherit}
+.struck-note{font-family:'Caveat',cursive;font-weight:600;font-size:32px;color:var(--ink-pink);margin-top:2px}
+
+/* ---- QUOTE CARD (marker pull-quote) ---- */
+.quote{font-family:'Shantell Sans',sans-serif;font-weight:700;line-height:1.12;color:inherit} /* inherit so dark modes stay legible */
+.quote .hot{color:var(--ink-pink)}
+.quote-by{font-family:'Caveat',cursive;font-weight:700;font-size:34px;color:#8c8c90;margin-top:26px}
+
+/* generic vertical flex body for hand-drawn feed pieces */
+.hd-body{position:relative;z-index:2;display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.hd-canvas.col{display:flex;flex-direction:column}

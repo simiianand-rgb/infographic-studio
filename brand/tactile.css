@@ -1,0 +1,73 @@
+/* ============================================================
+   tactile.css — KEEL v5 "Tactile-Editorial" for infographics.
+   Ported from the live site (simianand-site globals.css, the tz- scope):
+   warm cream + riso grain, lowercase Archivo Black display, Fraunces serif
+   body, baby-pink / periwinkle / butter / coral pastels, HARD offset shadows
+   on bold ink-outlined blocks, tilted sticker chips, blurred color blobs,
+   pink/peri highlighter, hand-drawn marks. This is Simi's real aesthetic.
+   ============================================================ */
+
+@import url("../assets/fonts/fonts.css"); /* self-hosted Archivo Black + Fraunces + Space Grotesk + Caveat */
+
+:root{
+  --paper:#f5f0e6; --paper2:#efe8d9; --ink:#211f1b; --ink-soft:#4a453b;
+  --pink:#f6bcd2; --pink-deep:#e491b3; --peri:#aab4f6; --peri-deep:#8b96ef; --peri-text:#4c56b8;
+  --butter:#f6e3a2; --coral:#ef9078; --oxblood:#7c1d1a;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.38'/></svg>");
+  /* Type: Bricolage Grotesque 800 display + Fraunces serif body/quote (KEEL v5 locked). Caveat = marginalia only. */
+  --tz-display:'Bricolage Grotesque'; --tz-body:'Fraunces'; --tz-grotesk:'Space Grotesk'; --tz-script:'Caveat';
+}
+
+*{box-sizing:border-box; margin:0; padding:0}
+
+/* ---- CANVAS: paper + riso grain ---- */
+.tz-canvas{
+  position:relative; overflow:hidden; background:var(--paper); color:var(--ink);
+  font-family:var(--tz-body), Georgia, serif; -webkit-font-smoothing:antialiased;
+  /* width/height set per template */
+}
+.tz-canvas::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+  opacity:.5;mix-blend-mode:multiply;background-image:var(--grain)}
+
+/* soft color blob (overprint depth) */
+.tz-blob{position:absolute;border-radius:50%;filter:blur(10px);mix-blend-mode:multiply;pointer-events:none;z-index:0}
+
+/* ---- TYPE ---- */
+.tz-display{font-family:var(--tz-display), system-ui, sans-serif;font-weight:800;
+  letter-spacing:-.02em;line-height:.98;text-wrap:balance;color:var(--ink)}
+.tz-serif{font-family:var(--tz-body), Georgia, serif;color:var(--ink)}
+.tz-eyebrow{font-family:var(--tz-grotesk), system-ui, sans-serif;font-weight:700;font-size:22px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.tz-script{font-family:var(--tz-script), cursive;font-weight:700;color:var(--peri-text)}
+
+/* ---- STICKER CHIP (tilted ink pill) ---- */
+.tz-chip{display:inline-block;font-family:var(--tz-grotesk), sans-serif;font-weight:700;font-size:20px;
+  letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);
+  padding:.5rem .9rem;border-radius:6px;transform:rotate(-2.2deg)}
+
+/* ---- HIGHLIGHTER on a key word ---- */
+.tz-hi{background:var(--peri);padding:0 .1em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--ink)}
+.tz-hi--pink{background:var(--pink)} .tz-hi--butter{background:var(--butter)} .tz-hi--coral{background:var(--coral)}
+
+/* ---- HARD-SHADOW OUTLINED BLOCKS ---- */
+.tz-card{background:var(--paper);border:2px solid var(--ink);border-radius:20px;box-shadow:12px 12px 0 var(--ink);position:relative}
+.tz-card--pink{background:var(--pink)} .tz-card--peri{background:var(--peri)} .tz-card--butter{background:var(--butter)}
+.tz-rule{height:4px;background:var(--ink);width:70px;border:0}
+
+/* ---- FOOTER wordmark ---- */
+.tz-foot{position:absolute;right:40px;bottom:26px;z-index:7;font-family:var(--tz-script), cursive;font-weight:700;font-size:26px;color:var(--ink-soft)}
+.tz-foot b{font-family:var(--tz-display), sans-serif;font-weight:400;color:var(--ink);text-transform:lowercase;font-size:22px}
+
+/* svg layer for hand-drawn marks (circles, underlines, arrows) */
+.tz-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.tz-layer{position:relative;z-index:2}
+
+/* ---- DARK MODE (warm charcoal) — pastels pop harder on dark ---- */
+.tz-canvas.dark{background:#292826; color:#f2f1ec; --ink:#f2f1ec; --ink-soft:#b9b3a7; --paper:#292826}
+.tz-canvas.dark::after{mix-blend-mode:overlay; opacity:.6}                 /* grain reads on dark via overlay */
+.tz-canvas.dark .tz-hi{color:#211f1b}                                       /* dark text on the pastel highlight block */
+.tz-canvas.dark .tz-card, .tz-canvas.dark .card{background:#232220; border-color:#f2f1ec; box-shadow:10px 10px 0 rgba(0,0,0,.45)}
+.tz-canvas.dark .tz-card.win, .tz-canvas.dark .card.win{background:var(--butter); color:#211f1b}
+.tz-canvas.dark .card.win .li{color:#211f1b}
+.tz-canvas.dark .tz-chip, .tz-canvas.dark .cmp-cap{background:#f2f1ec; color:#211f1b}
+.tz-canvas.dark .tz-foot b{color:#f2f1ec}

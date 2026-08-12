@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hand-drawn — Annotated Diagram</title>
+<!-- HAND-DRAWN MODE. A central object with marker callouts + rough.js wobble/arrows (WBW annotated-diagram).
+     Content is ILLUSTRATION/opinion (no fabricated stats). 1080x1080 (feed + newsletter). -->
+<link rel="stylesheet" href="../brand/tokens.css">
+<link rel="stylesheet" href="../brand/handdrawn.css">
+<style>
+  .hd-canvas{width:1080px;height:1080px;padding:54px 60px}
+  .hd-title{font-size:62px}
+  .hd-sub{font-size:30px}
+  .obj-label{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;top:512px;font-family:'Shantell Sans';font-weight:700;font-size:38px;color:#1a1a1a}
+  .note{position:absolute;font-size:36px;max-width:300px}
+  .n-tl{left:56px;top:300px;color:var(--ink-pink)}
+  .n-tr{right:56px;top:300px;text-align:right;color:var(--ink-green)}
+  .n-bl{left:56px;top:742px;color:var(--ink-yellow)}
+  .n-br{right:56px;top:742px;text-align:right;color:var(--ink-blue)}
+</style>
+</head>
+<body>
+<div class="hd-canvas" id="cv">
+  <svg class="hd-svg" id="svg" width="1080" height="1080" viewBox="0 0 1080 1080"></svg>
+  <div class="hd-layer">
+    <h1 class="hd-title">Where AI quietly breaks <span class="accent">trust</span></h1>
+    <div class="hd-sub">The failures nobody screenshots, because they look like success.</div>
+  </div>
+  <div class="obj-label">a confident answer</div>
+  <div class="note n-tl">no source you can check</div>
+  <div class="note n-tr">it just agrees with you</div>
+  <div class="note n-bl">no memory of being wrong</div>
+  <div class="note n-br">fastest where care matters most</div>
+  <div class="hd-foot"><b>Simi Anand</b> · simianand.com</div>
+</div>
+
+<script src="../assets/js/rough.js"></script>
+<script>
+  const svg = document.getElementById('svg');
+  const rc = rough.svg(svg);
+  const V = (n, d) => (getComputedStyle(document.querySelector('.hd-canvas')).getPropertyValue(n).trim() || d);
+  const PINK = V('--ink-pink', '#9a0103'), GREEN = V('--ink-green', '#273416'),
+        YEL = V('--ink-yellow', '#441f16'), BLUE = V('--ink-blue', '#0a0d27');
+
+  // central object: hand-drawn rounded box
+  const bx = 300, by = 470, bw = 480, bh = 150;
+  svg.appendChild(rc.rectangle(bx, by, bw, bh, { stroke: '#1a1a1a', strokeWidth: 4, roughness: 1.8, fill: '#f4f4f4', fillStyle: 'solid' }));
+
+  function arrow(x1, y1, x2, y2, color) {
+    const o = { stroke: color, strokeWidth: 3.5, roughness: 1.7 };
+    svg.appendChild(rc.line(x1, y1, x2, y2, o));
+    const ang = Math.atan2(y2 - y1, x2 - x1), h = 22;
+    svg.appendChild(rc.line(x2, y2, x2 - h * Math.cos(ang - 0.4), y2 - h * Math.sin(ang - 0.4), o));
+    svg.appendChild(rc.line(x2, y2, x2 - h * Math.cos(ang + 0.4), y2 - h * Math.sin(ang + 0.4), o));
+  }
+  // callout arrows from each note toward the box corners
+  arrow(210, 360, bx + 40,  by + 12,      PINK);   // top-left
+  arrow(880, 360, bx + bw - 40, by + 12,  GREEN);  // top-right
+  arrow(210, 790, bx + 40,  by + bh - 12, YEL);    // bottom-left
+  arrow(880, 790, bx + bw - 40, by + bh - 12, BLUE);// bottom-right
+
+  // hand-drawn underline under the title accent
+  svg.appendChild(rc.line(60, 118, 300, 122, { stroke: BLUE, strokeWidth: 4, roughness: 2 }));
+  window.__drawn = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>feed-numbered</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:96px 90px 64px;display:flex;flex-direction:column;justify-content:center}
+  .eye{font-family:var(--tz-body),serif;font-style:italic;font-weight:500;font-size:28px;color:var(--ink-soft);margin-bottom:22px}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:78px;line-height:1.0;letter-spacing:-.03em;color:var(--ink);margin:0 0 52px}
+  .h .tz-hi{background:var(--peri);padding:.02em .1em;border-radius:8px}
+  .row{display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:start;margin-bottom:34px}
+  .n{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:70px;line-height:.9;color:#5b66c4}
+  .t{font-family:var(--tz-body),serif;font-size:34px;line-height:1.3;color:var(--ink)}
+</style></head>
+<body>
+<div class="tz-canvas" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer">
+    <div class="eye">how ai quietly breaks trust</div>
+    <h1 class="h">3 ways AI breaks <span class="tz-hi" id="hot">trust</span></h1>
+    <div class="row"><div class="n">1</div><div class="t">No source you can check.</div></div>
+    <div class="row"><div class="n">2</div><div class="t">It just agrees with you.</div></div>
+    <div class="row"><div class="n">3</div><div class="t">No memory of being wrong.</div></div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script>document.fonts.ready.then(()=>requestAnimationFrame(()=>{const s=document.getElementById('svg'),c=document.getElementById('cv').getBoundingClientRect(),rc=rough.svg(s),r=document.getElementById('hot').getBoundingClientRect();s.appendChild(rc.line(r.left-c.left-2,r.bottom-c.top+8,r.right-c.left+2,r.bottom-c.top+10,{stroke:'#5b66c4',strokeWidth:6,roughness:1.5}));window.__drawn=true;}));</script>
+</body></html>

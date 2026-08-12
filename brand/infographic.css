@@ -1,0 +1,119 @@
+/* ============================================================
+   infographic.css — poster primitives for a fixed 1080x1350 canvas.
+   Built on tokens.css (seeded from KEEL). One candy per poster = the --tint accent.
+   Editable studio layer; evolves as the look develops.
+   ============================================================ */
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* ---- THE CANVAS (exact export size) ---- */
+.canvas{
+  width:1080px; height:1350px; position:relative; overflow:hidden;
+  background:var(--bg); color:var(--ink);
+  font-family:var(--body); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  display:flex; flex-direction:column;
+  padding:72px 76px 40px;
+}
+/* pillar accent: set --tint only; base stays cool-gray for readability */
+.canvas.blue  {--tint:var(--ink-blue)}
+.canvas.lime  {--tint:var(--ink-green)}
+.canvas.pink  {--tint:var(--ink-pink)}
+.canvas.yellow{--tint:var(--ink-yellow)}
+/* optional high-stop flood: whole canvas takes the candy (use sparingly, stat posters) */
+.canvas.flood.blue  {background:var(--blue)}
+.canvas.flood.lime  {background:var(--lime)}
+.canvas.flood.pink  {background:var(--pink)}
+.canvas.flood.yellow{background:var(--yellow)}
+
+/* candy wayfinding bar at the very top edge */
+.canvas::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:var(--tint)}
+
+/* punch-card corner dots (KEEL signature) */
+.canvas.punch{background-image:
+  radial-gradient(circle 4px at 34px 34px,var(--tint) 99%,transparent 100%),
+  radial-gradient(circle 4px at calc(100% - 34px) 34px,var(--tint) 99%,transparent 100%),
+  radial-gradient(circle 4px at 34px calc(100% - 30px),var(--tint) 99%,transparent 100%),
+  radial-gradient(circle 4px at calc(100% - 34px) calc(100% - 30px),var(--tint) 99%,transparent 100%);
+  background-repeat:no-repeat}
+
+/* ---- TYPE ---- */
+.display{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:.94;text-wrap:balance}
+.caslon{font-family:var(--accent);font-style:italic;font-weight:400;text-transform:none;color:var(--tint)}
+.up{text-transform:uppercase}
+
+/* ---- HEADER ---- */
+.ig-head{flex:0 0 auto;margin-bottom:40px}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--body);font-weight:600;font-size:20px;
+  padding:.42rem .95rem;border-radius:100rem;background:color-mix(in srgb,var(--tint) 15%,transparent);color:var(--tint);margin-bottom:26px}
+.eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--tint);display:inline-block}
+.ig-title{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:.95;color:var(--ink);font-size:76px}
+.ig-title.xl{font-size:98px;line-height:.92}
+.ig-title.lg{font-size:86px}
+.ig-title.md{font-size:62px}
+.ig-sub{font-family:var(--body);font-weight:400;font-size:28px;line-height:1.4;color:var(--muted);margin-top:22px;max-width:88%}
+
+/* ---- BODY REGION ---- */
+/* top-aligned; each treatment grows (flex:1) and distributes its own rows to fill the frame (no dead space) */
+.ig-body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;min-height:0}
+.ruled{width:64px;height:0;border:0;border-top:5px solid var(--tint);margin-bottom:24px}
+
+/* ---- NUMBERED LIST ---- */
+.nlist{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.nrow{display:grid;grid-template-columns:96px 1fr;gap:26px;align-items:start}
+.nrow .n{font-family:var(--display);font-weight:800;font-size:66px;line-height:.9;color:var(--tint);letter-spacing:-.03em}
+.nrow .rtitle{font-family:var(--display);font-weight:700;font-size:33px;line-height:1.02;color:var(--ink);margin-bottom:8px}
+.nrow .rtext{font-size:24px;line-height:1.38;color:var(--muted);font-weight:400}
+
+/* ---- COMPARISON (two columns; winner takes the tint, other stays neutral) ---- */
+/* centered, equal-height columns, rows top-aligned (row-to-row alignment > forced fill) */
+.cmp{margin:auto 0;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.cmp-col{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 32px;display:flex;flex-direction:column}
+.cmp-col.win{border:2px solid var(--tint);background:color-mix(in srgb,var(--tint) 7%,var(--card))}
+.cmp-h{display:inline-flex;align-items:center;font-family:var(--body);font-weight:600;font-size:19px;padding:.36rem .9rem;border-radius:100rem;margin-bottom:22px}
+.cmp-col .cmp-h{background:var(--soft);color:var(--muted)}
+.cmp-col.win .cmp-h{background:var(--ink);color:var(--bg)}
+.cmp-list{display:flex;flex-direction:column;gap:16px}
+.cmp-item{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:23px;line-height:1.34;color:var(--ink);font-weight:400}
+.cmp-col:not(.win) .cmp-item{color:var(--muted)}
+/* marks drawn in CSS (no glyphs -> no emoji risk, crisp on tint) */
+.cmp-item .mk{position:relative;width:26px;height:26px;display:inline-block;margin-top:2px}
+.cmp-col.win .cmp-item .mk::before{content:"";position:absolute;left:7px;top:1px;width:9px;height:17px;
+  border:solid var(--tint);border-width:0 4px 4px 0;transform:rotate(45deg)}
+.cmp-col:not(.win) .cmp-item .mk::before,
+.cmp-col:not(.win) .cmp-item .mk::after{content:"";position:absolute;left:11px;top:3px;width:4px;height:20px;background:var(--dim);border-radius:2px}
+.cmp-col:not(.win) .cmp-item .mk::before{transform:rotate(45deg)}
+.cmp-col:not(.win) .cmp-item .mk::after{transform:rotate(-45deg)}
+
+/* ---- STEPS (vertical spine) ---- */
+.steps{flex:1 1 auto;display:flex;flex-direction:column}
+.step{flex:1 1 auto;display:grid;grid-template-columns:64px 1fr;gap:24px;padding-bottom:14px;position:relative}
+.step:last-child{padding-bottom:0;flex:0 0 auto}
+.step .rail{display:flex;flex-direction:column;align-items:center}
+.step .node{width:56px;height:56px;border-radius:50%;background:var(--tint);color:var(--bg);
+  font-family:var(--display);font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.step .seg{width:3px;flex:1 1 auto;background:var(--line2);margin-top:6px;min-height:24px}
+.step:last-child .seg{display:none}
+.step .scontent{padding-top:6px}
+.step .stitle{font-family:var(--display);font-weight:700;font-size:31px;line-height:1.04;color:var(--ink);margin-bottom:7px}
+.step .stext{font-size:23px;line-height:1.36;color:var(--muted)}
+
+/* ---- STAT / SINGLE IDEA ---- */
+.stat-hero{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;text-align:left;margin-bottom:36px}
+.stat-num{font-family:var(--display);font-weight:800;font-size:220px;line-height:.86;letter-spacing:-.04em;color:var(--tint)}
+.stat-label{font-family:var(--display);font-weight:700;font-size:40px;line-height:1.04;color:var(--ink);margin-top:10px;max-width:90%}
+.stat-cards{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+.stat-card .k{font-family:var(--display);font-weight:800;font-size:44px;color:var(--tint);line-height:1}
+.stat-card .v{font-size:21px;line-height:1.32;color:var(--muted);margin-top:10px}
+
+/* ---- FOOTER (always visible: headshot + name + handle) ---- */
+.ig-foot{flex:0 0 auto;display:flex;align-items:center;gap:18px;margin-top:36px;padding-top:26px;border-top:1px solid var(--line2)}
+.ig-foot .foot-head{width:74px;height:74px;border-radius:50%;object-fit:cover;background:var(--soft);flex:0 0 auto;border:2px solid var(--card)}
+.ig-foot .foot-id{display:flex;flex-direction:column;gap:2px}
+.ig-foot .foot-name{font-family:var(--display);font-weight:700;font-size:26px;color:var(--ink);line-height:1}
+.ig-foot .foot-handle{font-family:var(--body);font-weight:500;font-size:21px;color:var(--muted)}
+.ig-foot .foot-cta{margin-left:auto;font-family:var(--body);font-weight:600;font-size:20px;color:var(--tint)}
+
+/* chips reused */
+.chip{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--body);font-weight:600;font-size:19px;padding:.36rem .85rem;border-radius:100rem;background:var(--ink);color:var(--bg)}
+.chip-soft{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--body);font-weight:600;font-size:19px;padding:.36rem .85rem;border-radius:100rem;background:color-mix(in srgb,var(--tint) 15%,transparent);color:var(--tint)}

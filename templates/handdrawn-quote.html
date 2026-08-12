@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hand-drawn — Quote Card (serif editorial)</title>
+<!-- ARCHETYPE: quote card, serif-editorial. Fraunces display serif + oversized quote mark + a single hand-drawn
+     circle on the key word (id="hot"). Composes with the mode menu (add classes to .hd-canvas). Pairs well with `aged`. -->
+<link rel="stylesheet" href="../brand/tokens.css">
+<link rel="stylesheet" href="../brand/handdrawn.css">
+<style>
+  .hd-canvas{width:1080px;height:1350px;padding:110px 96px 60px;display:flex;flex-direction:column;justify-content:center}
+  .qmark{font-family:'Fraunces',serif;font-weight:700;font-size:230px;line-height:.62;color:var(--ink-pink);height:120px;
+    font-variation-settings:'SOFT' 40,'WONK' 1}
+  .qeyebrow{font-family:'Inter',sans-serif;font-weight:600;font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:#6f5e48;margin:8px 0 30px}
+  .qquote{font-family:'Fraunces',serif;font-weight:600;font-size:70px;line-height:1.22;letter-spacing:-.012em;color:inherit;margin:0;
+    font-optical-sizing:auto;font-variation-settings:'SOFT' 20,'WONK' 1}
+  .qquote #hot{color:var(--ink-pink)}
+  .qby{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:32px;color:#6f5e48;margin-top:46px}
+</style>
+</head>
+<body>
+<div class="hd-canvas aged grain" id="cv">
+  <svg class="hd-svg-top" id="svgtop" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="hd-layer">
+    <div class="qmark">&ldquo;</div>
+    <div class="qeyebrow">on being the loneliest generation</div>
+    <p class="qquote">Every generation before was lonely from lack of access. Gen&nbsp;Z is lonely from lack of <span id="hot">tolerance</span>.</p>
+    <div class="qby">Simi Anand, The Loneliness Generation</div>
+  </div>
+  <div class="hd-foot"><b>Simi Anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script>
+  document.fonts.ready.then(() => requestAnimationFrame(() => {
+    const svg = document.getElementById('svgtop'), cv = document.getElementById('cv').getBoundingClientRect();
+    const rc = rough.svg(svg);
+    const PINK = getComputedStyle(document.querySelector('.hd-canvas')).getPropertyValue('--ink-pink').trim() || '#9a0103';
+    const r = document.getElementById('hot').getBoundingClientRect();
+    const cx = r.left - cv.left + r.width / 2, cy = r.top - cv.top + r.height / 2;
+    svg.appendChild(rc.ellipse(cx, cy, r.width + 46, r.height + 30, { stroke: PINK, strokeWidth: 3.5, roughness: 1.7 }));
+    window.__drawn = true;
+  }));
+</script>
+</body>
+</html>

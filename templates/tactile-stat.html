@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>feed-stat</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:96px 90px 64px;display:flex;flex-direction:column;justify-content:center}
+  .eye{font-family:var(--tz-body),serif;font-style:italic;font-weight:500;font-size:28px;color:var(--ink-soft);margin-bottom:10px}
+  .big{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:400px;line-height:.82;letter-spacing:-.05em;color:#bd8f2e}
+  .lab{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:60px;line-height:1.06;letter-spacing:-.02em;color:var(--ink);margin-top:8px;max-width:92%}
+  .lab .tz-hi{background:var(--butter);padding:.02em .1em;border-radius:8px}
+</style></head>
+<body>
+<div class="tz-canvas" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer">
+    <div class="eye">money · the quiet math</div>
+    <div class="big">1</div>
+    <div class="lab">One <span class="tz-hi" id="hot">asset</span> that earns while you sleep beats forty hours that do not.</div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script>document.fonts.ready.then(()=>requestAnimationFrame(()=>{const s=document.getElementById('svg'),c=document.getElementById('cv').getBoundingClientRect(),rc=rough.svg(s),r=document.getElementById('hot').getBoundingClientRect();s.appendChild(rc.line(r.left-c.left-2,r.bottom-c.top+8,r.right-c.left+2,r.bottom-c.top+10,{stroke:'#bd8f2e',strokeWidth:6,roughness:1.5}));window.__drawn=true;}));</script>
+</body></html>
