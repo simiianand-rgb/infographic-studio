@@ -71,7 +71,16 @@ Runs on **locked** writing, one pass, six steps:
 - **Job → type** per the taxonomy table.
 - **Paper texture** (grain/ruled/kraft/legal/blueprint…) → tone of the piece; default `grain` for warmth.
 
----
+**Placement density rules (from the Ruben Hassid Phase 3 study — refine the BEAT SCAN):**
+- **Density ∝ claim-implausibility, not section count.** Visuals cluster where a claim is HARDEST to believe,
+  not evenly across sections. The beat scan tags each section's *believability*; the least-believable claim
+  earns the most visual proof, a calm/obvious stretch earns none. (Ruben screenshots 8× in a row on his most
+  unbelievable claim, near-zero on a philosophical section.)
+- **Proof-of-payoff visual.** For the single hardest claim, show the OUTPUT/result itself as the evidence
+  ("here's what it produced"), not a decorative illustration. This is the visual trust engine — it answers
+  "you don't believe me?" with the artifact. For Simi: show the real result/artifact, sourced or `[VERIFY]`.
+- **Caption as its own rhetorical unit.** The caption carries voice, the aside, or the proof the body text
+  doesn't — image + caption is one move, not a labelled figure. Write the caption in her voice, never "Fig. 1."
 
 ## 4. THE VISUAL BRAND BIBLE (put the style into words — the agnostic source of truth)
 
