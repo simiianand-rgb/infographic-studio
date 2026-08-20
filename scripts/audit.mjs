@@ -138,6 +138,14 @@ async function main() {
           right: r.right - cr.left, bottom: r.bottom - cr.top,
           scrollW: el.scrollWidth, clientW: el.clientWidth,
           color, bg, contrast: (() => { const L1 = 0; return null; })(),
+          // EFFECTIVE opacity: this element's opacity times every ancestor's up to the canvas.
+          // `opacity` composites the whole subtree, so a value set on a wrapper dims text that
+          // declares a perfectly good colour. Without this the linter scores the DECLARED colour
+          // and never sees what actually rendered. Feeds the no-opacity-dimming ban (2026-08-20).
+          opacity: (() => { let o = 1, n = el;
+            while (n && n !== canvas.parentElement) { const v = parseFloat(getComputedStyle(n).opacity);
+              if (Number.isFinite(v)) o *= v; n = n.parentElement; }
+            return Math.round(o * 1000) / 1000; })(),
         });
       });
 
@@ -308,7 +316,31 @@ async function main() {
     }, GENERIC_FONTS);
 
     // ---------- compute checks in Node ----------
-    if (!data.hasCanvas) { add("canvas-present", "canvas", "hard", false, "no .canvas or .hd-canvas element"); }
+    // ---- NO OPACITY DIMMING (hard, registered 2026-08-20) ----
+    // Dim with a TOKEN, never with `opacity`. Two reasons, both learned on c3-dashed-doomed-path:
+    // (1) this linter reads DECLARED colours, so an opacity-dimmed element scores its full-strength
+    //     value while rendering something far weaker. That template reported 8.38:1 and rendered
+    //     4.03:1, and nothing caught it — the score was actively misleading.
+    // (2) `opacity` composites the DOM subtree only. Marks drawn into the sibling .tz-svg layer set
+    //     their colour directly and are untouched, so the connectors came out BRIGHTER than the boxes
+    //     they connect. One dim tier silently became two.
+    // SCOPE IS TEXT. Non-text decoration (the grain overlay, hairline rules) may still use opacity:
+    // it carries no reading, so there is no contrast to misreport.
+    const dimmedText = (data.texts || []).filter(t => typeof t.opacity === "number" && t.opacity < 0.999);
+    add("no-opacity-dimming", "color", "hard", dimmedText.length === 0,
+      dimmedText.length
+        ? `${dimmedText.length} text element(s) dimmed with opacity — dim with a colour token instead`
+        : "no text dimmed with opacity (dimming is token-driven)",
+      dimmedText.slice(0, 4).map(t => `"${t.text}" @ ${t.opacity}`));
+
+    if (!data.hasCanvas) {
+      // DATUM artifacts are often PAGE-shaped (landing pages, documents, decks) and have no
+      // canvas at all. That is not a defect, it is the wrong gate. Say so instead of scoring it.
+      add("canvas-present", "canvas", "hard", false,
+        data.mode === "datum"
+          ? "no .canvas element — this looks like a page-shaped DATUM artifact, so the poster linter does not apply. Run: node scripts/datumqc.mjs <html>"
+          : "no .canvas or .hd-canvas element");
+    }
     else {
       const { mode, canvas } = data;
       const allowed = BRAND_FONTS[mode].map(f => f.toLowerCase());

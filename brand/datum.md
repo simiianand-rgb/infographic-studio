@@ -198,7 +198,7 @@ reads warm because the type is warm.
 | `--raised` | `#2e2e2e` | 18.9 | — | — | the highest surface |
 | `--tile` | `#393939` | 24.0 | — | — | meter tracks, inset wells |
 | `--ink` | `#f2efe4` | 94.4 | **15.12** | **13.49** | all body and display type |
-| `--ink-2` | `#c9d3cb` | 83.6 | **11.32** | **10.10** | secondary prose |
+| `--ink-2` | `#d4d1c8` | 83.8 | **11.40** | **10.17** | secondary prose, and the level DATA reads at |
 | `--dim` | `#8fa39a` | 65.3 | **6.52** | **5.82** | eyebrows, captions |
 | `--gold` | `#e6c173` | 79.7 | **10.14** | **9.05** | the loop, the number, the thing pointed at |
 | `--jade` | `#7fd4b4` | 79.0 | **9.93** | **8.86** | done, passed, confirmed |
@@ -776,6 +776,18 @@ design decision for Simi rather than silently rewritten.
 ---
 
 ## Revision log
+
+- **v2.1 · 2026-08-20.** **GRAPHITE `--ink-2` warmed from `#c9d3cb` to `#d4d1c8`.** The old value is
+  faintly green (G is its highest channel), which is coherent on the green-black FOREST ground and wrong
+  on a neutral charcoal one, where nothing justifies the cast. Simi rejected it on sight. Re-measured per
+  §4 rather than assumed: **11.40:1 on paper, 10.17:1 on card, L\* 83.8**, against the old 11.32 and 10.10,
+  so the change is a hue rotation at constant value and no contrast claim in this file moves. The three-step
+  ladder holds at 15.12 / 11.40 / 6.53. **Scoped to GRAPHITE only.** FOREST keeps `#c9d3cb` and BONE keeps
+  `#1c3d33`; neither was re-measured and neither should be changed without measuring. `scripts/datumqc.mjs`
+  mirrors §5 as data, so its GRAPHITE row was updated in the same pass, otherwise the gate would have gone
+  on enforcing the retired value.
+  Prompted by `gap-rows-graphite`, which had been carrying `#d4d1c8` as a template-local `--mark`. That
+  local is now deleted and the template is fully on-register, which is what `ink-on-register` is for.
 
 - **v2.3 · 2026-08-20.** **§12's hero inversion amended from a rule to a test**, ruled by Simi. The hero
   now obeys the same speech-act question as every other headline: a definition takes LABEL, a thesis takes

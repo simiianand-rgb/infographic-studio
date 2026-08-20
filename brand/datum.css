@@ -112,7 +112,7 @@
   --tile:#393939;       /* L* 24.0 */
   --white:#2e2e2e;      /* "highest surface" maps to --raised on this ground */
   --ink:#f2efe4;        /* 15.12:1 on paper · 13.49:1 on card */
-  --ink-2:#c9d3cb;      /* 11.32:1 · 10.10:1 */
+  --ink-2:#d4d1c8;      /* 11.40:1 · 10.17:1  warmed from #c9d3cb 2026-08-20, re-measured per §4 */
   --dim:#8fa39a;        /*  6.52:1 ·  5.82:1 */
   --gold:#e6c173;       /* 10.14:1 ·  9.05:1 */
   --jade:#7fd4b4;       /*  9.93:1 ·  8.86:1 */

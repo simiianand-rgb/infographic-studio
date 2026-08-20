@@ -59,8 +59,16 @@
   .fan{display:flex;justify-content:center;gap:44px}
   .fchip{width:322px;text-align:center;font-family:var(--tz-body),serif;font-style:italic;font-size:27px;
          line-height:1.2;padding:14px 10px}
-  /* DIMMED, not struck. A defaced path reads as scolding; a dim one reads as a verdict. */
-  .lose, .lose .chip, .lose .out{color:var(--ink-soft);border-color:var(--ink-soft);opacity:.72}
+  /* DIMMED, not struck. A defaced path reads as scolding; a dim one reads as a verdict.
+     NO `opacity` HERE, and that is deliberate — v01 used opacity:.72 and it was wrong twice over:
+     (1) it washed the losing path out to ~4:1 composited, which reads as faded rather than as a
+         verdict, and
+     (2) it only dimmed the DOM boxes. The dashed arrows are drawn into the sibling SVG layer with
+         the colour set directly, so CSS opacity never touched them and the connectors ended up
+         BRIGHTER than the chips they connect. The tiers disagreed with each other.
+     Using the --ink-soft token straight is the fix: one value, boxes and arrows agree, and it is
+     measurable by audit.mjs, which has no opacity handling at all. */
+  .lose, .lose .chip, .lose .out{color:var(--ink-soft);border-color:var(--ink-soft)}
   /* accent inverts with the ground (§13): butter is 1.13:1 on cream and unusable here. */
   .win .chip{border-color:var(--oxblood)}
   .win .out{border-color:var(--oxblood);color:var(--oxblood)}

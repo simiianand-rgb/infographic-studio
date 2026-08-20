@@ -31,9 +31,10 @@
      THE MARKS READ AT THE SECONDARY LEVEL, NOT THE CAPTION LEVEL (ruled 2026-08-20).
      The first build put the rings and their values on --dim at 6.52:1, below the gold at
      10.14:1, which made the data the quietest thing on the card and read as blended. Fixed by
-     moving marks and values to --ink-2 at 11.40:1. The TOKEN was deliberately left alone, so
-     every other eyebrow and caption in GRAPHITE is unchanged and the register's measured
-     ladder still has three live steps. Measured, not estimated.
+     moving marks and values to --ink-2. UPDATED 2026-08-20: --ink-2 on GRAPHITE was itself
+     warmed from #c9d3cb to #d4d1c8 at the register level, so the local override is gone and
+     this file is fully on-register. Re-measured per §4: 11.40:1 on paper, 10.17:1 on card,
+     L* 83.8, and the three-step ladder holds at 15.12 / 11.40 / 6.53.
 
      ACCENT BUDGET (§15): gold fill on five marks plus ONE hairline gold chip, and no second
      hue at all. Roughly 0.24% painted against a 1% ceiling. One accent, two of its three
@@ -52,8 +53,6 @@
 <style>
   @import url("../assets/fonts/fonts.css");
   .canvas,.canvas *{box-sizing:border-box}
-  /* the level the DATA reads at. See the note below. */
-  .canvas{--mark:#d4d1c8}
   .canvas{width:1080px;height:1350px;padding:86px 78px 64px;position:relative;overflow:hidden;
           background:var(--paper);color:var(--ink);display:flex;flex-direction:column;
           font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
@@ -63,24 +62,19 @@
   .dat .h{font-family:'Instrument Serif',serif;font-weight:400;font-size:80px;line-height:.94;
      letter-spacing:-.035em;color:var(--ink);margin:0 0 22px;max-width:22ch}
   /* Inter lede, NOT the display italic. §11 bans that on a card. */
-  .dat .sub{font-family:'Inter',sans-serif;font-weight:400;font-size:25px;line-height:1.62;
-       letter-spacing:-.006em;color:var(--ink-2);margin:0 0 62px;max-width:34ch}
+  .dat .sub{font-family:'Inter',sans-serif;font-weight:400;font-size:27px;line-height:1.56;
+       letter-spacing:-.02em;color:var(--ink-2);margin:0 0 62px;max-width:34ch}
 
   .rows{display:flex;flex-direction:column;gap:92px}
   .row{display:flex;align-items:center;gap:24px}
   .rlabel{flex:none;width:206px;text-align:right;font-family:'Inter',sans-serif;font-weight:600;
-          font-size:24px;letter-spacing:-.006em;color:var(--ink)}
+          font-size:27px;letter-spacing:-.02em;color:var(--ink)}
   .track{position:relative;flex:1;height:88px}
-  /* W2, chosen 2026-08-20. This is --ink-2's VALUE (11.40:1 vs 11.32:1, indistinguishable)
-     re-hued warm, because --ink-2 itself is #c9d3cb and leans faintly green. Declared here as
-     a template-scoped variable rather than as a register token, which is route 2: nothing in
-     GRAPHITE outside this file changes. If it earns its place, the clean long-term move is to
-     warm --ink-2 at the register level and delete this local.
-     DATA LEVEL, not caption level. Ruled 2026-08-20: marks and their values sit on --ink-2
+  /* DATA LEVEL, not caption level. Ruled 2026-08-20: marks and their values sit on --ink-2
      (11.40:1), axis furniture and housekeeping stay on --dim (6.52:1). Three real steps:
      row labels --ink 15.12 > marks and values --ink-2 11.40 > ticks and footer --dim 6.52. */
   .vlab{position:absolute;top:50%;transform:translateY(-50%);font-family:'Inter',sans-serif;
-        font-weight:500;font-size:21px;letter-spacing:0;color:var(--mark);
+        font-weight:500;font-size:21px;letter-spacing:0;color:var(--ink-2);
         font-variant-numeric:tabular-nums;white-space:nowrap}
   .vlab.above{top:auto;transform:translate(-50%,-100%)}
 
@@ -103,15 +97,18 @@
   .foot .meta{margin-left:auto;text-align:right;letter-spacing:0}
   .foot .sig{color:var(--ink)}
   .swatch{width:22px;height:22px;flex:none;border-radius:100px}
-  .swatch.ring{border:2.5px solid var(--mark)}
+  .swatch.ring{border:2.5px solid var(--ink-2)}
   .swatch.fill{background:var(--gold)}
+  /* §16 requires the reduced-motion block on every artifact in this register. This poster
+     carries no motion, so it is a no-op by design rather than by omission. */
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} }
 </style></head>
 <body>
 <div class="dat graphite canvas" id="cv"
      data-register="datum"
      data-ground="graphite"
      data-mode="graphite"
-     data-mark-level="#d4d1c8 (W2) · 11.40:1 · template-scoped, not a register token"
+     data-mark-level="--ink-2 #d4d1c8 (W2) · 11.40:1 · promoted to a register token 2026-08-20"
      data-quantity="true"
      data-unit-value="one row = one channel, both marks on the same 0 to 100 index"
      data-rounding="rounded to whole index points"
@@ -162,7 +159,7 @@ document.fonts.ready.then(() => requestAnimationFrame(() => {
   const cs = getComputedStyle(document.documentElement);
   const V = n => getComputedStyle(document.getElementById('cv')).getPropertyValue(n).trim();
   const INK = V('--ink'), DIM = V('--dim'), GOLD = V('--gold'), LINE = V('--line');
-  const MARK = V('--mark');   // W2. The before-mark is DATA, so it reads at the secondary level
+  const MARK = V('--ink-2');   // W2, now a register token. The before-mark is DATA, so it reads at the secondary level
   const R = 15, LAB = 20;
   const NS = 'http://www.w3.org/2000/svg';
   const cv = document.getElementById('cv').getBoundingClientRect();

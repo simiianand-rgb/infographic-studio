@@ -1,0 +1,366 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the visual system works</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Inter',-apple-system,system-ui,'Segoe UI',sans-serif;
+  font-size:16.5px;line-height:1.72;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;
+  --paper:#f4efe2;--card:#fbf8f1;--ink:#08261d;--ink-2:#1c3d33;--dim:#5f6a63;
+  --gold:#7d5f18;--jade:#26705a;--alarm:#b8503f;--line:rgba(8,38,29,.14)}
+@media (prefers-color-scheme:dark){body{--paper:#041914;--card:#08271f;--ink:#f2efe4;--ink-2:#c9d3cb;
+  --dim:#8fa39a;--gold:#e6c173;--jade:#7fd4b4;--alarm:#e8887a;--line:rgba(242,239,228,.16)}}
+:root[data-theme="dark"] body{--paper:#041914;--card:#08271f;--ink:#f2efe4;--ink-2:#c9d3cb;--dim:#8fa39a;
+  --gold:#e6c173;--jade:#7fd4b4;--alarm:#e8887a;--line:rgba(242,239,228,.16)}
+:root[data-theme="light"] body{--paper:#f4efe2;--card:#fbf8f1;--ink:#08261d;--ink-2:#1c3d33;--dim:#5f6a63;
+  --gold:#7d5f18;--jade:#26705a;--alarm:#b8503f;--line:rgba(8,38,29,.14)}
+.wrap{max-width:880px;margin:0 auto;padding:74px 26px 130px}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-weight:400;color:var(--ink)}
+h1{font-size:clamp(38px,5.8vw,64px);line-height:1.03;letter-spacing:-.02em;max-width:20ch;margin:0 0 18px}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.014em;margin:62px 0 12px}
+h3{font-size:20px;line-height:1.3;margin:30px 0 6px}
+p{max-width:68ch;margin:0 0 14px}
+.lede{font-size:19.5px;line-height:1.6;color:var(--ink-2);max-width:60ch}
+.sm{font-size:14.6px;color:var(--dim);line-height:1.6}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:600;margin:0 0 16px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.6px;background:var(--card);
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+strong{font-weight:650}
+.box{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--gold);
+  border-radius:0 10px 10px 0;padding:18px 22px;margin:20px 0;max-width:74ch}
+.box.warn{border-left-color:var(--alarm)}
+.box h3{margin:0 0 6px;font-size:18.5px}
+.box p:last-child{margin-bottom:0}
+figure{margin:34px 0 10px;padding:0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13.6px;color:var(--dim);margin-top:12px;line-height:1.55;max-width:70ch}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.6px}
+th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  font-weight:700;padding:11px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+td:first-child{color:var(--ink);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tl{border-left:2px solid var(--line);margin:22px 0;padding-left:0}
+.ev{position:relative;padding:0 0 22px 26px}
+.ev::before{content:"";position:absolute;left:-7px;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--gold)}
+.ev.mine::before{background:var(--gold)}
+.ev .d{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.ev .t{font-family:'Instrument Serif',Georgia,serif;font-size:20px;line-height:1.25;margin:2px 0 4px}
+.ev p{font-size:14.6px;color:var(--ink-2);margin:0;line-height:1.58}
+.who{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+  border:1px solid var(--line);border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.foot{margin-top:80px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+</style>
+
+<div class="wrap">
+
+<p class="eyebrow">Plain English · 2026-08-20</p>
+<h1>How the visual system works, and how it got built</h1>
+<p class="lede">You have been building a machine that turns "this needs a picture" into a finished,
+on-brand image, without guessing and without copying anyone. This explains what the parts are, in
+ordinary words, and what happened in what order.</p>
+
+<h2>The one-paragraph version</h2>
+<p>Most people make an infographic by picking a template they like and pouring words into it. You are
+doing the opposite. The system first asks <strong>whether a picture is owed at all</strong>, then asks
+<strong>what job</strong> the picture has to do, then looks up a <strong>move</strong> that does that job,
+then builds it and runs it through <strong>automatic checks</strong> before you ever see it. The moves are
+not invented. They are taken apart from real work by people who are good at this, written down so
+precisely that someone could execute them without seeing the original, and kept on a separate shelf from
+your own style so you never accidentally become a tribute act.</p>
+
+<h2>The five words you need</h2>
+
+<div class="box">
+<h3>1. Intent: what the picture is for</h3>
+<p>There are only so many things prose is bad at. It cannot show two things at once, it cannot make a
+number felt, it cannot hold a shape, and it cannot let you recognise yourself. That gives 25 jobs, coded
+<code>A1</code> to <code>D7</code>. Naming the job first is what stops you reaching for a chart because
+charts look smart.</p>
+</div>
+
+<div class="box">
+<h3>2. Surface: where it will be seen, and at what size the decision happens</h3>
+<p>This is the part almost everyone gets wrong. A YouTube thumbnail is exported at 1280 pixels wide and
+<em>decided</em> at about 168. So the surface is defined by the width where someone decides to click, not
+by the file you export. That number sets how many words are legal and how big the smallest letter can be.
+It is arithmetic, not taste.</p>
+</div>
+
+<div class="box">
+<h3>3. Register: the look</h3>
+<p>Two of them. <strong>KEEL</strong> is warm cream, pastel, playful. <strong>DATUM</strong> is quiet,
+exact, editorial. Neither is the default. The surface picks. The tie-breaker: if the thing's job is to be
+<em>trusted</em>, DATUM; if its job is to be <em>liked</em>, KEEL. Colours are re-measured every time the
+background flips, because a yellow that sings on charcoal disappears on cream.</p>
+</div>
+
+<div class="box">
+<h3>4. Device: a reusable move</h3>
+<p>Not a template and not a look. A device is a sentence describing something you can <em>do</em>, written
+so you could do it without ever seeing the picture it came from. "Leave the venn overlap empty and name it
+with an arrow from outside" is a device. "Nice hand-drawn circles" is not. There are 54 of them from one
+creator so far.</p>
+</div>
+
+<div class="box">
+<h3>5. Gate: a rule the computer enforces</h3>
+<p>A rule written in a document gets forgotten. A rule in a gate cannot be. Before anything is shown to
+you, scripts check margins, clipping, fonts that failed to load, contrast, dead space, and whether the
+picture broke its own device's rules. If it fails, it does not ship.</p>
+</div>
+
+<h2>The pipeline, in one picture</h2>
+
+<figure>
+<svg viewBox="0 0 980 516" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Diagram of the visual pipeline from source images through decoding to a finished export">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="currentColor"/>
+    </marker>
+    <style>
+      .bx{fill:var(--card);stroke:var(--line);stroke-width:1.4}
+      .bx-a{fill:none;stroke:var(--gold);stroke-width:1.8}
+      .ttl{font:600 12.5px Inter,system-ui,sans-serif;fill:var(--ink)}
+      .sub{font:11px Inter,system-ui,sans-serif;fill:var(--dim)}
+      .step{font:600 9.5px Inter,system-ui,sans-serif;fill:var(--gold);letter-spacing:.12em}
+      .ln{stroke:var(--dim);stroke-width:1.4;fill:none;color:var(--dim)}
+      .ln-g{stroke:var(--gold);stroke-width:1.8;fill:none;color:var(--gold)}
+      .lane{font:600 10px Inter,system-ui,sans-serif;fill:var(--dim);letter-spacing:.16em}
+      .gate{font:600 10.5px Inter,system-ui,sans-serif;fill:var(--alarm)}
+    </style>
+  </defs>
+
+  <!-- lane 1: the outside world -->
+  <text class="lane" x="0" y="20">1 · SOMEONE ELSE'S WORK</text>
+  <rect class="bx" x="0" y="32" width="196" height="62" rx="6"/>
+  <text class="ttl" x="14" y="55">52 source images</text>
+  <text class="sub" x="14" y="74">screenshots of a book,</text>
+  <text class="sub" x="14" y="88">scraped graphics, a feed</text>
+
+  <path class="ln" d="M196,63 L246,63" marker-end="url(#ah)"/>
+
+  <rect class="bx" x="252" y="32" width="210" height="62" rx="6"/>
+  <text class="step" x="266" y="50">DECODE, FIVE LAYERS</text>
+  <text class="ttl" x="266" y="70">Open every single one</text>
+  <text class="sub" x="266" y="87">job · move · look · portability · proof</text>
+
+  <path class="ln" d="M462,63 L512,63" marker-end="url(#ah)"/>
+
+  <rect class="bx-a" x="518" y="24" width="240" height="78" rx="6"/>
+  <text class="step" x="532" y="44">SHELF ONE</text>
+  <text class="ttl" x="532" y="63">Their device library</text>
+  <text class="sub" x="532" y="80">54 moves + 6 laws, attributed,</text>
+  <text class="sub" x="532" y="94">including ones we will never use</text>
+
+  <!-- crossing gate -->
+  <path class="ln-g" d="M638,102 L638,150" marker-end="url(#ah)"/>
+  <rect class="bx" x="500" y="152" width="276" height="54" rx="6"/>
+  <text class="gate" x="514" y="172">THE CROSSING GATE</text>
+  <text class="sub" x="514" y="190">fuse with a second source, or log a solo adopt</text>
+
+  <!-- lane 2: yours -->
+  <text class="lane" x="0" y="150">2 · YOUR REGISTER</text>
+  <rect class="bx-a" x="0" y="162" width="196" height="76" rx="6"/>
+  <text class="ttl" x="14" y="184">KEEL · DATUM</text>
+  <text class="sub" x="14" y="202">your two looks. The surface</text>
+  <text class="sub" x="14" y="216">picks; neither is default</text>
+  <text class="sub" x="14" y="230">colour re-measured per ground</text>
+
+  <path class="ln-g" d="M500,179 L206,179" marker-end="url(#ah)"/>
+
+  <!-- decision spine -->
+  <text class="lane" x="0" y="286">3 · THE PICTURE MACHINE</text>
+  <g>
+    <rect class="bx" x="0" y="298" width="150" height="58" rx="6"/>
+    <text class="step" x="14" y="316">1 · 2</text>
+    <text class="ttl" x="14" y="333">POINT · STRIP</text>
+    <text class="sub" x="14" y="349">is a picture owed at all?</text>
+
+    <path class="ln" d="M150,327 L186,327" marker-end="url(#ah)"/>
+    <rect class="bx" x="192" y="298" width="150" height="58" rx="6"/>
+    <text class="step" x="206" y="316">3 · 4</text>
+    <text class="ttl" x="206" y="333">SHAPE · SIZE</text>
+    <text class="sub" x="206" y="349">which job, which surface</text>
+
+    <path class="ln" d="M342,327 L378,327" marker-end="url(#ah)"/>
+    <rect class="bx" x="384" y="298" width="150" height="58" rx="6"/>
+    <text class="step" x="398" y="316">5</text>
+    <text class="ttl" x="398" y="333">DRAW</text>
+    <text class="sub" x="398" y="349">HTML template, hand marks</text>
+
+    <path class="ln" d="M534,327 L570,327" marker-end="url(#ah)"/>
+    <rect class="bx" x="576" y="298" width="182" height="58" rx="6"/>
+    <text class="step" x="590" y="316">6</text>
+    <text class="ttl" x="590" y="333">GATE</text>
+    <text class="sub" x="590" y="349">audit · figqc · declared checks</text>
+
+    <path class="ln" d="M758,327 L802,327" marker-end="url(#ah)"/>
+    <rect class="bx-a" x="808" y="298" width="172" height="58" rx="6"/>
+    <text class="ttl" x="820" y="325">The finished PNG</text>
+    <text class="sub" x="820" y="343">every version kept</text>
+  </g>
+
+  <!-- fail loop -->
+  <path class="ln" d="M667,356 L667,392 L459,392 L459,358" marker-end="url(#ah)" stroke-dasharray="5 5"/>
+  <text class="gate" x="474" y="384">fails? back to DRAW. nothing ships broken</text>
+
+  <!-- device lookup arrow -->
+  <path class="ln-g" d="M638,206 L638,240 L267,240 L267,296" marker-end="url(#ah)"/>
+  <text class="step" x="286" y="234">STEP 3 LOOKS THE MOVE UP HERE, BEFORE PICKING A TEMPLATE</text>
+
+  <!-- bank loop -->
+  <text class="lane" x="0" y="428">4 · BANK, THE LOOP UNDERNEATH</text>
+  <rect class="bx" x="0" y="440" width="980" height="60" rx="6"/>
+  <text class="ttl" x="16" y="464">Anything new invented on the way out gets written back into the Bible</text>
+  <text class="sub" x="16" y="483">the intent it serves, the surface, who made it, and the move itself. That is why the library grows instead of the folder.</text>
+  <path class="ln-g" d="M790,440 L790,112" marker-end="url(#ah)"/>
+
+  <!-- the bible -->
+  <rect class="bx-a" x="800" y="24" width="180" height="78" rx="6"/>
+  <text class="step" x="814" y="44">THE READABLE INDEX</text>
+  <text class="ttl" x="814" y="63">The Infographic Bible</text>
+  <text class="sub" x="814" y="80">one page per job, both</text>
+  <text class="sub" x="814" y="94">shelves, printed as a PDF</text>
+  <path class="ln" d="M758,63 L794,63" marker-end="url(#ah)"/>
+</svg>
+<figcaption><strong>Read it in four bands.</strong> Band 1 is other people's work being taken apart into a
+library. The gold box between bands 1 and 2 is the rule that stops their style leaking into yours. Band 3
+is what actually happens when you ask for a picture, left to right, with a loop back if a check fails.
+Band 4 is the habit that makes the whole thing compound: anything new goes back into the library.</figcaption>
+</figure>
+
+<h2>Why it is built this way</h2>
+
+<h3>Because a folder of templates stops scaling</h3>
+<p>Templates answer "what shall I make." They cannot answer "should this exist" or "what is this picture
+for." Once there were forty templates, picking one became the same guesswork as having none. Intents and
+devices sit <em>above</em> templates so the choice is made on the job, not on the thumbnail.</p>
+
+<h3>Because copying someone's look is a trap</h3>
+<p>The rule that separates the two shelves is the most valuable thing in the system. Their moves go on
+their shelf with their name on them. A move only crosses to your shelf when it has been fused with a
+second, unrelated source, or when you explicitly decide to take it alone and the reason is written down
+with the date. One source in, one thing out, with the colours changed, is imitation with a paint job.</p>
+
+<h3>Because a rule nobody enforces is a wish</h3>
+<p>Every law that mattered ended up inside a script. The size floors live in a data file the gate reads.
+The "never write inside the venn overlap" rule is two hard checks. The honesty rule about quantities makes
+it impossible to draw a magnitude without stating the number and the rounding. The pattern is always the
+same: <strong>the file declares what it is, and the gate enforces the matching rule.</strong> A gate cannot
+guess that a shape is a venn, but it can absolutely enforce a promise the file made about itself.</p>
+
+<div class="box warn">
+<h3>The failure that shaped the method</h3>
+<p>On 19 August a helper was asked to identify four images and confidently invented one of them, at
+self-reported high confidence. It was caught only because someone rendered the page and looked. Two rules
+came from that and they now run everything: <strong>a helper's confidence is not evidence</strong>, and
+<strong>nothing enters the library until someone has actually looked at the image.</strong> When all 52
+images were finally checked one by one, the transcriptions held up, but a third of the classifications
+were wrong and three files had been dismissed without ever being opened. One of those "not worth it" files
+turned out to hold a device we needed.</p>
+</div>
+
+<h2>What happened, in order</h2>
+<p class="sm">Filled circles are work from this chat. Hollow circles are earlier or parallel sessions,
+reconstructed from the dated logs those sessions wrote into the canon files, not from memory.</p>
+
+<div class="tl">
+  <div class="ev"><div class="d">11 August</div>
+    <div class="t">A spec, and the first attempt<span class="who">earlier chat</span></div>
+    <p>A Visual Engine spec was written to sit beside the Essay Engine and fill its empty visual stage.
+    It was later renamed the Visual Doctrine when it turned out to be about placement, not about engines.</p></div>
+
+  <div class="ev"><div class="d">18 August</div>
+    <div class="t">The question flips<span class="who">earlier chat</span></div>
+    <p>Instead of cataloguing chart types, someone asked the better question: what is prose actually bad
+    at? That produced the 25 intents, which is the spine everything since hangs off. Kleon's images were
+    filed as a craft study. Nothing of yours was built yet, on purpose.</p></div>
+
+  <div class="ev"><div class="d">19 August</div>
+    <div class="t">The heavy day<span class="who">earlier chats</span></div>
+    <p>The surface taxonomy replaced a hand-waved four-surface list with 22 surfaces derived from
+    arithmetic. The role contract and the caption recipe were approved. A figure gate was built and
+    immediately found 22 real defects, including six labels sitting on strokes that eye review had missed.
+    The Bible itself was created and printed. A second decode of the Hardeep figure system was run blind
+    and agreed with the first on five mechanics, which is what made both trustworthy. The fabrication
+    incident happened here too.</p></div>
+
+  <div class="ev"><div class="d">20 August, morning</div>
+    <div class="t">The borrowing law, and parallel decodes<span class="who">parallel chats</span></div>
+    <p>The two-shelf rule was written down as law. Meanwhile other sessions decoded Codie Sanchez and
+    Indoc Systems, built three more devices, renamed the second register to DATUM, and made it global so
+    other ventures can use it. Those sessions were editing the same canon files as this one, which is why
+    everything here was done as small targeted edits rather than rewrites.</p></div>
+
+  <div class="ev mine"><div class="d">20 August</div>
+    <div class="t">Finish the Kleon decode</div>
+    <p>24 images had never been opened. Opening them produced 24 more devices and five cross-corpus laws.
+    Two mattered immediately: the hand carries the <em>claim</em> while machine type carries the
+    <em>argument</em>, which killed the standing objection that his style could not be used without
+    changing your fonts; and the empty-lens venn, which fixes a crowding defect our own gate flags.</p></div>
+
+  <div class="ev mine"><div class="d">20 August</div>
+    <div class="t">Build one device properly</div>
+    <p>The empty-lens venn became two real templates, dark and light, with the rule enforced by two hard
+    checks instead of a note. It was deliberately tested by breaking it: moving the caption into the
+    overlap fails the audit. The light version needed a different accent because the dark one measures
+    1.13 to 1 on cream and would have been invisible.</p></div>
+
+  <div class="ev mine"><div class="d">20 August</div>
+    <div class="t">Audit the whole thing, honestly</div>
+    <p>You asked whether it was really finished. It was structurally complete and dishonestly reported:
+    a fifth of the records had never been checked, only seven of 54 moves were executable, and the studio's
+    own front door mentioned four templates out of 42 and never mentioned devices at all. The audit was
+    written as a script so the answer can be re-run instead of re-argued.</p></div>
+
+  <div class="ev mine"><div class="d">20 August</div>
+    <div class="t">Fix the front door, then verify everything</div>
+    <p>The runbook was rewritten to run the decision spine and to look up a device before a template, and
+    it now reads the folder instead of quoting it, so it cannot go stale again. Then all 52 records were
+    checked against their pixels. That pass found four more devices, one more law, nine misclassifications,
+    and three files that had been written off without being opened.</p></div>
+
+  <div class="ev mine"><div class="d">20 August</div>
+    <div class="t">Put the library into the Bible</div>
+    <p>The devices existed but were invisible: they lived in one data file while the printed Bible showed
+    one page per job with a single pointer. Now every job has a shelf page listing every move for it, built
+    or not, plus an appendix for moves that serve no single job and one for the laws. It reads any shelf
+    file, so the next creator's decode appears with no extra wiring.</p></div>
+</div>
+
+<h2>What exists now, and what each thing is for</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Thing</th><th>What it is, plainly</th></tr></thead>
+<tbody>
+<tr><td><code>visuals.md</code></td><td>The rulebook. The 25 jobs, the laws, the two-shelf rule, and a dated log of every decision and why it was made.</td></tr>
+<tr><td>The Infographic Bible</td><td>The readable index. One page per job: what someone else solved, what you built, and now every decoded move. Printed as a PDF you can actually sit and read.</td></tr>
+<tr><td>The device shelf</td><td>The library of moves, currently 54 from Kleon, each written to be executable without seeing the original.</td></tr>
+<tr><td><code>SKILL.md</code></td><td>The front door. What a session follows when you say "make an infographic."</td></tr>
+<tr><td><code>templates/</code></td><td>42 built layouts. The finished, checkable versions of a handful of the moves.</td></tr>
+<tr><td><code>audit.mjs</code>, <code>figqc.mjs</code></td><td>The gates. Design linter and figure checker. Nothing reaches you without passing.</td></tr>
+<tr><td><code>shelf_audit.py</code></td><td>Asks whether a decode is genuinely complete, honest and reachable. Re-runnable.</td></tr>
+<tr><td><code>templates.mjs</code></td><td>Prints what templates actually exist, so no document has to quote a list that will rot.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>What is still open</h2>
+<p><strong>Only 7 of 54 moves are executable.</strong> The rest are recipes waiting to be built, which is a
+queue, not a failure, as long as nobody mistakes the library for the toolkit. <strong>Most templates do not
+declare which job they serve</strong>, so they cannot be looked up by job. <strong>Five jobs cannot be
+filled from this corpus at all</strong> (tradeoff, proportion, distribution, uncertainty, geography)
+because Kleon never makes those arguments; those need a different source. And the Bible still allows only
+one "my version" per job, so a second built thing for the same job has nowhere to sit.</p>
+
+<p class="foot">Written 2026-08-20. Sources for the history: the dated logs in
+<code>visuals.md</code>, the Infographic Bible README, the Kleon device catalogue, and
+<code>NEXT.md</code>. Events marked as earlier or parallel sessions are reported as those sessions
+recorded them.</p>
+
+</div>

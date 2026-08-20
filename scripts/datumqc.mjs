@@ -39,7 +39,7 @@ const GROUNDS = {
   graphite: {
     label: "GRAPHITE",
     surfaces: ["#1a1a1a", "#242424", "#2e2e2e", "#393939"],
-    ink: { ink: "#f2efe4", "ink-2": "#c9d3cb", dim: "#8fa39a", gold: "#e6c173", jade: "#7fd4b4", alarm: "#e8887a" },
+    ink: { ink: "#f2efe4", "ink-2": "#d4d1c8", dim: "#8fa39a", gold: "#e6c173", jade: "#7fd4b4", alarm: "#e8887a" },
     flourish: [],
     hoverOpacity: 0.55,
   },
