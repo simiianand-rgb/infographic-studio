@@ -1,48 +1,172 @@
-# Infographic Studio — where we left off (2026-08-12)
+# Infographic Studio — where we left off (2026-08-20)
 
-Pick-up note for the next session. The engine is built and checkpointed to `main` (pushed to GitHub). This file = the state + the open threads.
+> **VE14 is CLOSED (2026-08-20).** The Austin Kleon corpus is fully decoded — 52 of 52 images, 50 devices,
+> 5 cross-corpus laws. Shelf: `Infographic-Bible_Kleon-Extraction_v1.json` → `device_shelf`; readable view:
+> `Craft Studies/Austin Kleon/DEVICE-CATALOGUE.md`. Nothing has crossed into Simi's register yet (§17c).
+> Three things from it that change work here: **K42/KL5** — the hand carries the CLAIM at display size and
+> machine type carries the ARGUMENT, so his register ports without unlocking KEEL's faces (the standing
+> objection in the Kleon README was wrong); **K39** — caption a venn overlap from outside with a leader arrow
+> and leave the lens empty, which fixes the text-in-lens crowding `figqc` flags; **method** — re-checking 23
+> agent records against pixels found the transcriptions sound but 5 of 23 `form` values wrong, so trust an
+> agent's verbatim capture over its classification. `visuals.md` §1 cells C2, C6, C9 and D6 moved off empty;
+> A4, B3, B4, C4 and C8 are now known to be unreachable from this corpus.
 
-## What this is
-A code-generated infographic engine: one prompt → KEEL-seeded HTML → **audit ≥95** → Puppeteer PNG, for newsletter + social graphics. On Simi's real **KEEL v5 "Tactile-Editorial"** aesthetic.
+---
 
-## The source of truth (read these first)
-- `brand/visual-brand-bible.md` — **the locked color + mark system** (invariant = medium/mark; color = strategic variable; never red; light/dark; the humanization dial).
-- `../Visual-Engine-Spec_v1.md` + `../Character-and-Color_Reference_v1.md` — the fuller strategy + color psychology + the type taxonomy.
-- `brand/tactile.css` — the live KEEL v5 layer. `brand/design-rules.md` — the older sharp/hand-drawn rules.
-- `references/visual-principles.md` — the audit's philosophy (Tufte / Urban).
-- Craft studies behind the decisions: `Reference Library/Craft Studies/Ruben Hasid/` (thumbnail + color audit), `Tim Urban/` (graphics + writing).
+## The 2026-08-19 note (still current below this line)
 
-## LOCKED (do not re-litigate without Simi)
-- **Recognition = the medium, not one color.** Invariants: warm cream `#f5f0e6` + riso grain, ink `#211f1b`, **Bricolage 800 + Fraunces**, the **highlight mark**.
-- **Color = strategic variable** (light touch): pink = culture/personal/proof · periwinkle = tech/ideas/systems (default/house) · butter = money/career. **Never red/orange.**
-- **Light + dark mode** = the `.dark` class on `.tz-canvas`.
-- Type: quote cards use HER fonts (Bricolage/Fraunces), not marker. Caveat = annotation/marginalia only.
+Pick-up note. Read this first, then `visuals.md` (the rulebook) and `The-Picture-Machine_v1.html` (the map).
+Supersedes the 2026-08-12 note, which described an engine that has since grown a head.
 
-## Built + committed (in `templates/`)
-5 tactile archetypes on the locked system: `tactile-quote`, `tactile-numbered`, `tactile-stat`, `tactile-comparison`, `tactile-timeline`. Each passes the audit, light + dark.
-Also older, **not yet migrated**: 4 sharp (cool-candy) — `numbered-list`, `comparison`, `steps`, `stat`; 6 hand-drawn — `handdrawn-*`.
+---
+
+## The one-paragraph version
+
+The studio used to be a template filler. It is now the bottom half of a larger thing: **THE PICTURE
+MACHINE**, a six-step decision spine that decides *whether* a picture should exist and *which* picture,
+before anything gets drawn. Two design registers now sit under it (KEEL and FOREST GREEN SERIF), neither
+is the default, and **the surface picks**. A new figure gate enforces size floors that are derived
+arithmetic rather than taste.
+
+---
+
+## THE PICTURE MACHINE (named 2026-08-19)
+
+Six steps in three pairs, one loop underneath. Same shape as THE CONTENT MACHINE.
+
+**POINT · STRIP** → is there a picture here at all
+**SHAPE · SIZE** → which picture
+**DRAW · GATE** → make it, check it
+**BANK** → runs underneath, registers every new move back into the Infographic Bible
+
+Four of the six happen before a mark is made. Steps 1 and 2 are the most-skipped and the cheapest.
+
+- Human map: `The-Picture-Machine_v1.html` (Forest Green Serif, light).
+- **The markdown source does not exist yet.** Building it is the top open task, because the standing rule
+  is that the Picture Machine and the Bible are living canon and get updated on every architecture change.
+
+---
+
+## What landed this session
+
+**1 · The Hardeep figure system, decoded.** `Reference Library/Craft Studies/Hardeep Anand/`. The folder
+Simi dropped was a reverse-engineered law, not artwork. Produced the decode plus an independent port
+analysis, 8 rendered reference figures, and a 7-item metaphor bank keyed to her intent codes.
+
+**2 · The role contract, `visuals.md` §14.** Every figure assigns each element one role: the thing
+described, the living element, the insight. **FIDELITY carries the role, not colour and not weight alone.**
+The colour option was tested on renders and rejected; the achromatic illustration register stands. Includes
+a per-surface looseness dial. Only the inline value is tested.
+
+**3 · The caption recipe, `visuals.md` §15.** 12 to 16 words, flat statement then the turn, never describes
+the drawing. Now the fourth slot in the §7 prompt grammar. Nine worked examples in
+`outputs/role-contract-proof/`.
+
+**4 · `scripts/figqc.mjs`, the figure gate.** Clipping, text-over-text, text-on-stroke, dead paper,
+balance, label width, and the per-surface glyph floor. Found 22 defects across two passes, including six
+labels on strokes that eye review missed. Aspect is a note, not a fail, because 0.73 is a print constant
+from a 6×9 book page and would fail every 4:5 card by construction.
+
+**5 · The surface taxonomy.** `Infographic-Bible_Surfaces_v1.json`, and `visuals.md` §16.
+**Five families, 22 surfaces, classified by DECIDING READ rather than canvas.** A YouTube thumbnail is
+exported at 1280 wide and decided at about 168. `figqc.mjs` reads this file, so floors are enforced, not
+written down.
+
+**6 · FOREST GREEN SERIF, register 2 of 2.** `brand/forest-green-serif.{md,css}` plus a specimen. Forest
+ink on bone, Instrument Serif over Inter, light and dark, every ratio measured. **KEEL is no longer the
+automatic default.**
+
+**7 · The Bible grew.** 7 reference plates and 7 built pointers. Solved intents 13 → 16.
+
+---
+
+## Four things the arithmetic settled
+
+1. **Two of the old glyph floors were independently confirmed.** Inline was 1.5%, derives at 1.76%. The old
+   "hero" was 6.0%, derives at 6.43%.
+2. **The old S2 was mislabelled.** Its own description (OG image, under a second, competing with
+   everything) is a *link preview*, not an on-page hero. It was a thumbnail surface wearing a hero name.
+3. **The 3.5-versus-4.5 argument was a category error.** A carousel is decided twice: cover in a grid
+   (~190px, floor 4.74%, 9 words) and interior pages swiped at phone width (~390px, floor 2.82%, 14 words).
+   Split the row and the argument dissolves. The cover was the one that needed raising.
+4. **The projOS accents do not survive the ground flip.** Gold and jade run 10.6:1 and 10.38:1 on dark and
+   **1.89:1 and 1.86:1 on bone**, failing both the 3:1 minimum and the value law. So the register carries
+   two accent pairs, one per ground. This obeyed the standing rule in `visual-brand-bible.md` and
+   independently confirmed it.
+
+---
+
+## Decisions Simi made, and they are locked
+
+- **The role contract is achromatic; fidelity carries the role.** (Option 3 of 3, chosen on renders.)
+- **The caption recipe is the fourth prompt slot.**
+- **Four skills, engine on top:** `simi-picture-machine` (owns the broad triggers) · `infographic-studio`
+  (the workshop) · `forest-green-serif` and `keel` (peer skins, narrow triggers only). Canon docs stay
+  documents with router entries. **This directly fixes KEEL firing on everything: a skin had claimed the
+  front door.**
+- **Neither register is canon. The surface names the register.** Tie-breaker: if the artifact's job is to
+  be *trusted*, Forest Green Serif. If its job is to be *liked*, KEEL.
+- **Eyebrows and display italic are DOCUMENT-only, never on cards.** Encoded per family in the surface
+  JSON. The KEEL bible's blanket ban was scoped to cards so the two canons agree. Test: delete the eyebrow,
+  and if you can still tell which section you are in, it was slop.
+
+---
+
+## OPEN — in the order that unblocks the most
+
+1. **Measure the real essay column width.** Two minutes. Turning the floors on failed the nine approved
+   figures by a hair (1.57% against 1.76%). Either the floor is right and labels go from 12.5 to 15 units,
+   or 680px is a generous estimate. **This is blocking and everything downstream inherits the number.**
+2. **Write the Picture Machine markdown**, and regenerate its HTML against the new taxonomy.
+3. **Four skills into `simi-skills`** (folders on main, not a branch), then confirm the push works end to
+   end. Then regenerate and push the Notion skill-registry projection.
+4. **Four router entries** in `source-of-truth-index.json`: the rulebook, the Bible, the studio, the Kleon
+   decode. **Until this exists the whole machine is invisible to a fresh session.**
+5. **Teach `audit.mjs` the Forest Green register.** It encodes KEEL only, so a Forest Green artifact passes
+   by accident rather than by check.
+6. ~~**Fix the stale Kleon README.**~~ **DONE 2026-08-20 with VE14** — see below.
+7. **Audit the 128 existing renders against the intent catalogue.** Simi's own open question, still open.
+8. ~~**Build K39 into the venn templates.**~~ **DONE 2026-08-20.** There were no venn templates, so this
+   built the pair: `kleon-venn.html` (INK, S3) and `kleon-venn-bone.html` (BONE, S1), both 100/100, with
+   the empty-lens rule enforced by two hard `audit.mjs` checks rather than written down. Solo adopt logged
+   in `visuals.md` under §17c.
+9. **The Bible's intent schema holds one `mine` pointer per intent.** A5 now has two built devices
+   (`kleon-quadrant`, `kleon-venn`) and the second has nowhere to live, so the Bible spread will keep
+   showing the quadrant as if it were the only one. Either `mine` becomes a list or the spread learns to
+   show a primary plus alternates. Not urgent, but it will silently under-report the build from here on.
+
+---
+
+## Flagged, not blocking
+
+- **Most `deciding_read_px` values are ESTIMATES**, labelled as such in the JSON. Replacing one takes two
+  minutes: open the surface on the device you use, screenshot, measure the image width. Do not quote them
+  as fact until measured.
+- **Three of four fidelity ratios are untested.** Only the inline surface was calibrated.
+- **The display-italic ruling was inferred, not stated by Simi.** Flagged in the register bible §11.
+- **Eight intent cells are still empty:** B3, B4, C4, C6, C8, C9, D6, D7.
+
+---
+
+## Concurrent-session note
+
+A second session worked the same folder tonight (Austin Kleon devices). Verified and adopted from it: the
+ISOTYPE law (more pictograms at the same size, never one enlarged, so escalating scale is banned for
+quantity claims), the provenance discipline (every device labelled EXTRACTED / DERIVED / INVENTED), and
+its ground-flip law. It also fixed two real bugs in `audit.mjs`. Its deferred item VE1c, which register
+fires on which surface, **is answered by `visuals.md` §16** and it should fold into that rather than
+re-derive.
+
+**Coordination rule that saved us: targeted edits only, never full-file rewrites on shared canon.**
+`visuals.md` reported concurrent modification twice.
+
+---
 
 ## How to run
+
 ```
 cd "Projects/Infographic Studio"
-npm install                                   # puppeteer (fonts + rough.js are committed)
-node scripts/render.mjs templates/tactile-quote.html myslug   # -> outputs/myslug/vNN.png
-node scripts/audit.mjs  templates/tactile-quote.html          # design linter, must be >=95
+node scripts/render.mjs <html> <slug>   # -> outputs/<slug>/vNN.png
+node scripts/audit.mjs  <html>          # design linter, >=95, KEEL only for now
+node scripts/figqc.mjs  <html>          # figure gate, reads the surface taxonomy
 ```
-
-## OPEN DECISIONS (Simi to pick)
-1. **Humanization default** — 3 levels kept: `clean` / `handwritten (light, recommended)` / `+frame+doodle (full)`. Demos were in `_drafts/human-a.html` + `human-b.html` — **NOTE: `_drafts/` is gitignored, so those demo files are local-only, not in the repo** (the approach is documented in the bible; rebuild if needed). To wire: a `humanization` option per piece.
-
-## PARKED THREADS (not started)
-- **Carousel** (multi-slide → PDF). Simi said "not yet."
-- **Higgsfield cover/hero layer** — the pen-and-ink metaphor illustration that sits ABOVE the inside graphics (Producer A in the Visual Engine spec). Locked style-prompt is in `../../Personal Website/03_DESIGN-REFERENCE/Simi_Thumbnail-Imagery-System_v1.md`.
-- **Migrate the 4 old sharp candy archetypes** onto the tactile system.
-- **Newsletter inline-SVG export** (responsive web embed beside the PNG).
-
-## FOLLOW-UPS THAT NEED OTHER SETUP
-- **Register the skill** `simi-infographic-studio` (`Reference Library/Skills/…/SKILL.md`, committed) in the **Notion Engines & Skills DB** + `source-of-truth-index.json` — needs Notion auth (was unavailable).
-- **Install** it as a live-triggerable Claude Code skill (needs an interactive install + restart).
-- **Screenshots Simi mentioned never synced** into `Inbox/Unsorted/` — re-drop them; they may sharpen the humanization/handwriting layer.
-
-## Git
-Everything above is on `main`, pushed (`origin/main`). The exploration `_drafts/` and `outputs/` are gitignored.

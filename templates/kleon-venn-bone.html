@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>kleon-venn-bone</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: A5 categorization + D4 stance (visuals.md §1). BONE register, in-body (S1).
+     Ground-flipped twin of kleon-venn.html. Same device K39: the lens stays EMPTY and the overlap
+     is named from OUTSIDE by a leader arrow, enforced by audit.mjs via data-lens="empty".
+
+     WHAT THE GROUND FLIP CHANGES (visuals.md §13, the value law): the accent does NOT carry across.
+     Butter #f6e3a2 runs 11.52:1 on charcoal and 1.13:1 on cream, so the arrow that carries the whole
+     point of this device would go invisible. On cream the leader is oxblood #7c1d1a, measured, and the
+     circles are ink. Nothing else about the composition changes, which is the argument for the seam:
+     one token swap, same engine. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:74px 70px 70px;display:flex;flex-direction:column}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:66px;line-height:1;
+     letter-spacing:-.03em;color:var(--ink);margin-bottom:8px}
+  .sets{position:relative;height:560px;margin:170px 0 0}
+  .s{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:44px;line-height:1.02;
+     letter-spacing:-.02em;color:var(--ink);text-align:center}
+  /* centred under the lens, so the leader rises straight into the overlap. See kleon-venn.html. */
+  .cap{margin-top:60px;text-align:center}
+  .name{display:inline-block;font-family:var(--tz-display),sans-serif;font-weight:800;font-size:52px;
+        line-height:1;letter-spacing:-.025em;color:var(--ink)}
+  .hedge{font-family:var(--tz-body),serif;font-style:italic;font-size:30px;line-height:1.3;
+         color:var(--ink-soft);margin:14px auto 0;max-width:640px}
+</style></head>
+<body>
+<div class="tz-canvas" id="cv" data-lens="empty" data-surface="S1">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">where the good work is</h1>
+    <div class="sets" id="sets">
+      <div class="s" id="a">what you can prove</div>
+      <div class="s" id="b">what people actually want</div>
+    </div>
+    <div class="cap" id="cap" data-lens-caption>
+      <div class="name" id="capname">the publishable part</div>
+      <div class="hedge">on a good week this is thinner than you think</div>
+    </div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), INK = '#211f1b', OX = '#7c1d1a';
+  // kleon-marks defaults to bone stroke (the INK register). On cream every mark must say so.
+  m.venn('#sets', {r:280, overlap:190, labels:['#a','#b'], circle:{strokeWidth:6, stroke:INK}});
+  const L = m.lens;
+  m.leader('#capname', {x:L.cx, y:L.cy + 128}, {stroke:OX, strokeWidth:6, bow:14, head:26});
+  window.__drawn = true;
+}));
+</script>
+</body></html>

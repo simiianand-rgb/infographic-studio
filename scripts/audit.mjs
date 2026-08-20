@@ -26,6 +26,7 @@ const PALETTE = new Set([
   "#292826", "#232220", "#f2f1ec", "#b9b3a7", "#5b66c4", "#d17aa0", "#bd8f2e",
 ]);
 const MIN_FONT = 15;        // px, hard floor
+const MIN_ACCENT_CONTRAST = 3;  // accent vs GROUND. WCAG 1.4.11 non-text contrast. See visuals.md §13
 const SAFE_MARGIN = 30;     // px, warn band
 const CLIP_TOL = 2;         // px beyond canvas = clipping
 const MAX_TYPE_SIZES = 9;   // distinct font sizes before "no hierarchy" warn
@@ -36,6 +37,7 @@ const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0
 const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 const contrast = (a, b) => { const L1 = lum(a), L2 = lum(b); const hi = Math.max(L1, L2), lo = Math.min(L1, L2); return (hi + 0.05) / (lo + 0.05); };
 const toHex = ([r, g, b]) => "#" + [r, g, b].map((x) => x.toString(16).padStart(2, "0")).join("");
+const hexToRgb = (h) => { const s = h.replace("#", ""); return [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16)); };
 
 async function main() {
   const htmlArg = process.argv[2];
@@ -63,6 +65,23 @@ async function main() {
       out.canvas = { x: cr.left, y: cr.top, w: Math.round(cr.width), h: Math.round(cr.height) };
       const footEl = canvas.querySelector(".ig-foot") || canvas.querySelector(".hd-foot") || canvas.querySelector(".tz-foot");
       out.hasFooter = !!footEl;
+
+      // ---- K39 · THE EMPTY LENS (declared, never inferred) ----
+      // Same pattern as ISOTYPE MODE (visuals.md §9c): a gate cannot infer that a shape is a venn
+      // overlap, but it can enforce a DECLARATION. A canvas that says data-lens="empty" must have a
+      // lens box published by kleon-marks, must keep every word out of it, and must carry a caption
+      // that names it from OUTSIDE. Absent the declaration this costs nothing.
+      out.lens = null;
+      if (canvas.dataset.lens) {
+        const box = (canvas.dataset.lensBox || "").split(",").map(Number);
+        const capEl = canvas.querySelector("[data-lens-caption]");
+        out.lens = {
+          mode: canvas.dataset.lens,
+          box: box.length === 4 && box.every(n => Number.isFinite(n)) ? box : null,
+          caption: capEl ? (() => { const r = capEl.getBoundingClientRect();
+            return { x: r.left - cr.left, y: r.top - cr.top, right: r.right - cr.left, bottom: r.bottom - cr.top }; })() : null,
+        };
+      }
       out.footer = footEl ? (() => { const r = footEl.getBoundingClientRect(); return { x: r.left - cr.left, y: r.top - cr.top, w: r.width, h: r.height, right: r.right - cr.left, bottom: r.bottom - cr.top }; })() : null;
 
       const loadedFams = new Set([...document.fonts].filter(f => f.status === "loaded").map(f => f.family.replace(/["']/g, "")));
@@ -107,6 +126,71 @@ async function main() {
         });
       });
 
+      // ---- ACCENT SALIENCE (the VALUE law) ----
+      // An accent must beat the GROUND on value, not only on hue. Scoped to NON-TEXT accent
+      // surfaces only — highlight fills, card fills, and hand-drawn mark strokes — because text
+      // legibility is already covered by the `contrast` check. See visuals.md §13.
+      // NOTE: rough.js writes stroke as a HEX attribute, not rgb(), so the rgb() helper above
+      // (which just scrapes digits) mangles it into garbage. Parse both forms.
+      const parseColor = (s) => {
+        if (!s) return null;
+        const t = String(s).trim();
+        if (t[0] === "#") {
+          const h = t.slice(1);
+          if (h.length === 3) return [0, 1, 2].map(i => parseInt(h[i] + h[i], 16));
+          if (h.length >= 6) return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+          return null;
+        }
+        if (/^rgba?\(/.test(t)) return rgb(t);
+        return null;
+      };
+      const groundRgb = parseColor(getComputedStyle(canvas).backgroundColor) || [255, 255, 255];
+      const inkRgb = parseColor(getComputedStyle(canvas).color) || [0, 0, 0];
+      const hex = (a) => "#" + a.map(x => x.toString(16).padStart(2, "0")).join("");
+      const dist = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]);
+      const accentSurfaces = [];
+      const pushAccent = (color, kind, label) => {
+        if (!color || color.some(n => !Number.isFinite(n))) return;
+        if (dist(color, groundRgb) < 18) return;   // it IS the ground
+        if (dist(color, inkRgb) < 18) return;      // it IS the ink — structure, not an accent
+        accentSurfaces.push({ hex: hex(color), rgb: color, kind, label: (label || "").slice(0, 22) });
+      };
+      // Collect the SVG marks first, so a fill can be credited for a KEYLINE around it.
+      const svgMarks = [];
+      canvas.querySelectorAll(".tz-svg path, .tz-svg line, .tz-svg ellipse, .tz-svg rect, .tz-svg circle").forEach((el) => {
+        const s = el.getAttribute("stroke") || getComputedStyle(el).stroke;
+        if (!s || s === "none") return;
+        const c = parseColor(s);
+        if (!c || c.some(n => !Number.isFinite(n))) return;
+        const r = el.getBoundingClientRect();
+        svgMarks.push({ rgb: c, r: { l: r.left, t: r.top, rt: r.right, b: r.bottom } });
+      });
+
+      // a) highlighter blocks and accent-filled cards (CSS background).
+      //    A pastel fill that cannot pop on its own is still salient if it carries a
+      //    high-contrast KEYLINE — the block reads as a shape because its EDGE has the value.
+      //    (This is how riso/sticker design works, and it is what lets butter stay butter on cream.)
+      canvas.querySelectorAll('[class*="tz-hi"], [class*="tz-card--"], [class*="card--"]').forEach((el) => {
+        const fillColor = parseColor(getComputedStyle(el).backgroundColor);
+        if (!fillColor) return;
+        const er = el.getBoundingClientRect();
+        const TOL = 26;
+        const keyed = svgMarks.some(m =>
+          dist(m.rgb, groundRgb) > 60 &&
+          m.r.l <= er.left + TOL && m.r.rt >= er.right - TOL &&
+          m.r.t <= er.top + TOL && m.r.b >= er.bottom - TOL);
+        const before = accentSurfaces.length;
+        pushAccent(fillColor, "fill", el.textContent.trim());
+        if (keyed && accentSurfaces.length > before) accentSurfaces[accentSurfaces.length - 1].keyed = true;
+      });
+      // b) hand-drawn mark strokes in the SVG overlay (rough.js writes a stroke attribute)
+      svgMarks.forEach(m => pushAccent(m.rgb, "mark", ""));
+      // dedupe by hex, keep the first label we saw
+      const seenAcc = new Map();
+      accentSurfaces.forEach((a) => { if (!seenAcc.has(a.hex)) seenAcc.set(a.hex, a); });
+      out.ground = hex(groundRgb);
+      out.accentSurfaces = [...seenAcc.values()];
+
       // vertical spacing between siblings in main flow containers
       const gaps = new Set();
       const containers = canvas.querySelectorAll(".ig-body, .nlist, .steps, .cmp-list, .struck, .hd-layer, .tl");
@@ -119,8 +203,21 @@ async function main() {
         }
       });
 
-      // content bounding box (for dead-space): union of all visible leaf rects
+      // content bounding box (for dead-space).
+      // BUG FIXED 2026-08-19: this used to union only LEAF text rects, but `texts` skips any
+      // element with an element child. A quote paragraph containing an inline <span class="tz-hi">
+      // — Simi's signature highlight — was therefore INVISIBLE to the content box, and dead-space
+      // was measured from the highlighted word alone. It reported 31% on a card that visually
+      // filled ~78%. Any element that renders its OWN text now counts, leaf or not.
       let minY = Infinity, maxY = -Infinity, minX = Infinity, maxX = -Infinity;
+      const grow = (r) => { if (r.width === 0 || r.height === 0) return;
+        minY = Math.min(minY, r.top - cr.top); maxY = Math.max(maxY, r.bottom - cr.top);
+        minX = Math.min(minX, r.left - cr.left); maxX = Math.max(maxX, r.right - cr.left); };
+      all.forEach((el) => {
+        // does this element render text of its own (a direct non-empty text node)?
+        const ownsText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+        if (ownsText) grow(el.getBoundingClientRect());
+      });
       texts.forEach((t) => { minY = Math.min(minY, t.y); maxY = Math.max(maxY, t.bottom); minX = Math.min(minX, t.x); maxX = Math.max(maxX, t.right); });
 
       // left-edge alignment of primary blocks (headline + body containers)
@@ -168,6 +265,27 @@ async function main() {
       // COLOR / CONTRAST
       const lowContrast = data.texts.filter(t => { const c = contrast(t.color, t.bg); const large = t.fs >= 24; return c < (large ? 3 : 4.5); }).map(t => ({ text: t.text, ratio: contrast(t.color, t.bg).toFixed(2), fg: toHex(t.color), bg: toHex(t.bg) }));
       add("contrast", "color", "soft", lowContrast.length === 0, lowContrast.length ? `${lowContrast.length} text element(s) below WCAG AA contrast` : "all text meets WCAG AA contrast", lowContrast.map(t => `"${t.text}" ${t.ratio}:1 (${t.fg} on ${t.bg})`).slice(0, 6));
+      // ACCENT SALIENCE — the VALUE law (visuals.md §13). An accent must beat the GROUND on
+      // value, not only on hue. Threshold 3:1 = WCAG 1.4.11 non-text contrast, the standard for
+      // graphical objects, so it is an anchored number rather than an invented one.
+      // Calibration: baby pink on cream = 1.42:1 FAIL · butter on cream = 1.13:1 FAIL ·
+      // butter on charcoal = 11.52:1 PASS · baby pink on charcoal = 9.15:1 PASS.
+      const accs = data.accentSurfaces || [];
+      if (accs.length === 0) {
+        add("accent-salience", "color", "info", true, `no accent surfaces found (ground ${data.ground}) — nothing to measure`);
+      } else {
+        const groundRgb = hexToRgb(data.ground);
+        // A fill below threshold still passes if it carries a high-contrast KEYLINE: the shape
+        // is legible because its EDGE has the value, even though its interior does not.
+        const rated = accs.map(a => ({ ...a, ratio: contrast(a.rgb, groundRgb) }));
+        const weak = rated.filter(a => a.ratio < MIN_ACCENT_CONTRAST && !a.keyed);
+        const keyedCount = rated.filter(a => a.keyed && a.ratio < MIN_ACCENT_CONTRAST).length;
+        add("accent-salience", "color", "soft", weak.length === 0,
+          weak.length
+            ? `${weak.length} accent surface(s) cannot pop against the ground ${data.ground} (need ≥${MIN_ACCENT_CONTRAST}:1 or a keyline) — the hue is fine, the VALUE is not`
+            : `all ${rated.length} accent surface(s) salient on ${data.ground}` + (keyedCount ? ` (${keyedCount} carried by a keyline)` : ` (min ${Math.min(...rated.map(a => a.ratio)).toFixed(2)}:1)`),
+          rated.map(a => `${a.hex} ${a.ratio.toFixed(2)}:1 on ${data.ground} [${a.kind}${a.keyed ? " +keyline" : ""}]${a.label ? ` "${a.label}"` : ""}`).slice(0, 8));
+      }
       const offPalette = data.colors.filter(c => !PALETTE.has(c));
       add("palette", "color", "info", offPalette.length <= 8, `off-palette colors: ${offPalette.join(", ") || "none"} (color-mix intermediates are expected)`);
       if (mode === "sharp") { add("accent-limit", "color", "soft", data.accents.length <= 2, `${data.accents.length} accent word(s): ${data.accents.join(" / ") || "none"} (≤2)`); }
@@ -184,6 +302,29 @@ async function main() {
       // ALIGNMENT (primary blocks share a left edge)
       const distinctLefts = [...new Set(data.leftEdges)];
       add("alignment", "layout", "info", true, `primary blocks start at ${distinctLefts.length} distinct left edge(s): ${distinctLefts.join(", ")}px`);
+
+      // K39 · THE EMPTY LENS — only runs on a canvas that declares data-lens
+      if (data.lens) {
+        const L = data.lens;
+        if (L.mode !== "empty") {
+          add("lens-empty", "layout", "info", true, `data-lens="${L.mode}" (only "empty" is checked)`);
+        } else if (!L.box) {
+          add("lens-empty", "layout", "hard", false, 'data-lens="empty" declared but no lens box was published — did kleonMarks().venn() run?');
+        } else {
+          const [lx, ly, lw, lh] = L.box;
+          const TOL = 4; // a glyph box may graze the arc without a letter touching the lens
+          const inside = data.texts.filter(t => t.right > lx + TOL && t.x < lx + lw - TOL && t.bottom > ly + TOL && t.y < ly + lh - TOL);
+          add("lens-empty", "layout", "hard", inside.length === 0,
+            inside.length ? `${inside.length} text element(s) sit INSIDE the venn overlap (${lw}x${lh}px) — the lens stays empty and gets named from outside`
+                          : `venn lens ${lw}x${lh}px at (${lx},${ly}) is clear of text`,
+            inside.map(t => `"${t.text}"`).slice(0, 6));
+          const cap = L.caption;
+          const capOutside = cap && !(cap.right > lx && cap.x < lx + lw && cap.bottom > ly && cap.y < ly + lh);
+          add("lens-caption", "layout", "hard", !!capOutside,
+            !cap ? 'data-lens="empty" but nothing carries [data-lens-caption] — an unnamed overlap is not the device, it is an unlabelled venn'
+                 : capOutside ? "the overlap is named from outside the lens" : "the lens caption is inside the lens");
+        }
+      }
 
       // ANTI-SLOP
       add("no-emoji", "brand", "hard", !data.emoji, data.emoji ? "emoji present" : "no emoji");
