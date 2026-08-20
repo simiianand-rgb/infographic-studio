@@ -24,7 +24,7 @@ Supersedes the 2026-08-12 note, which described an engine that has since grown a
 
 The studio used to be a template filler. It is now the bottom half of a larger thing: **THE PICTURE
 MACHINE**, a six-step decision spine that decides *whether* a picture should exist and *which* picture,
-before anything gets drawn. Two design registers now sit under it (KEEL and FOREST GREEN SERIF), neither
+before anything gets drawn. Two design registers now sit under it (KEEL and DATUM), neither
 is the default, and **the surface picks**. A new figure gate enforces size floors that are derived
 arithmetic rather than taste.
 
@@ -41,7 +41,7 @@ Six steps in three pairs, one loop underneath. Same shape as THE CONTENT MACHINE
 
 Four of the six happen before a mark is made. Steps 1 and 2 are the most-skipped and the cheapest.
 
-- Human map: `The-Picture-Machine_v1.html` (Forest Green Serif, light).
+- Human map: `The-Picture-Machine_v1.html` (DATUM, light).
 - **The markdown source does not exist yet.** Building it is the top open task, because the standing rule
   is that the Picture Machine and the Bible are living canon and get updated on every architecture change.
 
@@ -72,7 +72,7 @@ from a 6×9 book page and would fail every 4:5 card by construction.
 exported at 1280 wide and decided at about 168. `figqc.mjs` reads this file, so floors are enforced, not
 written down.
 
-**6 · FOREST GREEN SERIF, register 2 of 2.** `brand/forest-green-serif.{md,css}` plus a specimen. Forest
+**6 · DATUM, register 2 of 2.** `brand/datum.{md,css}` plus a specimen. Forest
 ink on bone, Instrument Serif over Inter, light and dark, every ratio measured. **KEEL is no longer the
 automatic default.**
 
@@ -101,14 +101,46 @@ automatic default.**
 - **The role contract is achromatic; fidelity carries the role.** (Option 3 of 3, chosen on renders.)
 - **The caption recipe is the fourth prompt slot.**
 - **Four skills, engine on top:** `simi-picture-machine` (owns the broad triggers) · `infographic-studio`
-  (the workshop) · `forest-green-serif` and `keel` (peer skins, narrow triggers only). Canon docs stay
+  (the workshop) · `datum` and `keel` (peer skins, narrow triggers only). Canon docs stay
   documents with router entries. **This directly fixes KEEL firing on everything: a skin had claimed the
   front door.**
 - **Neither register is canon. The surface names the register.** Tie-breaker: if the artifact's job is to
-  be *trusted*, Forest Green Serif. If its job is to be *liked*, KEEL.
+  be *trusted*, DATUM. If its job is to be *liked*, KEEL.
 - **Eyebrows and display italic are DOCUMENT-only, never on cards.** Encoded per family in the surface
   JSON. The KEEL bible's blanket ban was scoped to cards so the two canons agree. Test: delete the eyebrow,
   and if you can still tell which section you are in, it was slop.
+
+---
+
+## HANDOFF — the Kleon queue, written 2026-08-20 for a FRESH chat
+
+The shelf audit ran and the report is `Craft Studies/Austin Kleon/Reference_Austin-Kleon-Shelf-Audit_v1.html`.
+Re-run it any time: `python3 "Reference Library/Craft Studies/Infographic Bible/shelf_audit.py"`.
+
+**Verdict: structurally complete, zero orphans. The gaps are verification, execution and reach.**
+Reach is now half-fixed (`SKILL.md` rewritten, `templates.mjs` added). The rest needs clean context,
+because it is image-heavy and image reading is the most context-expensive work in this studio.
+
+Do these in order, in a new chat, starting from this block:
+
+1. **Verify the 22 unchecked records.** `shelf_audit.py` prints the list. They came from the 2026-08-19
+   agent fan-out and no pixel read has seen them; that is the class of record that fabricated once
+   (`4.31.04`). Open each image, compare against `text_verbatim` and `form`, correct in place, set
+   `transcription_verified: true` and `verified_by`. Expect form errors rather than text errors: of 23
+   re-checked so far, every transcription held and **5 carried a wrong `form`**.
+2. **Backfill `device_id` on all 52 records** (mechanical, same file, so bundle with 1). Today you can go
+   device → images but not image → device.
+3. **Add `kind: "mark"` to K10, K11, K20.** They are materials, not compositions, so no A1–D7 code fits and
+   an empty `intent` makes them invisible to every intent lookup.
+4. **Build K42 into a template** (drawn headline over typeset body, the claim/argument register split).
+   Paused mid-session in favour of this audit. Needs the render-and-look loop.
+5. **The `INTENT:` comment gap.** `node scripts/templates.mjs` lists every template that declares none, so
+   it cannot be routed to by intent. Most of the list, quote, tactile, hand-drawn and legacy families.
+
+**Do not re-derive:** the corpus is 52 images (53 files, one PDF duplicate), 52 records, 50 devices,
+5 laws, 7 devices built. The device shelf is `device_shelf` inside
+`Infographic-Bible_Kleon-Extraction_v1.json`, the JSON is the source of truth and `DEVICE-CATALOGUE.md`
+is its readable twin. A4, B2, B3, B4 and C8 are unreachable from this corpus and always will be.
 
 ---
 
@@ -122,7 +154,7 @@ automatic default.**
    end. Then regenerate and push the Notion skill-registry projection.
 4. **Four router entries** in `source-of-truth-index.json`: the rulebook, the Bible, the studio, the Kleon
    decode. **Until this exists the whole machine is invisible to a fresh session.**
-5. **Teach `audit.mjs` the Forest Green register.** It encodes KEEL only, so a Forest Green artifact passes
+5. **Teach `audit.mjs` the DATUM register.** It encodes KEEL only, so a DATUM artifact passes
    by accident rather than by check.
 6. ~~**Fix the stale Kleon README.**~~ **DONE 2026-08-20 with VE14** — see below.
 7. **Audit the 128 existing renders against the intent catalogue.** Simi's own open question, still open.
