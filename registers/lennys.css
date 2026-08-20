@@ -1,0 +1,42 @@
+/* ============================================================
+   lennys.css — REFERENCE REGISTER, decoded 2026-08-19.
+   Colours measured from pixels by palette_probe.py, not named by eye.
+   Geometry and shadow observed across 29 images.
+
+   TYPE IS A STAND-IN. Their graphics are rasters with the type baked in, and
+   pulling lennysnewsletter.com's CSS returned the SITE register (Spectral +
+   #F47C55 salmon), which is a different system from the GRAPHIC register. The
+   faces below are the nearest available self-hosted matches by classification,
+   not identifications. Everything else here is measured.
+
+   This register exists to prove a recreation is faithful. It is never used for
+   Simi's or APAS's own output.
+   ============================================================ */
+.reg-lennys{
+  --r-ground:#FFF3EC;        /* cream — carries DATA and reference */
+  --r-ground-alt:#FDD5B5;    /* peach — carries COVERS and editorial */
+  --r-surface:#FFFFFF;       /* white is a shape here, never a background */
+  --r-ink:#1D1712;           /* warm near-black, never pure #000 */
+  --r-ink-soft:#6E6D6C;
+  --r-accent:#F5891E;        /* the signature orange. 2.27:1 on cream — value-weak,
+                                survives because the ink around it runs 11-19:1 */
+  --r-accent-2:#FFB101;      /* yellow: highlight sweeps and judged-step stars */
+  --r-accent-3:#A98467;      /* taupe: third series, deliberately weakest */
+  --r-alarm:#FFAD92;
+  --r-hi:#FFB101;
+  --r-on-accent:#1D1712;
+  --r-on-alarm:#1D1712;   /* text on an accent fill */
+
+  --r-display:'Archivo Black', system-ui, sans-serif;   /* stand-in for a heavy neo-grotesque */
+  --r-display-weight:400;    /* Archivo Black is single-weight */
+  --r-display-track:-0.02em;
+  --r-display-case:none;
+  --r-label:'Space Grotesk', system-ui, sans-serif;
+  --r-voice:'Caveat', cursive;                          /* stand-in for their marker face */
+  --r-voice-case:uppercase;
+
+  --r-radius:18px;
+  --r-stroke:3px;
+  --r-shadow:6px 6px 0 var(--r-ink);   /* hard offset, no blur — a sticker, not a drop shadow */
+  --r-texture:none;                    /* flat vector. The hand comes from the type, never the surface */
+}

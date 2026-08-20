@@ -49,6 +49,64 @@
       /* double-headed axis */
       axis(x1, y1, x2, y2, o = {}) { api.arrow(x1, y1, x2, y2, o); api.arrow(x2, y2, x1, y1, o); return api; },
 
+      /* ---- added 2026-08-20 for the C10 / C7 devices (visuals.md §17d) ------------------ */
+
+      /* A smooth hand-drawn curve through points, plus the sampled path so a template can
+         place markers and leaders ON the curve instead of guessing at coordinates. That is
+         the whole reason this returns geometry: every annotated-curve figure that hard-codes
+         its leader endpoints drifts the moment the copy or the canvas changes, and drifted
+         leaders are what figqc flags as text-on-stroke.
+
+         `arc(t)` gives the point at parameter t in [0,1] along a symmetric rise-and-fall
+         between (x0,yBase) and (x1,yBase) peaking at height h. Used by the C10 device. */
+      curve(pts, o = {}) {
+        put(rc.curve(pts, O(Object.assign({ strokeWidth: 7 }, o))));
+        return api;
+      },
+
+      /* Sample a rise-and-fall (single interior maximum). Returns {pts, at(t)} so the caller
+         draws with `pts` and annotates with `at()`, guaranteeing they agree. */
+      hump(x0, x1, yBase, h, steps = 22) {
+        const at = (t) => ({ x: x0 + (x1 - x0) * t, y: yBase - h * Math.sin(Math.PI * t) });
+        const pts = [];
+        for (let i = 0; i <= steps; i++) pts.push([at(i / steps).x, at(i / steps).y]);
+        return { pts, at };
+      },
+
+      /* A marker dot. FILLED means "this is the one"; HOLLOW means "this is not".
+         This is a FIDELITY encoding, not a colour one (visuals.md §14), which is why the C7
+         walk-away device can run fully achromatic and still carry its verdict, and why it
+         survives a colour-blind reader where the source's red/green did not. */
+      node(x, y, o = {}) {
+        const r = o.r ?? 15;
+        const opt = O(Object.assign({ strokeWidth: 5 }, o));
+        if (o.filled) Object.assign(opt, { fill: o.fill || opt.stroke, fillStyle: "solid" });
+        // A HOLLOW node must be genuinely empty. Callers naturally pass one options object for
+        // both states (`{filled, fill:OX}`), and O() forwards `fill` straight to rough.js, which
+        // then hachures the "empty" ring with faint strokes. That silently destroys the whole
+        // encoding: filled-versus-hollow IS the verdict here (§14), and a half-filled ring reads
+        // as a third state nobody meant. Strip it rather than making every caller remember.
+        else { delete opt.fill; delete opt.fillStyle; }
+        put(rc.circle(x, y, r * 2, opt));
+        return api;
+      },
+
+      /* A hairline DASHED tether from a label to a point, with NO arrowhead.
+         Deliberately not `leader()`: an arrowhead is an instruction ("look here") and reads as
+         a claim, while a dashed tether reads as an aside. In the C10 device the two failure
+         regions are asides and the peak is the claim, so the failures get `aside()` and the
+         peak gets `leader()`. Losing that distinction flattens the figure into three equal
+         shouts. */
+      aside(from, to, o = {}) {
+        const f = (from && from.x != null && from.cx == null)
+          ? { cx: from.x, cy: from.y, y: from.y, b: from.y } : rel(from);
+        const above = to.y < f.cy;
+        const sx = o.sx ?? f.cx, sy = above ? f.y - (o.gap ?? 10) : f.b + (o.gap ?? 10);
+        put(rc.line(sx, sy, to.x, to.y, O(Object.assign(
+          { strokeWidth: 2.5, strokeLineDash: [9, 8], roughness: 0.9 }, o))));
+        return api;
+      },
+
       /* wobbly rectangle around an element */
       box(el, pad = 14, o = {}) {
         const r = rel(el);

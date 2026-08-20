@@ -26,6 +26,30 @@
 | 11 | **Persistent identity.** Footer/wordmark always present, inside the margin. | brand | `footer-present`, `footer-in-margin` |
 | 12 | **Anti-slop.** No emoji, no monospace labels, no drop-shadow soup. | KEEL | `no-emoji`, `no-monospace`, `no-box-shadow` (hard/soft) |
 | 13 | **Grounding.** Every number real or `[VERIFY]`; drawn characters read as illustration. | SIMI OS | manual gate (copy pass), not auto |
+| 14 | **An accent must beat the GROUND on value, not only on hue.** A perfectly chosen hue at low value contrast always reads soft. The same pigment can be invisible or near-maximal depending only on what it sits on. | measured, `visuals.md` §13 | `accent-salience` (≥3:1, soft) |
+
+### Note on law 14
+
+Added 2026-08-19. This is the law that had **no check** for the first two weeks of the studio, which is
+exactly why the 2026-08-11 hero batch passed every gate and still looked soft: the pastel accent sat
+within ~15% lightness of the cream and nothing in the linter cared.
+
+**Threshold 3:1 is WCAG 1.4.11 non-text contrast**, the published standard for graphical objects, so it
+is anchored rather than invented. **Scope is non-text accent surfaces only** — highlight fills, accent
+card fills, and hand-drawn mark strokes — because text legibility is already covered by `contrast` and
+double-penalising the same element would distort the score. Marks drawn in the ink colour are structure,
+not accent, and are excluded.
+
+Calibration (see `visuals.md` §13 for the full table):
+
+| Surface | Ratio | Verdict |
+|---|---|---|
+| butter `#f6e3a2` on charcoal | 11.52:1 | pass |
+| baby pink `#f6bcd2` on charcoal | 9.15:1 | pass |
+| periwinkle `#aab4f6` on cream | 1.75:1 | **fail** |
+| baby pink `#f6bcd2` on cream | 1.42:1 | **fail** |
+
+The cream failures are correct and expected. They are the open work in task **VE1b**, not a bug in the check.
 
 ## Severity model
 - **hard** — a real defect that breaks the piece (overflow/clipping, font not loaded, sub-15px text, wrong canvas size, emoji). Caps the score below the pass band.

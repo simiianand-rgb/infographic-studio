@@ -1,10 +1,12 @@
 /* audit.mjs — the design linter for the Infographic Studio.
    Usage: node scripts/audit.mjs <path-to-html> [--json]
-   Loads the HTML headless, detects the MODE (sharp KEEL poster vs hand-drawn),
+   Loads the HTML headless, detects the MODE (sharp KEEL poster, hand-drawn, tactile, or DATUM),
    and runs categorized checks: canvas/margins, spacing, fonts, color/contrast,
    layout integrity (overflow/clipping), alignment, anti-slop, density.
    Prints a scored, human-readable report (or JSON with --json). Exit 0 if pass.
    Enforces references/visual-principles.md. Work in progress: add a check, add a law.
+   DATUM note: this is the POSTER linter. The REGISTER gate is scripts/datumqc.mjs and owns
+   the doctrine in datum.md §12-§21. Run both on a DATUM artifact; do not duplicate rules.
 */
 import puppeteer from "puppeteer";
 import path from "path";
@@ -14,6 +16,10 @@ const BRAND_FONTS = {
   sharp: ["Bricolage Grotesque", "Inter", "Libre Caslon Text", "Fraunces"],
   handdrawn: ["Shantell Sans", "Caveat", "Bricolage Grotesque", "Inter", "Libre Caslon Text", "Fraunces"],
   tactile: ["Bricolage Grotesque", "Fraunces", "Space Grotesk", "Caveat", "Inter", "Archivo Black"],
+  // DATUM (formerly Forest Green Serif). Invariant 2: two type roles and NO third.
+  // Instrument Serif for display, Inter for everything else. Mono is code-only and is
+  // deliberately absent here, so a mono label trips the allowlist rather than passing quietly.
+  datum: ["Instrument Serif", "Inter"],
 };
 const GENERIC_FONTS = ["serif", "sans-serif", "monospace", "system-ui", "cursive", "ui-sans-serif", "-apple-system"];
 const PALETTE = new Set([
@@ -24,6 +30,11 @@ const PALETTE = new Set([
   // tactile (tz-) palette
   "#f5f0e6", "#efe8d9", "#211f1b", "#4a453b", "#f6bcd2", "#e491b3", "#aab4f6", "#8b96ef", "#f6e3a2", "#ef9078", "#7c1d1a",
   "#292826", "#232220", "#f2f1ec", "#b9b3a7", "#5b66c4", "#d17aa0", "#bd8f2e",
+  // ---- DATUM, all three grounds (brand/datum.md §5). Measured values, not guesses. ----
+  "#f4efe2", "#fbf8f1", "#fffdf9", "#08261d", "#1c3d33", "#6d766f", "#7d5f18", "#26705a", "#b8503f",
+  "#041914", "#08271f", "#0d3529", "#113f31", "#f2efe4", "#c9d3cb", "#8fa39a", "#e6c173", "#7fd4b4", "#e8887a",
+  "#1a1a1a", "#242424", "#2e2e2e", "#393939",
+  "#d4d1c8",  // W2, the data-mark level (template-scoped, see gap-rows-graphite)
 ]);
 const MIN_FONT = 15;        // px, hard floor
 const MIN_ACCENT_CONTRAST = 3;  // accent vs GROUND. WCAG 1.4.11 non-text contrast. See visuals.md §13
@@ -58,12 +69,16 @@ async function main() {
 
     const data = await page.evaluate((GEN) => {
       const canvas = document.querySelector(".tz-canvas") || document.querySelector(".hd-canvas") || document.querySelector(".canvas");
-      const mode = document.querySelector(".tz-canvas") ? "tactile" : (document.querySelector(".hd-canvas") ? "handdrawn" : "sharp");
+      // DATUM declares itself with the register class, so the mode is read rather than inferred.
+      const isDatum = !!document.querySelector(".dat") || !!document.querySelector('[data-register="datum"]');
+      const mode = isDatum ? "datum"
+        : (document.querySelector(".tz-canvas") ? "tactile" : (document.querySelector(".hd-canvas") ? "handdrawn" : "sharp"));
       const out = { mode, hasCanvas: !!canvas };
       if (!canvas) return out;
       const cr = canvas.getBoundingClientRect();
       out.canvas = { x: cr.left, y: cr.top, w: Math.round(cr.width), h: Math.round(cr.height) };
-      const footEl = canvas.querySelector(".ig-foot") || canvas.querySelector(".hd-foot") || canvas.querySelector(".tz-foot");
+      const footEl = canvas.querySelector(".ig-foot") || canvas.querySelector(".hd-foot")
+        || canvas.querySelector(".tz-foot") || canvas.querySelector(".foot") || canvas.querySelector(".dat-foot");
       out.hasFooter = !!footEl;
 
       // ---- K39 · THE EMPTY LENS (declared, never inferred) ----
@@ -157,8 +172,17 @@ async function main() {
       };
       // Collect the SVG marks first, so a fill can be credited for a KEYLINE around it.
       const svgMarks = [];
-      canvas.querySelectorAll(".tz-svg path, .tz-svg line, .tz-svg ellipse, .tz-svg rect, .tz-svg circle").forEach((el) => {
+      const MARK_SEL = mode === "datum"
+        ? "svg path, svg line, svg ellipse, svg rect, svg circle"
+        : ".tz-svg path, .tz-svg line, .tz-svg ellipse, .tz-svg rect, .tz-svg circle";
+      canvas.querySelectorAll(MARK_SEL).forEach((el) => {
+        // DATUM fills its marks and strokes its rings, so credit BOTH. KEEL only ever strokes.
         const s = el.getAttribute("stroke") || getComputedStyle(el).stroke;
+        const tag = el.tagName.toLowerCase();
+        const f = (mode === "datum" && tag !== "line") ? el.getAttribute("fill") : null;
+        if (f && f !== "none") { const c2 = parseColor(f); if (c2 && c2.every(n => Number.isFinite(n))) {
+          const r2 = el.getBoundingClientRect();
+          svgMarks.push({ rgb: c2, r: { l: r2.left, t: r2.top, rt: r2.right, b: r2.bottom } }); } }
         if (!s || s === "none") return;
         const c = parseColor(s);
         if (!c || c.some(n => !Number.isFinite(n))) return;
@@ -183,6 +207,17 @@ async function main() {
         pushAccent(fillColor, "fill", el.textContent.trim());
         if (keyed && accentSurfaces.length > before) accentSurfaces[accentSurfaces.length - 1].keyed = true;
       });
+      // a2) DATUM paints accents as ordinary CSS backgrounds, with none of KEEL's marker classes,
+      //     so scrape every chromatic background. Without this the §4 pair law sees nothing.
+      if (mode === "datum") {
+        canvas.querySelectorAll("*").forEach((el) => {
+          const bg = parseColor(getComputedStyle(el).backgroundColor);
+          if (!bg) return;
+          const mx = Math.max(...bg), mn = Math.min(...bg);
+          if (mx === 0 || (mx - mn) / mx <= 0.18) return;   // neutral: structure, not accent
+          pushAccent(bg, "fill", (el.textContent || "").trim());
+        });
+      }
       // b) hand-drawn mark strokes in the SVG overlay (rough.js writes a stroke attribute)
       svgMarks.forEach(m => pushAccent(m.rgb, "mark", ""));
       // dedupe by hex, keep the first label we saw
@@ -190,6 +225,47 @@ async function main() {
       accentSurfaces.forEach((a) => { if (!seenAcc.has(a.hex)) seenAcc.set(a.hex, a); });
       out.ground = hex(groundRgb);
       out.accentSurfaces = [...seenAcc.values()];
+
+      // ---- DATUM evidence (brand/datum.md). Only gathered when the register declares itself. ----
+      if (mode === "datum") {
+        const cvs = getComputedStyle(canvas);
+        const gold = parseColor(cvs.getPropertyValue("--gold").trim());
+        const jade = parseColor(cvs.getPropertyValue("--jade").trim());
+        const near = (a, b, tol) => a && b && dist(a, b) <= (tol || 30);
+        const fams = new Set(), radii = new Set();
+        let italics = [], photos = 0, accentArea = 0, eyebrows = 0;
+        // §3.4 zero photographs: an <img> or any url() background is a hard fail.
+        photos += canvas.querySelectorAll("img, picture, video").length;
+        all.forEach((el) => {
+          const cs = getComputedStyle(el);
+          if (/url\(/.test(cs.backgroundImage)) photos++;
+          const fam = cs.fontFamily.split(",")[0].replace(/["']/g, "").trim();
+          const ownsText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+          if (ownsText && fam && !GEN.includes(fam.toLowerCase())) fams.add(fam);
+          if (ownsText && cs.fontStyle === "italic") italics.push((el.textContent || "").trim().slice(0, 28));
+          ["borderTopLeftRadius", "borderTopRightRadius", "borderBottomLeftRadius", "borderBottomRightRadius"]
+            .forEach(k => { const v = Math.round(parseFloat(cs[k]) || 0); if (v > 0) radii.add(v); });
+          if (/eyebrow/i.test(el.className || "")) eyebrows++;
+          // painted accent: CSS background fills only
+          const bgc = parseColor(cs.backgroundColor);
+          if (near(bgc, gold) || near(bgc, jade)) { const r = el.getBoundingClientRect(); accentArea += r.width * r.height; }
+        });
+        // painted accent: SVG fills. Circles get real area, everything else its bounding box.
+        canvas.querySelectorAll("svg *").forEach((el) => {
+          const f = parseColor(el.getAttribute("fill") || getComputedStyle(el).fill);
+          if (!near(f, gold) && !near(f, jade)) return;
+          if (el.tagName.toLowerCase() === "circle") {
+            const rr = parseFloat(el.getAttribute("r")) || 0; accentArea += Math.PI * rr * rr;
+          } else { const r = el.getBoundingClientRect(); accentArea += r.width * r.height; }
+        });
+        out.datum = {
+          gold: gold ? hex(gold) : null, jade: jade ? hex(jade) : null,
+          families: [...fams], radii: [...radii].sort((a, b) => a - b),
+          italics, photos, eyebrows,
+          accentPct: (accentArea / (cr.width * cr.height)) * 100,
+          inkHex: hex(inkRgb),
+        };
+      }
 
       // vertical spacing between siblings in main flow containers
       const gaps = new Set();
@@ -238,7 +314,7 @@ async function main() {
       const allowed = BRAND_FONTS[mode].map(f => f.toLowerCase());
 
       // CANVAS
-      if (mode === "sharp") add("canvas-size", "canvas", "hard", canvas.w === 1080 && canvas.h === 1350, `${canvas.w}x${canvas.h} (sharp posters must be 1080x1350)`);
+      if (mode === "sharp" || mode === "datum") add("canvas-size", "canvas", "hard", canvas.w === 1080 && canvas.h === 1350, `${canvas.w}x${canvas.h} (${mode} posters must be 1080x1350)`);
       else add("canvas-size", "canvas", "info", canvas.w > 0 && canvas.h > 0, `${canvas.w}x${canvas.h} (hand-drawn: variable OK)`);
 
       // MARGINS + CLIPPING
@@ -250,7 +326,7 @@ async function main() {
       add("safe-margin", "margins", "soft", nearEdge.length === 0, nearEdge.length ? `${nearEdge.length} text element(s) within ${SAFE_MARGIN}px of an edge` : `all content clears the ${SAFE_MARGIN}px safe margin`, nearEdge.map(t => `"${t.text}"`).slice(0, 6));
 
       // FOOTER
-      add("footer-present", "brand", mode === "sharp" ? "hard" : "soft", data.hasFooter, data.hasFooter ? "footer/wordmark present" : "no footer");
+      add("footer-present", "brand", (mode === "sharp" || mode === "datum") ? "hard" : "soft", data.hasFooter, data.hasFooter ? "footer/wordmark present" : "no footer");
 
       // FONTS
       const badFont = data.texts.filter(t => t.isGeneric || !allowed.includes(t.famFirst.toLowerCase()));
@@ -296,12 +372,35 @@ async function main() {
       const cb = data.contentBox;
       const topGap = cb.minY, botGap = canvas.h - cb.maxY;
       const fillRatio = (cb.maxY - cb.minY) / canvas.h;
-      const deadOk = mode === "sharp" ? fillRatio >= 0.72 : fillRatio >= 0.45;
+      const deadOk = (mode === "sharp" || mode === "datum") ? fillRatio >= 0.72 : fillRatio >= 0.45;
       add("dead-space", "spacing", "soft", deadOk, `content fills ${(fillRatio * 100).toFixed(0)}% of height (top gap ${Math.round(topGap)}px, bottom gap ${Math.round(botGap)}px)${deadOk ? "" : " — large empty band, fill the frame"}`);
 
       // ALIGNMENT (primary blocks share a left edge)
       const distinctLefts = [...new Set(data.leftEdges)];
       add("alignment", "layout", "info", true, `primary blocks start at ${distinctLefts.length} distinct left edge(s): ${distinctLefts.join(", ")}px`);
+
+      // ---------------- DATUM: the poster-shaped rules only ----------------
+      // `scripts/datumqc.mjs` is the REGISTER gate and owns the doctrine (§12-§21: tracking
+      // curve, headline tiers, motion, hero object, icon scale, accent ceiling, four radii,
+      // two families, zero photographs, no black ink). Do NOT duplicate those here.
+      // datum.md §23 is explicit: audit.mjs is the poster linter and the two gates have
+      // different shapes. What lives here is only what is about being a POSTER.
+      // §11's two card bans are the exception, kept because they are surface-conditional
+      // (a card, not a document) and datumqc has no concept of a card. They belong in
+      // datumqc once it grows one; see the note in datum.md §24.
+      if (mode === "datum" && data.datum) {
+        const D = data.datum;
+        const isCard = canvas.w <= 1200 && canvas.h <= 1600;
+        add("datum-eyebrow-on-card", "brand", isCard ? "hard" : "info", !isCard || D.eyebrows === 0,
+          isCard ? (D.eyebrows === 0 ? "no eyebrow on a card (§11)" : `${D.eyebrows} eyebrow(s) on a card — §11 makes them document-only`)
+                 : `${D.eyebrows} eyebrow(s), allowed outside card surfaces`);
+        add("datum-italic-on-card", "brand", isCard ? "hard" : "info", !isCard || D.italics.length === 0,
+          isCard ? (D.italics.length === 0 ? "no display italic on a card (§11)" : `${D.italics.length} italic element(s) on a card — the gold italic is document-only`)
+                 : `${D.italics.length} italic element(s), allowed outside card surfaces`,
+          D.italics.slice(0, 4).map(s => `"${s}"`));
+        add("datum-register-gate", "brand", "info", true,
+          "register doctrine is NOT checked here — run: node scripts/datumqc.mjs <html>");
+      }
 
       // K39 · THE EMPTY LENS — only runs on a canvas that declares data-lens
       if (data.lens) {

@@ -4,6 +4,19 @@
    - Screenshots the .canvas element (exact 1080x1350) at deviceScaleFactor 2.
    - Writes outputs/<slug>/v##_YYYYMMDD_HHMM.png next to a copy of the html.
    - Never overwrites: version auto-increments per slug.
+   - Writes a SIDECAR v##_*.json recording the SURFACE (S1-S4) and measured
+     aspect, so downstream gates can apply the right law instead of one law.
+
+   WHY THE SIDECAR EXISTS. The 1080x1350 canvas is an S3 social-card law. An S1
+   inline figure owes a completely different aspect, and drift_audit.py had no
+   way to tell them apart, so it reported nine inline intent proofs as
+   off-canvas. Same class of error the Bible already hit when a 0.73 print
+   constant from a 6x9 book page was found hard-failing every 4:5 card by
+   construction. A render that does not record its surface cannot be judged.
+
+   Declare it on the canvas element: <div class="canvas" data-surface="S3">.
+   Absent, it is INFERRED from the measured aspect and marked inferred:true —
+   inference is a fallback, never a substitute for declaring.
 */
 import puppeteer from "puppeteer";
 import { promises as fs } from "fs";
@@ -72,11 +85,62 @@ async function main() {
     const pngPath = path.join(dir, `${base}.png`);
     await el.screenshot({ path: pngPath });
 
+    // ---- surface: declared, else inferred from the measured aspect
+    const meta = await page.evaluate(() => {
+      const c = document.querySelector(".canvas, .hd-canvas, .tz-canvas");
+      const r = c.getBoundingClientRect();
+      const declared =
+        c.getAttribute("data-surface") ||
+        document.body.getAttribute("data-surface") ||
+        document.documentElement.getAttribute("data-surface") ||
+        (document.querySelector("svg[data-surface]") || {}).getAttribute?.("data-surface") ||
+        null;
+      return { w: Math.round(r.width), h: Math.round(r.height), declared };
+    });
+    const aspect = Number((meta.w / meta.h).toFixed(3));
+    // S3 social card 4:5 · S4 video frame 16:9 · S2 hero/cover wide · S1 inline, free
+    const infer = (a) =>
+      Math.abs(a - 0.8) < 0.02 ? "S3" : Math.abs(a - 1.778) < 0.06 ? "S4" : a > 1.15 ? "S2" : "S1";
+    const surface = meta.declared || infer(aspect);
+    // Only S3 and S4 have a fixed aspect. S1 is free by definition and S2 varies.
+    const EXPECT = { S3: 0.8, S4: 1.778 };
+    const expected = EXPECT[surface] ?? null;
+    const conforms = expected === null ? null : Math.abs(aspect - expected) < 0.02;
+
+    const sidecar = {
+      slug, version: v, png: path.basename(pngPath),
+      source_html: path.relative(STUDIO, htmlPath),
+      rendered: new Date().toISOString(),
+      width: meta.w, height: meta.h, aspect,
+      surface,
+      surface_declared: Boolean(meta.declared),
+      surface_inferred: !meta.declared,
+      expected_aspect: expected,
+      conforms_to_surface: conforms,
+    };
+    const sidecarPath = path.join(dir, `${base}.json`);
+    await fs.writeFile(sidecarPath, JSON.stringify(sidecar, null, 2));
+
     // keep the html twin beside the render
     const htmlTwin = path.join(dir, `${base}.html`);
     await fs.copyFile(htmlPath, htmlTwin);
 
-    console.log(JSON.stringify({ ok: true, slug, version: v, png: pngPath, html: htmlTwin }, null, 2));
+    if (!meta.declared) {
+      console.warn(
+        `note: no data-surface declared — inferred ${surface} from aspect ${aspect}. ` +
+        `Declare it on the canvas element so the gates judge this against the right law.`
+      );
+    }
+    if (conforms === false) {
+      console.warn(
+        `WARNING: declared ${surface} expects aspect ${expected}, rendered ${aspect} ` +
+        `(${meta.w}x${meta.h}). Either the canvas is wrong or the surface is.`
+      );
+    }
+
+    console.log(JSON.stringify(
+      { ok: true, slug, version: v, png: pngPath, html: htmlTwin, sidecar: sidecarPath, surface, aspect },
+      null, 2));
   } finally {
     await browser.close();
   }

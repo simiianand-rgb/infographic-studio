@@ -2,7 +2,7 @@
    tactile.css — KEEL v5 "Tactile-Editorial" for infographics.
    Ported from the live site (simianand-site globals.css, the tz- scope):
    warm cream + riso grain, lowercase Archivo Black display, Fraunces serif
-   body, baby-pink / periwinkle / butter / coral pastels, HARD offset shadows
+   body, baby-pink / periwinkle / butter pastels, HARD offset shadows
    on bold ink-outlined blocks, tilted sticker chips, blurred color blobs,
    pink/peri highlighter, hand-drawn marks. This is Simi's real aesthetic.
    ============================================================ */
@@ -12,10 +12,15 @@
 :root{
   --paper:#f5f0e6; --paper2:#efe8d9; --ink:#211f1b; --ink-soft:#4a453b;
   --pink:#f6bcd2; --pink-deep:#e491b3; --peri:#aab4f6; --peri-deep:#8b96ef; --peri-text:#4c56b8;
-  --butter:#f6e3a2; --coral:#ef9078; --oxblood:#7c1d1a;
+  --butter:#f6e3a2; --oxblood:#7c1d1a;
+  /* --coral:#ef9078 RETIRED 2026-08-20 (Simi: off-brand, 'I don't like that color').
+     Superseded, not deleted: oxblood carries the consequence role it used to hold. */
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.38'/></svg>");
   /* Type: Bricolage Grotesque 800 display + Fraunces serif body/quote (KEEL v5 locked). Caveat = marginalia only. */
   --tz-display:'Bricolage Grotesque'; --tz-body:'Fraunces'; --tz-grotesk:'Space Grotesk'; --tz-script:'Caveat';
+  /* THE DEK — the line directly under a bolded headline. Inter as of 2026-08-20 (Simi rejected the
+     serif there). Fraunces is kept as an opt-in alternate, not deleted. See design-rules.md. */
+  --tz-dek:'Inter'; --tz-dek-alt:'Fraunces';
 }
 
 *{box-sizing:border-box; margin:0; padding:0}
@@ -47,7 +52,7 @@
 
 /* ---- HIGHLIGHTER on a key word ---- */
 .tz-hi{background:var(--peri);padding:0 .1em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--ink)}
-.tz-hi--pink{background:var(--pink)} .tz-hi--butter{background:var(--butter)} .tz-hi--coral{background:var(--coral)}
+.tz-hi--pink{background:var(--pink)} .tz-hi--butter{background:var(--butter)}
 
 /* ---- HARD-SHADOW OUTLINED BLOCKS ---- */
 .tz-card{background:var(--paper);border:2px solid var(--ink);border-radius:20px;box-shadow:12px 12px 0 var(--ink);position:relative}
@@ -55,6 +60,18 @@
 .tz-rule{height:4px;background:var(--ink);width:70px;border:0}
 
 /* ---- FOOTER wordmark ---- */
+/* THE DEK (2026-08-20). One definition for the whole tactile register; templates apply the class and
+   do not restate the spec. Numbers are from design-rules.md and were arrived at by testing, not taste:
+   Inter is not a corporate face, but 24px / 1.32 / soft-grey / sized-to-defer is a corporate SETTING —
+   the exact spec of a SaaS subtitle. Bigger + tracked in + full ink is what stops it deferring.
+   NOTE: Inter is installed at weight 400 only. No light, no italic. Do not write rules that need them. */
+.tz-dek{font-family:var(--tz-dek), sans-serif;font-weight:400;font-size:31px;line-height:1.28;
+        letter-spacing:-.022em;color:var(--ink);max-width:660px;margin:0}
+/* The alternate, opt-in per artifact: class="tz-dek alt". Serif settings are NOT B1's settings —
+   -.022em tracking on a high-contrast serif closes the counters and reads cramped. */
+.tz-dek.alt{font-family:var(--tz-dek-alt), serif;font-size:26px;line-height:1.25;
+            letter-spacing:normal;color:var(--ink-soft);max-width:none}
+
 .tz-foot{position:absolute;right:40px;bottom:26px;z-index:7;font-family:var(--tz-script), cursive;font-weight:700;font-size:26px;color:var(--ink-soft)}
 .tz-foot b{font-family:var(--tz-display), sans-serif;font-weight:400;color:var(--ink);text-transform:lowercase;font-size:22px}
 

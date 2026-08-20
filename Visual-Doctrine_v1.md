@@ -4,6 +4,28 @@
 
 ---
 
+> ## CURRENCY NOTE (2026-08-20) — read this before using anything below
+>
+> **This doc owns PLACEMENT: where a visual goes in a piece, and how Stage 6 dispatches.** It no
+> longer owns the visual law. Everything about what a visual *is* moved to `visuals.md` and this
+> file's older vocabulary ("hand-drawn vs sharp", pillar colour) predates it. Route these to canon:
+>
+> | If you came here for | Go to |
+> |---|---|
+> | what job a visual does (the 25 intent codes A1–D7) | `visuals.md` §1 |
+> | which element is described / living / insight, and how loose it may be | `visuals.md` §14 |
+> | the caption recipe (the 4th prompt slot) | `visuals.md` §15 |
+> | which surface (S1–S4) and its legibility budget | `visuals.md` §16 |
+> | whether a borrowed device may enter the register | `visuals.md` §17 |
+> | the small identity/provenance marks a frame needs | `visuals.md` §18 |
+> | palette, type, texture per register | `registers/*.css` + `registers/_roles.md` |
+> | accent / light-dark / loose-tidy variants | `registers/modes.css` |
+>
+> **The two-shelf rule (§17c) applies to everything here:** a decoded device does not enter Simi's
+> register by being useful. It crosses only on fusion with a second source, or a logged solo adopt.
+
+---
+
 ## 0. WHY THIS EXISTS (the one job)
 Simi should never sit staring at a finished essay wondering "what visuals go here, what should they look like, and how do I make them without it looking like everyone else." This engine reads a **locked** piece and returns a **visual plan + the visuals**, all in one recognizable hand, every time. It puts her taste into words so the machine can run it independently.
 
@@ -122,13 +144,26 @@ CT's system = pure black ink + ONE red + a single illustrator's pen. Duplicating
 - **Producer A — image-gen harness** (Higgsfield/nano-banana): hero illustrations + pattern-interrupts, driven by the locked style-prompt.
 - **Producer B — Infographic Studio** (HTML→PNG→audit≥95): diagrams, quote cards, data viz, artifact comparisons, unit-grids.
 
-**The build list (to make it real, in order):**
-1. **Migrate Infographic Studio tokens to KEEL v5** — its SHARP mode still uses cool `#f4f4f4` + old candy; move to warm cream + the three pastels so every visual matches the new site. (Hand-drawn mode already uses warm paper — closest.)
-2. **Write this Visual Brand Bible into the studio's `brand/` as the source of truth** the engine reads.
-3. **Build the missing types:** hero-illustration archetype (image-gen recipe), `artifact` archetype, pattern-interrupt/GIF, connect the `dataviz` skill for real-data charts.
-4. **Build the Stage-6 orchestration:** read locked essay → beat scan → emit Visual Plan → dispatch → gate + manifest.
-5. **Newsletter inline-SVG export** beside the PNG (web-embed).
-6. **Register** the engine in `source-of-truth-index.json` + the Notion Engines & Skills DB.
+**The build list — status corrected 2026-08-20:**
+1. ~~Migrate Infographic Studio tokens to KEEL v5~~ — **DONE.** `brand/tactile.css` is KEEL v5, and the
+   register layer that supersedes per-doc palettes is `registers/keel.css`. Coral `#EF9078` retired
+   2026-08-20 (Simi: off-brand); oxblood carries the consequence role.
+2. ~~Write the Visual Brand Bible into `brand/`~~ — **DONE**, though `brand/visual-brand-bible.md` is
+   knowingly stale on periwinkle and must not be edited until that decision lands.
+3. **Build the missing types** — partial. Six templates exist as of 2026-08-20 (ghost-bar, bubble-cards,
+   ranked-bars, credibility-stack, failure-rail, loop-ring) but live inside
+   `scripts/register_compare.py`, NOT in `templates/`, because §17c says they have not earned a
+   crossing yet. Hero-illustration and artifact archetypes still owed.
+4. **Build the Stage-6 orchestration** — still owed, and it is the real gap. Everything upstream
+   (the Visual Ledger triggers) and downstream (registers, modes, gates) exists; nothing reads the
+   ledger and emits a Visual Plan.
+5. **Newsletter inline-SVG export** — still owed.
+6. ~~Register the engine~~ — **DONE 2026-08-20**, index v1.68.
+
+**Also now live and not in the original list:** the scrape intake lane (`intake_scan.py`,
+`contact_sheet.py`), the decode schema and its enrichment bank, the measured-palette prober
+(`palette_probe.py`), the register + mode system, and `drift_audit.py` — the two-number cohesion check
+ported from the Lenny corpus study.
 
 **Result:** one command on a finished piece returns a ratified visual plan and a set of on-brand, human, value-dense visuals — agnostic to topic, consistent every time, unmistakably Simi.
 

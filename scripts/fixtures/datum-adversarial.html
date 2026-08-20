@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>datum-adversarial</title>
+<link rel="stylesheet" href="../../brand/datum.css">
+<!-- ADVERSARIAL FIXTURE for the DATUM audit mode. This file is DELIBERATELY BROKEN.
+     It exists because a checker that has never been seen to fail is not a checker.
+     Pattern borrowed from the Diagram Design corpus, ADR 0005: every geometric rule ships
+     tests for BOTH polarities, so a rule cannot quietly stop being enforced.
+
+     Run:  node scripts/audit.mjs scripts/fixtures/datum-adversarial.html
+     Every datum-* check below MUST report a failure. If one passes, that check is broken.
+
+     Violations planted here, one per rule:
+       datum-no-black         · the headline is #000000
+       datum-type-families    · Space Grotesk is a third family
+       datum-no-photos        · an <img> with a data URI
+       datum-eyebrow-on-card  · an .eyebrow on a 1080x1350 card (§11 document-only)
+       datum-italic-on-card   · an italic line on a card (§11 document-only)
+       datum-radius-set       · a 7px radius, off the 4/11/14/100 set
+       datum-accent-pair      · two golds plus an off-pair magenta
+       datum-accent-budget    · a large gold panel, well over the 1% ceiling -->
+<style>
+  .canvas,.canvas *{box-sizing:border-box}
+  .canvas{width:1080px;height:1350px;padding:80px;position:relative;overflow:hidden;
+          background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif}
+  .dat .h{font-family:'Instrument Serif',serif;font-size:76px;color:#000000;margin:0 0 18px}  /* no-black */
+  .eyebrow{font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)} /* eyebrow-on-card */
+  .it{font-style:italic;font-size:28px;color:var(--ink-2);margin:0 0 18px}               /* italic-on-card */
+  .third{font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--ink-2)}       /* type-families */
+  .odd{border-radius:7px;border:1px solid var(--line);padding:16px;margin:18px 0;font-size:18px} /* radius-set */
+  .bigaccent{background:var(--gold);width:620px;height:340px;border-radius:14px}         /* accent-budget */
+  .gold2{background:#c9a24a;width:60px;height:60px;display:inline-block}                 /* 2nd gold */
+  .stray{background:#c0399f;width:60px;height:60px;display:inline-block}                 /* off-pair hue */
+  .foot{position:absolute;left:80px;bottom:40px;font-size:18px;color:var(--dim)}
+</style></head>
+<body>
+<div class="dat graphite canvas" id="cv" data-register="datum">
+  <div class="eyebrow">planted eyebrow</div>
+  <h1 class="h">This headline is pure black.</h1>
+  <p class="it">This line is italic on a card, which the register forbids.</p>
+  <p class="third">This line is set in a third type family.</p>
+  <div class="odd">This box carries a seven pixel radius.</div>
+  <div class="bigaccent"></div>
+  <span class="gold2"></span><span class="stray"></span>
+  <img alt="planted photograph" width="120" height="80"
+       src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">
+  <div class="foot">adversarial fixture, not a real artifact</div>
+</div>
+</body></html>

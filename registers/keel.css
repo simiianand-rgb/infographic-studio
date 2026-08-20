@@ -1,0 +1,36 @@
+/* ============================================================
+   keel.css — SIMI's register. KEEL v5 "Tactile-Editorial".
+   Values ported from brand/tactile.css, which is itself ported from the live
+   site (simianand-site globals.css, tz- scope). Warm cream + riso grain,
+   Bricolage Grotesque 800 display, Fraunces serif, pastel pink/periwinkle/
+   butter, hard offset shadows on ink-outlined blocks, Caveat for marginalia.
+
+   Never mixed with an APAS register. Engine is shared; skin is not.
+   ============================================================ */
+.reg-keel{
+  --r-ground:#F5F0E6;        /* paper */
+  --r-ground-alt:#EFE8D9;    /* paper2 */
+  --r-surface:#F5F0E6;       /* KEEL cards are paper on paper, held by the outline */
+  --r-ink:#211F1B;
+  --r-ink-soft:#4A453B;
+  --r-accent:#F6BCD2;        /* baby pink */
+  --r-accent-2:#AAB4F6;      /* periwinkle */
+  --r-accent-3:#F6E3A2;      /* butter */
+  --r-alarm:#7C1D1A;         /* oxblood. Coral #EF9078 REJECTED by Simi 2026-08-20 */
+  --r-hi:#AAB4F6;
+  --r-on-accent:#211F1B;
+  --r-on-alarm:#F5F0E6;    /* alarm fill is dark, so its text is paper */   /* text on an accent fill */
+
+  --r-display:'Bricolage Grotesque', system-ui, sans-serif;
+  --r-display-weight:800;
+  --r-display-track:-0.02em;
+  --r-display-case:lowercase;   /* KEEL sets display lowercase */
+  --r-label:'Fraunces', Georgia, serif;
+  --r-voice:'Caveat', cursive;
+  --r-voice-case:none;          /* KEEL's script voice is not shouted */
+
+  --r-radius:20px;
+  --r-stroke:2px;
+  --r-shadow:12px 12px 0 var(--r-ink);
+  --r-texture:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.38'/></svg>");
+}

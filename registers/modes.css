@@ -1,0 +1,79 @@
+/* ============================================================
+   modes.css — MODE LAYER. Orthogonal axes that sit on top of a register.
+
+   A register answers "whose is this". A mode answers "which of its legal
+   variants". They compose: .reg-keel .m-peri .m-dark .m-loose is one graphic,
+   and swapping any single class is a different legal output from the same
+   markup and the same register.
+
+   Standing rule (Simi, 2026-08-20): a pipeline never hands back ONE option.
+   Every generation returns at least two mode variants to choose between.
+
+   THREE AXES
+     accent   .m-pink | .m-peri | .m-butter   (register-defined hues)
+              coral was retired 2026-08-20 — Simi rejected it as off-brand
+     surface  .m-light | .m-dark
+     hand     .m-tidy | .m-loose
+   ============================================================ */
+
+/* ---------- ACCENT: rotate which hue leads. Order is meaning, not decoration:
+   whatever is --r-accent gets the eye first, so this is a real editorial choice. */
+.reg-keel.m-pink   { --r-accent:#F6BCD2; --r-accent-2:#AAB4F6; --r-accent-3:#F6E3A2; --r-hi:#F6BCD2 }
+.reg-keel.m-peri   { --r-accent:#AAB4F6; --r-accent-2:#F6E3A2; --r-accent-3:#F6BCD2; --r-hi:#AAB4F6 }
+.reg-keel.m-butter { --r-accent:#F6E3A2; --r-accent-2:#F6BCD2; --r-accent-3:#AAB4F6; --r-hi:#F6E3A2 }
+
+/* Lenny's register has one accent by design — the batch showed colour is an
+   event there, not a palette. Its "modes" are the two grounds, which mean
+   different KINDS of graphic (cream = data, peach = editorial). */
+.reg-lennys.m-pink { --r-ground:#FDD5B5 }
+.reg-lennys.m-peri, .reg-lennys.m-butter { --r-ground:#FFF3EC }
+
+/* ---------- SURFACE: dark is not an inversion, it is a second register state.
+   KEEL dark uses the warm charcoal already in tokens.css (--panel-dark), never
+   pure black — the same warmth rule the light mode follows. */
+.reg-keel.m-dark{
+  /* accents remain light in dark mode, so on-accent text stays dark */
+  --r-ground:#292826; --r-ground-alt:#232220;
+  --r-surface:#232220; --r-ink:#F2F1EC; --r-ink-soft:#A29C91;
+  --r-shadow:12px 12px 0 #14130F;
+}
+.reg-lennys.m-dark{
+  --r-ground:#261A14; --r-ground-alt:#1C120E;
+  --r-surface:#31221A; --r-ink:#FFF5EB; --r-ink-soft:#B9A99C;
+  --r-shadow:6px 6px 0 #0F0A07;
+}
+/* Measured justification: the ONE dark frame in the Lenny's batch (INT-012) is
+   also its densest. Accent contrast there leaps to 6.9:1 against 2.27:1 on
+   cream. Dark mode is what a value-weak accent needs to carry weight. */
+
+/* ---------- HAND: the §17a signal, not a style.
+   The wobble goes on CONTAINERS and RULES only. §14's role contract puts the
+   hand on the described and living layers and keeps the INSIGHT layer exact,
+   and §17a names the asymmetry directly: the same irregularity that reads as
+   human on an outline reads as sloppy on a data mark. So bars, numerals and
+   values never displace. Frames, bubbles, rules and circles do. */
+.m-tidy  { --hand:none; --hand-rot:0deg; --hand-rot2:0deg }
+.m-loose { --hand:url(#wob); --hand-rot:-.55deg; --hand-rot2:.7deg }
+
+/* The wobble is drawn as a SEPARATE BORDER LAYER, never applied to the element
+   itself. Filtering a container displaces everything inside it, including the
+   text — the first build warped a verbatim quote, which is the visual form of
+   misquoting someone. So the element's own border goes transparent and an
+   unfilled overlay carries the outline and takes the displacement alone.
+   Content sits above it, untouched. */
+.h-hand{position:relative}
+.m-loose .h-hand{border-color:transparent}
+.m-loose .h-hand::before{
+  content:"";position:absolute;inset:calc(var(--r-stroke) * -1);
+  border:var(--r-stroke) solid var(--r-ink);
+  /* radii stop being uniform: a drawn corner is never the same twice */
+  border-radius:calc(var(--r-radius) * .72) calc(var(--r-radius) * 1.25)
+                calc(var(--r-radius) * .85) calc(var(--r-radius) * 1.1);
+  filter:var(--hand);pointer-events:none}
+/* circles keep their circle; only the stroke wavers */
+.m-loose .h-hand.h-round::before{border-radius:50%}
+
+/* Tilt is rotation, not displacement, so it never distorts a glyph. Safe on
+   anything, including type. */
+.m-loose .h-tilt      { transform:rotate(var(--hand-rot)) }
+.m-loose .h-tilt-alt  { transform:rotate(var(--hand-rot2)) }
