@@ -123,11 +123,13 @@ because it is image-heavy and image reading is the most context-expensive work i
 
 Do these in order, in a new chat, starting from this block:
 
-1. **Verify the 22 unchecked records.** `shelf_audit.py` prints the list. They came from the 2026-08-19
-   agent fan-out and no pixel read has seen them; that is the class of record that fabricated once
-   (`4.31.04`). Open each image, compare against `text_verbatim` and `form`, correct in place, set
-   `transcription_verified: true` and `verified_by`. Expect form errors rather than text errors: of 23
-   re-checked so far, every transcription held and **5 carried a wrong `form`**.
+1. ~~**Verify the 22 unchecked records.**~~ **DONE 2026-08-20. 52 of 52 now pixel-verified.** It paid for
+   itself: **4 devices nobody had catalogued** (K51 portrait credit, K52 repeat-and-swap-one-word,
+   K53 quote-as-checklist, K54 the diegetic sign), **one new law** (KL6, structure is demoted with a third
+   value), 9 form corrections, 3 transcriptions that had been marked "body copy not transcribed" when the
+   hand lettering WAS the device, and **three of the four not-a-device rulings overturned** — including a
+   "body prose page" that is a second instance of K42. Standing lesson, now in the shelf metadata: trust an
+   agent's verbatim capture, distrust its classification, and never rule on a file you have not opened.
 2. **Backfill `device_id` on all 52 records** (mechanical, same file, so bundle with 1). Today you can go
    device → images but not image → device.
 3. **Add `kind: "mark"` to K10, K11, K20.** They are materials, not compositions, so no A1–D7 code fits and
@@ -154,7 +156,7 @@ is its readable twin. A4, B2, B3, B4 and C8 are unreachable from this corpus and
    end. Then regenerate and push the Notion skill-registry projection.
 4. **Four router entries** in `source-of-truth-index.json`: the rulebook, the Bible, the studio, the Kleon
    decode. **Until this exists the whole machine is invisible to a fresh session.**
-5. **Teach `audit.mjs` the DATUM register.** It encodes KEEL only, so a DATUM artifact passes
+5. ~~**Teach `audit.mjs` the DATUM register.**~~ **DONE 2026-08-20** — built as `scripts/datumqc.mjs`, a page-shaped sibling rather than a branch inside the canvas-shaped poster linter. 28 checks, law in `brand/datum.md` §24. Its first run failed both DATUM artifacts and found three faults in the bible itself. Superseded text: it encodes KEEL only, so a DATUM artifact passes
    by accident rather than by check.
 6. ~~**Fix the stale Kleon README.**~~ **DONE 2026-08-20 with VE14** — see below.
 7. **Audit the 128 existing renders against the intent catalogue.** Simi's own open question, still open.
