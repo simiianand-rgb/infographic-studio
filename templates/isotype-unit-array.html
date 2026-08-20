@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>isotype-unit-array</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: B1 magnitude / B2 proportion (visuals.md §1, Group B).
+     ISOTYPE MODE (visuals.md §9c). Fires whenever a visual makes a QUANTITY claim.
+
+     THE PRINCIPAL RULE (Neurath/Arntz, 1925): a greater quantity is shown by MORE units at
+     the SAME size, never by enlarging one, because the eye misjudges area. Doubling a mark's
+     width quadruples its area and the reader reads the wrong number.
+
+     THIS TEMPLATE IS THE COMPLIANT MAGNITUDE DEVICE. `list-a-escalating` is NOT and is banned
+     for quantity claims.
+
+     DECLARATIVE so the gate can enforce it (see data-* on .tz-canvas):
+       data-quantity="true"      -> a KEY element is then MANDATORY
+       data-unit-value="..."     -> what one unit equals, in words
+       data-rounding="..."       -> ISOTYPE always stated its rounding
+     Units carry class .iso-u and MUST all be the same size. A size gradient across .iso-u
+     is a hard fail: that is the scaled-quantity error the rule exists to prevent.
+
+     NUMBERS HERE ARE ARITHMETIC, NOT CLAIMS: 168 = 24x7. 56 = 8x7. Nothing is asserted about
+     anyone's actual behaviour. Swap in real, sourced figures before shipping. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:84px 78px 70px;display:flex;flex-direction:column}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:74px;line-height:1.08;
+     letter-spacing:-.03em;color:var(--ink);margin-bottom:14px}
+  /* dek spec lives in tactile.css .tz-dek — layout only here */
+  .sub{margin-bottom:52px}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:26px 24px;margin:0 6px}
+  /* EVERY UNIT IS THE SAME SIZE. Never scale these. The count carries the quantity. */
+  .iso-u{width:88px;height:88px;position:relative}
+  .key{display:flex;align-items:center;gap:20px;margin-top:56px;
+       font-family:var(--tz-grotesk),sans-serif;font-weight:700;font-size:26px;color:var(--ink)}
+  .key .swatch{width:44px;height:44px;flex:none}
+  /* Rounding is HOUSEKEEPING, so it takes the machine face, not the script face.
+     visuals.md §13, THE HAND GOES ON THE CLAIM (2026-08-20). The hand is still all over
+     this template: every unit square is drawn by hand, and those carry the claim. */
+  .rounding{font-family:var(--tz-grotesk),sans-serif;font-weight:700;font-size:20px;
+            letter-spacing:.06em;color:var(--ink-soft);margin-top:22px}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv"
+     data-quantity="true"
+     data-unit-value="one square = 4 hours"
+     data-rounding="rounded to the nearest 4 hours">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">a week is 168 hours</h1>
+    <div class="sub tz-dek">you sleep through a third of it before anything else happens</div>
+    <div class="grid" id="grid">
+      <!-- 42 units x 4 hours = 168. The first 14 are the sleep block. -->
+      <div class="iso-u on"></div><div class="iso-u on"></div><div class="iso-u on"></div><div class="iso-u on"></div><div class="iso-u on"></div><div class="iso-u on"></div><div class="iso-u on"></div>
+      <div class="iso-u on"></div><div class="iso-u on"></div><div class="iso-u on"></div><div class="iso-u on"></div><div class="iso-u on"></div><div class="iso-u on"></div><div class="iso-u on"></div>
+      <div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div>
+      <div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div>
+      <div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div>
+      <div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div><div class="iso-u"></div>
+    </div>
+    <!-- MANDATORY when data-quantity="true". ISOTYPE always declares what one unit equals. -->
+    <div class="key" id="key"><span class="swatch" id="sw"></span>one square = 4 hours · 56 hours asleep</div>
+    <div class="rounding">rounded to the nearest 4 hours</div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), BONE = '#f2f1ec', BUT = '#f6e3a2';
+  const cv = document.querySelector('.tz-canvas').getBoundingClientRect();
+  const svg = document.getElementById('svg'), rc = rough.svg(svg);
+  // Each unit is hand-drawn at IDENTICAL size. Colour is CATEGORICAL (filled = asleep),
+  // it never carries the quantity — the COUNT carries the quantity. ISOTYPE rule 5.
+  document.querySelectorAll('.iso-u').forEach((u) => {
+    const r = u.getBoundingClientRect();
+    const x = r.left - cv.left, y = r.top - cv.top;
+    const filled = u.classList.contains('on');
+    svg.appendChild(rc.rectangle(x, y, r.width, r.height, {
+      stroke: filled ? BUT : BONE, strokeWidth: filled ? 5 : 3.5,
+      fill: filled ? BUT : 'none', fillStyle: 'solid',
+      roughness: 1.5 + Math.random() * 0.5, bowing: 1.4 + Math.random() * 0.6,
+      seed: 1 + Math.floor(Math.random() * 9000)
+    }));
+  });
+  // the key swatch, drawn the same way so it reads as one of the units
+  const s = document.getElementById('sw').getBoundingClientRect();
+  svg.appendChild(rc.rectangle(s.left - cv.left, s.top - cv.top, s.width, s.height,
+    {stroke: BUT, strokeWidth: 4, fill: BUT, fillStyle: 'solid', roughness: 1.6}));
+  window.__drawn = true;
+}));
+</script>
+</body></html>

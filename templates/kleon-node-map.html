@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>kleon-node-map</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: C5 network (visuals.md §1). Prose cannot say "any of these leads to any of those."
+     Kleon's "POSSIBILITIES" map. Ellipses and crossing arrows hand-drawn, words typed. INK register. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:86px 70px 70px;display:flex;flex-direction:column}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:64px;line-height:1;
+     letter-spacing:-.03em;color:var(--ink);margin-bottom:14px}
+  /* dek spec lives in tactile.css .tz-dek — layout only here */
+  .sub{margin-bottom:74px}
+  .grid{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0 200px;
+        align-content:space-around;justify-items:center}
+  .n{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:40px;line-height:1.04;
+     letter-spacing:-.02em;color:var(--ink);text-align:center;width:270px}
+  .col-l{grid-column:1} .col-r{grid-column:2}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">possibilities</h1>
+    <div class="sub tz-dek">good inputs do not guarantee good output</div>
+    <div class="grid" id="grid">
+      <div class="n col-l" id="a1">good taste</div>   <div class="n col-r" id="b1">good work</div>
+      <div class="n col-l" id="a2">good tools</div>   <div class="n col-r" id="b2">fine work</div>
+      <div class="n col-l" id="a3">good data</div>    <div class="n col-r" id="b3">slop</div>
+    </div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks();
+  const L = ['#a1','#a2','#a3'], R = ['#b1','#b2','#b3'];
+  [...L, ...R].forEach(s => m.ellipse(s, 34, 30, {strokeWidth:4}));
+  // every left node can reach every right node — that IS the argument
+  L.forEach(a => R.forEach(b => m.connect(a, b, {roughness:2.1, strokeWidth:3})));
+  window.__drawn = true;
+}));
+</script>
+</body></html>

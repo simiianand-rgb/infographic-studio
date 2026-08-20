@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>quote-c-counter</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- VE13 · QUOTE VARIANT C — THE COUNTER-VOICE.
+     DEVICE: the card carries TWO voices. The typeset line is the received wisdom; the handwritten
+     margin note argues back and an arrow connects them. The reader watches an argument instead of
+     receiving a statement.
+     D4 stance fused with A3 reframe. This is Urban's annotation move used rhetorically:
+     the marginalia is not a caption, it is the rebuttal, and it is the actual payload. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:96px 88px 70px;display:flex;flex-direction:column;justify-content:center}
+  .claim{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:92px;line-height:1.18;
+         letter-spacing:-.03em;color:var(--ink-soft);margin:0}
+  .counter{font-family:var(--tz-script),cursive;font-weight:700;font-size:74px;line-height:1.06;
+           color:var(--ink);margin-top:132px;transform:rotate(-1.8deg);max-width:760px}
+  .counter em{font-style:normal;background:var(--peri);padding:0 .1em;border-radius:6px}
+</style></head>
+<body>
+<div class="tz-canvas" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer">
+    <p class="claim" id="claim">"Just be consistent and the audience will come."</p>
+    <div class="counter" id="counter">consistent at <em id="hot">what</em>, though</div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), INK = '#211f1b';
+  const c = m.rel('#claim'), n = m.rel('#counter');
+  // the arrow is the argument: it points FROM the rebuttal back UP at the claim it attacks.
+  // Direction matters — reversed, it would read as the claim explaining the note.
+  m.arrow(n.x + 40, n.y - 30, c.x + 150, c.b + 26,
+    {stroke: INK, strokeWidth: 8, head: 34, roughness: 1.9});
+  m.box('#hot', 6, {stroke: INK, strokeWidth: 6});
+  window.__drawn = true;
+}));
+</script>
+</body></html>

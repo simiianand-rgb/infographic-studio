@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>DARK · list-c-tally</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- VE13 · DARK REGISTER · LIST VARIANT C — THE TALLY GRID.
+     DEVICE: each row carries a row of unit marks, and the COUNT is the content. The reader can
+     see the quantity without reading a number. Urban's unit grid compressed to a row.
+     Intent D5 enumeration fused with B1 magnitude. Use ONLY when each item has a real count
+     behind it — the marks must be true, never decorative, or this becomes a fabricated chart. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:92px 88px 70px;display:flex;flex-direction:column}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:80px;line-height:1.14;
+     letter-spacing:-.03em;color:var(--ink);margin:0 0 10px}
+  .h .tz-hi{background:var(--butter);padding:.04em .14em;border-radius:6px}
+  .rows{display:flex;flex-direction:column;flex:1;justify-content:space-around;padding:6px 0 0}
+  .row{display:flex;flex-direction:column;gap:16px}
+  .t{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:44px;line-height:1.06;
+     letter-spacing:-.02em;color:var(--ink)}
+  .tally{height:70px;position:relative}
+  .note{font-family:var(--tz-script),cursive;font-weight:700;font-size:38px;color:var(--ink-soft);
+        margin-top:20px;transform:rotate(-1.4deg)}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">where the week actually <span class="tz-hi" id="hot">went</span></h1>
+    <div class="rows">
+      <div class="row"><div class="t">meetings</div><div class="tally" id="t1" data-n="14"></div></div>
+      <div class="row"><div class="t">admin</div><div class="tally" id="t2" data-n="9"></div></div>
+      <div class="row"><div class="t">actual making</div><div class="tally" id="t3" data-n="3"></div></div>
+    </div>
+    <div class="note">the row you care about is the short one</div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), INK = '#f2f1ec', BUT = '#f6e3a2';
+  // one hand-drawn stroke per unit. Every mark is slightly different — a machine-regular row of
+  // ticks would read as a progress bar, which is a different (and dishonest) claim.
+  ['#t1','#t2','#t3'].forEach((sel, i) => {
+    const b = m.rel(sel), n = +document.querySelector(sel).dataset.n;
+    const gap = 46, top = b.cy - 28, bot = b.cy + 28;
+    for (let k = 0; k < n; k++) {
+      const x = b.x + 6 + k * gap, lean = (k % 3) - 1;
+      m.put(m.rc.line(x, top, x + lean * 5 + 6, bot,
+        {stroke: INK, strokeWidth: 7, roughness: 1.9, bowing: 2.4, seed: 100 + i * 40 + k}));
+    }
+    // the LAST row is the point: circle it
+    if (i === 2) {
+      const w = (n - 1) * gap + 22;
+      m.put(m.rc.ellipse(b.x + 6 + w / 2, b.cy, w + 84, 104,
+        {stroke: INK, strokeWidth: 7, roughness: 2.0, fill: BUT, fillStyle: 'hachure', fillWeight: 4, hachureGap: 12}));
+    }
+  });
+  window.__drawn = true;
+}));
+</script>
+</body></html>
+
+<!-- DARK variant. Keyline dropped: on charcoal the pastel fill clears 7-11.5:1 unaided,
+     so a bone keyline would be a redundant second frame. Marks are bone, not ink. -->

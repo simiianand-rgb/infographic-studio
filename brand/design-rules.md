@@ -42,7 +42,7 @@
 - [ ] **No emoji**, **no box-shadow / drop-shadow soup**; hairline borders + punch dots
 - [ ] Footer present (headshot + name + handle)
 - [ ] Copy through anti-ai-language-gate; no invented numbers
-- [ ] Not APAS (personal brand only; APAS keeps OBSIDIAN/AURUM)
+- [ ] Register scope respected: KEEL is Simi personal-brand only and never APAS; DATUM is global (Simi, APAS, One Water, any venture) as of 2026-08-20. APAS keeps OBSIDIAN/AURUM for its own register.
 
 ## QA score
 Deterministic checks (`scripts/qa-check.mjs`) + this visual rubric → **≥95/100 before Simi sees it.** Deterministic hard-fails (wrong canvas size, sub-15px text, emoji, box-shadow) cap the score below pass regardless of looks.
@@ -65,10 +65,61 @@ Dark modes (`blueprint`, `chalk`) flip ink to light; hand-drawn text uses `color
 - **Variation themes** (add a class to `.hd-canvas`, compose freely): `grain` (faint self-contained noise), `ruled` / `dotgrid` (paper texture), `editorial` (refined muted palette — dusty rose / slate / sage / ochre on ivory), `highlighter` (marker-swipe accent), `ink` (warm monochrome). Live in `handdrawn.css`.
 - Templates read candy vars from the `.hd-canvas` element (not `:root`), so theme overrides apply to JS-drawn shapes too.
 
+## The DEK is Inter, and it does not defer (2026-08-20)
+
+The **dek** is the line sitting directly under a bolded Bricolage headline. It was Fraunces across the
+whole tactile register. Simi rejected that. The dek is now **Inter**, with Fraunces kept as an opt-in
+alternate, and it is set to a specific spec rather than left to each template.
+
+**The spec (`.tz-dek`, defined once in `tactile.css`):**
+
+| | value |
+|---|---|
+| face | `var(--tz-dek)` = Inter 400 |
+| size | 31px |
+| line-height | 1.28 |
+| letter-spacing | **−0.022em** |
+| colour | `var(--ink)` at full strength, **not** `--ink-soft` |
+| measure | capped ~660px, so it wraps to two lines |
+
+**Why these numbers and not others.** Inter is not a corporate face; 24px / 1.32 / soft-grey /
+sized-to-defer is a corporate *setting*, and it is the exact spec of a SaaS subtitle. The fix is to stop
+the dek deferring: make it bigger, track it in hard, and give it full ink. Two of those three break the
+association on their own. Tested against a smaller-and-airier option and a same-size-but-tighter option
+(`_drafts/dek-specimen-2.html`); the airy one stayed the most corporate of the three, which is the
+evidence that **size and deference, not the typeface, were carrying the feeling.**
+
+**Constraint that shaped it:** Inter is installed at **weight 400 only** (`inter_0..6.woff2` are
+unicode-range subsets of one weight). There is no light and no italic. Any rule that reaches for
+"Inter Light" or "Inter Italic" is unbuildable until someone adds font files.
+
+**What the reference set does, verified.** Contrarian Thinking's live stylesheet loads **ABC Monument
+Grotesk** (regular/medium/bold + italics) and **Austin News Headline Condensed** at **Light and Extrabold
+only** — display weights. Their serif never carries a dek. Lenny's is the same shape: Spectral body on the
+site, a grotesque plus a marker face in the graphics. In both systems the working face under a headline is
+a neutral grotesque. This is the WEB register in both cases; the graphics' own type stays unidentifiable,
+because rasters bake it in.
+
+**Scope, exactly.** The dek only. Not the same thing as:
+- **`.eye`** — the eyebrow that sits *above* the headline (`tactile-stat`, `tactile-comparison`,
+  `tactile-timeline`). Different slot, unchanged.
+- **italic annotations inside a figure** (`.aside`, `.gloss`, `.fchip`, `.hedge`) — italic-as-aside is what
+  separates them from upright claims, and Inter has no italic, so moving them would destroy the encoding.
+- **body copy in cards and list rows** (`.t`, `.li`, `.chip`, `.cap`) — a different job.
+
+**The alternate.** `--tz-dek-alt` is Fraunces. A template opts in with `class="tz-dek alt"`, which restores
+the serif at serif-appropriate settings (26px / 1.25 / normal tracking / `--ink-soft`) — B1's tight tracking
+is wrong on a high-contrast serif and must not carry over.
+
+**Cost, stated:** four templates whose sub was **italic Fraunces** (`gap-rows`, `gap-rows-b`,
+`isotype-unit-array`, `kleon-node-map`) lose that italic, because Inter has none. If the italic was doing
+real work in any of them, that one takes `.tz-dek alt` rather than a new rule.
+
 ## Quote card = serif editorial (2026-08-11)
 The quote archetype was rebuilt: a whole block of rounded Shantell + double-underline read plain/AI-slop. Now **Fraunces** (expressive display serif, self-hosted, `WONK`/`SOFT` axes on) + an oversized quote mark + the key word (`#hot`) **hand-circled once** (no double underline). Eyebrow/byline are warm gray that clears WCAG AA. Fraunces is in the font set + audit allowlist. Rejected alternates kept as `_drafts/quote-display` (Bricolage statement) and `_drafts/quote-note` (Fraunces-italic legal-pad note) if we want them as modes later. **Lesson (standing):** big body text needs a display face with character (serif or Bricolage), never a rounded sans in bulk.
 
 ## Revision log
+- 2026-08-20 — v0.x: **the DEK moves from Fraunces to Inter, register-wide.** Simi rejected the serif under the bolded headline. New `.tz-dek` class + `--tz-dek` / `--tz-dek-alt` tokens in `tactile.css`, so the spec lives in ONE place instead of being re-declared per template. Applied to all 7 tactile templates that carry a dek (c10-inverted-u, c7-walk-away-line, c3-dashed-doomed-path, gap-rows, gap-rows-b, isotype-unit-array, kleon-node-map). Eyebrows (`.eye`), in-figure italic annotations and card body copy are explicitly NOT in scope. Diagnosis that produced the spec: the corporate feeling came from the SETTINGS (24px / 1.32 / soft grey / deferential), not from Inter — proved by a third option that kept Inter, went smaller and airier, and read as the most corporate of the set. Specimens kept at `_drafts/dek-specimen.html` and `_drafts/dek-specimen-2.html`.
 - 2026-08-07 — v0: seeded from KEEL v1. Poster scale set (title 76–98px, body 21–28px).
 - 2026-08-10 — v0.2: added **hand-drawn mode** (`handdrawn.css`) as a second mode alongside sharp KEEL, per Simi. Self-hosted Shantell Sans + Caveat; vendored rough.js; two archetypes; `render.mjs` extended for variable canvas size (newsletter). Proofs: "Your Year in Weeks" unit grid + "Where AI breaks trust" annotated diagram.
 - 2026-08-10 — v0.3: **6 hand-drawn archetypes** now — unit-grid, annotated, **timeline** (progression), **escalating-bars** (things that get worse), **struck-list** (what was lost, hand strike-through), **quote card** (marker pull-quote). Built + populated from the "Gen Z Loneliness" production script (Notion). Fixed a font-timing bug: measure rough-annotation positions inside `document.fonts.ready` so strikes/underlines/rings land correctly. All 6 use grounding gate (data marked [VERIFY]).

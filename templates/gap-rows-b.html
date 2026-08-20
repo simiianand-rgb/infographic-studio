@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>gap-rows-b</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: B1 magnitude / B4 change-over-time (visuals.md §1, Group B).
+     REGISTER: KEEL, INK variant (charcoal ground). Never DATUM in this file.
+
+     THE DEVICE: one row per category, two marks on ONE shared scale joined by a hairline.
+     The DISTANCE between the marks is the claim. Not the endpoints, the gap.
+     Use for before/after, two cohorts, target vs actual. Two states only — a third mark
+     makes the connector meaningless and the figure becomes a dot plot.
+
+     ISOTYPE MODE (visuals.md §9c) FIRES: this makes a measured-value claim.
+       1 repeat-never-scale  -> every mark is the SAME radius. Position carries the value.
+       2 key mandatory       -> .key below, required
+       3 state the rounding  -> .rounding below, required
+       4 flat, side-on       -> no perspective
+       5 colour categorical  -> hollow = before, filled = after. Colour says WHICH STATE,
+                                never HOW MUCH. The distance says how much.
+       6 the scale must not lie -> data-domain-floor is the data's true floor, never its
+                                observed minimum. See §9c constraint 6. This is the constraint
+                                the other five do not cover, and the one this device can most
+                                easily break while every printed number stays true.
+
+     PROVENANCE (visuals.md §17c, fused not adopted):
+       · gap device + the axis-floor law   -> Diagram Design corpus (shelf one), dumbbell variant
+       · claim drawn, argument typeset     -> Kleon corpus KL5 (shelf one)
+       · key + rounding + categorical col. -> Simi's ISOTYPE mode §9c
+       · pastel at strength on charcoal    -> §13 ground-flip law (butter 11.52:1 here)
+     Nothing of the source's skin is present: their palette, faces and container are not used.
+
+     THE HAND IS IN THE STROKE, NEVER IN THE POSITION.
+     §17a wants visible hand. §14 wants the INSIGHT layer exact. Both hold if roughness stays
+     low (0.7-1.0) so the ink reads handmade while the mark's CENTRE stays on its computed x.
+     Raising roughness on a data mark moves the datum. That is a defect, not a style choice.
+
+     NUMBERS HERE ARE A WORKED EXAMPLE, NOT A CLAIM about any real account or business.
+     Swap in real, sourced figures before shipping, and keep the floor honest when you do. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:80px 78px 70px;display:flex;flex-direction:column}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:82px;line-height:1.04;
+     letter-spacing:-.03em;color:var(--ink);margin:0 0 16px}
+  /* dek spec lives in tactile.css .tz-dek — layout only here.
+     The old 19ch measure is GONE, and keeping it was a mistake worth recording: `ch` is the width
+     of the face's own zero, so 19ch in Inter 31px is far narrower than 19ch was in Fraunces 29px.
+     It wrapped the dek to three lines, pushed the whole column down, and tripped the safe-margin
+     check on the footnote — a soft fail that did NOT exist before the face changed. Inheriting
+     .tz-dek's 660px cap puts it back to two lines. Lesson: a measure set in `ch` does not survive
+     a face swap. */
+  .sub{margin:0 0 54px}
+
+  .rows{display:flex;flex-direction:column;gap:74px}
+  .row{display:flex;align-items:center;gap:22px}
+  .rlabel{flex:none;width:212px;text-align:right;font-family:var(--tz-grotesk),sans-serif;
+          font-weight:700;font-size:27px;letter-spacing:.01em;color:var(--ink)}
+  /* the plot track. Every row shares these bounds, which is what makes the scale shared. */
+  .track{position:relative;flex:1;height:84px}
+  .vlab{position:absolute;top:50%;transform:translateY(-50%);
+        font-family:var(--tz-grotesk),sans-serif;font-weight:700;font-size:23px;color:var(--ink-soft);
+        white-space:nowrap}
+  /* floor exception: lifted clear of its own mark, into the row gap above it */
+  .vlab.above{top:-8px;transform:translate(-50%,-100%)}
+
+  .axis{display:flex;margin-top:26px}
+  .axis .spacer{flex:none;width:234px}
+  .axis .ticks{position:relative;flex:1;height:30px}
+  .tick{position:absolute;transform:translateX(-50%);font-family:var(--tz-grotesk),sans-serif;
+        font-weight:700;font-size:19px;letter-spacing:.06em;color:var(--ink-soft)}
+
+  /* margin-top:auto drops the key and the rounding to the foot of the canvas, so the
+     figure keeps the frame instead of leaving a dead bottom third */
+  .key{display:flex;align-items:center;gap:34px;margin-top:auto;padding-top:40px;
+       font-family:var(--tz-grotesk),sans-serif;font-weight:700;font-size:23px;color:var(--ink)}
+  .key .k{display:flex;align-items:center;gap:14px}
+  .key .dot{width:34px;height:34px;flex:none}
+  /* VARIANT B. Corpus finding (Lenny's data-viz shelf, INT-014 / INT-029 / INT-028):
+     the hand is spent on the CLAIM, never on housekeeping. Unit and rounding are metadata,
+     so they take the machine grotesk at tick size and sit with the axis furniture.
+     The script face is not deleted from the system, it is re-earned below. */
+  .meta{font-family:var(--tz-grotesk),sans-serif;font-weight:700;font-size:19px;
+        letter-spacing:.06em;color:var(--ink-soft);margin-left:auto}
+  /* the hand, now carrying a point instead of an admin line */
+  .annot{position:absolute;width:270px;text-align:left;
+         font-family:var(--tz-script),cursive;font-weight:700;font-size:34px;line-height:1.12;
+         color:var(--ink);transform:rotate(-2.4deg);z-index:6;visibility:hidden}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv"
+     data-quantity="true"
+     data-unit-value="one row = one channel, both marks on the same 0 to 100 index"
+     data-rounding="rounded to whole index points"
+     data-domain-floor="0"
+     data-domain-ceil="100"
+     data-domain-basis="the index runs 0 to 100 by definition, so the floor is 0 and not the smallest value shown">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350" data-surface="social-square"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">the gap is the claim</h1>
+    <div class="sub tz-dek">not where it started, not where it landed, how far it had to travel</div>
+
+    <div class="rows" id="rows"></div>
+
+    <div class="axis"><div class="spacer"></div><div class="ticks" id="ticks"></div></div>
+
+    <div class="key" id="key">
+      <span class="k"><span class="dot" id="k1"></span>before</span>
+      <span class="k"><span class="dot" id="k2"></span>after</span>
+      <span class="meta">index 0 to 100 · whole points · worked example</span>
+    </div>
+  </div>
+  <div class="annot" id="annot">widest move<br>on the board</div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+// ---- the data. Two states per row, one shared domain. -----------------------------------
+const FLOOR = 0, CEIL = 100;              // the DOMAIN, not the observed extremes
+const INSET = 30;                         // px the scale starts in from the track edge,
+                                          // so a mark sitting ON the floor clears the row label
+const TICKS = [0, 25, 50, 75, 100];
+const DATA = [
+  { label: 'signups',     before: 12, after: 41 },
+  { label: 'activations', before: 34, after: 58 },
+  { label: 'referrals',   before: 58, after: 71 },
+  { label: 'renewals',    before: 47, after: 29 },   // decreases: the labels swap sides
+  { label: 'upgrades',    before:  0, after: 18 }    // sits on the floor: its label goes above
+];
+
+// ---- build the rows as DOM so layout owns the geometry ----------------------------------
+const rowsEl = document.getElementById('rows');
+DATA.forEach((d, i) => {
+  const row = document.createElement('div'); row.className = 'row';
+  row.innerHTML = '<div class="rlabel">' + d.label + '</div><div class="track" data-i="' + i + '"></div>';
+  rowsEl.appendChild(row);
+});
+const ticksEl = document.getElementById('ticks');
+TICKS.forEach(t => {
+  const el = document.createElement('div'); el.className = 'tick';
+  el.textContent = t;
+  el.style.left = 'calc(' + INSET + 'px + ' + ((t - FLOOR) / (CEIL - FLOOR)) + ' * (100% - ' + INSET + 'px))';
+  ticksEl.appendChild(el);
+});
+
+document.fonts.ready.then(() => requestAnimationFrame(() => {
+  const BONE = '#f2f1ec', BUT = '#f6e3a2';       // the one candy is butter. 11.52:1 on charcoal.
+  const R = 20, LAB_GAP = 22;
+  const cv  = document.querySelector('.tz-canvas').getBoundingClientRect();
+  const svg = document.getElementById('svg'), rc = rough.svg(svg);
+  const jit = () => 1 + Math.floor(Math.random() * 9000);
+  // low roughness on every data mark: the hand is in the stroke, the position stays exact
+  const dataRough = () => 0.7 + Math.random() * 0.3;
+
+  // baseline at the domain floor, drawn once, in the axis weight not the connector weight
+  const t0 = document.querySelector('.track').getBoundingClientRect();
+  const tN = [...document.querySelectorAll('.track')].pop().getBoundingClientRect();
+  const x0 = t0.left - cv.left;
+  svg.appendChild(rc.line(x0, t0.top - cv.top - 22, x0, tN.bottom - cv.top + 22,
+    { stroke: BONE, strokeWidth: 2, roughness: 0.9, bowing: 1.2, seed: jit() }));
+
+  document.querySelectorAll('.track').forEach(track => {
+    const d = DATA[+track.dataset.i];
+    const r = track.getBoundingClientRect();
+    const left = r.left - cv.left, w = r.width, cy = r.top - cv.top + r.height / 2;
+    const xOf = v => Math.round(left + INSET + (v - FLOOR) / (CEIL - FLOOR) * (w - INSET));
+    const xb = xOf(d.before), xa = xOf(d.after);
+
+    // connector FIRST so the marks cap it. It is what says "these two are one row".
+    svg.appendChild(rc.line(xb, cy, xa, cy,
+      { stroke: BONE, strokeWidth: 4, roughness: 0.9, bowing: 1.3, seed: jit() }));
+    // before: hollow. after: filled butter. Same radius on both — position carries the value.
+    svg.appendChild(rc.circle(xb, cy, R * 2,
+      { stroke: BONE, strokeWidth: 4, fill: '#292826', fillStyle: 'solid', roughness: dataRough(), seed: jit() }));
+    svg.appendChild(rc.circle(xa, cy, R * 2,
+      { stroke: BUT, strokeWidth: 4, fill: BUT, fillStyle: 'solid', roughness: dataRough(), seed: jit() }));
+
+    // value labels sit OUTSIDE the pair, placed by geometry so a decreasing row still reads
+    const lo = Math.min(xb, xa), hi = Math.max(xb, xa);
+    const loVal = xb <= xa ? d.before : d.after, hiVal = xb <= xa ? d.after : d.before;
+    const mk = (txt, cls) => { const e = document.createElement('div'); e.className = 'vlab' + (cls || ''); e.textContent = txt; return e; };
+
+    const loLocal = lo - left, hiLocal = hi - left;
+    if (loLocal - R - LAB_GAP < 0) {
+      // floor exception: the left label would collide with the row name, so lift it above its mark
+      // anchored off the MARK, not the track, or it floats and reads as belonging to nothing
+      const e = mk(loVal, ' above');
+      e.style.left = loLocal + 'px';
+      e.style.top = (r.height / 2 - R - 10) + 'px';
+      track.appendChild(e);
+    } else {
+      // right-anchored, so it grows away from the pair
+      const e = mk(loVal); e.style.right = (w - loLocal + R + LAB_GAP) + 'px'; track.appendChild(e);
+    }
+    const e2 = mk(hiVal); e2.style.left = (hiLocal + R + LAB_GAP) + 'px'; track.appendChild(e2);
+  });
+
+  // the hand now carries a claim: a short leader from the note to the widest gap it names.
+  // §13 placement rule — an annotation sits NEAR what it annotates, so the leader stays short.
+  const widest = DATA.reduce((a, b, i) => Math.abs(b.after - b.before) > Math.abs(DATA[a].after - DATA[a].before) ? i : a, 0);
+  const wTrack = document.querySelectorAll('.track')[widest].getBoundingClientRect();
+  const wd = DATA[widest];
+  const wLeft = wTrack.left - cv.left;
+  const xAfter = wLeft + INSET + (wd.after - FLOOR) / (CEIL - FLOOR) * (wTrack.width - INSET);
+  const wCy = wTrack.top - cv.top + wTrack.height / 2;
+  // sit the note just up-and-right of the mark it names, then hook back to it.
+  // §13: a leader crossing the composition reads as clutter, a short one reads as a margin aside.
+  const annot = document.getElementById('annot');
+  annot.style.left = Math.min(xAfter + 150, 1080 - 78 - 270) + 'px';
+  annot.style.top  = (wCy - 132) + 'px';
+  annot.style.visibility = 'visible';
+  const an = annot.getBoundingClientRect();
+  const hookX = an.left - cv.left + 26, hookY = an.bottom - cv.top + 4;
+  // lands ABOVE the mark, not to its right, or it collides with that row's value label
+  svg.appendChild(rc.curve([[hookX, hookY], [hookX - 30, hookY + 20], [xAfter + 4, wCy - 36]],
+    { stroke: BONE, strokeWidth: 3, roughness: 1.6, bowing: 2.2, seed: jit() }));
+
+  // key marks, drawn the same way so they read as the same objects
+  const k1 = document.getElementById('k1').getBoundingClientRect();
+  const k2 = document.getElementById('k2').getBoundingClientRect();
+  svg.appendChild(rc.circle(k1.left - cv.left + k1.width / 2, k1.top - cv.top + k1.height / 2, k1.width,
+    { stroke: BONE, strokeWidth: 3.5, fill: '#292826', fillStyle: 'solid', roughness: 0.9, seed: jit() }));
+  svg.appendChild(rc.circle(k2.left - cv.left + k2.width / 2, k2.top - cv.top + k2.height / 2, k2.width,
+    { stroke: BUT, strokeWidth: 3.5, fill: BUT, fillStyle: 'solid', roughness: 0.9, seed: jit() }));
+
+  window.__drawn = true;
+}));
+</script>
+</body></html>

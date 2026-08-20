@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>kleon-flowchart</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: C3 decision (visuals.md §1). Nested conditionals are unreadable in prose.
+     Kleon's "IS IT WORTH STEALING?" loop. Boxes and arrows hand-drawn, words typed. INK register. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:88px 78px 70px;display:flex;flex-direction:column}
+  /* .eye REMOVED 2026-08-19 — wide-tracked uppercase grotesk kicker is an AI tell (Simi) */
+  .flow{position:relative;flex:1}
+  .node{position:absolute;font-family:var(--tz-display),sans-serif;font-weight:800;
+        letter-spacing:-.02em;color:var(--ink);text-align:center;line-height:1.02}
+  #q  {top:40px;left:50%;transform:translateX(-50%);width:560px;font-size:56px}
+  #yes{top:330px;left:36px;width:170px;font-size:44px}
+  #no {top:330px;right:36px;width:170px;font-size:44px}
+  #act{top:620px;left:50%;transform:translateX(-50%);width:600px;font-size:52px}
+  .cap{position:absolute;top:790px;left:50%;transform:translateX(-50%) rotate(-1deg);
+       font-family:var(--tz-script),cursive;font-weight:700;font-size:31px;color:var(--ink-soft);white-space:nowrap}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <div class="flow" id="flow">
+      <div class="node" id="q">is it worth stealing?</div>
+      <div class="node" id="yes">yes</div>
+      <div class="node" id="no">no</div>
+      <div class="node" id="act">move on to the next thing</div>
+      <div class="cap">either way, you keep moving</div>
+    </div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks();
+  m.box('#q', 26).box('#yes', 20).box('#no', 20).box('#act', 26);
+  const Q = m.rel('#q'), Y = m.rel('#yes'), N = m.rel('#no'), A = m.rel('#act');
+  const o = {strokeWidth:4, head:22};
+  // question -> yes (left) and no (right)
+  m.arrow(Q.x - 30, Q.cy, Y.cx, Y.y - 34, o);
+  m.arrow(Q.r + 30, Q.cy, N.cx, N.y - 34, o);
+  // both -> action
+  m.arrow(Y.cx, Y.b + 30, A.x - 34, A.cy, o);
+  m.arrow(N.cx, N.b + 30, A.r + 34, A.cy, o);
+  // action loops back up to the question
+  m.arrow(A.cx, A.y - 34, Q.cx, Q.b + 34, o);
+  window.__drawn = true;
+}));
+</script>
+</body></html>

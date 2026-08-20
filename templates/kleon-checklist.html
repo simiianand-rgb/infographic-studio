@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>kleon-checklist</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: D5 enumeration (visuals.md §1). Here are the N things, retained not skimmed.
+     Kleon's "YOU WILL NEED:" card. Boxes are hand-drawn, words are typed. INK register. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:96px 84px 70px;display:flex;flex-direction:column}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:78px;line-height:1;
+     letter-spacing:-.03em;color:var(--ink);margin-bottom:96px}
+  .items{display:flex;flex-direction:column;gap:66px;flex:1;padding-left:104px}
+  .it{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:56px;line-height:1.02;
+      letter-spacing:-.02em;color:var(--ink)}
+  .it .sub{display:block;font-family:var(--tz-body),serif;font-weight:400;font-style:italic;
+           font-size:26px;line-height:1.3;letter-spacing:0;color:var(--ink-soft);margin-top:12px}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h" id="hd">you will need:</h1>
+    <div class="items">
+      <div class="it" id="i1">a real story<span class="sub">one that happened to you, with a date on it</span></div>
+      <div class="it" id="i2">a number you can source<span class="sub">or the honesty to say you don't have one</span></div>
+      <div class="it" id="i3">one named enemy<span class="sub">an idea, never a person</span></div>
+      <div class="it" id="i4">a line worth stealing<span class="sub">if nobody screenshots it, it wasn't the line</span></div>
+    </div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks();
+  m.underline('#hd', {strokeWidth:7, dy:18});
+  ['#i1','#i2','#i3','#i4'].forEach(s => m.checkbox(s.replace('#','#') , 44, 40));
+  window.__drawn = true;
+}));
+</script>
+</body></html>

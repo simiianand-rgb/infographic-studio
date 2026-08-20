@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>gap-rows-forest</title>
+<link rel="stylesheet" href="../brand/datum.css">
+<!-- INTENT: B1 magnitude / B4 change-over-time (visuals.md §1, Group B).
+     REGISTER: DATUM, dark FOREST ground. NOT KEEL. Never blended.
+
+     This is the same DEVICE as gap-rows, in the other register. Per the register bible §7 the
+     two never mix: no riso, no Bricolage, no Fraunces, no highlight mark, no script face.
+     Two type roles only, Instrument Serif 400 display and Inter for everything else.
+
+     WHY THE SUBTITLE IS NOT ITALIC SERIF HERE, and it is not a taste call:
+     §11 makes the display italic DOCUMENT-ONLY. On a card it does not exist. So the register
+     already forbids the treatment being replaced. The subline is Inter at lede size instead.
+
+     WHAT THE REGISTER CONTRIBUTES THAT KEEL DOES NOT:
+     §15's filled/ring marker binary is a free state indicator, same diameter, two states, no
+     legend needed. It maps onto this device exactly: ring = before, filled = after. The gap
+     device and the register's own marker rule turn out to be the same idea.
+
+     ACCENT BUDGET (§15): jade fill on five marks plus ONE hairline gold chip. Gold is the
+     thing being pointed at, jade is the confirmed state. Combined paint stays well under 1%.
+
+     ISOTYPE MODE (visuals.md §9c) still fires, register-independently:
+       1 marks never scale · 2 key present · 3 rounding stated · 4 flat · 5 colour categorical
+       6 domain declared and never truncated -> data-domain-* below.
+
+     HOUSEKEEPING IN THE MACHINE FACE (visuals.md §13, THE HAND GOES ON THE CLAIM). Trivial
+     here: this register has no script face at all, so the rule is structural rather than a
+     discipline anyone has to remember.
+
+     NUMBERS ARE A WORKED EXAMPLE, NOT A CLAIM. Same figures as gap-rows so the two registers
+     can be compared on identical data. -->
+<style>
+  @import url("../assets/fonts/fonts.css");
+  .canvas,.canvas *{box-sizing:border-box}
+  .canvas{width:1080px;height:1350px;padding:86px 78px 64px;position:relative;overflow:hidden;
+          background:var(--paper);color:var(--ink);display:flex;flex-direction:column;
+          font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+
+  /* CLAIM tier (§12): a complete declarative sentence ending in a period.
+     Above 60px so tracking is -.035em off the §13 curve. */
+  .dat .h{font-family:'Instrument Serif',serif;font-weight:400;font-size:80px;line-height:.94;
+     letter-spacing:-.035em;color:var(--ink);margin:0 0 22px;max-width:22ch}
+  /* Inter lede, NOT the display italic. §11 bans that on a card. */
+  .dat .sub{font-family:'Inter',sans-serif;font-weight:400;font-size:25px;line-height:1.62;
+       letter-spacing:-.006em;color:var(--ink-2);margin:0 0 62px;max-width:34ch}
+
+  .rows{display:flex;flex-direction:column;gap:92px}
+  .row{display:flex;align-items:center;gap:24px}
+  .rlabel{flex:none;width:206px;text-align:right;font-family:'Inter',sans-serif;font-weight:600;
+          font-size:24px;letter-spacing:-.006em;color:var(--ink)}
+  .track{position:relative;flex:1;height:88px}
+  .vlab{position:absolute;top:50%;transform:translateY(-50%);font-family:'Inter',sans-serif;
+        font-weight:500;font-size:21px;letter-spacing:0;color:var(--dim);
+        font-variant-numeric:tabular-nums;white-space:nowrap}
+  .vlab.above{top:auto;transform:translate(-50%,-100%)}
+
+  /* §15 job 3 + §18: the register's OWN chip component, gold state. Only position and
+     size are overridden here; the colour comes from .chip--gold so the accent stays canon.
+     Scoped .dat .chip to match the register's specificity, or it silently loses. */
+  .dat .chip{position:absolute;top:50%;transform:translateY(-50%);
+             font-size:17px;padding:7px 17px 8px;font-weight:600;white-space:nowrap}
+
+  .axis{display:flex;margin-top:34px}
+  .axis .spacer{flex:none;width:230px}
+  .axis .ticks{position:relative;flex:1;height:26px}
+  .tick{position:absolute;transform:translateX(-50%);font-family:'Inter',sans-serif;
+        font-weight:500;font-size:17px;color:var(--dim);font-variant-numeric:tabular-nums}
+
+  .foot{margin-top:auto;padding-top:44px;border-top:1px solid var(--line);
+        display:flex;align-items:center;gap:30px;
+        font-family:'Inter',sans-serif;font-weight:500;font-size:18px;color:var(--dim)}
+  .foot .k{display:flex;align-items:center;gap:12px;color:var(--ink-2)}
+  .foot .meta{margin-left:auto;text-align:right;letter-spacing:0}
+  .foot .sig{color:var(--ink)}
+  .swatch{width:22px;height:22px;flex:none;border-radius:100px}
+  .swatch.ring{border:2.5px solid var(--dim)}
+  .swatch.fill{background:var(--jade)}
+</style></head>
+<body>
+<div class="dat dark canvas" id="cv"
+     data-register="datum"
+     data-ground="forest-dark"
+     data-quantity="true"
+     data-unit-value="one row = one channel, both marks on the same 0 to 100 index"
+     data-rounding="rounded to whole index points"
+     data-domain-floor="0"
+     data-domain-ceil="100"
+     data-domain-basis="the index runs 0 to 100 by definition, so the floor is 0 and not the smallest value shown">
+  <svg id="svg" width="1080" height="1350" viewBox="0 0 1080 1350" data-surface="social-square"
+       style="position:absolute;inset:0;pointer-events:none"></svg>
+
+  <h1 class="h">The gap is the claim.</h1>
+  <div class="sub">Not where it started and not where it landed. How far it had to travel.</div>
+
+  <div class="rows" id="rows"></div>
+  <div class="axis"><div class="spacer"></div><div class="ticks" id="ticks"></div></div>
+
+  <div class="foot">
+    <span class="k"><span class="swatch ring"></span>before</span>
+    <span class="k"><span class="swatch fill"></span>after</span>
+    <span class="meta"><span class="sig">simi anand</span> · index 0 to 100 · whole points · worked example</span>
+  </div>
+</div>
+
+<script>
+const FLOOR = 0, CEIL = 100, INSET = 28;
+const TICKS = [0, 25, 50, 75, 100];
+const DATA = [
+  { label: 'signups',     before: 12, after: 41 },
+  { label: 'activations', before: 34, after: 58 },
+  { label: 'referrals',   before: 58, after: 71 },
+  { label: 'renewals',    before: 47, after: 29 },
+  { label: 'upgrades',    before:  0, after: 18 }
+];
+
+const rowsEl = document.getElementById('rows');
+DATA.forEach((d, i) => {
+  const row = document.createElement('div'); row.className = 'row';
+  row.innerHTML = '<div class="rlabel">' + d.label + '</div><div class="track" data-i="' + i + '"></div>';
+  rowsEl.appendChild(row);
+});
+const ticksEl = document.getElementById('ticks');
+TICKS.forEach(t => {
+  const el = document.createElement('div'); el.className = 'tick'; el.textContent = t;
+  el.style.left = 'calc(' + INSET + 'px + ' + ((t - FLOOR) / (CEIL - FLOOR)) + ' * (100% - ' + INSET + 'px))';
+  ticksEl.appendChild(el);
+});
+
+document.fonts.ready.then(() => requestAnimationFrame(() => {
+  const cs = getComputedStyle(document.documentElement);
+  const V = n => getComputedStyle(document.getElementById('cv')).getPropertyValue(n).trim();
+  const INK = V('--ink'), DIM = V('--dim'), JADE = V('--jade'), LINE = V('--line');
+  const R = 15, LAB = 20;
+  const NS = 'http://www.w3.org/2000/svg';
+  const cv = document.getElementById('cv').getBoundingClientRect();
+  const svg = document.getElementById('svg');
+  const add = (tag, attrs) => { const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+
+  // the domain-floor baseline. A hairline, per §8: borders separate, they never shout.
+  const tracks = [...document.querySelectorAll('.track')];
+  const t0 = tracks[0].getBoundingClientRect(), tN = tracks[tracks.length - 1].getBoundingClientRect();
+  const x0 = t0.left - cv.left + INSET;
+  add('line', { x1: x0, y1: t0.top - cv.top - 20, x2: x0, y2: tN.bottom - cv.top + 20,
+                stroke: DIM, 'stroke-opacity': .5, 'stroke-width': 1 });
+
+  const widest = DATA.reduce((a, b, i) =>
+    Math.abs(b.after - b.before) > Math.abs(DATA[a].after - DATA[a].before) ? i : a, 0);
+
+  tracks.forEach(track => {
+    const i = +track.dataset.i, d = DATA[i];
+    const r = track.getBoundingClientRect();
+    const left = r.left - cv.left, w = r.width, cy = r.top - cv.top + r.height / 2;
+    const xOf = v => Math.round(left + INSET + (v - FLOOR) / (CEIL - FLOOR) * (w - INSET));
+    const xb = xOf(d.before), xa = xOf(d.after);
+
+    add('line', { x1: xb, y1: cy, x2: xa, y2: cy, stroke: INK, 'stroke-opacity': .30, 'stroke-width': 1.5 });
+    // §15 filled/ring binary: ring = the prior state, filled jade = the confirmed one.
+    add('circle', { cx: xb, cy: cy, r: R, fill: 'none', stroke: DIM, 'stroke-width': 2.5 });
+    add('circle', { cx: xa, cy: cy, r: R, fill: JADE });
+
+    const lo = Math.min(xb, xa), hi = Math.max(xb, xa);
+    const loVal = xb <= xa ? d.before : d.after, hiVal = xb <= xa ? d.after : d.before;
+    const mk = (txt, cls) => { const e = document.createElement('div');
+      e.className = 'vlab' + (cls || ''); e.textContent = txt; return e; };
+    const loLocal = lo - left, hiLocal = hi - left;
+    if (loLocal - R - LAB < 0) {
+      const e = mk(loVal, ' above'); e.style.left = (loLocal + 18) + 'px';
+      e.style.top = (r.height / 2 - R - 8) + 'px'; track.appendChild(e);
+    } else {
+      const e = mk(loVal); e.style.right = (w - loLocal + R + LAB) + 'px'; track.appendChild(e);
+    }
+    const e2 = mk(hiVal); e2.style.left = (hiLocal + R + LAB) + 'px'; track.appendChild(e2);
+
+    // the one gold: a hairline chip naming what the reader should look at first
+    if (i === widest) {
+      const c = document.createElement('div'); c.className = 'chip chip--gold';
+      c.textContent = 'widest move';
+      c.style.left = (hiLocal + R + LAB + 62) + 'px';
+      track.appendChild(c);
+    }
+  });
+  window.__drawn = true;
+}));
+</script>
+</body></html>

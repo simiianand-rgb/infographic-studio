@@ -640,7 +640,31 @@ weak *on cream*. Butter on charcoal reaches 11.52:1, within striking distance of
    be a bright red, which is exactly the hue the bible bans as Ruben's/CT's.
 3. **Never carry an accent decision across a ground change** without re-measuring. Run the numbers.
 
-### Four craft rules most overlays miss
+### THE HAND GOES ON THE CLAIM (added 2026-08-20)
+
+**The script face carries an argument. Housekeeping takes the machine face.** Unit, rounding, domain,
+source, date and "worked example" are metadata. They belong in muted grotesk at tick size, sitting with
+the axis furniture. The hand is reserved for text that makes a point.
+
+Derived from the scraped corpus, Lenny's data-viz shelf (INT-014, INT-029, INT-028). Across all three,
+the only hand-drawn elements are an annotation inside the plot and rank numerals in drawn circles; the
+date, the axis and the column header are always machine sans. **The unit is never footnoted there at
+all** — it is absorbed into the value label (`$323B`) or promoted to a column header (`Jobs`). Worth
+copying: promoting the unit to a header is stronger than declaring it underneath.
+
+**This rule is mostly descriptive, not new.** A sweep of all 19 templates using `--tz-script` found the
+script face already carrying claims everywhere: *"not a list. a slope."*, *"the row you care about is
+the short one"*, *"each one costs more than the last"*. Exactly one template had drifted into
+housekeeping (`isotype-unit-array`, fixed the same day). So the rule names existing taste and gives it
+a test, rather than imposing a new one.
+
+**The test:** read the script line on its own. If it states a fact about the *figure* rather than a
+point about the *world*, it is in the wrong face.
+
+Note this does not weaken §17a. Looseness is still spec and the scribble notes stay. This decides *which
+sentence* gets the hand, never *whether* the hand appears.
+
+### Five craft rules most overlays miss
 
 Applied in `assets/js/kleon-marks.js` and the v3 templates.
 
@@ -655,6 +679,9 @@ Applied in `assets/js/kleon-marks.js` and the v3 templates.
    optically reads smaller. **But cap padY hard** — an overshoot generous enough to look right will cross
    the line below it. Circle the headword, never the block. (Cost of learning this twice: v01 and v03 both
    cut through the italic subtitle.)
+
+5. **Never put housekeeping in the script face.** See THE HAND GOES ON THE CLAIM above. Cost of
+   learning it: the `gap-rows` v04 rounding line, which Simi flagged on sight as reading juvenile.
 
 Plus one placement rule: **an annotation sits NEAR what it annotates.** A leader line crossing the
 composition reads as clutter; a short one reads as a margin aside.
@@ -887,7 +914,7 @@ the real number into the JSON with its provenance changed to `measured`.
 
 ### The register is chosen here, not by habit
 
-There is no default register. **The surface names the register.** KEEL and FOREST GREEN SERIF are peers,
+There is no default register. **The surface names the register.** KEEL and DATUM are peers,
 each with a light and a dark variant, and selecting one is step four of the machine, never a reflex.
 
 
@@ -978,6 +1005,121 @@ The audit trail. A device not listed here has not crossed, whatever else a doc s
 
 ## Log
 
+- 2026-08-20 — **DATUM mode added to `audit.mjs`, then deliberately cut back to poster-shaped rules
+  only.** Two sessions built a DATUM gate within the same hour: this one added a `datum` mode to
+  `audit.mjs`, the other built `scripts/datumqc.mjs` (29 register checks) and wrote into `datum.md` §23
+  that **`audit.mjs` should stay KEEL-only because the two gates have different shapes**. That rule is
+  right, so six duplicated checks (no-black, two-families, zero-photographs, four-radii, accent pair,
+  accent ceiling) were removed here rather than left to rot as a second authority. What `audit.mjs` keeps
+  is what is genuinely about being a POSTER: mode detection, the two-family font allowlist, footer
+  recognition, the DATUM palette across all three grounds, canvas size and dead space. Plus §11's two
+  card bans (eyebrow, display italic), kept only because they are **surface-conditional** and `datumqc`
+  has no concept of a card. Those two should move to `datumqc` once it grows one.
+  **Method note worth keeping:** the new checks were proved against a deliberately broken fixture
+  (`scripts/fixtures/datum-adversarial.html`), which is the ADR-0005 discipline from the Diagram Design
+  corpus. It earned its keep immediately: it exposed that DATUM accents painted as ordinary CSS
+  backgrounds were invisible to the accent collector, and that an SVG element with no `fill` attribute
+  computes to black and was being scored as a failed accent. Neither was visible from a passing run.
+  Both fixed, then all seven KEEL templates re-audited at 100 to confirm no regression.
+  **Open, and it is a real finding:** `datumqc` fails `gap-rows-graphite` on `ink-on-register` because
+  W2 `#d4d1c8` is a template-local colour rather than a register token, and on `empty-middle` because
+  24px and 25px type sits in §13's deliberately empty 21-26px band. The first independently confirms the
+  caveat logged when W2 was chosen.
+
+- 2026-08-20 — **INK twins built for C10 and C7** (`c10-inverted-u-dark.html`, `c7-walk-away-line-dark.html`).
+  Both generated FROM their bone originals, so the geometry is identical by construction — a twin is a token
+  swap, not a second design, and that is the whole argument for the seam. Both 100/100.
+  **The pair is a clean demonstration of §13.** C10's accent cannot carry across: oxblood is 9.03:1 on cream and
+  **1.44:1** on charcoal; butter is 11.52:1 on charcoal and **1.13:1** on cream. Near mirror images, so the twin
+  runs butter and the original runs oxblood, and swapping either onto the other's ground would erase the curve.
+  `audit.mjs` independently measured the twin's accent at exactly 11.52:1, confirming the table rather than
+  trusting it. Both files now carry an edit-both-or-neither note.
+  **C7's twin cost ONE constant** (`#211f1b` becomes `#f2f1ec`) and nothing had to be re-measured, because that
+  device never had an accent — the audit reports `no accent surfaces found`. A device carrying its meaning in
+  FIDELITY rather than COLOUR ports to any ground for free. That is the strongest evidence yet for the §14
+  fidelity encoding, and it only became visible on building the twin.
+- 2026-08-20 — **the DEK moves from Fraunces to Inter, register-wide** (Simi's call). The line under a bolded
+  headline is now `.tz-dek` in `tactile.css`, defined ONCE, with `--tz-dek` = Inter and `--tz-dek-alt` = Fraunces
+  kept as an opt-in (`class="tz-dek alt"`). Rubric edited first per the studio rule, then the CSS, then the 7
+  templates that carry a dek. Spec: 31px / 1.28 / **-.022em** / full `--ink` / measure ~660px.
+  **The diagnosis is the transferable part: Inter is not a corporate face, 24px / 1.32 / soft-grey /
+  sized-to-defer is a corporate SETTING** — the exact spec of a SaaS subtitle. Proved by testing a third option
+  that kept Inter, went smaller and airier, and read as the MOST corporate of the set. So the fix is to stop the
+  dek deferring, not to change the face.
+  **Verified from the reference set, not assumed:** Contrarian Thinking's live stylesheet loads ABC Monument
+  Grotesk plus **Austin News Headline Condensed at Light and Extrabold only** — display weights. Their serif
+  never carries a dek. Lenny's is the same shape (Spectral body on the site, grotesque + marker in the graphics).
+  In both, the working face under a headline is a neutral grotesque. This is their WEB register; the graphics'
+  own type stays unidentifiable, per the standing raster rule.
+  **Two things learned in the build.** (1) Inter is installed at **weight 400 only** — no light, no italic — so
+  any future rule reaching for those is unbuildable, and the four templates whose sub was italic Fraunces lose
+  the italic. (2) **A measure set in `ch` does not survive a face swap.** `gap-rows` capped its sub at 19ch, which
+  in Inter 31px is far narrower than in Fraunces 29px; it wrapped to three lines, pushed the column down and
+  tripped `safe-margin` on the footnote. Isolated by reverting the face and re-auditing (100/0 before, 95/1 after),
+  so it was confirmed as caused by the change rather than pre-existing. Fixed by inheriting the 660px cap.
+  Scope explicitly EXCLUDES `.eye` eyebrows (above the headline), in-figure italic annotations (`.aside`,
+  `.gloss`, `.fchip`, `.hedge` — italic-as-aside is an encoding and Inter has no italic) and card body copy.
+  Specimens kept at `_drafts/dek-specimen.html` and `_drafts/dek-specimen-2.html`.
+- 2026-08-20 — **The register formerly called FOREST GREEN SERIF is now DATUM.** Simi ruled the rename.
+  The old name was projOS's inherited colour and named the wrong thing; a colour name cannot survive a
+  register growing to three grounds. DATUM names the reference plane every measurement is taken from,
+  which is the register's own thesis. Files and the `.fgs` class migrated to `datum.*` / `.dat` across 32
+  live files. Dated artifacts keep the old name so the record stays honest.
+
+- 2026-08-20 — **the three crossed devices are BUILT.** `c10-inverted-u.html` (BONE, S1, oxblood),
+  `c7-walk-away-line.html` (BONE, S1, **fully achromatic**), `c3-dashed-doomed-path.html` (INK, S3, butter).
+  All three 100/100, zero hard fails. `kleon-marks.js` gained four marks: `curve()`, `hump()` (returns its
+  own sampling, so a template annotates the same geometry it draws instead of hard-coding leader endpoints
+  that drift), `node()` (filled vs hollow) and `aside()` (dashed tether, **no arrowhead**).
+  **Three defects caught by reading the PNG that every gate had already passed at 100/100**, which is the
+  case for why step 4's read-back is not optional: (1) C10 v01 drew its markers straight through their own
+  labels, because the offsets were hard-coded instead of derived from the label boxes; (2) `node()`
+  forwarded `fill` to rough.js even when hollow, so every "empty" ring came back faintly hachured — that
+  silently destroys the filled-versus-hollow encoding, which IS the verdict in both new devices, so the fix
+  went into the mark rather than the template; (3) C3 v01 closed its losing path with a plain downward arrow
+  into open ground, and on a stacked layout that arrow points straight at the next section, so the figure
+  read *the loud way leads to the narrow way*, the exact inverse of its argument. **An arrowhead always
+  means "goes to"; there is no arrow that points at nothing.** Replaced with a stub closed by a hard
+  cross-bar, because a bar is a wall and cannot be misread as flow.
+  `c7-walk-away-line` is deliberately the proof of the §17d fusion claim: the source encodes its two regions
+  in red and green, this runs with **no accent at all**, and it still reads — because the work was always
+  being done by one hollow marker among filled ones, not by colour.
+  **Note on the gates:** `figqc.mjs` scopes to `.plate svg` (Bible plates) and reports 0 figures for every
+  studio template, these included. It did not validate them and was never going to. `audit.mjs` plus the
+  read-back is the real gate here, same as the K39 venn build.
+- 2026-08-20 — **GRAPHITE named as "the other mode" for the gap device.** Simi rejected the emerald on
+  the FOREST ground ("could have used a more neutral, modern bold colour"), so `gap-rows-graphite.html`
+  runs the same device on the register's neutral charcoal ground with **gold as the only accent and no
+  jade at all**. Nothing was invented: §5 of the register bible added GRAPHITE for exactly this reason
+  (a green-black page reads as a brand claim the artifact has not made) and measured gold at 10.14:1 on
+  it, so the pair survived the flip without minting a colour. Spending one accent instead of two is the
+  restraint doctrine working, not a deviation. **Trigger, scoped and deliberate: "give me the other mode"
+  or "graphite" selects this variant.** This is a MODE on one device, ruled explicitly NOT a system-wide
+  register change: KEEL cards keep their Fraunces italic subtitle until Simi says otherwise. Residual
+  flagged, not silently changed: the ring marks and the small numerals take `--dim` `#8fa39a`, which is a
+  sage and still reads faintly green. It is canon for this ground, so neutralising it is a register-level
+  edit to the token, not a template fix.
+
+- 2026-08-20 — **DATUM v2. The register is GLOBAL, and the Indoc Systems extraction was fused
+  into it.** Simi ruled the register global (legal on APAS, One Water, any venture; KEEL stays Simi-only,
+  OBSIDIAN/AURUM stay APAS-only). Added a third ground, **GRAPHITE** (neutral charcoal), with every token
+  re-measured per §13's ground-flip law; the FOREST accent pair survived the flip at 10.14 and 9.93 so no
+  third pair was minted. Six devices entered by FUSION per §17c: headline tiers (speech-act sizing ×
+  declarative-sentence headings), the lightness ladder (5-step ramp × the ground-flip law), the accent
+  budget (three-jobs × the one-gold-one-jade pair law), the hero object (edge-entering etching ×
+  zero-photographs × the §14 role contract), the component set (inventory × the four-radius law), and the
+  icon scale (measured sizes × the §16 glyph floors).
+- 2026-08-20 — **Tracking curve. SOLO ADOPT under §17c.** Source: Indoc Systems extraction. Fusion declined:
+  the register's §6 already specified per-role tracking in-house and no second corpus carried a competing
+  rule, so the adopt refines a house rule rather than importing a foreign one.
+- 2026-08-20 — **Motion vocabulary. SOLO ADOPT under §17c.** Source: Indoc Systems extraction. Fusion
+  declined: DATUM carried **no motion specification whatsoever**, so there was no in-house
+  device to fuse with. Largest single gap closed by the v2 upgrade.
+- 2026-08-20 — **Optical depth over grain. SOLO ADOPT under §17c.** Source: Indoc Systems extraction.
+  Fusion declined: the only alternative device available was KEEL's riso grain, and fusing it would have
+  breached the never-blend rule. Closes the open texture question that had stood in the register since
+  2026-08-19: the dark grounds stay flat and take depth from the lightness ladder, blur(62px) on floating
+  chrome, and one ambient shadow.
 - 2026-08-20 — **first rulings off the Codie decode: C10 adopted, C7 widened, the payload exception approved,
   §17d opened.** (a) **C10 Non-monotonic optimum** — both extremes fail, the win is interior — is genuinely new;
   nothing in the catalogue could say it, and A4 tradeoff is the near miss because a tradeoff is monotonic

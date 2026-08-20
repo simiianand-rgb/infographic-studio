@@ -1,0 +1,218 @@
+/* ============================================================
+   datum.css — register 2 of 2. Peer to tactile.css (KEEL), never mixed with it.
+   Forest ink on warm bone, Instrument Serif over Inter, one gold and one jade PER GROUND.
+   Law + measured contrast ratios: brand/datum.md
+   Scope: Simi's personal brand only. Never APAS.
+   ============================================================ */
+
+@import url("../assets/fonts/fonts.css"); /* self-hosted Instrument Serif + Inter */
+
+/* ---- LIGHT: the reading ground. Every ratio measured against --paper. ---- */
+.dat{
+  --paper:#f4efe2;      /* the page. never flat white */
+  --card:#fbf8f1;       /* raised surface, one step up */
+  --white:#fffdf9;      /* highest surface only, sparingly */
+  --ink:#08261d;        /* 14.01:1  all body and display type. forest, never black */
+  --ink-2:#1c3d33;      /* 10.37:1  secondary prose */
+  --dim:#6d766f;        /*  4.09:1  eyebrows, captions, table headers. LARGE OR BOLD ONLY */
+  --gold:#7d5f18;       /*  5.19:1  the loop, the number, the thing being pointed at */
+  --jade:#26705a;       /*  5.16:1  done, passed, confirmed */
+  --alarm:#b8503f;      /*  4.30:1  failed a gate. never decorative */
+  --line:rgba(8,38,29,.14);
+  --shadow:0 1px 0 rgba(8,38,29,.05), 0 0 60px -10px rgba(8,38,29,.28);
+
+  /* The bright projOS pair. Legal ONLY as a large display flourish on this ground:
+     they measure 1.89:1 and 1.86:1 here and fail both the 3:1 minimum and the value law.
+     Never a label, a rule, a chip, or anything a reader has to read. See the bible §4. */
+  --gold-flourish:#d5aa52;
+  --jade-flourish:#69c2a2;
+
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Inter',-apple-system,system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  color-scheme:light;
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.75; letter-spacing:-.006em;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---- DARK: the presentation ground. Accents re-measured, NOT carried across. ---- */
+.dat.dark{
+  --paper:#041914;
+  --card:#08271f;
+  --white:#0d3529;      /* "raised" on this ground */
+  --ink:#f2efe4;        /* 15.80:1 */
+  --ink-2:#c9d3cb;      /* 11.84:1 */
+  --dim:#8fa39a;        /*  6.82:1  clears AA for body here, unlike on light. headroom, not permission */
+  --gold:#e6c173;       /* 10.60:1 */
+  --jade:#7fd4b4;       /* 10.38:1 */
+  --alarm:#e8887a;      /*  7.13:1 */
+  --line:rgba(242,239,228,.16);
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 18px 40px -28px rgba(0,0,0,.7);
+  --gold-flourish:var(--gold);   /* on dark the real accent IS bright enough. no separate flourish */
+  --jade-flourish:var(--jade);
+  color-scheme:dark;
+}
+
+/* ---- type ---- */
+.dat h1,.dat h2,.dat h3,.dat .display{font-family:var(--serif);font-weight:400;color:var(--ink)}
+.dat h1{font-size:clamp(42px,6.4vw,74px);line-height:1.02;letter-spacing:-.02em;max-width:18ch;margin:0 0 22px}
+.dat h2{font-size:clamp(27px,3.4vw,38px);line-height:1.12;letter-spacing:-.014em;max-width:22ch;margin:0 0 16px}
+.dat h2.wide{max-width:32ch}
+.dat h3{font-size:23px;line-height:1.2;margin:0 0 8px}
+.dat p{max-width:70ch;margin:0 0 16px}
+.dat .lede{font-size:19px;line-height:1.62;color:var(--ink-2);max-width:60ch}
+.dat .sm{font-size:14.5px;line-height:1.66;color:var(--dim)}
+.dat .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
+  font-weight:600;margin:0 0 14px}
+
+/* THE SIGNATURE MOVE. Once per artifact, in the hero, never again.
+   Uses the flourish gold because it is display-scale and not load-bearing. */
+.dat h1 i{font-style:italic;color:var(--gold-flourish)}
+
+.dat code{font-family:var(--mono);font-size:.86em;background:color-mix(in srgb,var(--ink) 7%,transparent);
+  padding:.12em .4em;border-radius:4px}
+
+/* ---- structure. FOUR radii, not ten. ---- */
+.dat .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.dat section{padding:74px 0;border-top:1px solid var(--line)}
+.dat .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px}
+.dat .card.hi{background:var(--white);box-shadow:var(--shadow)}
+.dat .tile{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--card)}
+.dat .pill{display:inline-block;border-radius:100px;padding:5px 11px;border:1px solid var(--line);
+  background:var(--white);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.dat .pill.gold{background:var(--gold);border-color:var(--gold);color:var(--paper)}
+.dat .pill.jade{background:var(--jade);border-color:var(--jade);color:var(--paper)}
+.dat .pill.alarm{background:var(--alarm);border-color:var(--alarm);color:var(--paper)}
+.dat .rule{height:2px;background:var(--ink);width:70px;border:0}
+
+/* ---- tables ---- */
+.dat table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.dat th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  font-weight:600;padding:0 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+.dat td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.dat tr:last-child td{border-bottom:none}
+
+@media (max-width:760px){
+  .dat section{padding:52px 0}
+  .dat .wrap{padding:0 18px}
+}
+
+/* ============================================================
+   v2 · 2026-08-20. GRAPHITE ground + the upgrade from the Indoc fusion.
+   Law: datum.md §12-§21. Compliance record: §22.
+   ============================================================ */
+
+/* ---- GRAPHITE: the neutral presentation ground. Every ratio measured, bible §5. ---- */
+.dat.graphite{
+  --paper:#1a1a1a;      /* L* 9.3  */
+  --card:#242424;       /* L* 14.2 */
+  --raised:#2e2e2e;     /* L* 18.9 */
+  --tile:#393939;       /* L* 24.0 */
+  --white:#2e2e2e;      /* "highest surface" maps to --raised on this ground */
+  --ink:#f2efe4;        /* 15.12:1 on paper · 13.49:1 on card */
+  --ink-2:#c9d3cb;      /* 11.32:1 · 10.10:1 */
+  --dim:#8fa39a;        /*  6.52:1 ·  5.82:1 */
+  --gold:#e6c173;       /* 10.14:1 ·  9.05:1 */
+  --jade:#7fd4b4;       /*  9.93:1 ·  8.86:1 */
+  --alarm:#e8887a;      /*  6.82:1 ·  6.09:1 */
+  --line:rgba(242,239,228,.14);
+  --line-2:rgba(242,239,228,.22);
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 0 60px -10px rgba(0,0,0,.55);
+  --gold-flourish:var(--gold);   /* bright enough on a dark ground, no separate flourish */
+  --jade-flourish:var(--jade);
+  color-scheme:dark;
+}
+/* fourth ladder step added to FOREST so both dark grounds have four surfaces (bible §14) */
+.dat.dark{ --raised:#0d3529; --tile:#113f31; --line-2:rgba(242,239,228,.24); }
+
+/* ---- §12 HEADLINE TIERS. Size encodes speech act, not depth. ----
+   CLAIM must be a complete declarative sentence. LABEL is the only tier
+   permitted to be a fragment. EVIDENCE is numerals only. */
+.dat .claim{font-family:var(--serif);font-weight:400;color:var(--ink);
+  font-size:clamp(2.5rem,6.4vw,5.35rem);line-height:.92;letter-spacing:-.035em;max-width:20ch}
+.dat .claim.wide{max-width:26ch}
+.dat .evidence{font-family:var(--serif);font-weight:400;color:var(--ink);
+  font-size:clamp(2.4rem,4.6vw,4.1rem);line-height:.90;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums}
+.dat .label-t{font-family:var(--serif);font-weight:400;color:var(--ink);
+  font-size:clamp(1.6rem,3.1vw,2.5rem);line-height:.98;letter-spacing:-.02em;max-width:22ch}
+/* the signature move also works on .claim, once per artifact, hero only */
+.dat .claim i{font-style:italic;color:var(--gold-flourish)}
+
+/* ---- §15 ACCENT MARKERS. Filled / ring binary. Free state indicator. ---- */
+.dat .mark{width:13px;height:13px;border-radius:50%;flex:none;display:inline-block}
+.dat .mark--jade{background:var(--jade)}
+.dat .mark--gold{background:var(--gold)}
+.dat .mark--jade-ring{background:transparent;border:2.5px solid var(--jade)}
+.dat .mark--gold-ring{background:transparent;border:2.5px solid var(--gold)}
+.dat .mark--off{background:transparent;border:2.5px solid var(--dim)}
+
+/* ---- §18 COMPONENTS. Two nested radii max, from the four in §8. ---- */
+.dat .navpill{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;
+  display:flex;align-items:center;gap:6px;padding:7px 7px 7px 20px;border-radius:100px;
+  background:color-mix(in srgb,var(--card) 72%,transparent);
+  backdrop-filter:blur(62px);-webkit-backdrop-filter:blur(62px);
+  border:1px solid var(--line);max-width:calc(100vw - 32px)}
+
+.dat .btn{display:inline-flex;align-items:center;gap:14px;text-decoration:none;
+  font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:-.004em;
+  padding:9px 9px 9px 20px;border-radius:100px;border:1px solid transparent;
+  transition:opacity .3s ease}
+.dat .btn:hover{opacity:.55}
+.dat .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.dat .btn .well{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;flex:none}
+.dat .btn--solid{background:var(--ink);color:var(--paper)}
+.dat .btn--solid .well{background:color-mix(in srgb,var(--paper) 14%,transparent)}
+.dat .btn--ghost{border-color:var(--line-2);color:var(--ink)}
+.dat .btn--ghost .well{background:var(--raised)}
+
+.dat .chip{display:inline-block;font-size:11px;line-height:1;letter-spacing:0;
+  padding:6px 11px;border-radius:100px;border:1px solid var(--line-2);
+  color:var(--ink-2);background:var(--raised)}
+.dat .chip--gold{border-color:color-mix(in srgb,var(--gold) 40%,transparent);
+  color:var(--gold);background:transparent}
+.dat .chip--jade{border-color:color-mix(in srgb,var(--jade) 40%,transparent);
+  color:var(--jade);background:transparent}
+.dat .chip--alarm{border-color:color-mix(in srgb,var(--alarm) 45%,transparent);
+  color:var(--alarm);background:transparent;text-transform:uppercase;
+  letter-spacing:.12em;font-weight:600}
+
+.dat .meter{height:5px;border-radius:100px;background:var(--tile);overflow:hidden;min-width:60px}
+.dat .meter i{display:block;height:100%;border-radius:100px}
+
+.dat .stat .k{display:block;font-size:12px;color:var(--dim);margin-top:10px;
+  line-height:1.45;max-width:22ch}
+
+/* ---- §19 ICON SCALE. Four steps, constant optical stroke. ---- */
+.dat .ico{display:block;flex:none;color:var(--ink-2)}
+.dat .ico--glyph{width:13px;height:13px}
+.dat .ico--inline{width:24px;height:24px}
+.dat .ico--section{width:42px;height:42px}
+.dat .ico--feature{width:72px;height:72px}
+.dat .ico *{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.dat .ico--glyph *,.dat .ico--inline *{stroke-width:1.5px}
+.dat .ico--section *,.dat .ico--feature *{stroke-width:2px}
+
+/* ---- §16 MOTION. One primitive, four delays. There is no second one. ---- */
+.dat{--e:cubic-bezier(.19,1,.22,1)}
+.dat .rv{opacity:0;transform:translateY(16px);
+  transition:opacity .9s var(--e), transform .9s var(--e)}
+.dat .rv.in{opacity:1;transform:none}
+.dat .d1{transition-delay:.08s}
+.dat .d2{transition-delay:.16s}
+.dat .d3{transition-delay:.24s}
+.dat a{transition:opacity .3s ease}
+.dat a:hover{opacity:.55}
+.dat:not(.dark):not(.graphite) a:hover{opacity:.45}   /* bone tolerates a deeper fade */
+@media (prefers-reduced-motion: reduce){
+  .dat .rv{opacity:1;transform:none;transition:none}
+  .dat *{animation:none!important}
+}
+
+/* §13 · micro type resets tracking. The root sets -.006em for reading sizes; below 13px
+   the curve wants 0 and inheritance would otherwise carry the body value down.
+   Found by scripts/datumqc.mjs on 2026-08-20, not by eye. */
+.dat .micro, .dat .chip, .dat figcaption, .dat small, .dat code, .dat .sw figcaption{letter-spacing:0}
+.dat .eyebrow{letter-spacing:.2em}

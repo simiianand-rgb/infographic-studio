@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>kleon-struck-pair</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: A2 elimination / A3 reframe (visuals.md §1).
+     THE POINT: deny-replace is BANNED as a sentence by anti-ai-language-gate ("it's not X,
+     it's Y"). Drawn as a struck pair, the same move survives the ban.
+     v3: baby-pink strikes (9.15:1 on charcoal vs 1.42:1 on cream), bigger handwriting,
+     asymmetric row offsets, stroke weight matched to the 58px display type. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:80px 76px 70px;display:flex;flex-direction:column}
+  /* .eye REMOVED 2026-08-19 — wide-tracked uppercase grotesk kicker is an AI tell (Simi) */
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:72px;line-height:1;
+     letter-spacing:-.03em;color:var(--ink);margin-bottom:20px}
+  .rows{display:flex;flex-direction:column;flex:1;justify-content:space-evenly;padding:40px 0 10px}
+  .row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:34px}
+  /* ASYMMETRY: rows nudge off a shared baseline. Perfect alignment reads machine-set. */
+  .row:nth-child(2){padding-left:26px} .row:nth-child(3){padding-left:8px}
+  .old{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:58px;line-height:1;
+       letter-spacing:-.02em;color:var(--ink-soft);justify-self:start}
+  .new{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:58px;line-height:1;
+       letter-spacing:-.02em;color:var(--ink);justify-self:start}
+  /* HANDWRITING LAYER — Kleon-scale, in the margin, tilts vary per note */
+  .hand{font-family:var(--tz-script),cursive;font-weight:700;color:var(--pink);line-height:1.06}
+  #note{font-size:46px;margin-top:26px;transform:rotate(-1.8deg);max-width:640px}
+  #tag{position:absolute;right:74px;top:214px;font-size:38px;color:var(--butter);
+       transform:rotate(3.2deg);text-align:right;line-height:1.05}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">stop doing the first thing</h1>
+    <div class="hand" id="tag">keep<br>this one</div>
+    <div class="rows">
+      <div class="row"><div class="old" id="o1">post more</div><div class="new">post truer</div></div>
+      <div class="row"><div class="old" id="o2">be everywhere</div><div class="new">be somewhere</div></div>
+      <div class="row"><div class="old" id="o3">sound smart</div><div class="new">be clear</div></div>
+    </div>
+    <div class="hand" id="note">the crossed-out one is the one<br>you already do</div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), PINK = '#f6bcd2', BUT = '#f6e3a2';
+  // strokeWidth 11 ≈ the stem width of Bricolage 800 at 58px. A mark thinner than the
+  // type it strikes reads as a foreign object laid on top instead of part of the page.
+  ['#o1','#o2','#o3'].forEach(s => m.strike(s, {stroke:PINK, strokeWidth:11}));
+  // one butter note tying to the first surviving phrase
+  const T = m.rel('#tag'), R = m.rel('#o1');
+  m.arrow(T.cx - 30, T.b + 10, R.r + 300, R.cy - 44, {stroke:BUT, strokeWidth:6, head:24});
+  window.__drawn = true;
+}));
+</script>
+</body></html>

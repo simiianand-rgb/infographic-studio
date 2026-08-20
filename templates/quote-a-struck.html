@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>quote-a-struck</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- VE13 · QUOTE VARIANT A — THE STRUCK SUBSTITUTION.
+     DEVICE: the wrong word is crossed out IN PLACE and the right one stands beside it. The card
+     shows the correction happening instead of asserting the conclusion.
+     Kleon's A2 negation folded into a D4 quote. THE POINT: deny-replace ("it's not X, it's Y") is
+     BANNED as a sentence by anti-ai-language-gate. Drawn, the same move survives the ban.
+     Use when the quote IS a correction. Do not use for a plain declarative line. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:92px 88px 70px;display:flex;flex-direction:column;justify-content:center}
+  .q{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:104px;line-height:1.2;
+     letter-spacing:-.03em;color:var(--ink);margin:0}
+  .out{color:var(--ink-soft)}
+  .q .tz-hi{background:var(--pink);padding:.04em .14em;border-radius:6px}
+  .note{font-family:var(--tz-script),cursive;font-weight:700;font-size:44px;color:var(--ink-soft);
+        margin-top:60px;transform:rotate(-1.2deg)}
+</style></head>
+<body>
+<div class="tz-canvas" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer">
+    <p class="q">Gen Z isn't lonely from lack of <span class="out" id="strike">access</span>. It's lack of <span class="tz-hi" id="hot">tolerance</span>.</p>
+    <div class="note">we got the connection. we lost the patience.</div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), INK = '#211f1b';
+  // the strike is the device: a single confident stroke, not an X (an X reads as "wrong",
+  // a strike reads as "replaced", and replacement is the argument here)
+  const r = m.rel('#strike');
+  m.put(m.rc.line(r.x - 10, r.cy + 6, r.r + 10, r.cy - 4,
+    {stroke: INK, strokeWidth: 11, roughness: 1.7, bowing: 1.8}));
+  m.box('#hot', 7, {stroke: INK, strokeWidth: 7});
+  window.__drawn = true;
+}));
+</script>
+</body></html>

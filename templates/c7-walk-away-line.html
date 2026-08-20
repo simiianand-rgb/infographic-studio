@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>c7-walk-away-line</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: C7 threshold, NORMATIVE reading (visuals.md §1, widened 2026-08-20). BONE register, in-body (S1).
+     Crossed to shelf two by FUSION, logged in §17d: Codie INT-046 (two named regions, hollow boundary
+     marker, consequence on a dashed leader) + our own §14 fidelity encoding.
+
+     C7 ALREADY EXISTED. This is a variant, not a new code. The decode originally proposed it as a new
+     intent, which was wrong: C7 is literally named "Threshold / tipping point" and already listed
+     "marked axis crossing" among its forms. What is genuinely new is the NORMATIVE reading — C7 used to
+     mean only the point where a system flips on its own. It now also covers the line you SET in advance
+     and hold yourself to.
+
+     THIS TEMPLATE RUNS FULLY ACHROMATIC, ON PURPOSE.
+     The source encodes its two regions in red and green. That fails twice over here: red is banned by
+     the bible's CT/Ruben guardrail, and red/green is hostile to a colour-blind reader. Neither matters,
+     because colour was never doing the work. The verdict is carried by ONE HOLLOW MARKER among filled
+     ones — a fidelity encoding (§14), not a colour one. This template is the proof of that claim: strip
+     every accent and the device still reads. If you find yourself wanting to colour the halves, the
+     labels are not doing their job.
+
+     WHY THE BOUNDARY MARKER IS THE ONLY HOLLOW NODE: the eye goes to the odd one out. Fill it, or add a
+     second hollow node anywhere on the line, and the reader's eye lands on a region instead of on the
+     decision, which is the one thing this figure exists to point at.
+
+     THE CALLOUT CARRIES THE CONSEQUENCE, NEVER THE DEFINITION. "past here you say no" is the device.
+     "the point beyond which the terms are unacceptable" is a dictionary entry and wastes the frame. -->
+<style>
+  .tz-canvas{width:1080px;height:530px;padding:54px 62px 44px;display:flex;flex-direction:column}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:54px;line-height:1;
+     letter-spacing:-.03em;color:var(--ink);margin:0 0 4px}
+  /* dek spec lives in tactile.css .tz-dek — layout only here */
+  .dek{margin:0}
+  .rail{position:relative;flex:1;margin-top:16px}
+  /* VERTICAL ORDER IS THE DEVICE, and v01 got it inverted by leaving `top` on the gloss row to
+     fall wherever the box model put it. Fixed positions, top to bottom:
+        boundary name → VERDICT (what you say) → the rail → GLOSS (what it means in the room)
+        → the consequence.
+     Verdict above and gloss below is not decoration: the verdict is the rule you set in advance,
+     the gloss is the translation you need while someone is talking at you. */
+  .bound{position:absolute;left:50%;transform:translateX(-50%);top:0;text-align:center;
+         font-family:var(--tz-display),sans-serif;font-weight:800;font-size:34px;line-height:1.05;
+         letter-spacing:-.02em;text-transform:lowercase;color:var(--ink);white-space:nowrap}
+  .verdict{position:absolute;top:78px;font-family:var(--tz-display),sans-serif;font-weight:800;
+           font-size:38px;letter-spacing:-.01em;text-transform:lowercase;color:var(--ink);white-space:nowrap}
+  .gloss{position:absolute;top:178px;font-family:var(--tz-body),serif;font-size:28px;line-height:1.2;
+         color:var(--ink-soft);white-space:nowrap}
+  .callout{position:absolute;left:50%;transform:translateX(-50%);top:252px;
+           font-family:var(--tz-body),serif;font-style:italic;font-size:30px;line-height:1.25;
+           color:var(--ink);text-align:center;white-space:nowrap}
+</style></head>
+<body>
+<div class="tz-canvas" id="cv" data-surface="S1">
+  <svg class="tz-svg" id="svg" width="1080" height="530" viewBox="0 0 1080 530" data-surface="S1"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">decide it before you are in the room</h1>
+    <p class="dek tz-dek">a line you set under pressure is not a line</p>
+    <div class="rail" id="rail">
+      <div class="bound" id="bound">your line</div>
+      <div class="verdict" id="v-yes" style="left:96px">you take it</div>
+      <div class="verdict" id="v-no"  style="right:96px">you walk</div>
+      <div class="gloss" id="g-yes" style="left:96px">worth the week it costs</div>
+      <div class="gloss" id="g-no"  style="right:96px">worth it only on paper</div>
+      <div class="callout" id="callout">past here you say no, and you say it once</div>
+    </div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), INK = '#211f1b';
+  // Achromatic by design. There is no accent in this template and adding one would remove the
+  // reason it exists. kleon-marks strokes bone by default, so every mark declares INK.
+  const R = m.rel('#rail'), V = m.rel('#v-yes'), G = m.rel('#g-yes');
+
+  // the rail sits in the gap between the verdict row and the gloss row, derived from both
+  const y  = (V.b + G.y) / 2;
+  const x0 = R.x + 34, x1 = R.r - 34, xm = R.cx;
+
+  m.curve([[x0, y], [xm, y], [x1, y]], {stroke:INK, strokeWidth:6, roughness:1.0, bowing:0.5});
+
+  // Ends are FILLED: the line is closed, not a continuum running off the page in both
+  // directions. The boundary is the only HOLLOW node, so the eye lands on the decision.
+  m.node(x0, y, {filled:true,  r:11, stroke:INK});
+  m.node(x1, y, {filled:true,  r:11, stroke:INK});
+  m.node(xm, y, {filled:false, r:19, stroke:INK, strokeWidth:6});
+
+  // boundary label tethers DOWN to the node; the callout tethers UP to it. Both dashed asides,
+  // because neither is an instruction — the node is already the instruction.
+  m.aside('#bound',   {x:xm, y:y - 26}, {stroke:INK});
+  m.aside('#callout', {x:xm, y:y + 26}, {stroke:INK});
+
+  window.__drawn = true;
+}));
+</script>
+</body></html>

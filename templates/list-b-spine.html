@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>list-b-spine</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- VE13 · LIST VARIANT B — THE SPINE.
+     DEVICE: a hand-drawn vertical spine with nodes turns three PARALLEL rows into one CONNECTED
+     chain, so the list reads as "this causes this causes this" rather than three unrelated bullets.
+     Intent D5 enumeration converted into C1 sequence. The connection IS the argument.
+     Use when the points compound. Do NOT use when they are genuinely independent. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:92px 88px 70px;display:flex;flex-direction:column}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:82px;line-height:1.14;
+     letter-spacing:-.03em;color:var(--ink);margin:0 0 18px}
+  .h .tz-hi{background:var(--pink);padding:.04em .14em;border-radius:6px}
+  .rows{display:flex;flex-direction:column;flex:1;justify-content:space-around;padding:6px 0 0}
+  .row{display:grid;grid-template-columns:132px 1fr;gap:30px;align-items:center}
+  .node{height:96px}
+  .t{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:46px;line-height:1.08;
+     letter-spacing:-.02em;color:var(--ink)}
+  .t .sub{display:block;font-family:var(--tz-body),serif;font-weight:400;font-style:italic;
+          font-size:27px;line-height:1.28;letter-spacing:0;color:var(--ink-soft);margin-top:10px}
+  .note{font-family:var(--tz-script),cursive;font-weight:700;font-size:40px;color:var(--ink-soft);
+        margin-top:22px;transform:rotate(1.2deg);text-align:right}
+</style></head>
+<body>
+<div class="tz-canvas" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">how trust actually <span class="tz-hi" id="hot">collapses</span></h1>
+    <div class="rows">
+      <div class="row"><div class="node" id="n1"></div><div class="t">it agrees with you<span class="sub">so you stop checking</span></div></div>
+      <div class="row"><div class="node" id="n2"></div><div class="t">you stop checking<span class="sub">so you stop noticing</span></div></div>
+      <div class="row"><div class="node" id="n3"></div><div class="t">you stop noticing<span class="sub">so you stop learning</span></div></div>
+    </div>
+    <div class="note">not a list. a slope.</div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), INK = '#211f1b', PINK = '#f6bcd2';
+  m.box('#hot', 7, {stroke: INK, strokeWidth: 7});
+  const a = m.rel('#n1'), b = m.rel('#n2'), c = m.rel('#n3');
+  const x = a.x + 60;
+  // ONE continuous spine down the nodes — the chain, drawn in a single confident stroke
+  m.put(m.rc.line(x, a.cy, x, c.cy, {stroke: INK, strokeWidth: 7, roughness: 1.9, bowing: 2.2}));
+  // nodes: hollow, hollow, solid — the last one is where you end up
+  [[a,false],[b,false],[c,true]].forEach(([n, solid]) => {
+    const o = {stroke: INK, strokeWidth: 6, roughness: 1.7};
+    if (solid) { o.fill = PINK; o.fillStyle = 'solid'; }
+    else { o.fill = '#f5f0e6'; o.fillStyle = 'solid'; }   // knock out the spine behind the node
+    m.put(m.rc.circle(x, n.cy, 46, o));
+  });
+  // the arrowhead at the bottom: the slope has a direction
+  m.arrow(x, c.cy + 40, x, c.cy + 104, {stroke: INK, strokeWidth: 7, head: 30});
+  window.__drawn = true;
+}));
+</script>
+</body></html>

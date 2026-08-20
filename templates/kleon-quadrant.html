@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>kleon-quadrant</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: A5 categorization (visuals.md §1). Where does a thing fall on two axes.
+     Kleon's layout grammar, Simi's locked type. INK register + ONE accent.
+     v3: butter accent (11.5:1 on charcoal vs 1.13:1 on cream — the ground flip is the
+     whole reason the pastels work here), a real handwriting layer, stroke weight
+     matched to type stem, varied rotation. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:74px 70px 70px;display:flex;flex-direction:column}
+  /* .eye REMOVED 2026-08-19 — wide-tracked uppercase grotesk kicker is an AI tell (Simi) */
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:68px;line-height:1;
+     letter-spacing:-.03em;color:var(--ink);margin-bottom:26px}
+  .plot{position:relative;flex:1;margin:52px 66px 34px}
+  .q{position:absolute;width:41%;font-family:var(--tz-display),sans-serif;font-weight:800;
+     font-size:50px;line-height:.96;letter-spacing:-.02em;color:var(--ink)}
+  .q .sub{display:block;font-family:var(--tz-body),serif;font-weight:400;font-style:italic;
+          font-size:24px;line-height:1.28;letter-spacing:0;color:var(--ink-soft);margin-top:12px}
+  /* SCALE JUMP: the winning quadrant is bigger than its neighbours. Uniform sizes read
+     corporate; a deliberate jump reads playful. */
+  .q.tr{right:0;bottom:52%;font-size:62px}
+  .q.tl{left:0;bottom:52%;text-align:right} .q.bl{left:0;top:54%;text-align:right} .q.br{right:0;top:54%}
+  .ax{position:absolute;font-family:var(--tz-grotesk),sans-serif;font-weight:700;font-size:23px;
+      letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+  .ax.top{left:50%;transform:translateX(-50%);top:-56px}
+  .ax.bot{left:50%;transform:translateX(-50%);bottom:-56px}
+  .ax.lft{left:-56px;top:50%;transform:translateY(-50%) rotate(-90deg)}
+  .ax.rgt{right:-56px;top:50%;transform:translateY(-50%) rotate(90deg)}
+  /* HANDWRITING LAYER — bigger, Kleon-scale, in the margin, varied tilt (never a uniform -2deg) */
+  .hand{position:absolute;font-family:var(--tz-script),cursive;font-weight:700;
+        font-size:46px;line-height:1.05;color:var(--butter)}
+  #n1{left:-18px;top:6%;width:300px;transform:rotate(-2.6deg)}
+  /* the note sits NEAR what it annotates. A long leader line across the composition
+     reads as clutter; a short one reads as a margin aside. */
+  #n2{right:-8px;top:63%;width:300px;text-align:right;transform:rotate(1.4deg);
+      font-size:36px;color:var(--pink)}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">where your work actually lands</h1>
+    <div class="plot" id="plot">
+      <div class="ax top">memorable</div>
+      <div class="ax bot">forgettable</div>
+      <div class="ax lft">easy</div>
+      <div class="ax rgt">hard</div>
+      <div class="q tl">lucky hit<span class="sub">travelled once, cannot be repeated</span></div>
+      <div class="q tr"><span class="tz-hi tz-hi--butter" id="win">signature</span><span class="sub">only you could have made it</span></div>
+      <div class="q bl">slop<span class="sub">fast, forgotten, everywhere</span></div>
+      <div class="q br">grind<span class="sub">expensive and nobody notices</span></div>
+      <div class="hand" id="n1">everyone<br>lives down<br>here</div>
+      <div class="hand" id="n2">the only quadrant<br>worth the effort</div>
+    </div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), p = m.rel('#plot'), BUT = '#f6e3a2';
+  // structure stays bone; stroke weight ~7 to sit with the 23px axis caps
+  m.axis(p.cx, p.y - 4, p.cx, p.b + 4, {strokeWidth:7});
+  m.axis(p.x - 4, p.cy, p.r + 4, p.cy, {strokeWidth:7});
+  // ONE accent object (von Restorff): the circle + the note that points at it
+  // hug the headword only. padY must stay small or the ring crosses the italic subtitle below.
+  m.ellipse('#win', 34, 15, {strokeWidth:8, stroke:BUT});
+  const W = m.rel('#win'), N = m.rel('#n2');
+  m.arrow(N.cx + 40, N.y - 16, W.cx + 60, W.b + 84, {strokeWidth:6, stroke:'#f6bcd2', head:24});
+  window.__drawn = true;
+}));
+</script>
+</body></html>

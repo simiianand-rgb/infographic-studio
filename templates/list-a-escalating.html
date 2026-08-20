@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>list-a-escalating</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- VE13 · LIST VARIANT A — THE ESCALATING UNIT.
+     DEVICE: the ordinal is replaced by a mark that GROWS AND FILLS down the list, so severity is
+     SEEN, not counted. Kleon's polygon progression (one idea -> infinity ideas) applied to a list.
+     Fixes the core complaint: "1 2 3" maps to nothing. A growing solid mark maps to "worse".
+     Intent D5 enumeration, borrowing C1 sequence. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:96px 88px 70px;display:flex;flex-direction:column}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:84px;line-height:1.14;
+     letter-spacing:-.03em;color:var(--ink);margin:0 0 20px}
+  .h .tz-hi{background:var(--peri);padding:.04em .14em;border-radius:6px}
+  .rows{display:flex;flex-direction:column;flex:1;justify-content:space-around;padding:6px 0 0}
+  .row{display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:center}
+  /* the TEXT also gains weight down the list — the escalation is carried twice */
+  .t{font-family:var(--tz-body),serif;color:var(--ink);line-height:1.24}
+  .row:nth-child(1) .t{font-size:36px}
+  .row:nth-child(2) .t{font-size:41px}
+  .row:nth-child(3) .t{font-size:47px;font-weight:600}
+  .mk{height:130px;position:relative}
+  .note{font-family:var(--tz-script),cursive;font-weight:700;font-size:40px;color:var(--ink-soft);
+        margin-top:26px;transform:rotate(-1.1deg)}
+</style></head>
+<body>
+<div class="tz-canvas" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">3 ways AI breaks <span class="tz-hi" id="hot">trust</span></h1>
+    <div class="rows">
+      <div class="row"><div class="mk" id="m1"></div><div class="t">No source you can check.</div></div>
+      <div class="row"><div class="mk" id="m2"></div><div class="t">It just agrees with you.</div></div>
+      <div class="row"><div class="mk" id="m3"></div><div class="t">No memory of being wrong.</div></div>
+    </div>
+    <div class="note">each one costs more than the last</div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), INK = '#211f1b', PERI = '#aab4f6';
+  m.box('#hot', 7, {stroke: INK, strokeWidth: 7});
+  // the unit grows AND fills: hollow small -> hatched -> solid large. Severity made visible.
+  const steps = [
+    {sel:'#m1', r:26, fill:null},
+    {sel:'#m2', r:40, fill:'hachure'},
+    {sel:'#m3', r:58, fill:'solid'},
+  ];
+  steps.forEach(s => {
+    const b = m.rel(s.sel);
+    const o = {stroke: INK, strokeWidth: 6, roughness: 1.8};
+    if (s.fill) { o.fill = PERI; o.fillStyle = s.fill; o.fillWeight = 5; o.hachureGap = 9; }
+    m.put(m.rc.circle(b.x + 66, b.cy, s.r * 2, o));
+  });
+  window.__drawn = true;
+}));
+</script>
+</body></html>

@@ -3,9 +3,11 @@
 <link rel="stylesheet" href="../brand/tactile.css">
 <style>
   .tz-canvas{width:1080px;height:1350px;padding:96px 90px 64px;display:flex;flex-direction:column;justify-content:center}
-  .eye{font-family:var(--tz-body),serif;font-style:italic;font-weight:500;font-size:28px;color:var(--ink-soft);margin-bottom:22px}
-  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:78px;line-height:1.0;letter-spacing:-.03em;color:var(--ink);margin:0 0 52px}
-  .h .tz-hi{background:var(--peri);padding:.02em .1em;border-radius:8px}
+  /* NO EYEBROW — banned 2026-08-19. It was redundant with the headline and the wide-tracked
+     uppercase grotesk variant of it is a straight AI/SaaS-template tell. */
+  /* line-height 1.2, not 1.0 — a drawn keyline needs vertical room or it strikes the line above */
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:76px;line-height:1.2;letter-spacing:-.03em;color:var(--ink);margin:0 0 58px}
+  .h .tz-hi{background:var(--peri);padding:.04em .14em;border-radius:6px}
   .row{display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:start;margin-bottom:34px}
   .n{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:70px;line-height:.9;color:#5b66c4}
   .t{font-family:var(--tz-body),serif;font-size:34px;line-height:1.3;color:var(--ink)}
@@ -14,7 +16,6 @@
 <div class="tz-canvas" id="cv">
   <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
   <div class="tz-layer">
-    <div class="eye">how ai quietly breaks trust</div>
     <h1 class="h">3 ways AI breaks <span class="tz-hi" id="hot">trust</span></h1>
     <div class="row"><div class="n">1</div><div class="t">No source you can check.</div></div>
     <div class="row"><div class="n">2</div><div class="t">It just agrees with you.</div></div>
@@ -23,5 +24,14 @@
   <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
 </div>
 <script src="../assets/js/rough.js"></script>
-<script>document.fonts.ready.then(()=>requestAnimationFrame(()=>{const s=document.getElementById('svg'),c=document.getElementById('cv').getBoundingClientRect(),rc=rough.svg(s),r=document.getElementById('hot').getBoundingClientRect();s.appendChild(rc.line(r.left-c.left-2,r.bottom-c.top+8,r.right-c.left+2,r.bottom-c.top+10,{stroke:'#5b66c4',strokeWidth:6,roughness:1.5}));window.__drawn=true;}));</script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+// CREAM REGISTER v2 (VE1b): colour lives in FILLS, ink carries LINES.
+// Periwinkle is 1.75:1 on cream and cannot pop on its own. The ink keyline supplies the value
+// at 14.48:1 while the fill keeps the pillar hue. No underline — the keyline IS the mark.
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  kleonMarks().box('#hot', 7, {stroke:'#211f1b', strokeWidth: 7});
+  window.__drawn = true;
+}));
+</script>
 </body></html>

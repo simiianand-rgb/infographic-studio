@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>c3-dashed-doomed-path</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: C3 decision / two-path structure (visuals.md §1). INK register, social card (S3, 1080x1350).
+     Crossed to shelf two by FUSION, logged in §17d, and it is the cleanest example of §17b in the whole
+     Codie batch: the MECHANIC crossed and the SKIN was refused.
+
+     THE MECHANIC: valence lives in the CONNECTOR. Dashed means doomed, solid means it works. A reader
+     gets the verdict from line style before reading a single word. That is worth taking because it is
+     FREE — it costs no colour, no icon, no extra label — and because it survives achromatic, which
+     matters given the illustration register has no accent to spend.
+
+     THE SKIN WE REFUSED: the source (INT-041) draws this as icons in rounded boxes with soft shadows and
+     a colour-coded key. That is the generic AI-infographic look Simi rejects on sight. Building it that
+     way would have been exactly the failure §17b exists to prevent: taking a look and calling it a
+     device. Nothing here is borrowed except the dashed-versus-solid encoding.
+
+     THE SECOND MOVE, AND IT IS THE BETTER ONE: both paths CONVERGE, but only the winning path FANS OUT
+     again after converging. Convergence-then-fan-out is what compounding looks like as a shape. The
+     losing path converges into a dead end and stops. Draw both as dead ends and the figure says "one is
+     bad", which any two-column table already says. The fan-out is what makes it an argument.
+
+     RULES IF YOU REUSE THIS:
+     - Same number of inputs on both sides. Unequal counts smuggle in a second claim (that one path is
+       simply busier) and the reader cannot tell which claim they are being sold.
+     - The losing path is DIMMED, never struck through or crossed out. Defacing it makes the frame read
+       as scolding; dimming makes it read as a verdict. Same finding as the tag-swap device (INT-033).
+     - The thesis sentence sits under a rule at the foot, and the deck sits at the top. The graphic opens
+       and closes in words and argues in shapes between them. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:66px 64px 56px;display:flex;flex-direction:column}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:70px;line-height:.98;
+     letter-spacing:-.035em;color:var(--ink);margin:0 0 10px}
+  /* dek spec lives in tactile.css .tz-dek — layout only here */
+  .dek{margin:0 0 30px}
+  .path{position:relative;margin-bottom:12px}
+  .plabel{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:30px;letter-spacing:.02em;
+          text-transform:lowercase;margin-bottom:16px}
+  .row{display:flex;justify-content:space-between;gap:16px}
+  .chip{flex:1;text-align:center;font-family:var(--tz-body),serif;font-size:26px;line-height:1.2;
+        padding:16px 10px;border:3px solid;border-radius:2px}
+  .out{text-align:center;font-family:var(--tz-display),sans-serif;font-weight:800;font-size:40px;
+       letter-spacing:-.02em;text-transform:lowercase;padding:20px 14px;border:3px solid;border-radius:2px;
+       width:560px;margin:0 auto}
+  .fan{display:flex;justify-content:center;gap:44px}
+  .fchip{width:322px;text-align:center;font-family:var(--tz-body),serif;font-style:italic;font-size:27px;
+         line-height:1.2;padding:14px 10px}
+  /* DIMMED, not struck. A defaced path reads as scolding; a dim one reads as a verdict. */
+  .lose, .lose .chip, .lose .out{color:var(--ink-soft);border-color:var(--ink-soft);opacity:.72}
+  .win .chip{border-color:var(--butter)}
+  .win .out{border-color:var(--butter);color:var(--butter)}
+  .win .plabel{color:var(--butter)}
+  .lose .plabel{color:var(--ink-soft)}
+  .thesis{margin-top:auto;padding-top:22px;border-top:2px solid var(--ink-soft);
+          font-family:var(--tz-display),sans-serif;font-weight:800;font-size:36px;line-height:1.15;
+          letter-spacing:-.02em;color:var(--ink)}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv" data-surface="S3">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350" data-surface="S3"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">two ways to want it more</h1>
+    <p class="dek tz-dek">same effort, same year, and only one of them keeps paying</p>
+
+    <div class="path lose" id="p-lose">
+      <div class="plabel">the loud way</div>
+      <div class="row">
+        <div class="chip" id="l1">post more</div>
+        <div class="chip" id="l2">every format</div>
+        <div class="chip" id="l3">every trend</div>
+      </div>
+      <div class="out" id="l-out" style="margin-top:126px">nobody can quote you</div>
+    </div>
+
+    <div class="path win" id="p-win" style="margin-top:66px">
+      <div class="plabel">the narrow way</div>
+      <div class="row">
+        <div class="chip" id="w1">one idea</div>
+        <div class="chip" id="w2">said again</div>
+        <div class="chip" id="w3">your words</div>
+      </div>
+      <div class="out" id="w-out" style="margin-top:126px">people repeat you</div>
+      <div class="fan" style="margin-top:118px">
+        <div class="fchip" id="f1">they bring the room</div>
+        <div class="fchip" id="f2">the next one lands faster</div>
+      </div>
+    </div>
+
+    <p class="thesis">the loud way ends where it started. the narrow way keeps handing you the next one.</p>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), BONE = '#f2f1ec', DIM = '#b9b3a7', BUTTER = '#f6e3a2';
+
+  // Converge three inputs onto one outcome. The ONLY difference between the two calls is
+  // strokeLineDash — which is the entire point of the device.
+  const converge = (ids, outSel, o) => {
+    const out = m.rel(outSel);
+    ids.forEach(id => {
+      const c = m.rel(id);
+      m.arrow(c.cx, c.b + 10, out.cx + (c.cx - m.rel(ids[1]).cx) * 0.24, out.y - 14, o);
+    });
+  };
+
+  converge(['#l1','#l2','#l3'], '#l-out',
+           {stroke:DIM, strokeWidth:4, head:20, strokeLineDash:[13,11], roughness:1.0});
+  converge(['#w1','#w2','#w3'], '#w-out',
+           {stroke:BUTTER, strokeWidth:6, head:24, roughness:1.2});
+
+  // THE DEAD END, and it has to TERMINATE, not merely stop.
+  // v01 drew this as a plain downward arrow into open ground. On a stacked layout that arrow
+  // points straight at the next section's label, so the figure read "the loud way leads to the
+  // narrow way" — the exact inverse of the argument. An arrowhead always means "goes to", and
+  // there is no such thing as an arrow pointing at nothing.
+  // Fix: a short stub closed by a hard cross-bar. A bar is a wall, and it cannot be misread as
+  // flow no matter what sits underneath it.
+  const lo = m.rel('#l-out'), stubEnd = lo.b + 40;
+  m.curve([[lo.cx, lo.b + 8], [lo.cx, stubEnd - 8], [lo.cx, stubEnd]],
+          {stroke:DIM, strokeWidth:4, strokeLineDash:[13,11], roughness:0.9});
+  m.curve([[lo.cx - 46, stubEnd], [lo.cx, stubEnd], [lo.cx + 46, stubEnd]],
+          {stroke:DIM, strokeWidth:6, roughness:1.1});
+
+  // Fan out AFTER converging. Compounding, drawn.
+  const wo = m.rel('#w-out');
+  [['#f1'],['#f2']].forEach(([id]) => {
+    const f = m.rel(id);
+    m.arrow(wo.cx + (f.cx - wo.cx) * 0.22, wo.b + 10, f.cx, f.y - 12,
+            {stroke:BUTTER, strokeWidth:5, head:22, roughness:1.2});
+  });
+
+  window.__drawn = true;
+}));
+</script>
+</body></html>

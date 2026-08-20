@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>DARK · quote-b-artifact</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- VE13 · DARK REGISTER · QUOTE VARIANT B — THE ARTIFACT.
+     DEVICE: the quote is not printed on the canvas, it is written on a THING — a torn scrap taped
+     down. The card stops being a poster and becomes an object someone kept.
+     Borrows D1 relatability into D4 stance. Kills the "floating text on blank paper" problem
+     Simi flagged: the ground stops being inert because there is now something ON it. -->
+<style>
+  .tz-canvas{width:1080px;height:1350px;padding:80px;display:flex;flex-direction:column;justify-content:center}
+  /* The scrap's FILL is CSS, behind the text. Only its torn EDGE is drawn in SVG.
+     .tz-svg is z-index 5, above .tz-layer at 2, so an SVG fill would cover the words —
+     the trap already documented in kleon-marks.js, and walked into anyway. */
+  .scrap{position:relative;z-index:2;padding:78px 68px 66px;transform:rotate(-1.1deg);
+         background:#232220}
+  .q{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:82px;line-height:1.22;
+     letter-spacing:-.028em;color:var(--ink);margin:0}
+  .q .tz-hi{background:var(--butter);padding:.04em .14em;border-radius:6px}
+  .note{font-family:var(--tz-script),cursive;font-weight:700;font-size:42px;color:var(--ink-soft);
+        margin-top:54px;transform:rotate(1.4deg);text-align:right}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv">
+  <svg class="tz-svg" id="svg" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div class="tz-layer">
+    <div class="scrap" id="scrap">
+      <p class="q">The tools got cheap. That's exactly why <span class="tz-hi" id="hot">taste</span> got expensive.</p>
+    </div>
+    <div class="note">everyone can make it now</div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), INK = '#f2f1ec', PAPER = '#232220';
+  const s = m.rel('#scrap'), svg = document.getElementById('svg');
+  // THE TORN EDGE: stroke only, no fill. High roughness reads as torn rather than cut.
+  m.put(m.rc.rectangle(s.x - 6, s.y - 6, s.w + 12, s.h + 12,
+    {stroke: INK, strokeWidth: 6, roughness: 3.1, bowing: 3.4}));
+  // TAPE: two strips over the top corners at odd angles. These MAY be filled — they sit over
+  // the scrap's margin where there is no text underneath.
+  [[s.x + 30, s.y - 30, -22], [s.r - 128, s.y - 22, 14]].forEach(([tx, ty, deg]) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('transform', `rotate(${deg} ${tx + 56} ${ty + 22})`);
+    g.appendChild(m.rc.rectangle(tx, ty, 112, 44,
+      {stroke: INK, strokeWidth: 4, roughness: 2.4, fill: '#292826', fillStyle: 'solid'}));
+    svg.appendChild(g);
+  });
+  window.__drawn = true;
+}));
+</script>
+</body></html>
+
+<!-- DARK variant. Keyline dropped: on charcoal the pastel fill clears 7-11.5:1 unaided,
+     so a bone keyline would be a redundant second frame. Marks are bone, not ink. -->

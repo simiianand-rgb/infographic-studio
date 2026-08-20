@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>c10-inverted-u-dark</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: C10 non-monotonic optimum (visuals.md §1, adopted 2026-08-20). BONE register, in-body (S1).
+     Crossed to shelf two by FUSION, logged in §17d: Codie INT-047 (the rise-and-fall curve, the
+     unnumbered axis, filled-vs-hollow markers) + Urban (the annotation arrow) + our own §9b hairline
+     dashed leader.
+
+     WHAT THIS SAYS THAT NOTHING ELSE IN THE CATALOGUE CAN: both extremes fail and the win is interior.
+     A4 tradeoff is the near miss and it is a different shape — a tradeoff is a monotonic exchange along
+     a frontier where every point is defensible. This is a PEAK. Two ends, both simply wrong.
+
+     THE AXES CARRY NO NUMBERS AND NO TICKS, AND THAT IS THE DEVICE, NOT A SHORTCUT.
+     It buys the authority of a chart while making no data claim, which under the OS grounding law is the
+     honest form for a relationship Simi believes and cannot measure. The abuse to guard against is the
+     mirror image: drawing this curve over a relationship that is actually monotonic is a fabricated
+     claim wearing a chart's clothes. Before using this template, say out loud what the curve would look
+     like if you were wrong. If you cannot, you are decorating.
+
+     TWO ENCODINGS DO THE WORK, NEITHER OF THEM COLOUR:
+     1. FILLED vs HOLLOW markers. Only the winner is solid (§14: fidelity carries the role).
+     2. ASIDE vs CLAIM. The two failure regions get dashed tethers with no arrowhead; the peak gets a
+        real arrowhead. An arrowhead is an instruction and reads as a claim. Give all three the same
+        mark and the figure flattens into three equal shouts.
+
+     Labels are written as BEHAVIOURS in the reader's voice ("wing it", "keep reading"), not as
+     abstractions ("insufficient preparation"). The curve is conceptual; the labels must be concrete or
+     nobody can locate themselves on it.
+
+     THIS IS THE INK TWIN of c10-inverted-u.html. The GEOMETRY IS IDENTICAL BY CONSTRUCTION — this file
+     was generated from the bone original and only the ground and the pigment changed. That is what makes
+     it a twin rather than a second design, and it is the argument for the token seam: one swap, same
+     engine, same device.
+
+     WHAT THE GROUND FLIP CHANGES (§13, the value law). The accent does NOT carry across, and this is the
+     one thing you cannot eyeball. Measured: oxblood #7c1d1a is 9.03:1 on cream and collapses to 1.44:1 on
+     charcoal; butter #f6e3a2 is 11.52:1 on charcoal and collapses to 1.13:1 on cream. They are near
+     mirror images. So the curve, the peak leader and the filled marker run BUTTER here and oxblood there,
+     and swapping either file's pigment into the other would make the whole argument disappear.
+
+     WHAT DOES NOT CHANGE: the two encodings. Filled-versus-hollow still carries the verdict and the
+     aside-versus-claim distinction still separates the failures from the peak. Both are fidelity
+     encodings, so neither depends on the ground at all. -->
+<style>
+  .tz-canvas{width:1080px;height:780px;padding:56px 62px 52px;display:flex;flex-direction:column}
+  .h{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:54px;line-height:1;
+     letter-spacing:-.03em;color:var(--ink);margin:0 0 4px}
+  /* dek spec lives in tactile.css .tz-dek — layout only here */
+  .dek{margin:0}
+  .plot{position:relative;flex:1;margin-top:14px}
+  /* The y-axis is NAMED and unnumbered. Naming it is what makes the shape readable;
+     numbering it would be the fabrication. */
+  .ylab{position:absolute;left:2px;top:52%;transform:translateY(-50%) rotate(-90deg);
+        transform-origin:left center;font-family:var(--tz-display),sans-serif;font-weight:800;
+        font-size:24px;letter-spacing:.02em;text-transform:lowercase;color:var(--ink-soft);white-space:nowrap}
+  /* asides: italic, quiet, small — they name a failure, they do not argue it */
+  .aside{position:absolute;font-family:var(--tz-body),serif;font-style:italic;font-size:31px;
+         line-height:1.15;color:var(--ink-soft);white-space:nowrap}
+  /* the claim: upright, ink, heavier. Register carries rank here, not size alone. */
+  .claim{position:absolute;font-family:var(--tz-display),sans-serif;font-weight:800;font-size:36px;
+         line-height:1.1;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+  /* The marker row sits ABOVE the footer with real clearance. Everything drawn for it is
+     positioned FROM these boxes at runtime, never from a guessed offset — the first render put
+     the dots straight through the words because the offsets were hard-coded. */
+  .foot-marks{position:absolute;left:0;right:0;bottom:58px;display:flex;justify-content:space-between;
+              padding:0 96px}
+  .fm{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:26px;letter-spacing:.03em;
+      text-transform:lowercase;color:var(--ink-soft);text-align:center;width:200px}
+  .fm.win{color:var(--ink)}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv" data-surface="S1">
+  <svg class="tz-svg" id="svg" width="1080" height="780" viewBox="0 0 1080 780" data-surface="S1"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="h">how long you look before you ship</h1>
+    <p class="dek tz-dek">both ends of this lose, and only one of them feels like losing</p>
+    <div class="plot" id="plot">
+      <div class="ylab">chance it lands</div>
+      <div class="aside" id="a-left" style="left:118px;top:120px">wing it</div>
+      <div class="claim" id="a-peak" style="left:50%;top:20px;transform:translateX(-50%)">the work lives here</div>
+      <div class="aside" id="a-right" style="right:96px;top:120px">keep reading</div>
+      <div class="foot-marks">
+        <div class="fm" id="m-lo">barely look</div>
+        <div class="fm win" id="m-mid">look enough</div>
+        <div class="fm" id="m-hi">never stop</div>
+      </div>
+    </div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks(), INK = '#f2f1ec', OX = '#f6e3a2';
+  // OX holds the accent role, not the colour oxblood — on this ground that role is BUTTER (11.52:1).
+  // The name is kept so the two twins diff cleanly and the swap stays visible as one line.
+  // kleon-marks already strokes bone by default here, but every mark still declares its stroke so the
+  // file reads the same as its bone twin.
+  // Derive every y from the marker labels' own boxes, so the axis, the dots and the words can
+  // never drift into each other when the copy or the canvas changes. Hard-coding these is what
+  // put the dots through the labels on v01.
+  const P = m.rel('#plot'), LAB = m.rel('#m-mid');
+  const dotY  = LAB.y - 30;               // dots sit in the gap between axis and words
+  const yBase = dotY - 34;                // the axis sits above the dots, not on them
+  const x0 = P.x + 96, x1 = P.r - 96;
+  const H  = yBase - (P.y + 150);         // peak clears the claim label instead of assuming 236px
+
+  // axis: named, unnumbered, no ticks. Single-headed on each arm so it reads as a frame,
+  // not as a two-way scale.
+  m.arrow(x0 - 40, yBase, x1 + 46, yBase, {stroke:INK, strokeWidth:4, head:20});
+  m.arrow(x0 - 40, yBase, x0 - 40, P.y + 18, {stroke:INK, strokeWidth:4, head:20});
+
+  // the curve, and the SAME sampling used to place everything annotated on it
+  const h = m.hump(x0, x1, yBase, H);
+  m.curve(h.pts, {stroke:OX, strokeWidth:8, roughness:1.1, bowing:0.7});
+
+  // failure regions = asides (dashed, no head). peak = claim (leader, with head).
+  m.aside('#a-left',  h.at(0.20), {stroke:INK});
+  m.aside('#a-right', h.at(0.80), {stroke:INK});
+  m.leader('#a-peak', {x:h.at(0.5).x, y:h.at(0.5).y - 16}, {stroke:OX, strokeWidth:5, bow:10, head:22});
+
+  // markers under the axis: only the winner is filled (§14 fidelity encoding)
+  const mk = (sel, filled) => { const r = m.rel(sel); m.node(r.cx, dotY, {filled, r:14, stroke:filled?OX:INK, fill:OX}); };
+  mk('#m-lo', false); mk('#m-mid', true); mk('#m-hi', false);
+
+  window.__drawn = true;
+}));
+</script>
+</body></html>
