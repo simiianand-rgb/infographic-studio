@@ -1005,6 +1005,49 @@ The audit trail. A device not listed here has not crossed, whatever else a doc s
 
 ## Log
 
+- 2026-08-20 — **`opacity` BANNED as a dimming mechanism for text, all modes, and the gate now enforces it.**
+  Rule in `design-rules.md`; check `no-opacity-dimming` in `audit.mjs`, which now also collects each text
+  element's EFFECTIVE opacity (its own times every ancestor's). **Negative-tested before shipping**, the same
+  way the K39 venn proved `lens-empty`: re-adding `opacity:.72` to c3 drops it to 55/100 with 1 hard fail.
+  **Why a ban and not a guideline.** Two failures, both found on c3: the linter reads DECLARED colours, so an
+  opacity-dimmed element scored **8.38:1** while rendering **4.03:1** and passed at 100/100 looking washed out;
+  and `opacity` composites the DOM subtree only, so marks drawn into the sibling `.tz-svg` layer were untouched
+  and the connectors came out BRIGHTER than the boxes they connect. One dim tier had silently become two.
+  A gate that cannot see a defect is worse than no gate, because the score gets taken as evidence.
+  **Replacement:** a token (`--ink-soft`), or `color-mix(in srgb, <colour> N%, <its ground>)` when the base is
+  data-driven. Arithmetically identical to opacity over that ground, but the computed `color` becomes a real
+  value the linter can measure.
+  **Swept all 48 templates and specimens: 46 pass.** One genuine violation found and fixed (`handdrawn-ladder`,
+  inline `opacity:.82/.95` on bar labels). The two remaining failures are NOT from this change and are named so
+  they do not get absorbed into it: `tactile-stat` trips butter-on-cream at 1.13:1, which is the open **VE1b**
+  cream-register rebuild; `_drafts/dek-specimen-2` hard-fails the font allowlist by design, because the whole
+  point of that specimen is showing the two serifs that sit OUTSIDE it.
+  **A real parser bug fell out of enforcement.** Chrome serialises `color-mix()` as `color(srgb r g b)` with
+  **0-1 floats**; `audit.mjs` scraped digits and read `0.848 0.848 0.846` as `rgb(1,1,1)`, reporting near-white
+  text as near-black at 1.42:1. Fixed by parsing the FORM. **Third colour-parsing bug in that file** after the
+  rough.js hex strokes and the HLS saturation issue, so the standing lesson is now explicit: colour is PARSED,
+  never scraped.
+- 2026-08-20 — **K42 built as `kleon-claim-page`. SOLO ADOPT under §17c, recorded here as that law
+  requires.** Device: the claim is drawn at display scale, the argument is typeset beneath it, and the
+  hand is never the body (law KL5). Single source: Austin Kleon `4.31.26` and `4.25.36` (shelf one).
+  **Why fusion was declined:** the Kleon shelf is still the only decoded `device_shelf` on disk, so any
+  claimed fusion would be manufactured rather than found. **Why the adopt is worth it anyway:** it fills
+  the one structural hole in the template set. Every other template is a card carrying fragments, labels
+  or list items; nothing carried a PARAGRAPH, so a claim could never be argued on its own canvas.
+  It also closes the standing objection that his register needs Simi's typefaces unlocked. It does not:
+  the split runs Bricolage 800 against Fraunces, KEEL exactly as locked, and the hand survives in the
+  STROKE, one rule under the claim.
+  **Enforced, not trusted:** `data-split="claim-argument"` turns on four `audit.mjs` checks (different
+  faces, claim ≥2.5× the body, hand face banned from the body per KL5, and a soft floor on argument
+  length because under ~25 words this is a subtitle and a quote card would do). Negative-tested by
+  collapsing the split to one face at 1.3×, which fails two hard.
+  **Two things the build settled.** The body size is arithmetic: the essay-inline floor is 1.76% of a
+  680px column = 11.97px, and a 1080 canvas scales by 0.63 into that column, so body type must be ≥19px
+  on canvas. Set at 26px. And **no dark twin was built, deliberately** — KL3 says his ground flips by page
+  FUNCTION, drawn device pages white on black and typeset reading matter black on white, so a dark
+  reading page would contradict the corpus it came from.
+  **Surface gap found, not silently patched:** the taxonomy's `label_word_budget` governs LABELS on a
+  diagram. This device is a reading page, and no surface in the table describes one. Flagged in `NEXT.md`.
 - 2026-08-20 — **DATUM mode added to `audit.mjs`, then deliberately cut back to poster-shaped rules
   only.** Two sessions built a DATUM gate within the same hour: this one added a `datum` mode to
   `audit.mjs`, the other built `scripts/datumqc.mjs` (29 register checks) and wrote into `datum.md` §23

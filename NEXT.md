@@ -134,8 +134,13 @@ Do these in order, in a new chat, starting from this block:
    device → images but not image → device.
 3. **Add `kind: "mark"` to K10, K11, K20.** They are materials, not compositions, so no A1–D7 code fits and
    an empty `intent` makes them invisible to every intent lookup.
-4. **Build K42 into a template** (drawn headline over typeset body, the claim/argument register split).
-   Paused mid-session in favour of this audit. Needs the render-and-look loop.
+4. ~~**Build K42 into a template.**~~ **DONE 2026-08-20.** `templates/kleon-claim-page.html`, 100/100,
+   with the split enforced by four `audit.mjs` checks and negative-tested. It fills the one structural
+   hole in the set: nothing else carried a paragraph. Solo adopt logged in `visuals.md` under §17c.
+   **New open item it exposed:** the surface taxonomy has no PROSE surface. `label_word_budget` governs
+   labels on a diagram, and a reading page is a different measure, so the body size had to be derived
+   from the glyph floor instead (≥19px on a 1080 canvas to survive the 680px column). Either the table
+   gains a `body_min_px` per surface, or reading pages get their own family.
 5. **The `INTENT:` comment gap.** `node scripts/templates.mjs` lists every template that declares none, so
    it cannot be routed to by intent. Most of the list, quote, tactile, hand-drawn and legacy families.
 
