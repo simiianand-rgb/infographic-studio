@@ -100,7 +100,22 @@ async function main() {
       out.footer = footEl ? (() => { const r = footEl.getBoundingClientRect(); return { x: r.left - cr.left, y: r.top - cr.top, w: r.width, h: r.height, right: r.right - cr.left, bottom: r.bottom - cr.top }; })() : null;
 
       const loadedFams = new Set([...document.fonts].filter(f => f.status === "loaded").map(f => f.family.replace(/["']/g, "")));
-      const rgb = (s) => { const m = s.match(/\d+(\.\d+)?/g); if (!m) return null; if (m.length >= 4 && parseFloat(m[3]) === 0) return null; return [Math.round(+m[0]), Math.round(+m[1]), Math.round(+m[2])]; };
+      const rgb = (s) => {
+        if (!s) return null;
+        // color-mix() serialises as `color(srgb r g b)` with 0-1 FLOATS, not 0-255 integers.
+        // The digit-scrape below reads 0.848 0.848 0.846 as rgb(1,1,1) and reports near-white text
+        // as near-black. Caught 2026-08-20 the moment a template used color-mix for a tonal tier;
+        // it made a passing figure report 1.42:1. Third colour-parsing bug in this file after the
+        // rough.js hex strokes and the HLS saturation issue, so parse the FORM, never scrape digits.
+        const cs = s.match(/color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?/i);
+        if (cs) {
+          if (cs[4] !== undefined && parseFloat(cs[4]) === 0) return null;
+          return [1, 2, 3].map(i => Math.round(Math.max(0, Math.min(1, parseFloat(cs[i]))) * 255));
+        }
+        const m = s.match(/\d+(\.\d+)?/g); if (!m) return null;
+        if (m.length >= 4 && parseFloat(m[3]) === 0) return null;
+        return [Math.round(+m[0]), Math.round(+m[1]), Math.round(+m[2])];
+      };
       const effBg = (el) => { let n = el; while (n && n !== document.documentElement) { const b = rgb(getComputedStyle(n).backgroundColor); if (b) return b; n = n.parentElement; } return [255, 255, 255]; };
 
       // leaf text elements

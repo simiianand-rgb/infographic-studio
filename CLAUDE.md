@@ -20,6 +20,13 @@ This studio turns a one-line prompt into a **publishable, on-brand infographic**
 ## Workflow (every infographic)
 1. **Plan first.** Read `brand/design-rules.md`. Pick the template (`numbered-list` / `comparison` / `steps` / `stat`) and the pillar → candy (AI/Tech=blue, Money/Career=lime, Culture=pink, Body/Health=yellow). Draft the brief (headline ≤6 words for UPPERCASE, or 7+ sentence case; one Caslon italic accent word; 3–6 points). **Align with Simi before writing code.**
 2. **Copy gate.** Run the copy through **`anti-ai-language-gate`**. No em dashes, no emoji, deny-replace ≤1. **Every number is real (proof bank) or `[VERIFY]`.** Never fabricate a stat/quote/credential on a publishable asset.
+   **This fires on TEMPLATE copy too, not only on a finished piece.** A template's demo headline and
+   subline get read, screenshotted and copied forward into every artifact built from it, so slop there
+   propagates. Gate the words BEFORE the first render, not after the picture looks right. Cost of
+   learning this: `gap-rows` shipped four variants carrying "not where it started, not where it landed,
+   how far it had to travel", a `not this, not that, but this` T1 ban, through both design gates and
+   past three review passes. The design gates cannot read. **It applies in every register**, KEEL and
+   DATUM alike, because it governs words rather than looks.
 3. **Build.** Copy the chosen `templates/*.html` and fill it. Keep the `.canvas`, `.ig-head`, `.ig-body`, `.ig-foot` structure and the footer (headshot + name + handle).
 4. **Render + AUDIT.**
    - `node scripts/render.mjs <html> <slug>` → writes `outputs/<slug>/v##_<date>_<time>.png` (+ html twin + **`.json` sidecar**).

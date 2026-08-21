@@ -708,6 +708,12 @@ hidden scrollbars, `transition: all`, 8-to-9px type, and the italic-in-heading a
 
 ## 24 · THE GATE — `scripts/datumqc.mjs`
 
+> **The register gate does not read.** `datumqc.mjs` checks tokens, type, geometry and motion. It has
+> no opinion about the words. Any DATUM artifact carrying copy runs **`anti-ai-language-gate`** first,
+> then `datumqc.mjs`, then `audit.mjs` if it is a poster. The order matters: fixing a banned sentence
+> after the layout is set means re-flowing the layout. Added 2026-08-20 after a T1 deny-replace shipped
+> on four cards that passed every design gate at 100.
+
 The register is enforced, not remembered. Built 2026-08-20, closing the gap §23 named.
 
 ```
