@@ -1,0 +1,163 @@
+{
+  "draft": "Projects/Content/Drafts/2026-07-14_substack_ai-cognition_v11_draft.md",
+  "generated": "2026-08-20",
+  "beats": [
+    {
+      "heading": "(opening)",
+      "line": 1,
+      "words": 445,
+      "signals": []
+    },
+    {
+      "heading": "You think I'm being dramatic",
+      "line": 11,
+      "words": 211,
+      "signals": [
+        "data-viz"
+      ]
+    },
+    {
+      "heading": "The trap is that it's good",
+      "line": 17,
+      "words": 554,
+      "signals": []
+    },
+    {
+      "heading": "I don't even want to write anymore",
+      "line": 29,
+      "words": 532,
+      "signals": []
+    },
+    {
+      "heading": "Picture the dinner in 2035",
+      "line": 37,
+      "words": 219,
+      "signals": []
+    },
+    {
+      "heading": "This already happened to me once",
+      "line": 43,
+      "words": 196,
+      "signals": []
+    },
+    {
+      "heading": "This is just calculators, though. Right?",
+      "line": 49,
+      "words": 285,
+      "signals": []
+    },
+    {
+      "heading": "Your typos are about to be worth money",
+      "line": 55,
+      "words": 659,
+      "signals": []
+    },
+    {
+      "heading": "The fix is almost stupid",
+      "line": 67,
+      "words": 261,
+      "signals": []
+    },
+    {
+      "heading": "Guard the other thing",
+      "line": 75,
+      "words": 132,
+      "signals": []
+    }
+  ],
+  "plan": [
+    {
+      "id": "V01",
+      "kind": "hero",
+      "concept": "the muscle you stop using",
+      "location": "(opening)",
+      "origin": "ledger:0 SEED",
+      "intent": "D2",
+      "surface": "S2",
+      "text_bearing": "TITLE-ONLY",
+      "producer": "B",
+      "template": null,
+      "option_a": "reg-keel m-pink m-light m-loose",
+      "option_b": "reg-keel m-butter m-dark m-loose",
+      "register_hint": "job is to be LIKED -> KEEL leads",
+      "evidence": [],
+      "note": null,
+      "strip_test": "Cut it. If the point survives unchanged it was decoration and it is cut.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "V02",
+      "kind": "framework",
+      "concept": "the trap is that it's good",
+      "location": "The trap is that it's good",
+      "origin": "ledger:3 MOAT",
+      "intent": "C2",
+      "surface": "S1",
+      "text_bearing": "FULL-COPY",
+      "producer": "B",
+      "template": "failure-rail | loop-ring",
+      "option_a": "reg-keel m-pink m-light m-loose",
+      "option_b": "reg-datum m-light m-tidy",
+      "register_hint": "either; DATUM if it is evidence, KEEL if it is a story device",
+      "evidence": [],
+      "note": null,
+      "strip_test": "Cut it. If the point survives unchanged it was decoration and it is cut.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "V03",
+      "kind": "illustration",
+      "concept": "the dinner table in 2035",
+      "location": "Picture the dinner in 2035",
+      "origin": "ledger:3 MOAT",
+      "intent": "D1",
+      "surface": "S1",
+      "text_bearing": "NONE",
+      "producer": "A",
+      "template": null,
+      "option_a": "reg-keel m-pink m-light m-loose",
+      "option_b": "reg-datum m-light m-tidy",
+      "register_hint": "KEEL (image-gen, her illustrative register)",
+      "evidence": [],
+      "note": null,
+      "strip_test": "Cut it. If the point survives unchanged it was decoration and it is cut.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "V04",
+      "kind": "quote-card",
+      "concept": "the sticky line",
+      "location": "Your typos are about to be worth money",
+      "origin": "ledger:5 VOICE",
+      "intent": "D4",
+      "surface": "S3",
+      "text_bearing": "FULL-COPY",
+      "producer": "B",
+      "template": "quote-a-struck",
+      "option_a": "reg-keel m-peri m-dark m-tidy",
+      "option_b": "reg-keel m-pink m-light m-loose",
+      "register_hint": "job is to be LIKED -> KEEL leads",
+      "evidence": [],
+      "note": null,
+      "strip_test": "Cut it. If the point survives unchanged it was decoration and it is cut.",
+      "status": "PROPOSED"
+    }
+  ],
+  "dropped_from_ledger": [
+    {
+      "kind": "data-viz",
+      "armed_at": "2 RESEARCH",
+      "concept": "a stat that was cut in revision",
+      "anchor": "a statistic that no longer appears anywhere",
+      "still_in_draft": false
+    }
+  ],
+  "ratified": false,
+  "rules": [
+    "Visuals ship LAST, on locked writing. No mid-draft placeholders.",
+    "producer = f(text_bearing): anything carrying text or numbers is Producer B.",
+    "Two mode options per visual, never one — the editorial choice stays Simi's.",
+    "The strip test is a judgment call and is surfaced, never auto-applied.",
+    "Nothing renders until ratified:true."
+  ]
+}

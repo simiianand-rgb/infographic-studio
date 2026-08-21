@@ -1,0 +1,37 @@
+{
+  "draft": "2026-07-14_substack_ai-cognition_v11_draft.md",
+  "note": "Visual Ledger \u2014 armed across Essay Engine Stages 0-5. Hand-written here to exercise Stage 6; in a real run the Essay Engine writes it as it goes.",
+  "candidates": [
+    {
+      "kind": "hero",
+      "armed_at": "0 SEED",
+      "concept": "the muscle you stop using",
+      "anchor": "I don't even want to write anymore",
+      "location": "(opening)"
+    },
+    {
+      "kind": "framework",
+      "armed_at": "3 MOAT",
+      "concept": "the trap is that it's good",
+      "anchor": "The trap is that it's good"
+    },
+    {
+      "kind": "illustration",
+      "armed_at": "3 MOAT",
+      "concept": "the dinner table in 2035",
+      "anchor": "Picture the dinner in 2035"
+    },
+    {
+      "kind": "quote-card",
+      "armed_at": "5 VOICE",
+      "concept": "the sticky line",
+      "anchor": "Your typos are about to be worth money"
+    },
+    {
+      "kind": "data-viz",
+      "armed_at": "2 RESEARCH",
+      "concept": "a stat that was cut in revision",
+      "anchor": "a statistic that no longer appears anywhere"
+    }
+  ]
+}

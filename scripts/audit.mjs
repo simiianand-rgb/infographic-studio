@@ -86,6 +86,23 @@ async function main() {
       // overlap, but it can enforce a DECLARATION. A canvas that says data-lens="empty" must have a
       // lens box published by kleon-marks, must keep every word out of it, and must carry a caption
       // that names it from OUTSIDE. Absent the declaration this costs nothing.
+      // ---- K42 · THE CLAIM/ARGUMENT SPLIT (declared, never inferred) ----
+      // Law KL5: the claim is drawn, the argument is typeset. The failure mode is not subtle and it is
+      // the one that will actually happen: someone sets the body in the display face, or sets the claim
+      // at body size, and the split that IS the device quietly collapses into a long paragraph with a
+      // bold first line. A gate cannot infer which text is a claim. It can enforce a declaration.
+      out.split = null;
+      if (canvas.dataset.split === "claim-argument") {
+        const pick = (sel) => {
+          const el = canvas.querySelector(sel);
+          if (!el) return null;
+          const cs = getComputedStyle(el);
+          return { fam: cs.fontFamily.split(",")[0].replace(/["']/g, "").trim(), fs: parseFloat(cs.fontSize),
+                   words: (el.textContent || "").trim().split(/\s+/).filter(Boolean).length };
+        };
+        out.split = { claim: pick("[data-claim]"), argument: pick("[data-argument]") };
+      }
+
       out.lens = null;
       if (canvas.dataset.lens) {
         const box = (canvas.dataset.lensBox || "").split(",").map(Number);
@@ -447,6 +464,33 @@ async function main() {
           D.italics.slice(0, 4).map(s => `"${s}"`));
         add("datum-register-gate", "brand", "info", true,
           "register doctrine is NOT checked here — run: node scripts/datumqc.mjs <html>");
+      }
+
+      // K42 · THE CLAIM/ARGUMENT SPLIT — only runs on a canvas that declares data-split
+      if (data.split) {
+        const { claim, argument } = data.split;
+        if (!claim || !argument) {
+          add("split-parts", "layout", "hard", false,
+            `data-split="claim-argument" declared but ${!claim ? "[data-claim]" : "[data-argument]"} is missing`);
+        } else {
+          const RATIO = 2.5;   // below this the claim stops reading as a different register and becomes a lead-in
+          const ratio = claim.fs / argument.fs;
+          add("split-faces", "fonts", "hard", claim.fam.toLowerCase() !== argument.fam.toLowerCase(),
+            claim.fam.toLowerCase() !== argument.fam.toLowerCase()
+              ? `the two registers use different faces (${claim.fam} over ${argument.fam})`
+              : `claim and argument are both set in ${claim.fam} — the split IS the device, one face is just a headline`);
+          add("split-scale", "fonts", "hard", ratio >= RATIO,
+            `claim is ${ratio.toFixed(1)}x the argument (need >=${RATIO}x)` +
+            (ratio >= RATIO ? "" : " — at this ratio the claim reads as a first line, not as a claim"));
+          // KL5: the hand is never the body. In KEEL the script face is the hand.
+          add("split-hand-not-body", "fonts", "hard", !/caveat|shantell|script/i.test(argument.fam),
+            /caveat|shantell|script/i.test(argument.fam)
+              ? `the argument is set in ${argument.fam}, a hand face — law KL5 says the hand carries the claim, never the body`
+              : "the argument is machine type, per KL5");
+          add("split-argument-length", "density", "soft", argument.words >= 25,
+            `the argument runs ${argument.words} words` +
+            (argument.words >= 25 ? "" : " — under ~25 this is a subtitle, and the template is doing nothing a quote card cannot"));
+        }
       }
 
       // K39 · THE EMPTY LENS — only runs on a canvas that declares data-lens

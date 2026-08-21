@@ -46,7 +46,14 @@
     const div = document.createElement('div');
     div.className = 'bar';
     div.style.cssText = `left:${X}px;top:${y}px;width:${b.w}px;height:${H}px;color:${b.txt};background:${b.fill};border-radius:4px`;
-    div.innerHTML = `<div class="bk" style="opacity:.82">${b.k}</div><div class="bt">${b.t}</div><div class="bd" style="opacity:.95">${b.d}</div>`;
+    // Dim tiers are MIXED, not opacity'd (registered ban, design-rules.md 2026-08-20). The bar's
+    // text colour is data-driven so there is no single token to swap to; color-mix against the bar's
+    // OWN fill is the exact equivalent of the old opacity over that fill, with one difference that
+    // matters: the computed `color` is now a real value, so audit.mjs can measure what renders
+    // instead of scoring the full-strength colour that never appears on screen.
+    div.innerHTML = `<div class="bk" style="color:color-mix(in srgb, ${b.txt} 82%, ${b.fill})">${b.k}</div>`
+                  + `<div class="bt">${b.t}</div>`
+                  + `<div class="bd" style="color:color-mix(in srgb, ${b.txt} 95%, ${b.fill})">${b.d}</div>`;
     host.appendChild(div);
     // hand-drawn wobble BORDER on top
     svgtop.appendChild(rc.rectangle(X, y, b.w, H, { fill: 'none', stroke: '#1a1a1a', strokeWidth: 3.5, roughness: 1.4 }));

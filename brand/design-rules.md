@@ -65,6 +65,38 @@ Dark modes (`blueprint`, `chalk`) flip ink to light; hand-drawn text uses `color
 - **Variation themes** (add a class to `.hd-canvas`, compose freely): `grain` (faint self-contained noise), `ruled` / `dotgrid` (paper texture), `editorial` (refined muted palette — dusty rose / slate / sage / ochre on ivory), `highlighter` (marker-swipe accent), `ink` (warm monochrome). Live in `handdrawn.css`.
 - Templates read candy vars from the `.hd-canvas` element (not `:root`), so theme overrides apply to JS-drawn shapes too.
 
+## NO OPACITY DIMMING — dim with a token, never with `opacity` (2026-08-20)
+
+**Hard rule, all modes, enforced by `audit.mjs` (`no-opacity-dimming`).** Text may not be dimmed with
+`opacity`. A dim tier is a COLOUR, and it gets declared as one.
+
+**Why, and both reasons cost something to find.** Discovered on `c3-dashed-doomed-path`:
+
+1. **The linter reads DECLARED colours, so opacity makes the score lie.** That template's losing path
+   declared `--ink-soft` and reported **8.38:1**, while `opacity:.72` rendered it at **4.03:1**. It passed
+   at 100/100 while looking washed out. A gate that cannot see the defect is worse than no gate, because
+   the score is taken as evidence.
+2. **`opacity` composites the DOM subtree only.** The dashed connectors are drawn into the sibling
+   `.tz-svg` layer with their colour set directly, so CSS opacity never reached them. The arrows came out
+   BRIGHTER than the boxes they connect. One intended dim tier had silently become two.
+
+**What to do instead:**
+- Use an existing token: `--ink-soft` is the secondary tier and exists for exactly this.
+- When the base colour is data-driven and there is no single token to reach for, derive one with
+  `color-mix(in srgb, <colour> N%, <the ground it sits on>)`. That is arithmetically identical to opacity
+  over that ground, with the one difference that matters: the computed `color` becomes a real value the
+  linter can measure.
+- Keep the drawn layer in step. If a mark in `.tz-svg` represents the same tier, give it the same value.
+
+**Scope is TEXT.** Non-text decoration may still use `opacity` — the grain overlay, hairline rules. It
+carries no reading, so there is no contrast to misreport.
+
+**Parser note (found while enforcing this).** Chrome serialises `color-mix()` as `color(srgb r g b)` with
+**0-1 floats**. `audit.mjs` scraped digits and read `0.848 0.848 0.846` as `rgb(1,1,1)`, reporting
+near-white text as near-black at 1.42:1. Fixed by parsing the FORM instead of scraping digits. Third
+colour-parsing bug in that file after the rough.js hex strokes and the HLS saturation issue — the standing
+lesson is that colour must be parsed, never scraped.
+
 ## The DEK is Inter, and it does not defer (2026-08-20)
 
 The **dek** is the line sitting directly under a bolded Bricolage headline. It was Fraunces across the
@@ -119,6 +151,7 @@ real work in any of them, that one takes `.tz-dek alt` rather than a new rule.
 The quote archetype was rebuilt: a whole block of rounded Shantell + double-underline read plain/AI-slop. Now **Fraunces** (expressive display serif, self-hosted, `WONK`/`SOFT` axes on) + an oversized quote mark + the key word (`#hot`) **hand-circled once** (no double underline). Eyebrow/byline are warm gray that clears WCAG AA. Fraunces is in the font set + audit allowlist. Rejected alternates kept as `_drafts/quote-display` (Bricolage statement) and `_drafts/quote-note` (Fraunces-italic legal-pad note) if we want them as modes later. **Lesson (standing):** big body text needs a display face with character (serif or Bricolage), never a rounded sans in bulk.
 
 ## Revision log
+- 2026-08-20 — v0.x: **`opacity` BANNED as a dimming mechanism for text, all modes.** New hard check `no-opacity-dimming` in `audit.mjs`, plus effective-opacity collection (an element's opacity times every ancestor's). Negative-tested before shipping: re-adding `opacity:.72` to c3 drops it to 55/100 with 1 hard fail, so the gate is proven to fire rather than assumed to. Swept all 33 tactile templates plus the hand-drawn and forest/graphite sets; one genuine violation found (`handdrawn-ladder`, inline `opacity:.82/.95` on bar labels) and fixed with `color-mix` against each bar's own fill. Also fixed a real parser bug the sweep exposed: the `rgb()` helper mis-read `color(srgb 0.848 …)` as `rgb(1,1,1)`. Pre-existing unrelated soft fails left alone and logged: `tactile-stat` still trips the butter-on-cream value problem, which is the open VE1b cream-register rebuild, not this change.
 - 2026-08-20 — v0.x: **the DEK moves from Fraunces to Inter, register-wide.** Simi rejected the serif under the bolded headline. New `.tz-dek` class + `--tz-dek` / `--tz-dek-alt` tokens in `tactile.css`, so the spec lives in ONE place instead of being re-declared per template. Applied to all 7 tactile templates that carry a dek (c10-inverted-u, c7-walk-away-line, c3-dashed-doomed-path, gap-rows, gap-rows-b, isotype-unit-array, kleon-node-map). Eyebrows (`.eye`), in-figure italic annotations and card body copy are explicitly NOT in scope. Diagnosis that produced the spec: the corporate feeling came from the SETTINGS (24px / 1.32 / soft grey / deferential), not from Inter — proved by a third option that kept Inter, went smaller and airier, and read as the most corporate of the set. Specimens kept at `_drafts/dek-specimen.html` and `_drafts/dek-specimen-2.html`.
 - 2026-08-07 — v0: seeded from KEEL v1. Poster scale set (title 76–98px, body 21–28px).
 - 2026-08-10 — v0.2: added **hand-drawn mode** (`handdrawn.css`) as a second mode alongside sharp KEEL, per Simi. Self-hosted Shantell Sans + Caveat; vendored rough.js; two archetypes; `render.mjs` extended for variable canvas size (newsletter). Proofs: "Your Year in Weeks" unit grid + "Where AI breaks trust" annotated diagram.
