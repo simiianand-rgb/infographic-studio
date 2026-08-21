@@ -21,9 +21,43 @@ types are all text-bearing and belong here.
 | `kleon-node-map` | **C5 network** | Hand-drawn ellipses, every left node connected to every right node |
 | `kleon-venn` | **A5 categorization + D4 stance** | Two circles, the overlap left EMPTY, named from outside by a leader arrow. Device K39 |
 | `kleon-venn-bone` | same | The ground-flipped twin of `kleon-venn`, for in-body (S1). Same geometry, accent re-measured |
+| `kleon-claim-page` | **C9 orientation + D4 stance** | A display-scale claim over a paragraph of machine-set argument. Device K42, law KL5 |
 
 All five originals: **1080x1350**, `.tz-canvas dark`, **audit passes with zero fails**. The venn pair
 added 2026-08-20, both 100/100.
+
+## The claim page, and the one hole it fills
+
+`kleon-claim-page` is device **K42** (`4.31.26`, `4.25.36`) and law **KL5**: *the claim is drawn, the
+argument is typeset.* Kleon sets the claim at display scale in the hand and lets ordinary machine type
+carry the reasoning underneath. **The hand is never the body.**
+
+**Why it exists:** nothing else in this folder carries a PARAGRAPH. Every other template is a card
+holding fragments, labels or list items. This is the only one where a claim gets argued on the same
+canvas, and that was the structural hole in the set.
+
+**It is also the port answer.** The standing objection was that Kleon's register cannot be used without
+unlocking Simi's typefaces. That is only true if the hand is the body. Here the split runs Bricolage 800
+against Fraunces, which is KEEL exactly as locked, and the hand survives where it always does in this
+studio: in the STROKE, the rule under the claim.
+
+Declaring **`data-split="claim-argument"`** with `[data-claim]` and `[data-argument]` turns on four checks:
+
+- `split-faces` (hard) the two must not be the same face. One face is a headline, not a register split.
+- `split-scale` (hard) the claim must be at least 2.5x the body, or it reads as a first line.
+- `split-hand-not-body` (hard) the body may not be set in a hand face. That is KL5, enforced.
+- `split-argument-length` (soft) under ~25 words it is a subtitle, and a quote card would do the job.
+
+Negative-tested on build: collapsing the split to one face at 1.3x fails two hard checks.
+
+**The body size is arithmetic, not taste.** The essay-inline floor is 1.76% of a 680px column, which is
+11.97px. A 1080 canvas scales by 0.63 into that column, so body type must be **at least 19px on canvas**
+to survive placement. It is set at 26px, landing near 16px in the column: a reading size rather than a
+surviving one.
+
+**No dark twin, deliberately.** Law KL3 says his ground flips by page FUNCTION: drawn device pages run
+white on black, pages carrying typeset reading matter run black on white. A dark twin of a reading page
+would contradict the corpus it came from.
 
 ## The venn, and why its rule is a gate rather than a sentence
 

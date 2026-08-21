@@ -163,11 +163,18 @@ def build_plan(draft_path, ledger):
         nonlocal n
         n += 1
         spec = INTENTS[kind]
-        a, b = MODE_PAIRS[spec["surface"]]
+        prod = producer(spec["text_bearing"])
+        if prod == "A":
+            # Producer A takes a PROMPT, not a stylesheet. Its two options are
+            # the two written register blocks from visuals.md §8, not CSS classes.
+            a, b = "REGISTER: BONE (black on warm bone, in-body)", "REGISTER: INK (bone-white on black)"
+        else:
+            a, b = MODE_PAIRS[spec["surface"]]
         rows.append({
             "id": "V%02d" % n, "kind": kind, "concept": concept, "location": location,
             "origin": origin, "intent": spec["intent"], "surface": spec["surface"],
-            "text_bearing": spec["text_bearing"], "producer": producer(spec["text_bearing"]),
+            "text_bearing": spec["text_bearing"], "producer": prod,
+            "option_kind": "prompt-register" if prod == "A" else "css-mode",
             "template": TEMPLATE[kind], "option_a": a, "option_b": b,
             "register_hint": REGISTER_HINT.get(kind),
             "evidence": evidence or [], "note": note,
@@ -250,6 +257,13 @@ def dispatch(plan, plan_path):
     for r in b:
         if r in blocked:
             print("  skip %s — %s" % (r["id"], r["note"]))
+            continue
+        if not r["template"]:
+            # A text-bearing visual with no template is not dispatchable. Saying
+            # "template None" and moving on would look like a plan when it is a hole.
+            print("  HOLD %s (%s, %s) — text-bearing so Producer B, but NO TEMPLATE EXISTS for this "
+                  "kind yet. Build it or re-cut the visual to a kind that has one."
+                  % (r["id"], r["kind"], r["intent"]))
             continue
         print("  %s -> template %s, two renders (%s / %s), then audit.mjs >=95 and figqc.mjs exit 0"
               % (r["id"], r["template"], r["option_a"], r["option_b"]))

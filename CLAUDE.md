@@ -17,6 +17,26 @@ This studio turns a one-line prompt into a **publishable, on-brand infographic**
 - `brand/design-rules.md` **is the QA rubric.** When the look changes, edit it there FIRST, then the CSS. Log the change in its Revision log.
 - KEEL canon in `About Me/` is never edited in place. A keeper revision here flows back to KEEL only on Simi's explicit sign-off (propose, never auto-edit canon).
 
+## STAGE 6 — the Essay Engine handoff (built 2026-08-20)
+
+For a visual belonging to a PIECE rather than a one-off poster, the entry point is the orchestrator,
+not this workflow:
+
+```
+python3 scripts/stage6.py <locked-draft.md>          # consume ledger + beat-scan -> Visual Plan
+python3 scripts/stage6.py <locked-draft.md> --dispatch   # only after "ratified": true
+```
+
+It consumes the **Visual Ledger** the Essay Engine arms across Stages 0-5
+(`plans/<slug>_visual-ledger.json`), reconciles it against the locked draft (a candidate armed at
+Stage 3 that got cut in revision is dropped), beat-scans for what the ledger missed, and emits
+`plans/<slug>_visual-plan.json` with intent, surface, producer, template and **two options** per
+visual. **It refuses to dispatch until the plan is ratified.** The strip test is surfaced, never
+auto-applied: a script that silently drops a visual is worse than one that asks.
+
+Without a ledger it runs on beat-scan alone and says so — Stage 6 is designed to be starved, because
+a beat-scan cannot recover a metaphor that was never logged.
+
 ## Workflow (every infographic)
 1. **Plan first.** Read `brand/design-rules.md`. Pick the template (`numbered-list` / `comparison` / `steps` / `stat`) and the pillar → candy (AI/Tech=blue, Money/Career=lime, Culture=pink, Body/Health=yellow). Draft the brief (headline ≤6 words for UPPERCASE, or 7+ sentence case; one Caslon italic accent word; 3–6 points). **Align with Simi before writing code.**
 2. **Copy gate.** Run the copy through **`anti-ai-language-gate`**. No em dashes, no emoji, deny-replace ≤1. **Every number is real (proof bank) or `[VERIFY]`.** Never fabricate a stat/quote/credential on a publishable asset.

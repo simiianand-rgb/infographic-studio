@@ -25,13 +25,13 @@
 
      `data-split="claim-argument"` turns on the audit checks. KEEL cream. Dark twin: kleon-claim-page-ink. -->
 <style>
-  .tz-canvas{width:1080px;height:1120px;padding:86px 96px 76px;display:flex;flex-direction:column}
+  .tz-canvas{width:1080px;height:824px;padding:80px 96px 72px;display:flex;flex-direction:column}
   /* THE CLAIM. Display scale, tight, and it stops well short of the full measure: a claim that runs
      the same width as its own argument reads as a first paragraph, not as a claim. */
   .claim{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:78px;line-height:.98;
      letter-spacing:-.035em;color:var(--ink);max-width:15ch;margin:0}
   /* The gap the hand rule lives in. It is the register boundary, so it gets real air on both sides. */
-  .gap{height:104px;flex:0 0 auto}
+  .gap{height:82px;flex:0 0 auto}
   /* THE ARGUMENT. Machine type, reading size, generous leading. Left-aligned rather than justified:
      justification is Kleon's SKIN, and at this measure it opens rivers. The device is the split. */
   .arg{font-family:var(--tz-body),serif;font-size:26px;line-height:1.52;color:var(--ink-soft);
@@ -42,7 +42,7 @@
 </style></head>
 <body>
 <div class="tz-canvas" id="cv" data-surface="essay-inline" data-split="claim-argument">
-  <svg class="tz-svg" id="svg" width="1080" height="1120" viewBox="0 0 1080 1120"></svg>
+  <svg class="tz-svg" id="svg" width="1080" height="824" viewBox="0 0 1080 824"></svg>
   <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
     <h1 class="claim" id="claim" data-claim>you cannot outsource the part that makes it yours</h1>
     <div class="gap"></div>
@@ -50,7 +50,8 @@
       <p>Everything upstream of the work can be handed off. The research, the transcript, the first pass
       at a structure, the version that fixes the typos. None of it carries a fingerprint.</p>
       <p>The part that does is the judgement about what to cut. That one has to survive contact with your
-      own taste, and taste does not delegate. It is the only step where being slower is <em>the point</em>.</p>
+      own taste, and most days you cannot explain the call. It is the only step where being slower is
+      <em>the point</em>.</p>
     </div>
   </div>
   <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
@@ -63,7 +64,7 @@ document.fonts.ready.then(()=>requestAnimationFrame(()=>{
   // THE ONLY MARK ON THE PAGE, and it is doing a job: it is the seam between the two registers.
   // Stroke weight is matched to the claim's stem (Bricolage 800 at 78px), because a hairline under a
   // display line reads as a foreign object sitting on top rather than as part of the same hand.
-  m.underline('#claim', {dy: 44, strokeWidth: 9, stroke: '#211f1b'});
+  m.underline('#claim', {dy: 34, strokeWidth: 5, stroke: '#211f1b', roughness: 1.9, bowing: 2.4});
   window.__drawn = true;
 }));
 </script>

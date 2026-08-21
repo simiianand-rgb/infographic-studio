@@ -76,6 +76,7 @@
       "surface": "S2",
       "text_bearing": "TITLE-ONLY",
       "producer": "B",
+      "option_kind": "css-mode",
       "template": null,
       "option_a": "reg-keel m-pink m-light m-loose",
       "option_b": "reg-keel m-butter m-dark m-loose",
@@ -95,6 +96,7 @@
       "surface": "S1",
       "text_bearing": "FULL-COPY",
       "producer": "B",
+      "option_kind": "css-mode",
       "template": "failure-rail | loop-ring",
       "option_a": "reg-keel m-pink m-light m-loose",
       "option_b": "reg-datum m-light m-tidy",
@@ -114,9 +116,10 @@
       "surface": "S1",
       "text_bearing": "NONE",
       "producer": "A",
+      "option_kind": "prompt-register",
       "template": null,
-      "option_a": "reg-keel m-pink m-light m-loose",
-      "option_b": "reg-datum m-light m-tidy",
+      "option_a": "REGISTER: BONE (black on warm bone, in-body)",
+      "option_b": "REGISTER: INK (bone-white on black)",
       "register_hint": "KEEL (image-gen, her illustrative register)",
       "evidence": [],
       "note": null,
@@ -133,6 +136,7 @@
       "surface": "S3",
       "text_bearing": "FULL-COPY",
       "producer": "B",
+      "option_kind": "css-mode",
       "template": "quote-a-struck",
       "option_a": "reg-keel m-peri m-dark m-tidy",
       "option_b": "reg-keel m-pink m-light m-loose",
@@ -152,11 +156,11 @@
       "still_in_draft": false
     }
   ],
-  "ratified": false,
+  "ratified": true,
   "rules": [
     "Visuals ship LAST, on locked writing. No mid-draft placeholders.",
     "producer = f(text_bearing): anything carrying text or numbers is Producer B.",
-    "Two mode options per visual, never one — the editorial choice stays Simi's.",
+    "Two mode options per visual, never one \u2014 the editorial choice stays Simi's.",
     "The strip test is a judgment call and is surfaced, never auto-applied.",
     "Nothing renders until ratified:true."
   ]
