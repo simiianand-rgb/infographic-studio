@@ -983,12 +983,12 @@ fusion was declined. Never silent.
 
 The audit trail. A device not listed here has not crossed, whatever else a doc says about it.
 
-| Date | Device | Intent | Route | Sources fused / reason declined |
+| Date | Device | Intent | Route + §19 port tier | Sources fused / reason declined |
 |---|---|---|---|---|
-| 2026-08-20 | `inverted-u-unnumbered` | **C10** | FUSION | Codie INT-047 (the rise-and-fall curve, the unnumbered axis, filled-vs-hollow markers) + Urban (the annotation arrow) + our own §9b hairline dashed leader. Three components, two outside sources. |
-| 2026-08-20 | `walk-away-line` | **C7** (variant) | FUSION | Codie INT-046 (two named regions, hollow boundary marker, consequence on a dashed leader) + our own §14 fidelity encoding, which replaces the source's red/green valence entirely. |
-| 2026-08-20 | `payload-mark` | register rule, not an intent | **SOLO ADOPT** | Codie INT-042 + INT-048, single source. **Fusion declined because the device is irreducible** — one small coloured object in an achromatic frame has no separable components to blend with a second source. There is nothing to weave. Differentiation is carried instead by the pigment: oxblood on bone, butter on ink, never CT's bright red. See the payload exception in §14. |
-| 2026-08-20 | `kleon-venn` / the empty lens named from outside | **A5** | **SOLO ADOPT** | Austin Kleon `9.27.54`, single source. Fusion declined: no second source in the corpus holds the move (Jun Yuh's rings sit on a quadrant, the Hagy venns are unsourced) and waiting would have left a live `figqc` text-over-text defect standing. Logged in full at the Log entry below; entered here so this register stays complete. |
+| 2026-08-20 | `inverted-u-unnumbered` | **C10** | FUSION · port tier: **MEASURED SWAP** (oxblood↔butter) | Codie INT-047 (the rise-and-fall curve, the unnumbered axis, filled-vs-hollow markers) + Urban (the annotation arrow) + our own §9b hairline dashed leader. Three components, two outside sources. |
+| 2026-08-20 | `walk-away-line` | **C7** (variant) | FUSION · port tier: **FREE** (fidelity-carried) | Codie INT-046 (two named regions, hollow boundary marker, consequence on a dashed leader) + our own §14 fidelity encoding, which replaces the source's red/green valence entirely. |
+| 2026-08-20 | `payload-mark` | register rule, not an intent | **SOLO ADOPT** · port tier: **MEASURED SWAP** (it is colour by definition) | Codie INT-042 + INT-048, single source. **Fusion declined because the device is irreducible** — one small coloured object in an achromatic frame has no separable components to blend with a second source. There is nothing to weave. Differentiation is carried instead by the pigment: oxblood on bone, butter on ink, never CT's bright red. See the payload exception in §14. |
+| 2026-08-20 | `kleon-venn` / the empty lens named from outside | **A5** | **SOLO ADOPT** · port tier: **MEASURED SWAP** (the leader is the accent) | Austin Kleon `9.27.54`, single source. Fusion declined: no second source in the corpus holds the move (Jun Yuh's rings sit on a quadrant, the Hagy venns are unsourced) and waiting would have left a live `figqc` text-over-text defect standing. Logged in full at the Log entry below; entered here so this register stays complete. |
 
 **Rule refinements this first run forced, both worth keeping:**
 
@@ -1005,6 +1005,16 @@ The audit trail. A device not listed here has not crossed, whatever else a doc s
 
 ## Log
 
+- 2026-08-20 — **§19 THE PORTABILITY LAW added** (Simi ratified it out of the twin builds). A device's cost to
+  move between grounds is set by WHICH CHANNEL carries its meaning: fidelity, line style, geometry and count are
+  FREE (no contrast to invert), colour-carried meaning costs a MEASURED SWAP against §13's table, and a meaning
+  whose only working pigment is unavailable on the other ground is BLOCKED — a second design, not a twin.
+  Evidence is the three twins built today, not argument: `c7` cost ONE constant, `c10` needed oxblood↔butter
+  (9.03/1.44 against 1.13/11.52 — near mirror images), `c3` swapped only its accent while dashed-versus-solid
+  crossed untouched. **The actionable half: put the VERDICT in a free channel and spend colour on emphasis.**
+  Explicitly does NOT deprecate colour — the §14 payload exception stands, because a colour pointer is read
+  faster at small size than a fidelity dial. The law is know-what-you-are-buying, and §17d now records which
+  tier each crossing device sits in.
 - 2026-08-20 — **`opacity` BANNED as a dimming mechanism for text, all modes, and the gate now enforces it.**
   Rule in `design-rules.md`; check `no-opacity-dimming` in `audit.mjs`, which now also collects each text
   element's EFFECTIVE opacity (its own times every ancestor's). **Negative-tested before shipping**, the same
@@ -1027,6 +1037,24 @@ The audit trail. A device not listed here has not crossed, whatever else a doc s
   text as near-black at 1.42:1. Fixed by parsing the FORM. **Third colour-parsing bug in that file** after the
   rough.js hex strokes and the HLS saturation issue, so the standing lesson is now explicit: colour is PARSED,
   never scraped.
+- 2026-08-20 — **K42 ships as a two-mode pair, and its body moves to Inter. Both are Simi's rulings.**
+  **(1) Two modes.** She asked for a dark twin. The corpus argues against it: KL3 says Kleon's ground flips
+  by page FUNCTION, and typeset reading matter runs black on white, which is why the first build shipped
+  cream only. Her ruling stands and the cost is recorded in the file rather than hidden: light type on a
+  dark ground is harder to read at length, so the long argument belongs on cream and INK keeps it short.
+  The two files differ by one class and two mark strokes, because every type colour comes from `--ink`.
+  **(2) The argument moves from Fraunces to Inter**, inheriting `.tz-dek` rather than restating a spec,
+  per the register-wide dek decision earlier today. Two deliberate deviations, both because this is prose
+  and a dek is a standfirst: leading opens 1.28 → 1.5, measure widens 660 → 788.
+  **What the change costs, stated plainly:** Bricolage over Inter is grotesque over grotesque, so the
+  split now carries on SCALE and WEIGHT rather than on face contrast, and `split-scale` lands at exactly
+  2.5×, the gate floor, with no headroom. `class="arg tz-dek alt"` flips it back to Fraunces in one word.
+  **What the change taught, and this is the transferable part:** Inter is installed at weight 400 with NO
+  ITALIC, so the emphasis could not be styled at all. Law **KL1**, from this same corpus, already answers
+  it — in a mono-weight register emphasis is underline, size or ground, never weight — so the stress is now
+  a hand underline on the mark layer. **The corpus taught the port how to survive its own font lock.**
+  Also caught in this pass: at Inter's larger block the last line ran into the footer, which no gate
+  checks. Canvas grew 824 → 980, which is what `essay-inline` permits by design.
 - 2026-08-20 — **K42 built as `kleon-claim-page`. SOLO ADOPT under §17c, recorded here as that law
   requires.** Device: the claim is drawn at display scale, the argument is typeset beneath it, and the
   hand is never the body (law KL5). Single source: Austin Kleon `4.31.26` and `4.25.36` (shelf one).
@@ -1365,3 +1393,46 @@ figures — anything with no text, no data and no mode dependency. That is what 
 The bank of observed enrichments is shelf one, at
 `Reference Library/Craft Studies/Infographic Bible/Infographic-Bible_Enrichment-Bank_v1.json`.
 It is one creator deep and stays a hypothesis until a second corpus corroborates it.
+
+---
+
+## 19 · THE PORTABILITY LAW — what a device costs to move between grounds (approved 2026-08-20)
+
+§13 says value inverts with the ground. §14 says fidelity carries the role. This is the consequence of
+putting those two together, and it only became visible on the day three devices got ground twins built
+back to back.
+
+**The claim: a device's cost to port between BONE and INK is set by which CHANNEL carries its meaning,
+and nothing else.** Not by how complex it looks, not by how many marks it has.
+
+### The three tiers, with what each one actually cost
+
+| Cost | Channels in this tier | Why | Measured this session |
+|---|---|---|---|
+| **FREE** | fidelity (filled vs hollow) · line style (dashed vs solid) · geometry, position, depth · count | None of these has a contrast to invert. They mean the same thing on any ground | **`c7-walk-away-line`**: the whole twin was ONE constant, `#211f1b` → `#f2f1ec`. Nothing was re-measured because there was no pigment to re-measure. `audit.mjs` reports `no accent surfaces found` |
+| **A MEASURED SWAP** | anything colour-carried | The pigment must be re-checked against §13's table, and the right answer is usually a different pigment, not the same one adjusted | **`c10-inverted-u`**: oxblood 9.03:1 on cream and **1.44:1** on charcoal; butter 11.52:1 on charcoal and **1.13:1** on cream. Near mirror images. **`c3`**: same swap, but only its accent moved — dashed-versus-solid crossed untouched |
+| **BLOCKED** | a meaning whose only working pigment is unavailable on the other ground | There is no twin, only a second design | Not hit yet. It is the predictable failure once a device needs a hue the other ground bans |
+
+### The design consequence, which is the point of writing this down
+
+**When you design a new device, put the VERDICT in a free channel and spend colour on emphasis.**
+
+`c7` is the proof. Its source encodes two regions in red and green; ours encodes the same verdict in one
+hollow marker among filled ones. That single decision is why the source's version is stuck to its palette
+and ours runs on any ground, survives a colour-blind reader, and cost one line to twin.
+
+### The test, before you build
+
+> Name what has to change to put this on the other ground.
+> A **constant** → it is portable. A **pigment** → it costs a measurement, so budget it.
+> The **encoding itself** → you do not have a twin, you have a second design. Say so.
+
+### This does NOT make colour a defect
+
+The §14 payload exception exists precisely because a colour pointer is read faster at small size than a
+fidelity dial is, and directing the eye inside an illustration is a job fidelity does poorly. The law is
+not "avoid colour." It is **know what you are buying**: colour buys speed of read and costs portability,
+fidelity buys portability and costs a little speed. Choose per surface, and never by accident.
+
+**Standing consequence for the crossing register (§17d):** when a device crosses, record which tier it
+sits in. A found device that is colour-carried is not cheaper to adopt just because it looks simple.

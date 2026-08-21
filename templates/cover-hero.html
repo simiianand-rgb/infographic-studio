@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cover-hero — S2</title>
+
+<!-- COVER / HERO — surface S2.
+     Fills the hole Stage 6 surfaced: a hero is title-bearing, so it routes to
+     Producer B, and no template existed for it.
+
+     ROLE VARIABLES ONLY. No literal colour, no font name. The register fills
+     them, so the same markup is KEEL or DATUM by swapping one class.
+
+     S2 has no fixed aspect (only S3 and S4 do), so the canvas is a variable.
+     Declared data-surface="S2" so render.mjs stamps it and the gates judge this
+     against its own law rather than the 1080x1350 poster rule.
+
+     The highlight sweep on the load-bearing word is KEEL's OWN mark (tz-hi in
+     brand/tactile.css, named in the studio's register notes). It is not a
+     borrowed device, so §17c does not apply to it. -->
+
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/lennys.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+  @import url("../assets/fonts/fonts.css");
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#1a1918;display:flex;align-items:center;justify-content:center;
+       min-height:100vh;padding:28px}
+
+  /* the canvas. --cw/--ch are the S2 variables: a cover is whatever the
+     destination needs, so they are set per piece, not fixed in the template. */
+  .canvas{--cw:1200px; --ch:630px;
+    width:var(--cw);height:var(--ch);position:relative;overflow:hidden;
+    background:var(--r-ground-alt);color:var(--r-ink);
+    font-family:var(--r-label);display:grid;
+    grid-template-columns:1.32fr 1fr;align-items:center;gap:40px;
+    padding:56px 60px}
+  .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.4;z-index:5}
+
+  /* ---- left: the words ---- */
+  .eyebrow{font-family:var(--r-label);font-size:15px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--r-ink-soft);
+    margin-bottom:20px}
+  h1{font-family:var(--r-display);font-weight:var(--r-display-weight);
+    letter-spacing:var(--r-display-track);text-transform:var(--r-display-case);
+    font-size:60px;line-height:.99;text-wrap:balance}
+  /* ONE sweep, on the words the piece turns on. More than two or three words and
+     the highlight becomes a background and the emphasis is gone. */
+  .hi{background:var(--r-hi);color:var(--r-on-accent);
+    padding:0 .1em;border-radius:6px;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .promise{font-family:var(--r-voice);text-transform:var(--r-voice-case);
+    font-weight:700;font-size:29px;line-height:1.04;margin-top:26px;
+    color:var(--r-ink-soft)}
+
+  /* ---- right: the hero object ----
+     Drawn, achromatic-leaning, one object. §14: the illustration carries the
+     described layer, so it takes the hand; it never carries the insight. */
+  .art{position:relative;display:flex;align-items:center;justify-content:center;height:100%}
+  .art svg{width:100%;height:auto;max-height:330px;overflow:visible}
+  .obj{fill:none;stroke:var(--r-ink);stroke-width:5;
+    stroke-linecap:round;stroke-linejoin:round}
+  .fillA{fill:var(--r-accent);stroke:var(--r-ink);stroke-width:5}
+  .fillB{fill:var(--r-accent-3);stroke:var(--r-ink);stroke-width:5}
+  /* the two line treatments ARE the argument: uneven and few vs even and many */
+  .hand-line{stroke:var(--r-ink);stroke-width:5;stroke-linecap:round;opacity:.62}
+  .mach-line{stroke:var(--r-on-accent);stroke-width:4;stroke-linecap:round;opacity:.42}
+  .flow{stroke:var(--r-ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+
+  /* ---- foot: always visible ---- */
+  .ig-foot{position:absolute;left:60px;right:60px;bottom:26px;z-index:6;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:16px;color:var(--r-ink-soft)}
+  .ig-foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+    text-transform:var(--r-display-case);color:var(--r-ink)}
+</style>
+</head>
+
+<!-- swap this one class to re-register: reg-keel | reg-lennys | reg-datum -->
+<body class="reg-keel m-pink m-light m-loose">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="wob" x="-6%" y="-6%" width="112%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"
+                       xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs></svg>
+
+<div class="canvas" data-surface="S2">
+
+  <div class="words">
+    <div class="eyebrow">The Future, Decoded</div>
+    <h1>You are going to lose the ability to <span class="hi">think</span>, and you are not going to feel it happen.</h1>
+    <div class="promise h-tilt">the trade nobody notices making</div>
+  </div>
+
+  <!-- HERO OBJECT: a hand reaching for a tab before the thought is finished.
+       Objects carry the metaphor; a face would cast someone else in the role. -->
+  <div class="art">
+    <svg viewBox="0 0 430 330" fill="none" aria-hidden="true">
+      <!-- LEFT: the thought, still yours, still unfinished. Few lines, uneven
+           lengths, and they stop. The ragged edge is genuinely irregular —
+           a uniform zigzag reads as spiral binding, which is what the first
+           attempt did. -->
+      <path class="fillB" d="M16 40 H176 V286 H16 Z"/>
+      <path class="hand-line" d="M42 88 h104 M42 122 h96 M42 156 h112 M42 190 h58"/>
+      <path class="obj" d="M176 40 l13 9 -17 11 15 12 -19 10 16 13 -12 10 17 11 -15 12
+                           18 10 -13 12 14 11 -16 10 15 13 -12 11 16 10 -14 12"/>
+
+      <!-- THE HANDOFF: it goes in ugly and comes back smooth. The arrow is the
+           whole argument, so it is the one accent-weight mark. -->
+      <path class="flow" d="M196 163 h44"/>
+      <path class="flow" d="M240 163 l-13 -9 M240 163 l-13 9"/>
+
+      <!-- RIGHT: what comes back. More lines, perfectly even, every one full
+           width. Complete, and identical to what everyone else gets. -->
+      <path class="fillA" d="M258 66 h150 a12 12 0 0 1 12 12 v176 a12 12 0 0 1 -12 12
+                             H258 a12 12 0 0 1 -12 -12 V78 a12 12 0 0 1 12 -12 z"/>
+      <path class="obj" d="M246 104 h174"/>
+      <circle class="obj" cx="266" cy="85" r="4.5"/>
+      <circle class="obj" cx="283" cy="85" r="4.5"/>
+      <path class="mach-line" d="M270 136 h126 M270 164 h126 M270 192 h126
+                                 M270 220 h126 M270 248 h126"/>
+    </svg>
+  </div>
+
+  <div class="ig-foot">
+    <span><b>simi anand</b></span>
+    <span>simianand.com</span>
+  </div>
+</div>
+
+</body>
+</html>

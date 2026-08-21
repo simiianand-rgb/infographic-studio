@@ -22,6 +22,7 @@ types are all text-bearing and belong here.
 | `kleon-venn` | **A5 categorization + D4 stance** | Two circles, the overlap left EMPTY, named from outside by a leader arrow. Device K39 |
 | `kleon-venn-bone` | same | The ground-flipped twin of `kleon-venn`, for in-body (S1). Same geometry, accent re-measured |
 | `kleon-claim-page` | **C9 orientation + D4 stance** | A display-scale claim over a paragraph of machine-set argument. Device K42, law KL5 |
+| `kleon-claim-page-ink` | same | The INK mode of the claim page. Two modes, on Simi's ruling |
 
 All five originals: **1080x1350**, `.tz-canvas dark`, **audit passes with zero fails**. The venn pair
 added 2026-08-20, both 100/100.

@@ -25,33 +25,41 @@
 
      `data-split="claim-argument"` turns on the audit checks. KEEL cream. Dark twin: kleon-claim-page-ink. -->
 <style>
-  .tz-canvas{width:1080px;height:824px;padding:80px 96px 72px;display:flex;flex-direction:column}
+  .tz-canvas{width:1080px;height:980px;padding:80px 96px 96px;display:flex;flex-direction:column}
   /* THE CLAIM. Display scale, tight, and it stops well short of the full measure: a claim that runs
      the same width as its own argument reads as a first paragraph, not as a claim. */
   .claim{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:78px;line-height:.98;
      letter-spacing:-.035em;color:var(--ink);max-width:15ch;margin:0}
   /* The gap the hand rule lives in. It is the register boundary, so it gets real air on both sides. */
   .gap{height:82px;flex:0 0 auto}
-  /* THE ARGUMENT. Machine type, reading size, generous leading. Left-aligned rather than justified:
-     justification is Kleon's SKIN, and at this measure it opens rivers. The device is the split. */
-  .arg{font-family:var(--tz-body),serif;font-size:26px;line-height:1.52;color:var(--ink-soft);
-     max-width:60ch;margin:0}
+  /* THE ARGUMENT. It INHERITS `.tz-dek` rather than restating a spec, per the note in tactile.css:
+     the register moved the line under a bolded headline from Fraunces to Inter on 2026-08-20, at full
+     ink rather than soft grey, because the corporate read came from the SETTING (small, grey, deferring)
+     and not from the face. Two deliberate deviations, both because this is prose and a dek is a
+     standfirst: leading opens from 1.28 to 1.5, and the measure widens from 660 to 788 so a paragraph
+     does not break every five words. Everything else is the register's number, not this file's.
+     To flip the whole argument back to Fraunces, add `alt`: class="arg tz-dek alt".
+     Left-aligned, never justified. Justification is Kleon's SKIN; the device is the split. */
+  .arg{line-height:1.5;max-width:788px}
   .arg p{margin:0 0 22px}
   .arg p:last-child{margin:0}
-  .arg em{font-style:italic;color:var(--ink)}
+  /* EMPHASIS. Inter ships at weight 400 only, with no italic, so the old <em> was unbuildable here.
+     Law KL1 from this same corpus already answers it: in a mono-weight register emphasis is underline,
+     size or ground, NEVER weight. So the stress is a hand underline, drawn on the mark layer. */
+  .arg u{text-decoration:none}
 </style></head>
 <body>
 <div class="tz-canvas" id="cv" data-surface="essay-inline" data-split="claim-argument">
-  <svg class="tz-svg" id="svg" width="1080" height="824" viewBox="0 0 1080 824"></svg>
+  <svg class="tz-svg" id="svg" width="1080" height="980" viewBox="0 0 1080 980"></svg>
   <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
     <h1 class="claim" id="claim" data-claim>you cannot outsource the part that makes it yours</h1>
     <div class="gap"></div>
-    <div class="arg" id="arg" data-argument>
+    <div class="arg tz-dek" id="arg" data-argument>
       <p>Everything upstream of the work can be handed off. The research, the transcript, the first pass
       at a structure, the version that fixes the typos. None of it carries a fingerprint.</p>
       <p>The part that does is the judgement about what to cut. That one has to survive contact with your
       own taste, and most days you cannot explain the call. It is the only step where being slower is
-      <em>the point</em>.</p>
+      <u id="stress">the point</u>.</p>
     </div>
   </div>
   <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
@@ -65,6 +73,9 @@ document.fonts.ready.then(()=>requestAnimationFrame(()=>{
   // Stroke weight is matched to the claim's stem (Bricolage 800 at 78px), because a hairline under a
   // display line reads as a foreign object sitting on top rather than as part of the same hand.
   m.underline('#claim', {dy: 34, strokeWidth: 5, stroke: '#211f1b', roughness: 1.9, bowing: 2.4});
+  // KL1: emphasis in a mono-weight register is an underline, never weight. Inter has no italic and
+  // one weight, so the stress on the closing phrase is drawn rather than styled.
+  m.underline('#stress', {dy: 7, strokeWidth: 3, stroke: '#211f1b', roughness: 1.6, bowing: 1.6});
   window.__drawn = true;
 }));
 </script>

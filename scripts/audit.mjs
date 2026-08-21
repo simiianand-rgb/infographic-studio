@@ -70,10 +70,23 @@ async function main() {
     const data = await page.evaluate((GEN) => {
       const canvas = document.querySelector(".tz-canvas") || document.querySelector(".hd-canvas") || document.querySelector(".canvas");
       // DATUM declares itself with the register class, so the mode is read rather than inferred.
-      const isDatum = !!document.querySelector(".dat") || !!document.querySelector('[data-register="datum"]');
+      const isDatum = !!document.querySelector(".dat") || !!document.querySelector('[data-register="datum"]')
+        || !!document.querySelector(".reg-datum");
+      // The register-class system (registers/*.css) declares itself on the body:
+      // .reg-keel is the tactile register by another name, so it must not fall
+      // through to "sharp" and inherit the poster canvas law.
+      const isKeelReg = !!document.querySelector(".reg-keel");
       const mode = isDatum ? "datum"
-        : (document.querySelector(".tz-canvas") ? "tactile" : (document.querySelector(".hd-canvas") ? "handdrawn" : "sharp"));
-      const out = { mode, hasCanvas: !!canvas };
+        : (document.querySelector(".tz-canvas") || isKeelReg) ? "tactile"
+        : (document.querySelector(".hd-canvas") ? "handdrawn" : "sharp");
+      // SURFACE, declared not guessed. 1080x1350 is an S3 POSTER law. An S2
+      // cover and an S1 inline figure owe different shapes entirely, and a gate
+      // that applies one law to every surface fails correct work by
+      // construction — the same error the 0.73 print constant made against 4:5
+      // cards, and the same one drift_audit.py made before it read the sidecar.
+      const surface = canvas ? (canvas.getAttribute("data-surface")
+        || document.body.getAttribute("data-surface") || null) : null;
+      const out = { mode, surface, hasCanvas: !!canvas };
       if (!canvas) return out;
       const cr = canvas.getBoundingClientRect();
       out.canvas = { x: cr.left, y: cr.top, w: Math.round(cr.width), h: Math.round(cr.height) };
@@ -378,8 +391,23 @@ async function main() {
       const allowed = BRAND_FONTS[mode].map(f => f.toLowerCase());
 
       // CANVAS
-      if (mode === "sharp" || mode === "datum") add("canvas-size", "canvas", "hard", canvas.w === 1080 && canvas.h === 1350, `${canvas.w}x${canvas.h} (${mode} posters must be 1080x1350)`);
-      else add("canvas-size", "canvas", "info", canvas.w > 0 && canvas.h > 0, `${canvas.w}x${canvas.h} (hand-drawn: variable OK)`);
+      // Only S3 and S4 fix an aspect. S1 is free by definition and S2 varies.
+      const AR = { S3: 0.8, S4: 16 / 9 };
+      const surf = data.surface;
+      const ar = canvas.w / canvas.h;
+      if (surf && AR[surf] !== undefined) {
+        add("canvas-size", "canvas", "hard", Math.abs(ar - AR[surf]) < 0.02,
+            `${canvas.w}x${canvas.h} ratio ${ar.toFixed(3)} (declared ${surf}, expects ${AR[surf].toFixed(3)})`);
+      } else if (surf) {
+        add("canvas-size", "canvas", "info", canvas.w > 0 && canvas.h > 0,
+            `${canvas.w}x${canvas.h} (declared ${surf}: no fixed aspect, variable OK)`);
+      } else if (mode === "sharp" || mode === "datum") {
+        add("canvas-size", "canvas", "hard", canvas.w === 1080 && canvas.h === 1350,
+            `${canvas.w}x${canvas.h} (${mode} poster, no data-surface declared, so the S3 law applies. Declare data-surface to be judged against your own surface.)`);
+      } else {
+        add("canvas-size", "canvas", "info", canvas.w > 0 && canvas.h > 0,
+            `${canvas.w}x${canvas.h} (no surface declared; variable OK for ${mode})`);
+      }
 
       // MARGINS + CLIPPING
       const clipped = data.texts.filter(t => t.x < -CLIP_TOL || t.right > canvas.w + CLIP_TOL || t.y < -CLIP_TOL || t.bottom > canvas.h + CLIP_TOL);

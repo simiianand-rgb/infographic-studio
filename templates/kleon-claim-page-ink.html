@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>kleon-claim-page-ink</title>
+<link rel="stylesheet" href="../brand/tactile.css">
+<!-- INTENT: C9 orientation + D4 stance (visuals.md §1). The claim, and the argument that earns it.
+     DEVICE K42 — THE CLAIM/ARGUMENT REGISTER SPLIT. Source: Austin Kleon `4.31.26`, `4.25.36`.
+     Law KL5: THE CLAIM IS DRAWN, THE ARGUMENT IS TYPESET. He sets the claim at display scale in the
+     hand and lets ordinary machine type carry the reasoning underneath. The hand is never the body.
+
+     WHY THIS TEMPLATE EXISTS: nothing else in the folder carries a PARAGRAPH. Every other template is a
+     card holding fragments, labels or list items. This is the only one where a claim gets to be argued
+     on the same canvas, which is the job the set was missing.
+
+     THE PORT, and it is the whole reason this device matters: the standing objection was that Kleon's
+     register cannot be used without unlocking Simi's typefaces. That is only true if the HAND is the
+     body. It is not. Here the split runs Bricolage 800 display against Fraunces body, which is KEEL
+     exactly as locked, and the hand survives where it always does in this studio: in the STROKE, the
+     rule under the claim, drawn by kleon-marks.
+
+     THE FLOOR IS ARITHMETIC, NOT TASTE. Delivered into the 680px essay column, a 1080 canvas scales by
+     0.63. The essay-inline floor is 1.76% of 680 = 11.97px, so body type must be at least 19px ON THIS
+     CANVAS to survive the placement. It is set at 26px, which lands at ~16px in the column: a reading
+     size rather than a surviving one.
+     Surface note: the taxonomy's `label_word_budget` governs LABELS on a diagram, and this device is a
+     reading page. See the open item in NEXT.md.
+
+     `data-split="claim-argument"` turns on the audit checks. This is the INK (dark) mode of the pair;
+     the cream mode is `kleon-claim-page.html`.
+
+     ON THE DARK MODE, recorded rather than assumed: the corpus argues against it. Law KL3 says Kleon's
+     ground flips by page FUNCTION, drawn device pages white on black and pages carrying typeset reading
+     matter black on white, so a dark reading page contradicts the source. **Simi ruled for two modes on
+     2026-08-20 and that ruling stands.** What the ruling costs is worth knowing: a paragraph of light
+     type on a dark ground is harder to read at length, so keep the argument short here and put the long
+     version on cream. What it buys is a claim page that can sit in a dark deck or a dark feed without
+     the frame glowing.
+
+     The ONLY difference from the cream file is the `dark` class and the two mark strokes. Every colour
+     in the type comes from `--ink`, which the register flips, so nothing else had to be restated. -->
+<style>
+  .tz-canvas{width:1080px;height:980px;padding:80px 96px 96px;display:flex;flex-direction:column}
+  /* THE CLAIM. Display scale, tight, and it stops well short of the full measure: a claim that runs
+     the same width as its own argument reads as a first paragraph, not as a claim. */
+  .claim{font-family:var(--tz-display),sans-serif;font-weight:800;font-size:78px;line-height:.98;
+     letter-spacing:-.035em;color:var(--ink);max-width:15ch;margin:0}
+  /* The gap the hand rule lives in. It is the register boundary, so it gets real air on both sides. */
+  .gap{height:82px;flex:0 0 auto}
+  /* THE ARGUMENT. It INHERITS `.tz-dek` rather than restating a spec, per the note in tactile.css:
+     the register moved the line under a bolded headline from Fraunces to Inter on 2026-08-20, at full
+     ink rather than soft grey, because the corporate read came from the SETTING (small, grey, deferring)
+     and not from the face. Two deliberate deviations, both because this is prose and a dek is a
+     standfirst: leading opens from 1.28 to 1.5, and the measure widens from 660 to 788 so a paragraph
+     does not break every five words. Everything else is the register's number, not this file's.
+     To flip the whole argument back to Fraunces, add `alt`: class="arg tz-dek alt".
+     Left-aligned, never justified. Justification is Kleon's SKIN; the device is the split. */
+  .arg{line-height:1.5;max-width:788px}
+  .arg p{margin:0 0 22px}
+  .arg p:last-child{margin:0}
+  /* EMPHASIS. Inter ships at weight 400 only, with no italic, so the old <em> was unbuildable here.
+     Law KL1 from this same corpus already answers it: in a mono-weight register emphasis is underline,
+     size or ground, NEVER weight. So the stress is a hand underline, drawn on the mark layer. */
+  .arg u{text-decoration:none}
+</style></head>
+<body>
+<div class="tz-canvas dark" id="cv" data-surface="essay-inline" data-split="claim-argument">
+  <svg class="tz-svg" id="svg" width="1080" height="980" viewBox="0 0 1080 980"></svg>
+  <div class="tz-layer" style="display:flex;flex-direction:column;height:100%">
+    <h1 class="claim" id="claim" data-claim>you cannot outsource the part that makes it yours</h1>
+    <div class="gap"></div>
+    <div class="arg tz-dek" id="arg" data-argument>
+      <p>Everything upstream of the work can be handed off. The research, the transcript, the first pass
+      at a structure, the version that fixes the typos. None of it carries a fingerprint.</p>
+      <p>The part that does is the judgement about what to cut. That one has to survive contact with your
+      own taste, and most days you cannot explain the call. It is the only step where being slower is
+      <u id="stress">the point</u>.</p>
+    </div>
+  </div>
+  <div class="tz-foot"><b>simi anand</b> · simianand.com</div>
+</div>
+<script src="../assets/js/rough.js"></script>
+<script src="../assets/js/kleon-marks.js"></script>
+<script>
+document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  const m = kleonMarks();
+  // THE ONLY MARK ON THE PAGE, and it is doing a job: it is the seam between the two registers.
+  // Stroke weight is matched to the claim's stem (Bricolage 800 at 78px), because a hairline under a
+  // display line reads as a foreign object sitting on top rather than as part of the same hand.
+  m.underline('#claim', {dy: 34, strokeWidth: 5, stroke: '#f2f1ec', roughness: 1.9, bowing: 2.4});
+  // KL1: emphasis in a mono-weight register is an underline, never weight. Inter has no italic and
+  // one weight, so the stress on the closing phrase is drawn rather than styled.
+  m.underline('#stress', {dy: 7, strokeWidth: 3, stroke: '#f2f1ec', roughness: 1.6, bowing: 1.6});
+  window.__drawn = true;
+}));
+</script>
+</body></html>
