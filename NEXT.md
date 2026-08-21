@@ -112,6 +112,45 @@ automatic default.**
 
 ---
 
+## ⚑ OPEN TASTE QUESTION — the prose body face (raised 2026-08-20, UNDIAGNOSED)
+
+**Simi's words, verbatim:** *"Looks like AI slop. I don't know why I don't like the body font."* On the
+Inter build of `kleon-claim-page`. **She has not ruled a fix and does not yet know the reason**, so nothing
+below is a decision. It is the evidence a revision session should start from, and the hypotheses are
+ordered by how much support they actually have.
+
+**What is NOT in question:** the dek decision itself. That was tested and ruled for a one-line standfirst
+under a headline. What is in question is whether it holds when the same spec is stretched over prose.
+
+**H1, strongest, and it is provenance rather than taste.** *The port drifted off its own source.* Both
+instances of K42 in the corpus (`4.31.26`, `4.25.36`) carry a SERIF body under the hand claim. Moving the
+body to a grotesque moved the template away from the device it implements, and the reason the device works
+may be the face contrast, not just the scale contrast. Evidence: `split-scale` now sits at exactly 2.5x,
+the gate floor, because scale is doing work that face contrast used to share.
+
+**H2.** *A standfirst spec stretched into body copy.* `.tz-dek` is 31px / 1.28 / -.022em, designed and
+tested for one or two lines. This template runs two paragraphs at that face with the tracking still tight.
+Nine even-coloured lines of tightly-tracked grotesque at a wide measure, with no italic and one weight
+available, is close to the exact texture of generated web copy. **The register has already been here once:**
+the 2026-08-20 dek entry records that a third option keeping Inter but going smaller and airier read as the
+MOST corporate of the set, and concluded the SETTING was the culprit rather than the face. That conclusion
+was reached for a dek. It has never been tested for prose.
+
+**H3.** *The italic loss flattened the paragraph.* Inter ships at weight 400 with no italic, so the only
+emphasis available is the drawn underline. A paragraph with no italic and no weight variation has one
+texture the whole way down.
+
+**What a revision session should actually do:** render the same copy four ways at S1 and look at them side
+by side. (a) Inter as built. (b) Fraunces via `class="arg tz-dek alt"`. (c) Inter with the tracking opened
+to normal and the leading at 1.6. (d) Fraunces at the dek's larger size. Judge on the PNG in the column at
+680px, not on the canvas. Then rule, and put the ruling in `brand/design-rules.md` first, per the studio
+rule, before the CSS.
+
+**Do not ship a publishable artifact off `kleon-claim-page` until this is ruled.** Both template files
+carry the same flag at the top.
+
+---
+
 ## HANDOFF — the Kleon queue, written 2026-08-20 for a FRESH chat
 
 The shelf audit ran and the report is `Craft Studies/Austin Kleon/Reference_Austin-Kleon-Shelf-Audit_v1.html`.

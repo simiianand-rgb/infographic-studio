@@ -1037,6 +1037,16 @@ The audit trail. A device not listed here has not crossed, whatever else a doc s
   text as near-black at 1.42:1. Fixed by parsing the FORM. **Third colour-parsing bug in that file** after the
   rough.js hex strokes and the HLS saturation issue, so the standing lesson is now explicit: colour is PARSED,
   never scraped.
+- 2026-08-20 — **⚑ THE INTER BODY IS FLAGGED, NOT SETTLED.** Simi on the build below: *"looks like AI
+  slop. I don't know why I don't like the body font."* Recording it undiagnosed rather than guessing a
+  law from one reaction. **This does not reopen the dek decision**, which was tested and ruled for a
+  one-line standfirst. It questions whether that spec survives being stretched over two paragraphs of
+  prose, which it was never tested for. Leading hypothesis is provenance rather than taste: both source
+  instances of K42 carry a SERIF body under the hand claim, so moving the body to a grotesque moved the
+  template off the device it implements, and `split-scale` dropping to exactly the 2.5× floor is the
+  measurable symptom of scale doing work that face contrast used to share. Full evidence, three ranked
+  hypotheses and the four-way test a revision session should run: the flagged block at the top of
+  `NEXT.md`. Both template files carry the flag. Nothing is ruled and nothing was changed.
 - 2026-08-20 — **K42 ships as a two-mode pair, and its body moves to Inter. Both are Simi's rulings.**
   **(1) Two modes.** She asked for a dark twin. The corpus argues against it: KL3 says Kleon's ground flips
   by page FUNCTION, and typeset reading matter runs black on white, which is why the first build shipped
