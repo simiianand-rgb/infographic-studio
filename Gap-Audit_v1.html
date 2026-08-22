@@ -1,0 +1,195 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infographic Studio: what is registered, what is missing</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Inter',-apple-system,system-ui,sans-serif;font-size:16px;line-height:1.7;
+  letter-spacing:-.006em;-webkit-font-smoothing:antialiased;
+  --paper:#f4efe2;--card:#fbf8f1;--ink:#08261d;--ink-2:#1c3d33;--dim:#5f6a63;
+  --gold:#7d5f18;--jade:#26705a;--alarm:#b8503f;--line:rgba(8,38,29,.14)}
+@media (prefers-color-scheme:dark){body{--paper:#041914;--card:#08271f;--ink:#f2efe4;--ink-2:#c9d3cb;
+  --dim:#8fa39a;--gold:#e6c173;--jade:#7fd4b4;--alarm:#e8887a;--line:rgba(242,239,228,.16)}}
+:root[data-theme="dark"] body{--paper:#041914;--card:#08271f;--ink:#f2efe4;--ink-2:#c9d3cb;--dim:#8fa39a;
+  --gold:#e6c173;--jade:#7fd4b4;--alarm:#e8887a;--line:rgba(242,239,228,.16)}
+:root[data-theme="light"] body{--paper:#f4efe2;--card:#fbf8f1;--ink:#08261d;--ink-2:#1c3d33;--dim:#5f6a63;
+  --gold:#7d5f18;--jade:#26705a;--alarm:#b8503f;--line:rgba(8,38,29,.14)}
+.wrap{max-width:900px;margin:0 auto;padding:70px 26px 120px}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:var(--ink)}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.04;letter-spacing:-.02em;max-width:20ch;margin:0 0 16px}
+h2{font-size:clamp(24px,3vw,33px);line-height:1.15;margin:58px 0 10px;letter-spacing:-.014em}
+h3{font-size:19.5px;line-height:1.3;margin:26px 0 5px}
+p{max-width:70ch;margin:0 0 13px}
+.lede{font-size:19px;color:var(--ink-2);max-width:60ch;line-height:1.6}
+.sm{font-size:14.6px;color:var(--dim);line-height:1.6}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:600;margin:0 0 15px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12.6px;background:var(--card);
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.stats{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 4px;padding:0;list-style:none}
+.stats li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:13px;color:var(--ink-2)}
+.stats b{font-family:'Instrument Serif',Georgia,serif;font-size:21px;display:block;line-height:1.1;color:var(--gold)}
+.stats li.ok b{color:var(--jade)} .stats li.bad b{color:var(--alarm)}
+.row{display:grid;grid-template-columns:30px 1fr;gap:13px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.row:last-of-type{border-bottom:0}
+.mark{font-size:19px;text-align:center;line-height:1.25}
+.row.gap .mark{color:var(--alarm)} .row.ok .mark{color:var(--jade)} .row.note .mark{color:var(--dim)}
+.row.gap h3{color:var(--alarm)}
+.fix{font-size:13.6px;color:var(--dim);border-left:2px solid var(--line);padding-left:13px;margin:8px 0 0;line-height:1.55}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:14.4px}
+th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  font-weight:700;padding:10px 11px;border-bottom:1px solid var(--line)}
+td{padding:11px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+td:first-child{color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.big{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--alarm);
+  border-radius:0 10px 10px 0;padding:20px 24px;margin:22px 0;max-width:76ch}
+.big h3{margin:0 0 7px;color:var(--alarm);font-size:21px}
+.big p:last-child{margin-bottom:0}
+.foot{margin-top:74px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+</style>
+
+<div class="wrap">
+
+<p class="eyebrow">Gap audit · 2026-08-21</p>
+<h1>What is registered, and what is still missing</h1>
+<p class="lede">You asked what we are doing here and what has not been closed. The short version: the
+machine works and one creator is fully through it. Eight other decoded corpora are not, and that is the
+gap that matters most.</p>
+
+<h2>What we are doing here, in four sentences</h2>
+<p>You are building a system that decides <strong>whether a picture is owed</strong>, then <strong>what
+job</strong> it has to do, then looks up a <strong>move</strong> that does that job, then builds it and
+gates it before you see it. The moves are taken apart from real work by people who are good at this, and
+kept on a shelf separate from your own register so their style never leaks into yours. The Infographic
+Bible is the readable index of both shelves. The studio is the workshop that builds from it.</p>
+
+<ul class="stats">
+  <li class="ok"><b>52 / 52</b>Kleon images decoded and verified</li>
+  <li class="ok"><b>54</b>devices on the shelf</li>
+  <li class="bad"><b>1 of 9</b>corpora with a device shelf</li>
+  <li class="bad"><b>8 / 54</b>devices executable</li>
+  <li class="bad"><b>20 / 55</b>templates routable by intent</li>
+  <li><b>16 / 26</b>intents with a working producer</li>
+</ul>
+
+<div class="big">
+<h3>The one gap that outranks everything else</h3>
+<p><strong>Only Austin Kleon has a device shelf.</strong> The Bible's build folds in any
+<code>*-Extraction_v1.json</code> carrying a <code>device_shelf</code>, and exactly one file has one.
+Every other decode you have paid for lives as prose in a reference document: <strong>Hardeep Anand</strong>
+(89 figures), <strong>Codie Sanchez</strong> (covers and in-body), <strong>Indoc Systems</strong> (already
+fused into DATUM v2), <strong>Tim Urban</strong>, <strong>Charlie Hills</strong>, <strong>Lenny
+Rachitsky</strong>, <strong>Diagram Design</strong>, <strong>ISOTYPE</strong>.</p>
+<p>Those decodes are real and they were used. Devices from them shipped as <code>gap-rows</code>, the
+ISOTYPE mode, the DATUM v2 additions and the seven cover templates. <strong>But none of it is
+queryable.</strong> You cannot ask "what do I have for C4" and see Hardeep's answer next to Kleon's,
+because only Kleon's answers are in the index. The printed Bible shows one creator's shelf and reads as
+though it were the whole library.</p>
+<p class="fix"><strong>What closing it takes:</strong> one extraction JSON per corpus, in the same shape
+as the Kleon one. The build already reads any of them, so the plumbing exists and no code changes. This is
+mining work, not engineering work, and it is the difference between nine studies and one library.</p>
+</div>
+
+<h2>Layer by layer</h2>
+
+<h3 style="margin-top:30px">Corpus and shelf</h3>
+<div class="row gap"><div class="mark">✗</div><div><h3>Eight decoded corpora have no shelf</h3>
+<p class="sm">See above. This is the top item.</p></div></div>
+<div class="row ok"><div class="mark">✓</div><div><h3>Kleon is complete and honest</h3>
+<p class="sm">52 of 52 images decoded and pixel-verified, zero orphans, twin in sync, 54 devices, 6 laws,
+re-runnable via <code>shelf_audit.py</code>.</p></div></div>
+
+<h3>Devices</h3>
+<div class="row gap"><div class="mark">✗</div><div><h3>8 of 54 are executable, 45 are described only</h3>
+<p class="sm">K1 to K6 predate the decode; K39 and K42 were built this week. The rest are recipes.</p>
+<p class="fix">Not a defect, a build queue. It becomes a defect the moment the shelf count is read as
+capability. The Bible now prints BUILT against FOUND on every device page, so the queue is visible.</p></div></div>
+<div class="row gap"><div class="mark">✗</div><div><h3>Records have no <code>device_id</code></h3>
+<p class="sm">You can go device to source image, but not image to device. Nothing answers "show me every
+image that proves K39" without a text search.</p>
+<p class="fix">One mechanical pass over 52 records. Bundled in the handoff block.</p></div></div>
+<div class="row gap"><div class="mark">✗</div><div><h3>Three devices carry no intent code</h3>
+<p class="sm">K10 hatched texture, K11 torn border, K20 the scribble glyph. They are materials, not
+compositions, so no A1 to D7 code fits and they fall out of every intent lookup. They print in Appendix I
+so they are at least visible.</p>
+<p class="fix">Give them <code>kind: "mark"</code> so a materials query can find them.</p></div></div>
+
+<h3>Templates</h3>
+<div class="row gap"><div class="mark">✗</div><div><h3>35 of 55 templates declare no intent</h3>
+<p class="sm">They cannot be routed to by job. The whole list, quote, tactile, hand-drawn and legacy
+families are invisible to <code>templates.mjs</code> filtering, which is the lookup the runbook now tells
+a session to use.</p>
+<p class="fix">One <code>INTENT:</code> comment line per file. The cheapest high-value job in the folder,
+and it can be done a few at a time by whoever touches a template.</p></div></div>
+<div class="row note"><div class="mark">·</div><div><h3>The folder grew 42 to 55 in a day</h3>
+<p class="sm">Covers (7), curve devices, gap-rows variants and the claim pages all landed. Nothing quotes
+the count any more, which is why this is a note rather than a gap.</p></div></div>
+
+<h3>Intents</h3>
+<div class="row gap"><div class="mark">✗</div><div><h3>Five intents have no source at all</h3>
+<p class="sm"><strong>A4</strong> tradeoff, <strong>B3</strong> distribution, <strong>B4</strong>
+uncertainty, <strong>C8</strong> geography, <strong>D7</strong> pattern interrupt. Established by
+exhaustion for Kleon: he does not make these arguments, so more mining of that folder will not help.</p>
+<p class="fix">Named targets already exist in <code>visuals.md</code> §4: Ciechanowski for A4, Mona Chalabi
+for B3, the FT desks for B4. C8 is probably genuinely low priority for you.</p></div></div>
+<div class="row note"><div class="mark">·</div><div><h3>Four queued, one in build</h3>
+<p class="sm">C4, C6, C9, D6 hold a reference but no build. C10 has a build in flight from a parallel
+session.</p></div></div>
+
+<h3>Surfaces</h3>
+<div class="row gap"><div class="mark">✗</div><div><h3>There is no surface for PROSE</h3>
+<p class="sm">Found while building the claim page. Every surface carries a
+<code>label_word_budget</code>, which governs labels on a diagram. A page that carries two paragraphs is a
+different measure entirely, so the body size had to be derived from the glyph floor instead.</p>
+<p class="fix">Either surfaces gain a <code>body_min_px</code>, or reading pages get their own family.</p></div></div>
+<div class="row gap"><div class="mark">✗</div><div><h3>Most deciding-read widths are still estimates</h3>
+<p class="sm">Labelled honestly as such in the JSON, but they are the number every glyph floor derives
+from. Replacing one takes two minutes with a screenshot.</p></div></div>
+
+<h3>Reach: can a session actually find any of this?</h3>
+<div class="row ok"><div class="mark">✓</div><div><h3>The runbook now routes intent, device, template</h3>
+<p class="sm">Rewritten 2026-08-20, and it reads the folder instead of quoting it, so it cannot go stale
+the way it did before.</p></div></div>
+<div class="row gap"><div class="mark">✗</div><div><h3>No skill is installed for any of it</h3>
+<p class="sm">The only visual skill on disk is <code>keel</code>. The four-skill plan
+(<code>simi-picture-machine</code>, <code>infographic-studio</code>, <code>datum</code>, <code>keel</code>)
+is still open, so routing depends entirely on a session reading the index.</p></div></div>
+<div class="row gap"><div class="mark">✗</div><div><h3>The Picture Machine has no markdown source</h3>
+<p class="sm">The map exists only as HTML, and its counts are stale. The standing rule is that the Picture
+Machine and the Bible are living canon updated on every architecture change, and it cannot be updated
+cleanly while the source does not exist.</p></div></div>
+
+<h3>Structural</h3>
+<div class="row gap"><div class="mark">✗</div><div><h3>The Bible holds one "my version" per intent</h3>
+<p class="sm">A5 has two built devices now and the second has nowhere to sit, so the spread under-reports
+the build. Device pages do show everything, so this is now cosmetic rather than blinding.</p></div></div>
+<div class="row gap"><div class="mark">✗</div><div><h3>128 existing renders were never audited against the intents</h3>
+<p class="sm">Your own open question from 2026-08-19, still open. Nobody knows which of them serve a named
+job and which were decoration.</p></div></div>
+
+<h3>Open rulings, waiting on you</h3>
+<div class="row note"><div class="mark">·</div><div><h3>The claim page: ground, and body face</h3>
+<p class="sm">Two axes, both open. <strong>Ground:</strong> you said cream reads plain and does not earn a
+read, and floated charcoal or dark maroon. Charcoal already exists as <code>kleon-claim-page-ink</code>
+and was missing from the test sheet. <strong>Dark maroon exists in neither register</strong> and would be a
+new ground needing measured ink, an accent pair and an owner. <strong>Body face:</strong> the test showed
+Fraunces sets the same 71 words in 6 lines against Inter's 9. Both templates are marked do-not-ship until
+ruled.</p></div></div>
+
+<h2>If you do three things</h2>
+<div class="row gap"><div class="mark">1</div><div><h3>Give one more corpus a device shelf</h3>
+<p class="sm">Hardeep is the obvious first: 89 figures, already fully decoded, and it fills intents Kleon
+cannot. One JSON in a known shape and it appears in the printed Bible with no code change. Doing it once
+proves the pattern generalises past its first creator.</p></div></div>
+<div class="row gap"><div class="mark">2</div><div><h3>Add the <code>INTENT:</code> line to 35 templates</h3>
+<p class="sm">Mechanical, and it turns most of the folder from invisible into routable.</p></div></div>
+<div class="row gap"><div class="mark">3</div><div><h3>Rule the claim page, or park it explicitly</h3>
+<p class="sm">It is the only device whose build is blocked on taste rather than work.</p></div></div>
+
+<p class="foot">Compiled 2026-08-21 from live data: <code>shelf_audit.py</code>,
+<code>templates.mjs</code>, the Bible corpus build, and the surface taxonomy. Counts were read from the
+files, not recalled. Items attributed to earlier sessions come from their dated logs.</p>
+
+</div>

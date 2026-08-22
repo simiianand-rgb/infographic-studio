@@ -25,6 +25,8 @@
   --r-alarm:#FFAD92;
   --r-hi:#FFB101;
   --r-on-accent:#1D1712;
+  --r-mark:#F5891E;      /* the rationed pointed-at mark */
+  --r-mark-ok:#26705A;   /* done / passed */
   --r-on-alarm:#1D1712;   /* text on an accent fill */
 
   --r-display:'Archivo Black', system-ui, sans-serif;   /* stand-in for a heavy neo-grotesque */
@@ -32,6 +34,10 @@
   --r-display-track:-0.02em;
   --r-display-case:none;
   --r-label:'Space Grotesk', system-ui, sans-serif;
+  /* THE DEK — the line under a bolded headline. Ruled to Inter 2026-08-20 (design-rules.md).
+     Carried here so the role-variable layer and brand/tactile.css cannot drift apart. */
+  --r-dek:'Inter', system-ui, sans-serif;
+  --r-dek-alt:'Spectral', Georgia, serif;
   --r-voice:'Caveat', cursive;                          /* stand-in for their marker face */
   --r-voice-case:uppercase;
 

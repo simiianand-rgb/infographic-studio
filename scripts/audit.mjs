@@ -36,7 +36,16 @@ const PALETTE = new Set([
   "#1a1a1a", "#242424", "#2e2e2e", "#393939",
   "#d4d1c8",  // W2, the data-mark level (template-scoped, see gap-rows-graphite)
 ]);
-const MIN_FONT = 15;        // px, hard floor
+const MIN_FONT = 15;        // px, hard floor for a POSTER (S2/S3/S4)
+// PER-SURFACE FLOOR, derived not invented. The Bible's own arithmetic is
+// min_glyph_pct = wanted_glyph_px / deciding_read_px * 100, and its principle is
+// to classify by the DECIDING READ rather than the canvas. essay-inline records
+// min_glyph_pct 1.76 at a 680px deciding read, and essay-inline-mobile records
+// 3.08 at 390 — both resolve to a wanted glyph of ~12px. So an S1 inline figure
+// owes 12, not the poster's 15. Native chrome (a timestamp, a reaction count)
+// is small BY NATURE, and enlarging it is what makes a real screenshot start
+// looking retouched.
+const MIN_FONT_BY_SURFACE = { S1: 12 };
 const MIN_ACCENT_CONTRAST = 3;  // accent vs GROUND. WCAG 1.4.11 non-text contrast. See visuals.md §13
 const SAFE_MARGIN = 30;     // px, warn band
 const CLIP_TOL = 2;         // px beyond canvas = clipping
@@ -295,10 +304,17 @@ async function main() {
           const fam = cs.fontFamily.split(",")[0].replace(/["']/g, "").trim();
           const ownsText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
           if (ownsText && fam && !GEN.includes(fam.toLowerCase())) fams.add(fam);
-          if (ownsText && cs.fontStyle === "italic") italics.push((el.textContent || "").trim().slice(0, 28));
+          // RENDERED, not merely present. A register may legally suppress a
+          // component the template carries (DATUM §11 makes eyebrows
+          // document-only, so datum.css hides the cover's eyebrow). Counting a
+          // display:none element reports something that is not on the artifact.
+          // This narrows what the check MEASURES; it does not relax the rule.
+          const shown = cs.display !== "none" && cs.visibility !== "hidden"
+                        && el.getClientRects().length > 0;
+          if (ownsText && shown && cs.fontStyle === "italic") italics.push((el.textContent || "").trim().slice(0, 28));
           ["borderTopLeftRadius", "borderTopRightRadius", "borderBottomLeftRadius", "borderBottomRightRadius"]
             .forEach(k => { const v = Math.round(parseFloat(cs[k]) || 0); if (v > 0) radii.add(v); });
-          if (/eyebrow/i.test(el.className || "")) eyebrows++;
+          if (shown && /eyebrow/i.test(el.className || "")) eyebrows++;
           // painted accent: CSS background fills only
           const bgc = parseColor(cs.backgroundColor);
           if (near(bgc, gold) || near(bgc, jade)) { const r = el.getBoundingClientRect(); accentArea += r.width * r.height; }
@@ -425,8 +441,9 @@ async function main() {
       add("font-allowlist", "fonts", "hard", badFont.length === 0, badFont.length ? `${badFont.length} element(s) use a non-brand/generic font (likely a failed load)` : `only brand fonts used (${BRAND_FONTS[mode].join(", ")})`, [...new Set(badFont.map(t => t.famFirst))].slice(0, 6));
       const notLoaded = data.texts.filter(t => !t.isGeneric && allowed.includes(t.famFirst.toLowerCase()) && !t.loaded);
       add("font-loaded", "fonts", "hard", notLoaded.length === 0, notLoaded.length ? `${notLoaded.length} element(s) declared a brand font that is NOT loaded (fallback rendering)` : "all declared brand fonts are loaded", [...new Set(notLoaded.map(t => t.famFirst))].slice(0, 6));
-      const small = data.texts.filter(t => t.fs < MIN_FONT);
-      add("font-floor", "fonts", "hard", small.length === 0, small.length ? `${small.length} element(s) below ${MIN_FONT}px` : `all text ≥ ${MIN_FONT}px (min ${Math.min(...data.texts.map(t => Math.round(t.fs)))}px)`, small.map(t => `"${t.text}" ${Math.round(t.fs)}px`).slice(0, 6));
+      const floor = MIN_FONT_BY_SURFACE[data.surface] ?? MIN_FONT;
+      const small = data.texts.filter(t => t.fs < floor);
+      add("font-floor", "fonts", "hard", small.length === 0, small.length ? `${small.length} element(s) below ${floor}px (${data.surface || "no surface declared"})` : `all text ≥ ${floor}px for ${data.surface || "poster default"} (min ${Math.min(...data.texts.map(t => Math.round(t.fs)))}px)`, small.map(t => `"${t.text}" ${Math.round(t.fs)}px`).slice(0, 6));
       add("type-scale", "fonts", "soft", data.sizes.length <= MAX_TYPE_SIZES, `${data.sizes.length} distinct font sizes${data.sizes.length > MAX_TYPE_SIZES ? " (too many — tighten the hierarchy)" : " (disciplined)"}`, [data.sizes.join(", ") + "px"]);
       add("no-monospace", "fonts", "soft", data.monoCount === 0, data.monoCount ? `${data.monoCount} monospace element(s) (slop tell)` : "no monospace labels");
 

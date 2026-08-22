@@ -112,7 +112,57 @@ automatic default.**
 
 ---
 
-## ⚑ OPEN TASTE QUESTION — the prose body face (raised 2026-08-20, UNDIAGNOSED)
+## ⚑ GAP AUDIT, 2026-08-21 — read this before starting anything
+
+Full report: `Gap-Audit_v1.html` (mirrored to `Finished Work/HTML Dump/`). Compiled from live data, not
+recall: `shelf_audit.py`, `templates.mjs`, the Bible corpus build, the surface taxonomy.
+
+**The one gap that outranks everything: only ONE of nine decoded corpora has a device shelf.** The Bible's
+build folds in any `*-Extraction_v1.json` carrying a `device_shelf`, and only Kleon has one. Hardeep (89
+figures), Codie, Indoc, Tim Urban, Charlie Hills, Lenny, Diagram Design and ISOTYPE are all decoded and all
+live as prose in reference documents. Their devices shipped (gap-rows, ISOTYPE mode, DATUM v2, the seven
+covers) but **none of it is queryable**, so you cannot ask what you hold for an intent and see every
+creator's answer. The printed Bible shows one shelf and reads as if it were the library.
+
+Closing it is mining work, not engineering: one JSON per corpus in the Kleon shape. No code changes.
+
+**The rest, ranked:** 8 of 54 devices executable · 35 of 55 templates declare no `INTENT:` · 5 intents with
+no source at all (A4, B3, B4, C8, D7) · no PROSE surface in the taxonomy · most deciding-read widths still
+estimates · no skill installed so routing depends on the index · Picture Machine has no markdown source ·
+128 existing renders never audited against the intents · one `mine` pointer per intent · the claim page
+blocked on two taste rulings.
+
+**Suggested first three:** give Hardeep a device shelf · add the `INTENT:` line to 35 templates · rule or
+park the claim page.
+
+---
+
+## ⚑ OPEN TASTE QUESTION — the prose claim page (raised 2026-08-20, REFRAMED 2026-08-21)
+
+**2026-08-21, Simi after seeing the four-way test:** *"I don't know, and we can refine this one. If we ever
+generate this type of quote card with this prose, I think I would rather have a dark mode than this one.
+It looks very plain and boring and doesn't get me intrigued to read. Maybe a dark background of charcoal
+grey or dark maroon would have looked better."*
+
+**That reframes the question and it is more useful than the body-face argument.** The complaint is not
+really the face. It is that a cream page of prose **does not earn a read**. Three things follow, and only
+the first is already done:
+
+1. **The charcoal dark mode already exists** and she has not seen it in this test. `kleon-claim-page-ink`
+   is `#292826`, which IS charcoal grey. Every cell of the four-way sheet was cream, so the comparison she
+   reacted to never included the dark build. **Show her the INK render before doing any more work here.**
+2. **DARK MAROON DOES NOT EXIST IN EITHER REGISTER.** KEEL has oxblood `#7c1d1a` as an ACCENT on cream, not
+   as a ground. DATUM has bone, forest and graphite. A maroon ground is a **new register-level proposal**,
+   not a template tweak, and it must not be invented into canon off one sentence. If she wants it, it needs
+   the full ground treatment: measured ink contrast, an accent pair that survives it, and a decision about
+   which register owns it, or whether it is a third.
+3. **The body-face finding still stands and is independent of ground.** Fraunces sets the same 71 words in
+   6 lines against Inter's 9. Whatever ground wins, the serif is the more compact and more page-like body.
+
+**Ruling still open on BOTH axes.** Do not ship a publishable artifact off this template until the ground
+and the body face are both ruled.
+
+### The original body-face question (2026-08-20, evidence closed 2026-08-21)
 
 **Simi's words, verbatim:** *"Looks like AI slop. I don't know why I don't like the body font."* On the
 Inter build of `kleon-claim-page`. **She has not ruled a fix and does not yet know the reason**, so nothing
@@ -140,11 +190,38 @@ was reached for a dek. It has never been tested for prose.
 emphasis available is the drawn underline. A paragraph with no italic and no weight variation has one
 texture the whole way down.
 
-**What a revision session should actually do:** render the same copy four ways at S1 and look at them side
-by side. (a) Inter as built. (b) Fraunces via `class="arg tz-dek alt"`. (c) Inter with the tracking opened
-to normal and the leading at 1.6. (d) Fraunces at the dek's larger size. Judge on the PNG in the column at
-680px, not on the canvas. Then rule, and put the ruling in `brand/design-rules.md` first, per the studio
-rule, before the CSS.
+**THE TEST RAN 2026-08-21. Evidence below; the ruling is still Simi's.**
+
+Six variants rendered, same copy and same claim throughout, all judged at 680px. The first sheet was
+confounded and had to be rebuilt: **`.tz-dek.alt` is two classes (0,2,0) and outranks `.arg` (0,1,0)**, so a
+per-template size override lost silently and every serif cell came out at 26px while every sans cell came
+out at 31px. Face and size had been moving together. The corrected sheet holds full ink, normal tracking
+and 1.5 leading across a clean face x size grid.
+
+| | Inter | Fraunces |
+|---|---|---|
+| **26px** (16.4px in column) | 9 lines, block 295px | **6 lines, block 217px** |
+| **31px** (19.5px in column) | 10 lines, block 394px *(as built)* | 7 lines, block 293px |
+
+**H1 CONFIRMED, and it is measurable rather than a matter of taste.** At an identical nominal size Fraunces
+sets the same 71 words in **6 lines against Inter's 9**, roughly 33% more compact. The sans version
+therefore produces a visibly larger slab of evenly-coloured text, and that slab is what reads as generated
+copy. The face is the dominant variable.
+
+**H2 LARGELY REFUTED for prose.** Opening the tracking to normal and the leading to 1.6 barely moved the
+Inter cells. The register's earlier finding that the SETTING was the culprit holds for a one-line
+standfirst; it does not transfer to two paragraphs.
+
+**Size is the second variable.** The built version is the worst cell in the grid: largest block, and the
+claim-to-body ratio falls to 2.52x against 3.00x at 26px.
+
+**Recommendation, pending Simi's ruling:** Fraunces 26px, full ink, normal tracking, 1.5 leading. That is
+`class="arg tz-dek alt"` plus a full-ink override at matching specificity. Full ink rather than the shipped
+alt's `--ink-soft`, because the dek diagnosis was that the body should stop deferring, and that part of the
+diagnosis does transfer.
+
+Variants live in `_drafts/` and rendered to `outputs/bodyface-*`. Once ruled, the ruling goes into
+`brand/design-rules.md` first, per the studio rule, before the CSS.
 
 **Do not ship a publishable artifact off `kleon-claim-page` until this is ruled.** Both template files
 carry the same flag at the top.

@@ -1,0 +1,58 @@
+/* COVER CHASSIS — surface S2, shared by every cover-f*.html.
+   ROLE VARIABLES ONLY. No literal hex, no font name (registers/_roles.md).
+   The register is applied by the body class; the FORMAT is the template.
+
+   Why a shared chassis: seven covers that each restate the same canvas, foot and
+   type scale are seven places for the system to drift. The chassis holds what is
+   the same across formats; a template holds only what makes its format different. */
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1918;display:flex;align-items:center;justify-content:center;
+     min-height:100vh;padding:28px}
+
+/* S2 has no fixed aspect. 1200x630 is the link-preview default, overridable per piece. */
+.canvas{--cw:1200px; --ch:630px;
+  width:var(--cw);height:var(--ch);position:relative;overflow:hidden;
+  background:var(--r-ground);color:var(--r-ink);
+  font-family:var(--r-label);padding:56px 60px;display:flex;flex-direction:column}
+.canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.4;z-index:5}
+
+h1{font-family:var(--r-display);font-weight:var(--r-display-weight);
+   letter-spacing:var(--r-display-track);text-transform:var(--r-display-case);
+   line-height:.99;text-wrap:balance}
+
+/* THE DEK — Inter, not the serif. Ruled 2026-08-20; --r-dek carries it into this layer
+   so the role-variable registers and brand/tactile.css cannot drift apart. */
+.dek{font-family:var(--r-dek);font-size:26px;line-height:1.28;letter-spacing:-.022em;
+     color:var(--r-ink);max-width:660px;margin-top:20px}
+
+/* ONE sweep, on the words the piece turns on. */
+.hi{background:var(--r-hi);color:var(--r-on-accent);padding:0 .1em;border-radius:6px;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.art{position:relative;display:flex;align-items:center;justify-content:center}
+.art svg{overflow:visible}
+.obj{fill:none;stroke:var(--r-ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.soft{stroke:var(--r-ink-soft);fill:none;stroke-width:4;stroke-linecap:round}
+.fillA{fill:var(--r-accent);stroke:var(--r-ink);stroke-width:5}
+.payload{fill:var(--r-alarm);stroke:none}   /* §14 payload exception: ONE small mark */
+
+/* THE PLATE (F-7). Names the SERIES, never the article. One per cover. */
+.plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;
+  background:var(--r-ink);color:var(--r-ground);padding:26px 46px;text-align:center;
+  box-shadow:inset 0 0 0 2px var(--r-ground), inset 0 0 0 5px var(--r-ink)}
+/* Dimmed with a MIX, not opacity — the kicker sits ON the plate, so it mixes toward
+   the plate's own fill. Caught by no-opacity-dimming on this template's first render,
+   which is the gate doing its job on the session that wrote it. */
+.plate .p-kicker{font-family:var(--r-dek);font-size:17px;letter-spacing:.2em;
+  text-transform:uppercase;margin-bottom:4px;
+  color:color-mix(in srgb, var(--r-ground) 82%, var(--r-ink))}
+.plate .p-name{font-family:var(--r-display);font-weight:var(--r-display-weight);
+  text-transform:var(--r-display-case);font-size:46px;line-height:1;letter-spacing:-.02em}
+
+.ig-foot{position:absolute;left:60px;right:60px;bottom:26px;z-index:6;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--r-dek);font-size:16px;color:var(--r-ink-soft)}
+.ig-foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+  text-transform:var(--r-display-case);color:var(--r-ink)}

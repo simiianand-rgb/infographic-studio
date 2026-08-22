@@ -1,0 +1,151 @@
+/* ============================================================
+   datum.css — DATUM v2 as a swappable register.
+
+   Values are CARRIED from brand/datum.css, which is the law. Nothing here is
+   re-measured or re-decided; if the two disagree, brand/datum.css wins and this
+   file is the bug. Contrast figures in the comments are the ones recorded there.
+
+   DATUM went GLOBAL 2026-08-20: legal on Simi, APAS, One Water, any venture.
+   KEEL stays Simi-only. Global means it may be USED anywhere, never BLENDED.
+
+   ------------------------------------------------------------------
+   PORTING THIS EXPOSED A HOLE IN THE ROLE CONTRACT, and the hole is worth
+   understanding before using this register.
+
+   `_roles.md` assumes every register has a PAINTABLE accent: `--r-accent` is
+   described as "the one colour that marks location", and the templates use it
+   to fill bars, cards and bubbles. DATUM has no such colour. Its accent budget
+   (datum.md §15) rations gold plus jade to **under 1% of the artifact's painted
+   area**, measured at ~0.05% in the source. Mapping `--r-accent` to gold and
+   rendering a bar chart would blow that budget by two orders of magnitude and
+   produce something that is DATUM-coloured but not DATUM.
+
+   So the port is not a colour substitution. In DATUM:
+
+     --r-accent      = a step UP THE LIGHTNESS LADDER, not a hue.
+                       §14: on a dark ground an element rises by moving up the
+                       ladder, never by taking a border. Elevation is value.
+     --r-mark        = the rationed accent. Gold, for the ONE thing being
+                       pointed at. Never a fill, never an area. A 13px dot reads
+                       as loud as a band would elsewhere precisely because it is
+                       rationed this hard.
+     --r-mark-ok     = jade. Done, passed, confirmed. Same ration.
+
+   A template that paints with `--r-accent` therefore comes out of this register
+   as tonal rather than coloured, which is correct: that is what DATUM looks
+   like. A template that needs a coloured area is a KEEL template and should say
+   so rather than being forced through here.
+   ------------------------------------------------------------------
+
+   THE ACCENT-HUE MODES DO NOT APPLY HERE, deliberately. `.m-pink`, `.m-peri`
+   and `.m-butter` rotate which hue leads in KEEL. DATUM's two accents are
+   SEMANTIC — gold is "the thing being pointed at", jade is "confirmed" — so
+   rotating them would be swapping meanings, not swapping looks. They are
+   no-ops in this register rather than silently remapped. A mode that does not
+   apply should do nothing visible, not something wrong.
+   ============================================================ */
+
+/* ---------- BONE, the light ground (datum.css .dat) ---------- */
+.reg-datum{
+  --r-ground:#F4EFE2;        /* the page. never flat white */
+  --r-ground-alt:#FBF8F1;    /* raised surface, one step up */
+  --r-surface:#FBF8F1;
+  --r-ink:#08261D;           /* 14.01:1 — forest, never black */
+  --r-ink-soft:#6D766F;      /*  4.09:1 — LARGE OR BOLD ONLY, per datum.css */
+
+  --r-accent:#FBF8F1;        /* ladder step, not a hue (see the note above) */
+  --r-accent-2:#FFFDF9;      /* highest surface, sparingly */
+  --r-accent-3:#EDE7D8;      /* one step DOWN: on bone the ladder runs the other
+                                way and is shallower, §14 */
+  --r-mark:#7D5F18;          /* gold  5.19:1 — the rationed pointed-at mark */
+  --r-mark-ok:#26705A;       /* jade  5.16:1 — done, passed, confirmed */
+  --r-alarm:#B8503F;         /*       4.30:1 — failed a gate. never decorative */
+  --r-on-accent:#08261D;
+  --r-on-alarm:#F4EFE2;
+  --r-hi:#EDE7D8;            /* DATUM does not highlighter-swipe; the tonal step
+                                is the closest legal equivalent */
+
+  --r-display:'Instrument Serif', Georgia, serif;
+  --r-display-weight:400;    /* the serif is never bolded */
+  --r-display-track:-0.02em;
+  --r-display-case:none;
+  --r-label:'Inter', -apple-system, system-ui, sans-serif;
+  /* THE DEK — the line under a bolded headline. Ruled to Inter 2026-08-20 (design-rules.md).
+     Carried here so the role-variable layer and brand/tactile.css cannot drift apart. */
+  --r-dek:'Inter', system-ui, sans-serif;
+  --r-dek-alt:'Instrument Serif', Georgia, serif;
+  --r-voice:'Inter', system-ui, sans-serif;   /* DATUM HAS NO SCRIPT VOICE.
+                                the human register here is the serif italic, not
+                                a marker. Mapping a brush face in would import
+                                KEEL's voice, which §17 bans. */
+  --r-voice-case:none;
+
+  --r-radius:14px;
+  --r-stroke:1px;            /* a hairline, not an outline */
+  --r-shadow:0 1px 0 rgba(8,38,29,.05), 0 0 60px -10px rgba(8,38,29,.28);
+  --r-texture:none;          /* §20: flat. Depth is optical, carried by the
+                                ladder. No grain, ever. */
+}
+
+/* ---------- FOREST, the dark ground (datum.css .dat.dark) ---------- */
+.reg-datum.m-dark{
+  --r-ground:#041914;
+  --r-ground-alt:#08271F;
+  --r-surface:#08271F;
+  --r-ink:#F2EFE4;           /* 15.80:1 */
+  --r-ink-soft:#8FA39A;      /*  6.82:1 — clears AA for body on this ground,
+                                unlike on bone. Headroom, not permission. */
+  --r-accent:#0D3529;        /* ladder: raised */
+  --r-accent-2:#113F31;      /* ladder: tile */
+  --r-accent-3:#08271F;
+  --r-mark:#E6C173;          /* 10.60:1 — bright enough that DATUM needs no
+                                separate flourish value on a dark ground */
+  --r-mark-ok:#7FD4B4;       /* 10.38:1 */
+  --r-alarm:#E8887A;         /*  7.13:1 */
+  --r-on-accent:#F2EFE4;
+  --r-on-alarm:#041914;
+  --r-hi:#0D3529;
+  --r-shadow:0 1px 0 rgba(0,0,0,.3), 0 18px 40px -28px rgba(0,0,0,.7);
+}
+
+/* ---------- GRAPHITE, the neutral ground (datum.css .dat.graphite) ----------
+   The four-step ladder is the point: L* 9.3 / 14.2 / 18.9 / 24.0, four even
+   steps, which is the one thing GRAPHITE does better than the other grounds.
+   A third surface mode, so `.m-graphite` is added to the surface axis. */
+.reg-datum.m-graphite{
+  --r-ground:#1A1A1A;        /* L* 9.3  */
+  --r-ground-alt:#242424;    /* L* 14.2 */
+  --r-surface:#242424;
+  --r-ink:#F2EFE4;           /* 15.12:1 on paper · 13.49:1 on card */
+  --r-ink-soft:#8FA39A;      /*  6.52:1 ·  5.82:1 */
+  --r-accent:#2E2E2E;        /* L* 18.9 — raised */
+  --r-accent-2:#393939;      /* L* 24.0 — tile */
+  --r-accent-3:#242424;
+  --r-mark:#E6C173;          /* 10.14:1 ·  9.05:1 */
+  --r-mark-ok:#7FD4B4;       /*  9.93:1 ·  8.86:1 */
+  --r-alarm:#E8887A;         /*  6.82:1 ·  6.09:1 */
+  --r-on-accent:#F2EFE4;
+  --r-on-alarm:#1A1A1A;
+  --r-hi:#2E2E2E;
+  --r-shadow:0 1px 0 rgba(0,0,0,.3), 0 0 60px -10px rgba(0,0,0,.55);
+}
+
+/* ---------- modes that do not apply, made explicitly inert ---------- */
+.reg-datum.m-pink, .reg-datum.m-peri, .reg-datum.m-butter{ /* no-op by design */ }
+
+/* The hand. §17a still holds — the hand is a signal, not a style — but DATUM
+   carries it in LINE QUALITY inside a drawn figure (datum.md §17: drawn, not
+   photographed, etched idiom, visible line quality), never as a wobbling
+   container. So loose mode must not displace DATUM's frames: a hairline that
+   wavers reads as a rendering fault on this register, not as a human. */
+.reg-datum.m-loose .h-hand{border-color:var(--r-ink)}
+.reg-datum.m-loose .h-hand::before{display:none}
+.reg-datum.m-loose .h-tilt,
+.reg-datum.m-loose .h-tilt-alt{transform:none}
+
+/* §11: eyebrows are DOCUMENT-only in this register, never on a card. The cover
+   template carries one because that is legal in KEEL. datumqc/audit hard-fail it
+   here, correctly, so the register suppresses it rather than the gate ignoring
+   it. The information is not lost: on a DATUM artifact the series name belongs
+   in the document furniture, not stamped on the card. */
+.reg-datum .eyebrow{display:none}

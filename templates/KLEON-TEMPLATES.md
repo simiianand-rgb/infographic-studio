@@ -93,6 +93,16 @@ charcoal). On cream that same butter measures **1.13:1**, so the one mark carryi
 would vanish. `kleon-venn-bone` therefore uses oxblood `#7c1d1a` (9.03:1 measured on cream) with ink
 circles. Everything else about the two files is identical, which is the seam working as designed.
 
+## Overriding a register class: match the specificity or lose silently
+
+Found 2026-08-21 while testing the claim page's body face. `.tz-dek.alt` is two classes (0,2,0). A
+template that writes `.arg{font-size:31px}` (0,1,0) to override it **does not win, and nothing warns you.**
+The test sheet came out confounded because of it: every serif cell silently stayed at 26px.
+
+Use `.arg.tz-dek.alt{...}` (0,3,0) when overriding a register class from a template, and **measure the
+computed value rather than assuming the override took.** A one-line puppeteer read of `getComputedStyle`
+is what caught this; eye review would not have, because both cells looked plausible.
+
 ## The translation rule (do not break this)
 
 **Kleon's layout grammar, Simi's locked type.** Display is Bricolage Grotesque 800, body/subtitles are

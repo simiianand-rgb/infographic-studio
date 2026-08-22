@@ -93,11 +93,19 @@ Runs on **locked** writing, one pass, six steps:
 - **Job → type** per the taxonomy table.
 - **Paper texture** (grain/ruled/kraft/legal/blueprint…) → tone of the piece; default `grain` for warmth.
 
-**Placement density rules (from the Ruben Hassid Phase 3 study — refine the BEAT SCAN):**
+**Placement density rules (craft heuristic, NOT a corpus finding — re-checked 2026-08-20):**
 - **Density ∝ claim-implausibility, not section count.** Visuals cluster where a claim is HARDEST to believe,
   not evenly across sections. The beat scan tags each section's *believability*; the least-believable claim
   earns the most visual proof, a calm/obvious stretch earns none. (Ruben screenshots 8× in a row on his most
   unbelievable claim, near-zero on a philosophical section.)
+- ⚠ **Provenance, honestly.** This came from an 8-post read of the Ruben corpus and was re-checked against
+  all 108. There is no implausibility variable anywhere in that corpus and none is constructible, so the
+  rule is UNVERIFIABLE as stated. What IS measurable runs against the value of images generally:
+  n_images vs perf_index rho=+0.043 (p=0.66), images per 1,000 words rho=-0.066 (p=0.50), partial on
+  length r=-0.071 (p=0.47). His median images per post doubled from 6 in 2025 to 14 in 2026 with no
+  measurable engagement return. **Screenshots are a comprehension cost, not a reach lever.** Keep the
+  placement rule because clustering proof where disbelief spikes is sound argument design. Never add an
+  image to lift a number, and never let image production delay a post.
 - **Proof-of-payoff visual.** For the single hardest claim, show the OUTPUT/result itself as the evidence
   ("here's what it produced"), not a decorative illustration. This is the visual trust engine — it answers
   "you don't believe me?" with the artifact. For Simi: show the real result/artifact, sourced or `[VERIFY]`.

@@ -20,18 +20,42 @@ Every register file defines all of these. Nothing more is needed and nothing les
 | `--r-accent-2` | second accent | second series, or a highlight sweep |
 | `--r-accent-3` | third accent | deliberately the weakest |
 | `--r-alarm` | consequence colour | spent once per frame, on the outcome |
+| `--r-mark` | the RATIONED pointed-at mark | a dot, a rule, an underline. Never an area. Added 2026-08-20 when DATUM was ported: its accent budget caps gold plus jade under 1% of painted area, so `--r-accent` cannot be its accent. In a register with no ration this may equal `--r-ink`. |
+| `--r-mark-ok` | confirmed / passed | the second rationed mark |
 | `--r-hi` | highlighter fill | behind a word, never behind a sentence |
 | `--r-display` | display face stack | headlines |
 | `--r-display-weight` | display weight | |
 | `--r-display-track` | display tracking | |
 | `--r-display-case` | display case | `none` or `lowercase` |
 | `--r-label` | label face stack | axes, values, body |
+| `--r-dek` | THE DEK face | the line directly under a bolded headline. **Added 2026-08-20.** Ruled to Inter for KEEL that day (`design-rules.md`), and the ruling has to reach this layer or the two KEEL definitions diverge |
+| `--r-dek-alt` | the dek's opt-in alternate | kept, not deleted. A register names its serif fallback here |
 | `--r-voice` | THE HUMAN VOICE face | the second speaker. Commentary and conclusions only — never data, never a headline |
 | `--r-voice-case` | voice case | |
 | `--r-radius` | corner radius | one value, applied to every corner in the system |
 | `--r-stroke` | outline weight | `0` for registers that do not outline |
 | `--r-shadow` | offset shadow | `none` for flat registers |
 | `--r-texture` | overlay texture | `none` for flat registers |
+
+## A mode that does not apply must do NOTHING
+
+Registers do not all share axes. DATUM's accents are SEMANTIC (gold means "the
+thing being pointed at", jade means "confirmed"), so rotating them swaps meanings
+rather than looks: `.m-pink`, `.m-peri`, `.m-butter` are explicit no-ops there.
+Its hand lives in the line quality of a drawn figure, not a wobbling container,
+so `.m-loose` is neutralised for its frames — a wavering hairline reads as a
+rendering fault on that register, not as a human.
+
+Write the no-op down. A mode silently remapped to something wrong is worse than
+a mode that visibly does nothing.
+
+## Not every template survives every register
+
+Proven on the first swap: `cover-hero` carries an eyebrow, and DATUM §11 makes
+eyebrows document-only, so its own gate hard-failed the cover on sight. The fix
+is a register-conditional rule in `datum.css`, not a colour change and not a
+suppressed check. **A template is register-agnostic in its COLOUR and TYPE, not
+automatically in its COMPONENTS.**
 
 ## Scoping
 

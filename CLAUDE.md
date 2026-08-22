@@ -58,6 +58,25 @@ a beat-scan cannot recover a metaphor that was never logged.
    - **Read the PNG back** and judge craft against `design-rules.md`. Fix the HTML, re-render, re-audit. **Loop until the audit passes AND it looks right before showing Simi.** The gate cannot see whether a figure *reads*; it only sees whether it is broken.
 5. **Present** the PNG. Iterate conversationally ("bigger headline", "swap to lime", "reword point 3") → re-render. Every version is kept.
 
+## COVERS — the format decides the device (2026-08-20)
+
+A cover is surface **S2** and its device is chosen by the ARTICLE FORMAT, not by mood. Seven formats,
+seven covers: `templates/cover-f1-claim` · `f2-tool` · `f3-scene` · `f4-struck` · `f5-receipt` ·
+`f6-collision` · `f7-plate`. Shared chassis in `brand/cover-base.css` (role variables only).
+
+**The rule does NOT live here.** It lives in `Projects/Content/Channels/Substack/Substack_Format-Bible_v1.md`
+§1, because which format gets which cover is a content-strategy decision the essay engine has to read.
+This folder owns the templates; that bible owns the mapping. Do not restate the mapping here.
+
+**The one decision that comes first: does this cover serve the ARTICLE or the SERIES?** Measured from the
+Codie corpus, one in four of her covers is deliberately not about the article — it names the series
+instead. Article-serving covers take a device (F-1 to F-6); series and freebie covers take the plate (F-7),
+and a generic ground is correct there rather than a compromise.
+
+**Register is KEEL** (Simi's ruling 2026-08-20), chosen so the covers read as neither the AI-bro dark-tech
+look nor as Codie's teal-on-charcoal. A register one hue away from your reference is imitation with a paint
+job (`visuals.md` §17c).
+
 ## Rules that never bend
 - **S3 posters:** canvas exactly **1080×1350**, exported 2×. Content fills the frame, **no dead space**. This is a *surface* law, not a global one — an S1 inline figure is whatever shape the argument needs, and S4 is 16:9. Declare the surface; the sidecar is what stops the poster rule being applied to a figure.
 - **One candy per poster** (the `--tint`); candy never colors body text.
