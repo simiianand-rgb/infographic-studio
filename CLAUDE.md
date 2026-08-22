@@ -2,15 +2,49 @@
 
 This studio turns a one-line prompt into a **publishable, on-brand infographic**: prompt → KEEL-seeded HTML/CSS → QA loop → **1080×1350 PNG** you own and post. KEEL work here is Simi's personal brand only and never APAS; **DATUM work is global** and may be used for APAS, One Water, or any venture (APAS keeps OBSIDIAN/AURUM for its own register).
 
-## TWO REGISTERS, and neither is the default (2026-08-19; DATUM went global 2026-08-20)
+## THREE REGISTERS, and none is the default (2026-08-19; DATUM went global 2026-08-20; EMBER added 2026-08-22)
 - **KEEL** (warm cream, riso, Bricolage + Fraunces, the highlight mark): `brand/tactile.css`, `brand/visual-brand-bible.md`. Warm, tactile, playful.
 - **DATUM v2 — GLOBAL** (Instrument Serif + Inter, one gold one jade, **three grounds**: BONE light `.dat`, FOREST dark `.dat.dark`, **GRAPHITE neutral charcoal `.dat.graphite`**): `brand/datum.css`, `brand/datum.md`, specimens at `brand/datum_specimen.html` (bone) and `Finished Work/Brand & Design/DATUM_Graphite-Specimen_v1.html` (graphite). Quiet, exact, editorial.
   - **Scope is GLOBAL as of 2026-08-20** (Simi's ruling): legal on Simi, APAS, One Water, any venture. A scoped exception covering **this register only** — KEEL stays Simi-only, OBSIDIAN/AURUM stay APAS-only. Global means it may be *used* anywhere, never *blended*.
   - **v2 added what the register was missing**, fused from the Indoc Systems extraction per `visuals.md` §17c: §12 headline tiers (size encodes speech act; a CLAIM must be a complete declarative sentence), §13 the tracking curve, §14 the lightness ladder (elevation is value, not a border), §15 the accent budget (three jobs, under 1% painted area), §16 the motion vocabulary (**it previously had none**), §17 the hero object, §18 the component set, §19 the icon scale, §20 optical depth over grain, §21 the restraint doctrine.
   - `assets/fonts/fonts.css` now declares **Instrument Serif** (roman + italic). It never did before 2026-08-20, so every artifact in this register had been silently falling back to Georgia since the register was created. If a DATUM render looks wrong, check this first.
-- **The SURFACE names the register**, never habit and never mood. The table is `visuals.md` §16. Tie-breaker: if the artifact's job is to be *trusted*, DATUM; if its job is to be *liked*, KEEL.
-- **Never blend the two in one artifact.** KEEL never crosses into APAS. **DATUM may** — it is the global register as of 2026-08-20. Blending is still banned everywhere.
+- **EMBER v1 — SIMI-ONLY** (one deep ground at ~90% of the frame, Playfair Display **italic as the default not the emphasis**, justified body, floating text block, zero ornament): `registers/ember.css`, `brand/ember.md`, specimen at `brand/ember_specimen.html`. Close, confessional, believed.
+  - **v1 is a DELIBERATE DUPLICATE** of the @her.thirties system, measured 2026-08-22 and recorded in `Reference Library/Craft Studies/Her Thirties/`. Simi asked for the duplicate as a base to build on. **It is NOT cleared to ship**: a register one hue away from its reference is imitation with a paint job, and this one is currently zero hues away. `ember.md` §0 tables exactly which four values are theirs (must move) and which four are already EMBER's own.
+  - **The four rules ARE the register**, and they survive any palette change: one ground at ~90% painted area · italic default with no bold anywhere, emphasis by size and position only · the text block floats and the empty area below it is structural rest · nothing ornamental (`--r-stroke`, `--r-shadow`, `--r-texture` all zero, and that is load-bearing).
+  - **The mark swaps by ground.** Salmon `#E8A08C` reads 8.60:1 on oxblood and 1.77:1 on bone; brick `#7C1810` reads 8.74:1 on bone and **1.74:1 on oxblood**. `.reg-ember.g-bone` re-points it. This is the thing most likely to be got wrong.
+  - EMBER is **bad at data** by construction: no chart language, no second series colour, no legal way to paint areas. A bar chart in EMBER is a DATUM artifact wearing the wrong clothes. **No `emberqc.mjs` exists yet**, so `audit.mjs` will not catch a register violation.
+- **The SURFACE names the register**, never habit and never mood. The table is `visuals.md` §16. Tie-breaker, by the artifact's job: **liked → KEEL · trusted → DATUM · believed → EMBER.**
+- **Never blend two registers in one artifact.** KEEL and EMBER never cross into APAS. **DATUM may** — it is the global register as of 2026-08-20. Blending is still banned everywhere.
 - Accents are re-measured per ground. The bright projOS gold and jade FAIL on bone (1.89:1) and are display-flourish only there. Details in the register bible §4.
+
+## DELIVERABLE DOCUMENTS are not artifacts, and they have their own palette set (2026-08-22)
+
+A **register** (KEEL / DATUM / EMBER) dresses a published artifact. A **document** is what Simi READS
+to make a decision: plans, decodes, reports, option grids, strategy docs, session handoffs. Those get
+`brand/doc-modes.css`, not a register.
+
+- **THE LAW, Simi's ruling:** every HTML generated for her, **internal or external**, ships with
+  **every mode** in that file and a **visible picker**. She clicks and chooses; the generator does not
+  choose for her. Never hand-write a palette into a document.
+- **Run it, do not remember it:** `python3 scripts/docshell.py <file.html>` injects the base64 fonts,
+  the whole palette set and the picker. Idempotent, so it is safe on every save, and re-running is how
+  a `doc-modes.css` edit propagates into documents already written.
+  `python3 scripts/docshell.py --check <file.html>` verifies and changes nothing.
+- **Six modes**: MIDNIGHT (default, navy + sand) · INK · PORCELAIN · SLATE · **OXBLOOD** · FOREST.
+  MIDNIGHT/INK/PORCELAIN/SLATE were measured off Simi's Pinterest saves; OXBLOOD is EMBER's ground kept
+  as a document option; FOREST is the original DATUM chrome. Initial pick follows `prefers-color-scheme`
+  and the choice is remembered per document.
+- **Roles are semantic and identical in every mode** so a document re-colours with nothing hard-coded:
+  `--paper --card --raised --ink --ink2 --dim --mark --ok --alarm --line --line2`. `--mark` is the one
+  thing being pointed at. A document that hard-codes a hex will not re-colour, and `--check` fails it.
+- **Documents are diagram-first.** If an argument can be a picture it must be a picture, above the prose
+  that explains it, as inline SVG using the role variables. A table is the fallback, never the primary.
+  Open with ROI (what decision this unblocks, what it is worth, what ignoring it costs), never with contents.
+- **OXBLOOD the doc mode is not EMBER the register.** The mode adds `--ok` and `--alarm` because a
+  document needs three separable signals; EMBER stays monochrome. Never copy those two back into
+  `registers/ember.css`.
+- These docs run a **larger accent budget than published DATUM artifacts**, a deliberate documented
+  deviation. Do not claim datumqc compliance on them.
 
 ## The brand layer is EDITABLE and evolving
 - The look is **seeded from KEEL** but owned here: `brand/tokens.css`, `brand/infographic.css`, `brand/design-rules.md`.

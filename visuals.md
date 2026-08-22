@@ -97,6 +97,7 @@ decode file as a live claim that this section is incomplete.
 | C10 | **Non-monotonic optimum** — both extremes fail, the win is interior | Prose can say "too little is bad, too much is bad" but cannot show the peak or where it sits. Stating both failures serially loses the single fact that they are two ends of ONE curve | Rise-and-fall curve with both failure regions annotated, **the unnumbered axis**, three markers with only the winner filled | ✅ Codie overconfidence curve (INT-047) — adopted 2026-08-20 |
 | C8 | **Geography / space** — where | Place names are not a mental map | Map, cartogram, floorplan | ❌ probably rare for Simi. Low priority |
 | C9 | **Orientation** — where you are in the argument | Long-form loses the reader; prose recaps are boring | Argument spine, chapter map, progress rail | ✅ Kleon circled-numeral chapter marker (K15) and drawn-headline-over-typeset-body (K42); ⚠️ Tim Urban does this; not yet extracted |
+| C11 | **Anatomy of an artifact** — here is how this thing is built | Describing the parts of a made thing makes the reader hold object and explanation apart | The specimen whole and unaltered, square brackets down the margin, each labelled with that section's JOB not its content; clean first, annotated second | ✅ decoded Lenny's INT-011 + INT-009; ⛔ no template yet. **Adopted 2026-08-20 (was P2).** |
 
 ### Group D — RECOGNITION (an image *is*, prose only describes)
 
@@ -109,8 +110,41 @@ decode file as a live claim that this section is incomplete.
 | D5 | **Enumeration** — here are the N things | A prose list is skimmed, not retained | Numbered card, checklist, inventory | ✅ Kleon "YOU WILL NEED: ☐ curiosity ☐ kindness..."; ✅ studio `tactile-numbered` |
 | D6 | **Definition by example** — what this actually looks like | Definitions are circular without an instance | Specimen grid, contact sheet, before/after gallery | ✅ Ruben cover contact sheet; ✅ Kleon situation-first swap table (K46 — WHEN / INSTEAD OF / TRY, in quoted speech) |
 | D7 | **Pattern interrupt** — reset attention, no information job | Sustained density exhausts; prose cannot break its own rhythm | Joke drawing, GIF, marginal doodle, aside | ✅ Kleon 4-panel comics; ⚠️ needs its own rules |
+| D8 | **Borrowed authority** — look who already says this | Naming who agrees flattens four sources into one sentence and loses that there are four | Stack of verbatim quotes as native cards, chrome kept (avatar, badge, timestamp), titles doing the arguing, shortest and bluntest last | ✅ decoded Lenny's INT-007; ⛔ no template yet. **Adopted 2026-08-20 (was P1).** |
+| D9 | **Peer proof** — people like you already did this | "Our members close deals" is a claim by the author; five of them saying it, names withheld, is not | Redacted screenshots of real messages, identifying spans covered and nothing else touched, reaction counts kept, two-word rail on a leader | ✅ decoded Codie INT-036; ✅ built `templates/peer-proof-stack.html` (a §17c fusion with D8). **Adopted 2026-08-20 (was P4).** |
+| D10 | **Artifact signal** — a substantial thing exists here, and this is its shape | "I wrote a long piece about this" is a claim; the piece drawn as an object is evidence of its weight | Document as a physical sheet, curled corner, hard shadow, body deliberately below the legibility floor, only title and byline readable | ✅ decoded Lenny's INT-022; ⛔ no template yet. **Adopted 2026-08-20 (was P3).** |
 
 ---
+
+### Group E — INSTRUMENT (prose tells you what to do; an instrument lets you do it)
+
+**Added 2026-08-20, and it is the first new GROUP since the catalogue was written.** The original four are
+all modes of comprehension: how a reader comes to understand a thing. An instrument is not a comprehension
+mode, which is exactly why the Bible's candidate 26th intent sat unresolved from the Kleon decode onward.
+It was never a missing code. It was a missing group.
+
+| Code | Intent | Why prose fails | Forms | Status |
+|---|---|---|---|---|
+| E1 | **Instrument** — this is not for reading, it is for using | A description of a checklist is not a checklist | Fill-in-the-blank template, checklist with real boxes, scorecard, worksheet, decision sheet | ✅ decoded Kleon KLE-030 + KLE-040; ⛔ no template yet. **Adopted 2026-08-20.** |
+
+**The test:** can the reader ACT with it? If they can only understand it, it belongs in A–D. It must also be
+usable at its destination — printable, screenshottable, fillable. An instrument that cannot be used is a
+picture of an instrument.
+
+**Consequence for the gates, and this one bites:** the dead-space check must not fire on an E1 artifact.
+Its blanks are the product. Leaving room to write in is not a layout failure, and a gate that closes the
+gaps has destroyed the thing.
+
+**D8 and D9 are a PAIR and were ruled on together (2026-08-20).** They are one shape aimed at two
+different sources of belief. D8 borrows credibility from people the reader already respects; D9 borrows
+it from people the reader has never heard of, and there the ANONYMITY is load-bearing — the redaction is
+what proves the material was real enough to need protecting. Choosing wrongly between them is the common
+failure: D8 with unknown names reads as filler, and D9 with famous ones throws away the "someone like me"
+mechanism that makes it work.
+
+**D9 carries a hard content rule.** It is the one intent whose entire mechanism is that the evidence is
+untouched, so a fabricated message does not merely weaken it, it inverts it. `peer-proof-stack.html`
+ships with specimen content that claims nothing and says so on the frame.
 
 ## 2 · What the four decoded sources actually share
 
@@ -370,6 +404,67 @@ Four validated 2026-08-19. Renders at `hero-sketches/2026-08-19_intent-transfer-
 | **C1 Sequence** | The same object repeated left to right, growing AND gaining ink weight at each step. Far left: faintest thinnest outline. Far right: enormous solid mass with speed lines. A bold arrow runs beneath, tail left, head right. | Weight gradient is rendered, not just scaled |
 | **A1 Contrast** | Frame split by one wobbly hand-drawn vertical. One half: busy tangled thin scratchy line, cluttered, precarious. Other half: one small calm solid mass with generous empty ground. | Most restrained, most premium |
 | **D2 Metaphor** | One everyday object as the machine, drawn thin. Tiny but clearly visible input at one end, enormous solid mass output at the other. Arrow tail at the input, arrowhead at the output. | The size contrast is the whole image |
+
+### D7 · PATTERN INTERRUPT — the recipe (written 2026-08-22)
+
+The Bible has carried "⚠️ needs its own rules" against D7 since the catalogue was written. These are them.
+
+**D7 is the only intent whose PRODUCER is not decided by the intent.** Everywhere else
+`producer = f(text_bearing)` resolves cleanly because the intent implies the text. Here it does not:
+a wordless marginal doodle is Producer A, and a captioned two-panel comic is Producer B, and both are
+D7. The decoded evidence is mostly the second kind — Kleon's four-panel comics and Charlie Hills'
+two-panel stick figures both carry speech. **Ask "does the joke need words" first, and route on the
+answer.** Image-gen must never be handed the caption.
+
+#### When it fires — inherited, not invented
+
+Placement is not a visual decision. It obeys the same law as the verbal pattern interrupt in the humor
+engine: **audit the whole piece, then drop a beat wherever it has gone ranty, complaining or
+too-heavy — and never over a sincere line.** Woven, not sprinkled. A D7 dropped next to the piece's
+one moment of real feeling does not reset attention, it cheapens the feeling.
+
+One more placement rule specific to the visual: **never two frames apart.** A D7 immediately after
+another visual reads as a gallery, not a break.
+
+#### The recipe — Producer A (wordless)
+
+> REGISTER BLOCK + the following + SUBJECT + CAPTION RECIPE
+>
+> One everyday object or figure, drawn in the loosest hand the surface allows, doing something
+> slightly and obviously wrong. The composition is deliberately OFF the grid the rest of the piece
+> uses: tilted, or too small in too much empty ground, or crowded into one corner. No arrow, no
+> label, no annotation of any kind. Nothing in the frame explains itself.
+
+**The reduction is harder here than anywhere.** Every other intent reduces until one more removal
+would cost legibility. This one reduces until one more removal would cost the JOKE, which usually
+means stopping earlier. A pattern interrupt with three ideas in it is a diagram.
+
+#### The recipe — Producer B (captioned)
+
+Build it, do not generate it. Two or four panels, identical framing in each so only the content
+changes, achromatic, and the caption set in the voice face beneath rather than inside the frame.
+The comic templates are the chassis: `templates/kleon-*.html` and `handdrawn-*.html`.
+
+#### Provenance, per §17c
+
+A **fusion**, two sources. **Charlie Hills INT-001** brings the volume asymmetry — the same scene twice
+where one side is enormous and illegible and the other is two words, so the ratio is the joke and
+neither panel has to say which is better. **Codie INT-044** brings the formality inversion — a
+self-deprecating line set as museum signage, framed and spotlit, where the ceremony of the frame is
+what makes the line land. Both are jokes carried by RENDERING rather than by wording, which is what
+makes them usable in a visual system at all; neither alone gives both the structure and the tone.
+
+Explicitly not adopted: Codie INT-045, a meme template carrying a real person's likeness. The format
+is free, that image is not.
+
+#### Failure modes
+
+- **It smuggles in an information job.** If a reader could learn something from it, it is not a D7.
+  Move it to the intent it actually serves.
+- **It is polished.** §17a bites hardest here. A clean vector joke reads as a stock illustration.
+- **It is funny but not hers.** Route the caption through `anti-ai-language-gate` like any other copy.
+  Template copy propagates.
+- **It lands on a sincere beat.** The one placement error that costs more than it buys.
 
 ### Recipe-writing rules learned
 
@@ -1005,6 +1100,26 @@ The audit trail. A device not listed here has not crossed, whatever else a doc s
 
 ## Log
 
+- 2026-08-22 — **APAS shipped as a register (`registers/apas.css`), unblocking the "not written yet" line in
+  `_roles.md`.** Deck black `#0C0B0A` and ivory `#F1EFE5` grounds, both measured; gold `#C8962E`; Inter plus
+  Playfair Display; flat; hard-edged. `audit.mjs` gained an `apas` mode, its font allowlist and its palette,
+  and `.reg-apas` is read from the register class rather than inferred. Proven end to end on a real template
+  at **100/100, zero hard fails**.
+  **The port took DATUM's shape, not KEEL's, and that was the whole decision.** The `apas-brand/` repo (which
+  the APAS project CLAUDE.md ranks above the OBSIDIAN and AURUM skills) makes gold "an editorial tint only",
+  so mapping `--r-accent` to gold and letting a template paint bars with it would have produced something
+  gold-coloured that is not APAS — the identical trap `datum.css` documents. So `--r-accent` is a lightness
+  ladder step and `--r-mark` carries the rationed gold. Where OBSIDIAN disagreed with the brand repo it lost
+  three times: pure `#030303`/`#FFFFFF` grounds (the repo bans both as surfaces), gold as a paintable weapon,
+  and gold `#D4A017` (the repo and STEERSMAN independently both say `#C8962E`).
+  **Two findings worth keeping.** (1) OBSIDIAN's light-section gold `#A07810` measures **4.05:1** on both white
+  and ivory, which FAILS AA for body text; `.m-light` uses `#7D5F18` at 5.17:1 instead, and the OBSIDIAN skill
+  should be corrected. (2) Bebas Neue is **not** self-hosted, so it cannot be a display face without a woff2 in
+  `assets/fonts/` plus a `fonts.css` face plus an allowlist entry. Noted rather than substituted, because the
+  brand's own impact mode is Inter 900 uppercase and Bebas would be a departure from APAS, not a port of it.
+  **Solo adopt, logged per §17:** the register is derived from one source, the `apas-brand/` repo, with no
+  fusion. Fusion was declined because a brand register is supposed to reproduce its brand, not blend it.
+  `.m-sky` REPLACES gold rather than joining it: two rationed marks is two rations, and the brand bans a rainbow.
 - 2026-08-20 — **§19 THE PORTABILITY LAW added** (Simi ratified it out of the twin builds). A device's cost to
   move between grounds is set by WHICH CHANNEL carries its meaning: fidelity, line style, geometry and count are
   FREE (no contrast to invert), colour-carried meaning costs a MEASURED SWAP against §13's table, and a meaning

@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>orientation-spine — C9 — S1</title>
+<!-- C9 · ORIENTATION. "You are here" for a long argument.
+     Prose cannot tell a reader where they are inside prose. A spine can: the
+     whole shape at once, with the current position marked.
+
+     The mark is RATIONED (visuals.md §18, corroborated three ways): exactly one
+     filled dot. Every other station is a ring. Same diameter, two states, no
+     legend needed. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/apas.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;align-items:flex-start;justify-content:center;min-height:100vh;padding:30px}
+ .canvas{width:940px;background:var(--r-ground);color:var(--r-ink);
+   font-family:var(--r-label);padding:42px 46px 30px;position:relative;overflow:hidden}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+   background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38;z-index:9}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);
+    letter-spacing:var(--r-display-track);text-transform:var(--r-display-case);
+    font-size:33px;line-height:1.02;margin-bottom:4px}
+ .sub{font-size:14px;color:var(--r-ink-soft);margin-bottom:26px}
+ .spine{position:relative;padding-left:34px}
+ .spine::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:2px;
+   background:color-mix(in srgb, var(--r-ink) 26%, transparent)}
+ .stop{position:relative;padding:12px 0 12px 0;display:flex;align-items:baseline;gap:14px}
+ .stop::before{content:"";position:absolute;left:-30px;top:17px;width:14px;height:14px;
+   border-radius:50%;border:2px solid var(--r-ink);background:var(--r-ground)}
+ /* the one filled station: where the reader is now */
+ .stop.here::before{background:var(--r-mark);border-color:var(--r-mark)}
+ .t{font-size:17px;font-weight:700;min-width:270px}
+ .stop.here .t{font-size:19px}
+ .d{font-size:14px;color:var(--r-ink-soft);flex:1}
+ .stop.done .t,.stop.done .d{color:var(--r-ink-soft)}
+ .stop.done::before{border-color:var(--r-ink-soft)}
+ .foot{margin-top:22px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb, var(--r-ink) 20%, transparent);
+   font-size:13px;color:var(--r-ink-soft);display:flex;justify-content:space-between}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+   text-transform:var(--r-display-case);color:var(--r-ink)}
+</style></head>
+<body class="reg-keel m-butter m-light m-tidy">
+<div class="canvas" data-surface="S1">
+  <h2>Where this argument goes</h2>
+  <div class="sub">Five stops. You are on the third.</div>
+  <div class="spine">
+    <div class="stop done"><span class="t">The reach for the tab</span>
+      <span class="d">the ten seconds you skip without noticing</span></div>
+    <div class="stop done"><span class="t">Why it feels like a win</span>
+      <span class="d">the output really is better, which is the trap</span></div>
+    <div class="stop here"><span class="t">What scarce actually means</span>
+      <span class="d">everyone has the machine, so the machine is not the moat</span></div>
+    <div class="stop"><span class="t">The thing you traded</span>
+      <span class="d">judgment is the only part that was ever yours</span></div>
+    <div class="stop"><span class="t">The fix, which is almost stupid</span>
+      <span class="d">finish the ugly version first</span></div>
+  </div>
+  <div class="foot"><span>One filled stop, four rings. No legend needed.</span>
+    <span><b>simi anand</b></span></div>
+</div></body></html>

@@ -20,6 +20,12 @@ const BRAND_FONTS = {
   // Instrument Serif for display, Inter for everything else. Mono is code-only and is
   // deliberately absent here, so a mono label trips the allowlist rather than passing quietly.
   datum: ["Instrument Serif", "Inter"],
+  // APAS (registers/apas.css). The brand repo's law is two faces and no third:
+  // Inter for everything, one serif for the cinematic moment. Newsreader is the
+  // named serif but is not self-hosted, so Playfair Display stands in (the same
+  // serif AURUM already uses). JetBrains Mono is RETIRED brand-wide, so mono is
+  // deliberately absent and a mono label trips the allowlist rather than passing.
+  apas: ["Inter", "Playfair Display"],
 };
 const GENERIC_FONTS = ["serif", "sans-serif", "monospace", "system-ui", "cursive", "ui-sans-serif", "-apple-system"];
 const PALETTE = new Set([
@@ -35,6 +41,13 @@ const PALETTE = new Set([
   "#041914", "#08271f", "#0d3529", "#113f31", "#f2efe4", "#c9d3cb", "#8fa39a", "#e6c173", "#7fd4b4", "#e8887a",
   "#1a1a1a", "#242424", "#2e2e2e", "#393939",
   "#d4d1c8",  // W2, the data-mark level (template-scoped, see gap-rows-graphite)
+  // ---- APAS (registers/apas.css). Measured 2026-08-22, both grounds. ----
+  // deck black + ladder, ivory + ladder, the rationed marks, the RegOS pop.
+  "#0c0b0a", "#1a1815", "#232019", "#141310", "#f1efe5", "#a8a499",
+  "#c8962e", "#4fb477", "#d9614c",
+  "#fbf9f2", "#fffdf9", "#e6e3d6", "#1b1b1c", "#6e6a5f", "#3c3b36",
+  "#7d5f18", "#2a6b45", "#a33322",
+  "#7dc6e8", "#2c7fa6",
 ]);
 const MIN_FONT = 15;        // px, hard floor for a POSTER (S2/S3/S4)
 // PER-SURFACE FLOOR, derived not invented. The Bible's own arithmetic is
@@ -85,7 +98,13 @@ async function main() {
       // .reg-keel is the tactile register by another name, so it must not fall
       // through to "sharp" and inherit the poster canvas law.
       const isKeelReg = !!document.querySelector(".reg-keel");
-      const mode = isDatum ? "datum"
+      // APAS declares itself the same way DATUM does, by its register class, so
+      // the mode is read rather than inferred. It is tested BEFORE the .tz-canvas
+      // check because an APAS piece built on a KEEL-structured template still
+      // owes APAS's law, not the tactile poster law.
+      const isApas = !!document.querySelector(".reg-apas");
+      const mode = isApas ? "apas"
+        : isDatum ? "datum"
         : (document.querySelector(".tz-canvas") || isKeelReg) ? "tactile"
         : (document.querySelector(".hd-canvas") ? "handdrawn" : "sharp");
       // SURFACE, declared not guessed. 1080x1350 is an S3 POSTER law. An S2
@@ -417,7 +436,7 @@ async function main() {
       } else if (surf) {
         add("canvas-size", "canvas", "info", canvas.w > 0 && canvas.h > 0,
             `${canvas.w}x${canvas.h} (declared ${surf}: no fixed aspect, variable OK)`);
-      } else if (mode === "sharp" || mode === "datum") {
+      } else if (mode === "sharp" || mode === "datum" || mode === "apas") {
         add("canvas-size", "canvas", "hard", canvas.w === 1080 && canvas.h === 1350,
             `${canvas.w}x${canvas.h} (${mode} poster, no data-surface declared, so the S3 law applies. Declare data-surface to be judged against your own surface.)`);
       } else {
@@ -434,7 +453,7 @@ async function main() {
       add("safe-margin", "margins", "soft", nearEdge.length === 0, nearEdge.length ? `${nearEdge.length} text element(s) within ${SAFE_MARGIN}px of an edge` : `all content clears the ${SAFE_MARGIN}px safe margin`, nearEdge.map(t => `"${t.text}"`).slice(0, 6));
 
       // FOOTER
-      add("footer-present", "brand", (mode === "sharp" || mode === "datum") ? "hard" : "soft", data.hasFooter, data.hasFooter ? "footer/wordmark present" : "no footer");
+      add("footer-present", "brand", (mode === "sharp" || mode === "datum" || mode === "apas") ? "hard" : "soft", data.hasFooter, data.hasFooter ? "footer/wordmark present" : "no footer");
 
       // FONTS
       const badFont = data.texts.filter(t => t.isGeneric || !allowed.includes(t.famFirst.toLowerCase()));
@@ -481,7 +500,7 @@ async function main() {
       const cb = data.contentBox;
       const topGap = cb.minY, botGap = canvas.h - cb.maxY;
       const fillRatio = (cb.maxY - cb.minY) / canvas.h;
-      const deadOk = (mode === "sharp" || mode === "datum") ? fillRatio >= 0.72 : fillRatio >= 0.45;
+      const deadOk = (mode === "sharp" || mode === "datum" || mode === "apas") ? fillRatio >= 0.72 : fillRatio >= 0.45;
       add("dead-space", "spacing", "soft", deadOk, `content fills ${(fillRatio * 100).toFixed(0)}% of height (top gap ${Math.round(topGap)}px, bottom gap ${Math.round(botGap)}px)${deadOk ? "" : " — large empty band, fill the frame"}`);
 
       // ALIGNMENT (primary blocks share a left edge)

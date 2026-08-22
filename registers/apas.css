@@ -1,0 +1,192 @@
+/* ============================================================
+   apas.css — APAS.AI as a swappable register. Written 2026-08-22.
+
+   Unblocks the "apas.css — blocked on the APAS register migration
+   (STEERSMAN + DATUM). Not written yet." line in `_roles.md`.
+
+   SCOPE: APAS only. Never Simi. KEEL and EMBER never cross into this register
+   and this one never crosses into theirs. DATUM is the only global register.
+   Engine is shared; skin is not.
+
+   ------------------------------------------------------------------
+   SOURCE OF TRUTH, and why this is not simply "OBSIDIAN ported".
+
+   The APAS project CLAUDE.md ranks the `apas-brand/` repo above the skills and
+   says it "overrides the skills wherever they disagree." The brand repo and the
+   OBSIDIAN skill disagree in three places, so the brand repo won each time:
+
+     1. GROUND. OBSIDIAN is pure `#030303` on `#FFFFFF`. The brand repo bans
+        both outright: "Never #FFFFFF, #000000 or navy as a surface. Light is
+        textured ivory, dark is warm charcoal/deck black." So the ground here is
+        deck black `#0C0B0A` (warm) and ivory `#F1EFE5`, not black and white.
+
+     2. GOLD. OBSIDIAN Law 2 says "gold is a weapon" and paints solid gold
+        walls, pill fills and eyebrow bars. The brand repo says gold `#C8962E`
+        is "an editorial tint only (rules, one key figure)." Rationed wins. See
+        the accent note below, because it changes the port materially.
+
+     3. GOLD VALUE. OBSIDIAN ships `#D4A017`. The brand ships `#C8962E`, which
+        is also, character for character, the gold measured out of STEERSMAN's
+        89 figures (`Craft Studies/Hardeep Anand/Source Extraction/FIGURE-LAW.md`).
+        Two independent sources, one value. That is the house gold.
+
+   The convergence is worth recording: STEERSMAN's paper `#F4EFE5`, DATUM's bone
+   `#F4EFE2` and the brand's ivory `#F1EFE5` are the same warm paper within a
+   hair, and STEERSMAN's law ("no second accent", achromatic figures) is the
+   same law DATUM arrived at independently. APAS and DATUM sit beside each other
+   without fighting. They are still never blended in one artifact.
+
+   ------------------------------------------------------------------
+   THE ACCENT, and the trap this register shares with DATUM.
+
+   `_roles.md` assumes `--r-accent` is "the one colour that marks location", and
+   templates use it to fill bars, cards and bubbles. APAS has no such colour.
+   Gold is an editorial tint, so mapping `--r-accent` to gold and rendering a
+   bar chart would produce something gold-coloured that is not APAS, which is
+   exactly the failure `datum.css` documents. So, as in DATUM:
+
+     --r-accent     = a step UP THE LIGHTNESS LADDER, not a hue. Elevation is
+                      value, never a border and never a fill.
+     --r-mark       = the rationed gold. The ONE thing being pointed at: a rule,
+                      a dot, a single key figure. Never an area.
+     --r-mark-ok    = confirmed / passed. Same ration.
+
+   A template that paints with `--r-accent` therefore comes out tonal rather
+   than coloured. That is correct. A template that genuinely needs a coloured
+   area is a KEEL template and should say so rather than being forced through
+   here.
+
+   ------------------------------------------------------------------
+   TYPE, and the honest answer on Bebas Neue.
+
+   Bebas Neue is NOT in `assets/fonts/`, so it cannot be the display face today:
+   `audit.mjs` hard-fails `font-loaded` when a declared brand font falls back,
+   and renders must be deterministic offline. Adding it means a woff2 in
+   `assets/fonts/`, an @font-face in `fonts.css`, and the family in BRAND_FONTS.
+
+   Worth knowing before doing that: the brand repo's own impact mode is not
+   Bebas. It is "Poster (Inter 900 uppercase), section-break/impact, sparingly."
+   Bebas would be a deliberate departure from the APAS brand, not a port of it.
+   So this register ships the brand's actual law, Inter 900 for Poster, and
+   leaves Bebas as a decision rather than quietly substituting a look-alike.
+
+   Two faces, no third, per the brand repo: Inter for everything, one serif for
+   the cinematic moment. The brand names Newsreader; Newsreader is not
+   self-hosted either, so Playfair Display stands in, which is the same serif
+   AURUM already uses on the APAS side. Recorded as a stand-in, not a ruling.
+
+   JetBrains Mono is RETIRED brand-wide. There is deliberately no mono role
+   here, so a mono label trips the allowlist rather than passing quietly.
+   Numerals are Inter with tabular figures.
+   ============================================================ */
+
+/* ---------- DECK BLACK, the dark ground (default) ----------
+   Warm near-black, per the brand repo. Never #000000. */
+.reg-apas{
+  --r-ground:#0C0B0A;        /* deck black, warm. the brand's dark surface */
+  --r-ground-alt:#1A1815;    /* raised, one step up the ladder */
+  --r-surface:#1A1815;
+  --r-ink:#F1EFE5;           /* 17.06:1 — ivory, never pure white */
+  --r-ink-soft:#A8A499;      /*  7.90:1 — labels, axes, anything demoted */
+
+  --r-accent:#1A1815;        /* ladder step, not a hue (see the note above) */
+  --r-accent-2:#232019;      /* highest surface, sparingly */
+  --r-accent-3:#141310;      /* one step down. warm charcoal */
+
+  --r-mark:#C8962E;          /* gold  7.36:1 — the rationed pointed-at mark.
+                                editorial tint only: a rule, a dot, ONE figure */
+  --r-mark-ok:#4FB477;       /*       7.61:1 — done, passed, confirmed */
+  --r-alarm:#D9614C;         /*       5.40:1 — consequence. never decorative */
+  --r-on-accent:#F1EFE5;
+  --r-on-alarm:#0C0B0A;
+  --r-hi:#232019;            /* APAS does not highlighter-swipe. the tonal step
+                                is the closest legal equivalent, as in DATUM */
+
+  --r-display:'Inter', -apple-system, system-ui, sans-serif;
+  --r-display-weight:900;    /* Operator 800 / Poster 900. see .m-poster */
+  --r-display-track:-0.02em;
+  --r-display-case:none;     /* sentence case. uppercase is the .m-poster
+                                exception and the brand says "sparingly" */
+  --r-label:'Inter', -apple-system, system-ui, sans-serif;
+  --r-dek:'Inter', system-ui, sans-serif;
+  --r-dek-alt:'Playfair Display', Georgia, serif;
+  --r-voice:'Playfair Display', Georgia, serif;   /* the cinematic serif moment.
+                                APAS HAS NO SCRIPT VOICE. mapping a brush or
+                                marker face in would import KEEL's voice, which
+                                visuals.md §17 bans */
+  --r-voice-case:none;
+
+  --r-radius:0;              /* the APAS look is hard-edged. no rounded cards */
+  --r-stroke:1px;            /* a hairline, matching the brand's hairline grid.
+                                not OBSIDIAN's 3px chisel */
+  --r-shadow:none;           /* flat. this register says elevation is VALUE (the
+                                ladder), so a drop shadow would be a second,
+                                contradictory depth cue. the brand bans glows and
+                                blobs for the same reason. `no-box-shadow` in
+                                audit.mjs is a soft check that agrees */
+  --r-texture:none;          /* dark ground is flat. grain belongs to ivory */
+}
+
+/* ---------- IVORY, the light ground ----------
+   The brand's default light surface: "light is never pure white, ivory + grain."
+   Gold has to go deep here: #C8962E is 2.32:1 on ivory and fails outright. */
+.reg-apas.m-light{
+  --r-ground:#F1EFE5;        /* ivory. never #FFFFFF */
+  --r-ground-alt:#FBF9F2;    /* raised surface, one step up */
+  --r-surface:#FBF9F2;
+  --r-ink:#1B1B1C;           /* 14.93:1 — brand ink */
+  --r-ink-soft:#6E6A5F;      /*  4.68:1 — clears AA for body, just. headroom,
+                                not permission. body copy is #3c3b36 at 9.74:1 */
+
+  --r-accent:#FBF9F2;        /* on ivory the ladder runs the other way and is
+                                shallower, so the steps are smaller */
+  --r-accent-2:#FFFDF9;
+  --r-accent-3:#E6E3D6;
+
+  --r-mark:#7D5F18;          /* gold  5.17:1 — the deep gold the light ground
+                                needs. NOTE: OBSIDIAN's #A07810 is 4.05:1 on
+                                ivory and 4.05:1 on white, which FAILS AA for
+                                body text in both. It is not used here */
+  --r-mark-ok:#2A6B45;       /*       5.54:1 */
+  --r-alarm:#A33322;         /*       5.97:1 */
+  --r-on-accent:#1B1B1C;
+  --r-on-alarm:#F1EFE5;
+  --r-hi:#E6E3D6;
+
+  --r-shadow:none;           /* flat here too, for the same reason */
+  --r-texture:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23g)' opacity='0.05'/></svg>");
+}
+
+/* ---------- POSTER, the one sanctioned uppercase ----------
+   Brand: "Poster (Inter 900 uppercase) for section-break/impact, sparingly."
+   It is a mode rather than the default precisely because of that last word. */
+.reg-apas.m-poster{
+  --r-display-case:uppercase;
+  --r-display-track:0.02em;  /* uppercase needs positive tracking to breathe */
+}
+
+/* ---------- SKY, the RegOS pop ----------
+   Brand: "one accent RegOS sky-blue #7DC6E8 as a rare pop." It is rationed the
+   same way gold is, so it takes the MARK slot rather than the accent slot, and
+   it replaces gold rather than joining it. Never both in one artifact: the
+   brand bans a rainbow, and two rationed marks is two rations. */
+.reg-apas.m-sky{ --r-mark:#7DC6E8; }              /* 10.41:1 on deck black */
+.reg-apas.m-light.m-sky{ --r-mark:#2C7FA6; }      /*  3.88:1 on ivory: LARGE
+                                text and graphic strokes only, never body */
+
+/* ---------- modes that do not apply, made explicitly inert ----------
+   `.m-pink`, `.m-peri` and `.m-butter` rotate which pastel leads in KEEL. APAS
+   has no pastel and one rationed mark, so rotating them would be importing
+   KEEL's palette, not swapping a look. No-op by design rather than silently
+   remapped: a mode that does not apply must do nothing visible, not something
+   wrong. */
+.reg-apas.m-pink, .reg-apas.m-peri, .reg-apas.m-butter{ /* no-op by design */ }
+
+/* The hand. APAS has no hand. The brand bans hand-drawn wobble on its surfaces,
+   and STEERSMAN's own port analysis found the cursive does not transfer even
+   though the wobble filter does. A wavering hairline reads as a rendering fault
+   on this register, so loose mode must not displace APAS frames. */
+.reg-apas.m-loose .h-hand{border-color:var(--r-ink)}
+.reg-apas.m-loose .h-hand::before{display:none}
+.reg-apas.m-loose .h-tilt,
+.reg-apas.m-loose .h-tilt-alt{transform:none}

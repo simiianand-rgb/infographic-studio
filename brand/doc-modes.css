@@ -1,0 +1,112 @@
+/* ============================================================
+   doc-modes.css — the palette set for DELIVERABLE DOCUMENTS.
+
+   This is the chrome of anything Simi READS: plans, decodes, reports, option
+   grids, strategy docs, session handoffs. It is NOT a register for published
+   artifacts. Posters and carousels take KEEL, DATUM or EMBER; this file dresses
+   the page those decisions get explained on.
+
+   THE LAW (2026-08-22): every HTML generated for Simi ships with EVERY mode in
+   this file and a visible picker. She chooses; the generator does not choose for
+   her. Do not hand-write these values into a document. Run:
+
+       python3 scripts/docshell.py <file.html>
+
+   which injects the fonts, this palette set and the mode bar, and is idempotent.
+
+   ------------------------------------------------------------------
+   ROLES are semantic and identical in every mode, so a document written against
+   them re-colours correctly with nothing hard-coded:
+
+     --paper    the page ground
+     --card     a raised surface (panels, figures, cards)
+     --raised   one step further up the ladder
+     --ink      primary type
+     --ink2     body / secondary type
+     --dim      captions, labels, axes, anything demoted
+     --mark     THE ONE THING BEING POINTED AT. rationed.
+     --ok       confirmed, passed, good
+     --alarm    failed, excluded, the cost
+     --line     hairline rules   --line2  half-weight hairline
+
+   Every foreground role is contrast-computed against its own `--paper` and
+   clears WCAG AA. The figures are in the table below and are measured, not
+   estimated. If you add a mode, compute them; do not eyeball.
+   ------------------------------------------------------------------
+
+   MODE          GROUND    INK      MARK     PROVENANCE
+   midnight      #011A3C   17.6:1   8.4:1    pinterest 6tdUvHZOF + 1aLHN2Z0F
+   ink           #00060F   19.1:1  12.4:1    pinterest 4JYsKzi3y
+   porcelain     #F6F8FB   15.4:1   6.7:1    blue + white
+   slate         #E7ECF2   14.0:1   5.4:1    blue + white, tinted
+   oxblood       #2E0604   17.6:1   8.6:1    EMBER's ground, kept as a doc option
+   forest        #041914   14.6:1   9.4:1    the original DATUM chrome
+   ============================================================ */
+
+:root{
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+/* ---------- MIDNIGHT · default · navy + sand ---------- */
+:root,:root[data-mode="midnight"]{
+  --paper:#011A3C; --card:#052450; --raised:#0A2F63;
+  --ink:#F1EFE6; --ink2:#C3CEDD; --dim:#8FA2BC;
+  --mark:#D0B088; --ok:#8FC3E8; --alarm:#E8887A;
+  --line:rgba(241,239,230,.17); --line2:rgba(241,239,230,.085);
+}
+/* ---------- INK · near-black navy, highest contrast ---------- */
+:root[data-mode="ink"]{
+  --paper:#00060F; --card:#04101F; --raised:#0B1D33;
+  --ink:#F8F8F8; --ink2:#C8CFD8; --dim:#8794A5;
+  --mark:#D8C8B0; --ok:#9FC5D8; --alarm:#E8887A;
+  --line:rgba(248,248,248,.16); --line2:rgba(248,248,248,.08);
+}
+/* ---------- PORCELAIN · blue on near-white ---------- */
+:root[data-mode="porcelain"]{
+  --paper:#F6F8FB; --card:#FFFFFF; --raised:#FFFFFF;
+  --ink:#04203F; --ink2:#284462; --dim:#5E728A;
+  --mark:#1257A8; --ok:#1F6D5A; --alarm:#B23A2A;
+  --line:rgba(4,32,63,.15); --line2:rgba(4,32,63,.075);
+}
+/* ---------- SLATE · blue on a tinted silver ground ---------- */
+:root[data-mode="slate"]{
+  --paper:#E7ECF2; --card:#F5F8FB; --raised:#FFFFFF;
+  --ink:#0D1F33; --ink2:#2C4257; --dim:#526579;
+  --mark:#1D5FA8; --ok:#20705C; --alarm:#AE3B2B;
+  --line:rgba(13,31,51,.16); --line2:rgba(13,31,51,.08);
+}
+/* ---------- OXBLOOD · EMBER's ground, as a document palette ----------
+   The register itself stays monochrome. A document needs three separable
+   signals, so ok and alarm are added here and belong to the DOC palette,
+   never to EMBER. Do not copy them back into registers/ember.css. */
+:root[data-mode="oxblood"]{
+  --paper:#2E0604; --card:#3A0B08; --raised:#470F0B;
+  --ink:#FCFAF7; --ink2:#E3D2CC; --dim:#C9B0A8;
+  --mark:#E8A08C; --ok:#A9C7A2; --alarm:#F5C46A;
+  --line:rgba(252,250,247,.17); --line2:rgba(252,250,247,.085);
+}
+/* ---------- FOREST · the original DATUM chrome ---------- */
+:root[data-mode="forest"]{
+  --paper:#041914; --card:#08271F; --raised:#0D3529;
+  --ink:#F2EFE4; --ink2:#C9D3CB; --dim:#8FA39A;
+  --mark:#E6C173; --ok:#7FD4B4; --alarm:#E8887A;
+  --line:rgba(242,239,228,.16); --line2:rgba(242,239,228,.08);
+}
+
+/* ---------- the picker ---------- */
+.modebar{position:fixed;top:14px;right:14px;z-index:50;display:flex;align-items:center;gap:4px;
+  background:var(--card);border:1px solid var(--line);border-radius:24px;padding:6px 8px 6px 14px;
+  box-shadow:0 10px 34px -16px rgba(0,0,0,.6)}
+.modebar>span{font:600 9.5px/1 var(--sans);letter-spacing:.16em;color:var(--dim);margin-right:3px}
+.modebar button{font:500 11.5px/1 var(--sans);letter-spacing:.02em;color:var(--dim);background:none;
+  border:1px solid transparent;border-radius:18px;padding:7px 10px;cursor:pointer}
+.modebar button:hover{color:var(--ink)}
+.modebar button.on{color:var(--paper);background:var(--mark);border-color:var(--mark);font-weight:650}
+@media(max-width:820px){
+  .modebar{top:auto;bottom:10px;right:10px;left:10px;justify-content:center;flex-wrap:wrap;
+    border-radius:16px;padding:8px}
+  .modebar>span{display:none}
+}
+@media print{.modebar{display:none}}

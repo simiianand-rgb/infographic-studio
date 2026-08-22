@@ -950,3 +950,21 @@
   font-display: swap;
   src: url(./instrumentserif_latin_italic.woff2) format('woff2');
 }
+
+/* Playfair Display — EMBER's display face. Added 2026-08-22 with the EMBER register.
+   Variable 400..900, latin subset, OFL. Roman is declared for completeness but EMBER
+   sets its display and body italic by default; see registers/ember.css. */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(./playfairdisplay_latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(./playfairdisplay_latin_italic.woff2) format('woff2');
+}

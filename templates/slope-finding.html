@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>slope-finding — C6 — S1</title>
+<!-- C6 · CHANGE OVER TIME. §17c LOGGED SOLO ADOPT, 2026-08-22.
+     Device: NUMBER-AS-HEADLINE — title the chart with its FINDING, never its
+     topic, so the axis becomes context rather than work.
+     Single source: Lenny's INT-014/025/026/030.
+     WHY FUSION WAS DECLINED: this is a near-universal editorial convention —
+     every newsroom titles a chart with its finding — so it is not distinctive
+     enough to be anyone's property. §17c permits a solo adopt when it is logged
+     with the device, the source, and the reason. This is that log.
+     Everything else here is generic slope-graph convention, borrowed from nobody. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/apas.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;align-items:flex-start;justify-content:center;min-height:100vh;padding:30px}
+ .canvas{width:940px;background:var(--r-ground);color:var(--r-ink);font-family:var(--r-label);
+   padding:42px 46px 30px;position:relative;overflow:hidden}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+   background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38;z-index:9}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);letter-spacing:var(--r-display-track);
+   text-transform:var(--r-display-case);font-size:36px;line-height:1.02;margin-bottom:4px}
+ .sub{font-size:14px;color:var(--r-ink-soft);margin-bottom:8px}
+ .plot{position:relative;height:300px;margin:18px 0 0}
+ .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--r-ink-soft);
+   border-top:2px solid var(--r-ink);padding-top:8px;margin-top:6px}
+ svg{width:100%;height:300px;overflow:visible}
+ .ln{fill:none;stroke:var(--r-mark);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+ .ln.mut{stroke:color-mix(in srgb, var(--r-ink) 28%, transparent);stroke-width:3}
+ .pt{fill:var(--r-mark)} .pt.mut{fill:color-mix(in srgb, var(--r-ink) 34%, transparent)}
+ .lbl{font:600 14px var(--r-label);fill:var(--r-ink)}
+ .lbl.mut{fill:var(--r-ink-soft);font-weight:400}
+ .foot{display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb, var(--r-ink) 20%, transparent);
+   font-size:12.5px;color:var(--r-ink-soft)}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+   text-transform:var(--r-display-case);color:var(--r-ink)}
+</style></head>
+<body class="reg-keel m-peri m-light m-tidy">
+<div class="canvas" data-surface="S1">
+  <h2>Two of the five held. Three collapsed.</h2>
+  <div class="sub">Specimen figures. The title is the finding, not the topic.</div>
+  <div class="plot">
+    <svg viewBox="0 0 840 300" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="150" y1="0" x2="150" y2="300" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/>
+      <line x1="690" y1="0" x2="690" y2="300" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/>
+      <path class="ln" d="M150 60 L690 40"/><circle class="pt" cx="150" cy="60" r="6"/><circle class="pt" cx="690" cy="40" r="6"/>
+      <path class="ln" d="M150 110 L690 82"/><circle class="pt" cx="150" cy="110" r="6"/><circle class="pt" cx="690" cy="82" r="6"/>
+      <path class="ln mut" d="M150 150 L690 232"/><circle class="pt mut" cx="150" cy="150" r="5"/><circle class="pt mut" cx="690" cy="232" r="5"/>
+      <path class="ln mut" d="M150 196 L690 262"/><circle class="pt mut" cx="150" cy="196" r="5"/><circle class="pt mut" cx="690" cy="262" r="5"/>
+      <path class="ln mut" d="M150 240 L690 288"/><circle class="pt mut" cx="150" cy="240" r="5"/><circle class="pt mut" cx="690" cy="288" r="5"/>
+      <text class="lbl" x="140" y="64" text-anchor="end">Weekly note</text>
+      <text class="lbl" x="140" y="114" text-anchor="end">Long essay</text>
+      <text class="lbl mut" x="140" y="154" text-anchor="end">Short video</text>
+      <text class="lbl mut" x="140" y="200" text-anchor="end">Carousel</text>
+      <text class="lbl mut" x="140" y="244" text-anchor="end">Live session</text>
+      <text class="lbl" x="702" y="44">held</text><text class="lbl" x="702" y="86">held</text>
+      <text class="lbl mut" x="702" y="236">collapsed</text><text class="lbl mut" x="702" y="266">collapsed</text>
+      <text class="lbl mut" x="702" y="292">collapsed</text>
+    </svg>
+  </div>
+  <div class="ends"><span>month one</span><span>month twelve</span></div>
+  <div class="foot"><span>Source: [VERIFY — name it or delete the frame].</span><span><b>simi anand</b></span></div>
+</div></body></html>

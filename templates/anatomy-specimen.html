@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>anatomy-specimen — C11 — S1</title>
+<!-- C11 · ANATOMY OF AN ARTIFACT. Adopted 2026-08-20 (was P2).
+     Decoded from Lenny's INT-011 + INT-009.
+
+     THE RULE THAT MAKES IT WORK: each bracket labels the FUNCTION of its
+     section, never restates its content. A bracket that repeats what the line
+     says is a caption, not an anatomy.
+
+     The specimen stays whole and unaltered. Redrawing it to look tidy destroys
+     the claim that this is the real thing. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/apas.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;align-items:flex-start;justify-content:center;min-height:100vh;padding:30px}
+ .canvas{width:1000px;background:var(--r-ground);color:var(--r-ink);
+   font-family:var(--r-label);padding:42px 46px 32px;position:relative;overflow:hidden}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+   background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38;z-index:9}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);
+    letter-spacing:var(--r-display-track);text-transform:var(--r-display-case);
+    font-size:34px;line-height:1.02;margin-bottom:20px}
+ .lay{display:grid;grid-template-columns:1fr 210px;gap:0 20px;align-items:stretch}
+ /* the specimen, whole and untouched */
+ .spec{background:var(--r-ground-alt);border:var(--r-stroke) solid var(--r-ink);
+   border-radius:var(--r-radius);padding:20px 22px;
+   font-family:var(--r-label);font-size:14.5px;line-height:1.62}
+ .seg{padding:9px 0}
+ .seg+.seg{border-top:1px dashed color-mix(in srgb, var(--r-ink) 24%, transparent)}
+ /* the margin brackets: they name the JOB of the section beside them */
+ .marks{display:flex;flex-direction:column}
+ .mk{flex:1;display:flex;align-items:center;gap:10px;padding:9px 0}
+ .brk{width:12px;align-self:stretch;border:2px solid var(--r-mark);border-left:0;
+   border-radius:0 6px 6px 0}
+ .job{font-size:14.5px;font-weight:700;line-height:1.2}
+ .foot{margin-top:18px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb, var(--r-ink) 20%, transparent);
+   font-size:13px;color:var(--r-ink-soft);display:flex;justify-content:space-between}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+   text-transform:var(--r-display-case);color:var(--r-ink)}
+</style></head>
+<body class="reg-keel m-peri m-light m-tidy">
+<div class="canvas" data-surface="S1">
+  <h2>What a working prompt is actually made of</h2>
+  <div class="lay">
+    <div class="spec">
+      <div class="seg">You are reviewing a draft essay for a specific reader.</div>
+      <div class="seg">Here is the draft:<br>[BEGIN]&nbsp;{draft}&nbsp;[END]</div>
+      <div class="seg">Find every place the reader would stop believing it, and say why.
+        Ignore grammar. Ignore tone.</div>
+      <div class="seg">Answer as a numbered list. Each item quotes the exact sentence,
+        then one line on why it breaks.</div>
+    </div>
+    <div class="marks">
+      <div class="mk"><span class="brk"></span><span class="job">Set the role</span></div>
+      <div class="mk"><span class="brk"></span><span class="job">Fence the material</span></div>
+      <div class="mk"><span class="brk"></span><span class="job">Name the goal, and what to ignore</span></div>
+      <div class="mk"><span class="brk"></span><span class="job">Fix the output shape</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Each bracket names the section's job, never repeats its words.</span>
+    <span><b>simi anand</b></span></div>
+</div></body></html>

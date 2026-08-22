@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>range-honest — B4 — S1</title>
+<!-- B4 · UNCERTAINTY / RANGE. A §17c FUSION, 2026-08-22.
+
+     Both sources independently solve the same problem — SHOW STATE BY RENDERING,
+     NEVER BY A LEGEND — and each solves a half the other leaves open.
+
+     LENNY'S INT-027, the ghost bar: a projected value drawn as a dashed outline
+     at low opacity with the solid actual seated at its base. Certainty and
+     forecast separated by how they are DRAWN. It shows the shape of the doubt
+     and says nothing about what the doubt means.
+
+     CODIE'S INT-047: the filled-versus-ring state row (same diameter, two
+     states, no legend), and — the part that matters more — she labels the TAILS
+     WITH BEHAVIOUR, not with values. "never swing" and "swing at trash" tell you
+     what living at each end would mean.
+
+     FUSED: a range where the known part is solid, the uncertain part is dashed
+     ghost, a filled-or-ring dot states whether the figure is confirmed, and each
+     end of the range is labelled with WHAT IT WOULD MEAN. An honest range says
+     both how wide the doubt is and what each edge costs.
+
+     THE GROUNDING RULE THIS TEMPLATE ENFORCES: a range with no stated source is
+     a guess wearing a chart. The source line is not decoration; it is the
+     licence to draw this at all. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/apas.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;align-items:flex-start;justify-content:center;
+   min-height:100vh;padding:30px}
+ .canvas{width:960px;background:var(--r-ground);color:var(--r-ink);
+   font-family:var(--r-label);padding:42px 48px 30px;position:relative;overflow:hidden}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+   background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38;z-index:9}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);
+    letter-spacing:var(--r-display-track);text-transform:var(--r-display-case);
+    font-size:33px;line-height:1.02;margin-bottom:4px}
+ .sub{font-size:14px;color:var(--r-ink-soft);margin-bottom:34px}
+ .item{margin-bottom:34px}
+ .head{display:flex;align-items:baseline;gap:11px;margin-bottom:12px}
+ /* Codie's free state indicator: filled = confirmed, ring = projected */
+ .st{width:13px;height:13px;flex:0 0 13px;border-radius:50%;border:2px solid var(--r-ink)}
+ .st.sure{background:var(--r-mark);border-color:var(--r-mark)}
+ .nm{font-size:17px;font-weight:700}
+ .cap{font-size:13px;color:var(--r-ink-soft);margin-left:auto}
+ .lane{position:relative;height:34px;
+   border-bottom:2px solid color-mix(in srgb, var(--r-ink) 40%, transparent)}
+ /* Lenny's: solid = known, dashed ghost = the doubt. No legend anywhere. */
+ .known{position:absolute;bottom:0;height:26px;background:var(--r-accent);
+   border:2px solid var(--r-ink);border-radius:5px 0 0 0}
+ .ghost{position:absolute;bottom:0;height:26px;background:var(--r-accent);opacity:.3;
+   border:2px dashed var(--r-ink);border-left:0;border-radius:0 5px 0 0}
+ /* Codie's: label the ENDS with what they would mean */
+ .ends{display:flex;justify-content:space-between;margin-top:8px;font-size:13.5px}
+ .ends i{font-style:normal;color:var(--r-ink-soft)}
+ .ends b{font-weight:700}
+ .src{margin-top:22px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb, var(--r-ink) 20%, transparent);
+   font-size:12.5px;color:var(--r-ink-soft);display:flex;justify-content:space-between}
+ .src b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+   text-transform:var(--r-display-case);color:var(--r-ink)}
+</style></head>
+<body class="reg-keel m-peri m-light m-tidy">
+<div class="canvas" data-surface="S1">
+  <h2>How wide the doubt actually is</h2>
+  <div class="sub">Specimen. Every range needs a real source or it does not get drawn.</div>
+
+  <div class="item">
+    <div class="head"><span class="st sure"></span><span class="nm">Measured last quarter</span>
+      <span class="cap">counted, not modelled</span></div>
+    <div class="lane"><span class="known" style="left:0;width:62%"></span></div>
+    <div class="ends"><i><b>known</b> — no range to argue about</i><i></i></div>
+  </div>
+
+  <div class="item">
+    <div class="head"><span class="st"></span><span class="nm">Next quarter</span>
+      <span class="cap">projected</span></div>
+    <div class="lane"><span class="known" style="left:0;width:44%"></span>
+      <span class="ghost" style="left:44%;width:38%"></span></div>
+    <div class="ends">
+      <i>at the low end: <b>the work still fits in the week</b></i>
+      <i>at the high end: <b>something gets dropped and nobody chooses which</b></i></div>
+  </div>
+
+  <div class="src"><span>Source: [VERIFY — name it or delete the frame]. Solid is counted, dashed is projected. Filled dot means confirmed.</span>
+    <span><b>simi anand</b></span></div>
+</div></body></html>

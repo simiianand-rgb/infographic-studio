@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>hierarchy-tree — C4 — S1</title>
+<!-- C4 · STRUCTURE / HIERARCHY. NOT a §17c crossing: a nested tree is a general
+     structural convention, not a device decoded from anyone's corpus. Built from
+     Simi's own register with no borrowed move, so nothing needed fusing.
+     One rationed mark on the branch being pointed at (§18). -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/apas.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;align-items:flex-start;justify-content:center;min-height:100vh;padding:30px}
+ .canvas{width:900px;background:var(--r-ground);color:var(--r-ink);font-family:var(--r-label);
+   padding:42px 46px 30px;position:relative;overflow:hidden}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+   background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38;z-index:9}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);letter-spacing:var(--r-display-track);
+   text-transform:var(--r-display-case);font-size:33px;line-height:1.02;margin-bottom:4px}
+ .sub{font-size:14px;color:var(--r-ink-soft);margin-bottom:26px}
+ .node{border:var(--r-stroke) solid var(--r-ink);border-radius:var(--r-radius);
+   padding:11px 15px;font-size:15.5px;font-weight:700;background:var(--r-surface)}
+ .root{display:inline-block;margin-bottom:6px}
+ ul{list-style:none;margin-left:26px;padding-left:22px;
+   border-left:2px solid color-mix(in srgb, var(--r-ink) 26%, transparent)}
+ li{position:relative;padding:9px 0}
+ li::before{content:"";position:absolute;left:-22px;top:26px;width:16px;height:2px;
+   background:color-mix(in srgb, var(--r-ink) 26%, transparent)}
+ .lf{font-size:14.5px;font-weight:600}
+ .d{font-size:13px;color:var(--r-ink-soft);margin-top:2px}
+ li.mark>.lf{font-weight:800}
+ li.mark::before{background:var(--r-mark);height:3px}
+ li.mark .dot{display:inline-block;width:9px;height:9px;border-radius:50%;
+   background:var(--r-mark);margin-right:7px;vertical-align:1px}
+ .foot{display:flex;justify-content:space-between;margin-top:22px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb, var(--r-ink) 20%, transparent);
+   font-size:12.5px;color:var(--r-ink-soft)}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+   text-transform:var(--r-display-case);color:var(--r-ink)}
+</style></head>
+<body class="reg-keel m-butter m-light m-tidy">
+<div class="canvas" data-surface="S1">
+  <h2>What the system is actually made of</h2>
+  <div class="sub">Specimen. One branch marked; everything else is context.</div>
+  <div class="node root">The visual system</div>
+  <ul>
+    <li><div class="lf">The logbook</div><div class="d">what has been seen, keyed on contents not filenames</div></li>
+    <li class="mark"><div class="lf"><span class="dot"></span>The decode</div>
+      <div class="d">the move, kept separate from the look — this is the part that transfers</div>
+      <ul>
+        <li><div class="lf">Intent</div><div class="d">what job the picture does</div></li>
+        <li><div class="lf">Device</div><div class="d">the move, executable without seeing the image</div></li>
+        <li><div class="lf">Skin</div><div class="d">measured, and never taken</div></li>
+      </ul></li>
+    <li><div class="lf">The templates</div><div class="d">a move made real, in two options</div></li>
+  </ul>
+  <div class="foot"><span>Depth is the structure. The mark is the argument.</span><span><b>simi anand</b></span></div>
+</div></body></html>

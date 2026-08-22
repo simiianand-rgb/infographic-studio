@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>instrument-worksheet — E1 — S1</title>
+<!-- E1 · INSTRUMENT. The first template in the new group, added 2026-08-20.
+     Its job is NOT to be understood, it is to be USED. The test is whether the
+     reader can act with it; if they can only understand it, it belongs in A-D.
+
+     THE BLANK SPACE IS THE PRODUCT. A worksheet with no room to write is a
+     picture of a worksheet. This is why E1 needs its own gate treatment: the
+     dead-space check would read those ruled lines as a layout failure and try
+     to close them, destroying the artifact it was checking.
+
+     Role variables only. Declared data-surface="S1". -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/apas.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;align-items:flex-start;justify-content:center;min-height:100vh;padding:30px}
+ .canvas{width:900px;background:var(--r-ground);color:var(--r-ink);
+   font-family:var(--r-label);padding:44px 48px 34px;position:relative;overflow:hidden}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+   background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38;z-index:9}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);
+    letter-spacing:var(--r-display-track);text-transform:var(--r-display-case);
+    font-size:38px;line-height:1.02;margin-bottom:6px}
+ .sub{font-size:15px;color:var(--r-ink-soft);margin-bottom:26px;max-width:60ch}
+ .item{display:flex;gap:14px;padding:16px 0;
+   border-bottom:1px solid color-mix(in srgb, var(--r-ink) 16%, transparent)}
+ .box{width:22px;height:22px;flex:0 0 22px;margin-top:2px;
+   border:2px solid var(--r-ink);border-radius:4px}
+ .q{flex:1}
+ .prompt{font-size:16px;font-weight:700;margin-bottom:12px}
+ /* the ruled blanks. THIS is the artifact; it is not dead space. */
+ .rule-line{height:1px;background:color-mix(in srgb, var(--r-ink) 26%, transparent);
+   margin-bottom:19px}
+ .hint{font-size:13px;color:var(--r-ink-soft);margin-top:-13px;margin-bottom:14px}
+ .foot{display:flex;justify-content:space-between;margin-top:22px;padding-top:14px;
+   border-top:2px solid var(--r-ink);font-size:13px;color:var(--r-ink-soft)}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+   text-transform:var(--r-display-case);color:var(--r-ink)}
+</style></head>
+<body class="reg-keel m-pink m-light m-tidy">
+<div class="canvas" data-surface="S1" data-instrument="true">
+  <h2>Before you hand it over</h2>
+  <div class="sub">Fill this in before you paste a half-finished thought into a model. Four lines, thirty seconds.</div>
+
+  <div class="item"><div class="box"></div><div class="q">
+    <div class="prompt">What did you actually think, in your own words, before you asked?</div>
+    <div class="rule-line"></div><div class="rule-line"></div></div></div>
+
+  <div class="item"><div class="box"></div><div class="q">
+    <div class="prompt">Which part are you handing over because it is hard, and which because it is boring?</div>
+    <div class="rule-line"></div><div class="hint">hard:</div><div class="rule-line"></div>
+    <div class="hint">boring:</div></div></div>
+
+  <div class="item"><div class="box"></div><div class="q">
+    <div class="prompt">If the answer comes back polished, what will you check it against?</div>
+    <div class="rule-line"></div></div></div>
+
+  <div class="item"><div class="box"></div><div class="q">
+    <div class="prompt">What would you have found out about yourself by doing it the slow way?</div>
+    <div class="rule-line"></div><div class="rule-line"></div></div></div>
+
+  <div class="foot"><span>Print it, or screenshot and mark it up.</span><span><b>simi anand</b></span></div>
+</div></body></html>

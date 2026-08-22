@@ -1,0 +1,161 @@
+/* ============================================================
+   ember.css — EMBER v1, Simi's third register.
+
+   SIMI-ONLY, like KEEL. Not global. DATUM is the only register cleared to cross
+   ventures; EMBER is personal-brand only and never touches APAS.
+
+   ------------------------------------------------------------------
+   PROVENANCE, stated plainly because it matters.
+
+   v1 is a DELIBERATE DUPLICATE of the @her.thirties visual system, measured
+   from source JPEGs on 2026-08-22 and recorded in
+   `Reference Library/Craft Studies/Her Thirties/`. It is a starting point Simi
+   asked for so she could build on it, NOT a finished register and NOT cleared
+   to ship as-is. A register one hue away from its reference is imitation with a
+   paint job (visuals.md §17c), and right now this one is zero hues away.
+
+   The values that are MEASURED (theirs):   ground, ground-alt, ink, brick.
+   The values that are EMBER's ADDITIONS:   ink-soft, mark, mark-ok, alarm.
+   Those four did not exist in the source because the source is monochrome. They
+   are marked below. Refining this register means moving the measured four; the
+   added four already belong to Simi.
+   ------------------------------------------------------------------
+
+   WHAT EMBER IS FOR — the register's job, which survives any colour change.
+
+   EMBER is the CONFESSIONAL register: the thing said quietly, at length, in the
+   first person, where the reader's response is recognition rather than
+   understanding. Its authority comes from looking like a printed page instead of
+   a caption. KEEL is warm and liked; DATUM is exact and trusted; EMBER is close
+   and believed.
+
+   The tie-breaker, extending the one in the studio CLAUDE.md:
+     job is to be LIKED    -> KEEL
+     job is to be TRUSTED  -> DATUM
+     job is to be BELIEVED -> EMBER
+
+   ------------------------------------------------------------------
+   THE FOUR RULES THAT ARE THE REGISTER. Colour is the least of it.
+
+   1. ONE GROUND, ~90% OF PAINTED AREA. Measured at 87-93% across every source
+      slide, unchanged across months. A second colour touching the ground is the
+      fastest way to stop being EMBER.
+   2. ITALIC IS THE DEFAULT, not the emphasis. The entire register sets italic,
+      including body. This is the signature and it is why `--r-display-case` is
+      `none` and why there is no bold anywhere. Emphasis is made by SIZE and
+      POSITION, never by weight.
+   3. THE TEXT BLOCK FLOATS. It is placed optically, not on a grid, and the large
+      empty area below it is structural rest rather than leftover space. Templates
+      that fill the frame edge to edge are KEEL templates and should say so.
+   4. NOTHING ORNAMENTAL. No rules, no icons, no photographs, no progress dots,
+      no numerals-as-decoration, no shadow, no texture, no outline. `--r-stroke`,
+      `--r-shadow` and `--r-texture` are all zero and that is load-bearing.
+
+   ------------------------------------------------------------------
+   THE ACCENT PROBLEM, and how this register answers it.
+
+   The source has NO accent on its dark ground. It is strictly ink-on-ground.
+   Its brick #7C1810 appears only inside white or bone headline boxes, and
+   **brick on oxblood measures 1.74:1**, which is not a near miss, it is
+   invisible. Any template that paints `--r-accent` as an area on this ground
+   produces something EMBER-coloured that is not EMBER.
+
+   So, following the DATUM precedent in this folder:
+     --r-accent    = a step along the LIGHTNESS ladder, not a hue.
+     --r-mark      = the rationed pointed-at mark. EMBER's addition, warm, and
+                     DARK-GROUND ONLY. On bone it collapses to 1.77:1, so the
+                     bone variant re-points it at brick.
+     --r-mark-ok   = the second rationed mark.
+
+   Accent-hue modes `.m-pink` / `.m-peri` / `.m-butter` rotate which KEEL pastel
+   leads. EMBER has no pastels, so they are EXPLICIT NO-OPS here, written down
+   rather than silently remapped. `.m-loose` is also a no-op: a wobbling
+   container reads as a rendering fault on a register this still.
+
+   Contrast figures below are computed, not estimated.
+   ============================================================ */
+
+/* ---------- OXBLOOD, the primary ground ---------- */
+.reg-ember{
+  --r-ground:#2E0604;        /* MEASURED. 87-93% of painted area. HSL 3deg, S 84%, L 9.8% */
+  --r-ground-alt:#F0E9E0;    /* MEASURED. bone. the light variant, see .reg-ember.g-bone */
+  --r-surface:#2E0604;       /* EMBER cards are ground on ground. There is no panel. */
+  --r-ink:#FCFAF7;           /* MEASURED. 17.62:1 */
+  --r-ink-soft:#C9B0A8;      /* ADDED.     8.97:1 — masthead, attribution, anything demoted */
+
+  --r-accent:#3A0B08;        /* ladder step UP from the ground, not a hue (see note) */
+  --r-accent-2:#460F0B;      /* second step. the ladder is shallow on purpose */
+  --r-accent-3:#260503;      /* one step DOWN, for the rare recessed area */
+  --r-mark:#E8A08C;          /* ADDED.     8.60:1 — the ONE rationed pointed-at mark.
+                                DARK GROUND ONLY. Never a fill, never an area. */
+  --r-mark-ok:#D2BAB2;       /* ADDED.     9.97:1 — the second rationed mark, deliberately
+                                quieter than the first. EMBER does not do green. */
+  --r-alarm:#E8A08C;         /* ADDED. same as mark: this register has ONE warm signal and
+                                spends it on either the point or the consequence, not both */
+  --r-on-accent:#FCFAF7;
+  --r-on-alarm:#2E0604;
+  --r-hi:#7C1810;            /* MEASURED brick. Legal ONLY as a fill behind ink #FCFAF7
+                                (10.10:1). Never as ink on the ground: 1.74:1. */
+
+  --r-display:'Playfair Display', Georgia, serif;
+  --r-display-weight:400;    /* the serif is NEVER bolded. see rule 2 */
+  --r-display-track:0;       /* Playfair at display size needs no help */
+  --r-display-case:none;
+  --r-label:'Inter', -apple-system, system-ui, sans-serif;
+                             /* the utility face. The source pairs its serif with a licensed
+                                grotesque in the Aeonik / Sofia Pro family; Inter is the
+                                nearest self-hosted stand-in and is declared as a stand-in,
+                                not as a match. Same honesty as lennys.css. */
+  --r-dek:'Playfair Display', Georgia, serif;
+  --r-dek-alt:'Inter', -apple-system, system-ui, sans-serif;
+  --r-voice:'Playfair Display', Georgia, serif;
+  --r-voice-case:none;
+
+  --r-radius:0;              /* EMBER does not round. the page has corners */
+  --r-stroke:0;              /* nothing is outlined */
+  --r-shadow:none;           /* nothing floats above anything */
+  --r-texture:none;          /* no grain. KEEL's riso is KEEL's */
+}
+
+/* EMBER sets italic as the default across the whole register, which no other
+   register in this folder does. This is rule 2 and it is the signature. */
+.reg-ember{ font-family:var(--r-display); font-style:italic; }
+.reg-ember h1,.reg-ember h2,.reg-ember h3,.reg-ember p,.reg-ember blockquote{ font-style:italic; }
+
+/* Body text is JUSTIFIED. This is what makes a slide read as a printed page
+   rather than a caption, and it is the single cheapest thing to copy from the
+   source. Templates may opt out with .u-ragged where a short line would open
+   rivers. */
+.reg-ember .ig-body,.reg-ember .r-body{ text-align:justify; hyphens:auto; }
+.reg-ember .u-ragged{ text-align:left; hyphens:none; }
+
+/* The masthead lockup: quiet, letterspaced, demoted ink, top of frame. */
+.reg-ember .r-mast{
+  font-size:.62em; letter-spacing:.12em; color:var(--r-ink-soft);
+  text-transform:uppercase; font-style:italic;
+}
+
+/* ---------- BONE, the light variant ---------- */
+/* Wrap as `.reg-ember.g-bone`. The ladder inverts and the rationed mark moves to
+   brick, because the warm mark dies on bone (1.77:1). */
+.reg-ember.g-bone{
+  --r-ground:#F0E9E0;
+  --r-ground-alt:#2E0604;
+  --r-surface:#F0E9E0;
+  --r-ink:#2E0604;           /* 15.24:1 */
+  --r-ink-soft:#6B4A44;      /*  6.98:1 */
+  --r-accent:#E7DED2;        /* the ladder runs the other way here */
+  --r-accent-2:#F7F2EA;
+  --r-accent-3:#DED3C5;
+  --r-mark:#7C1810;          /* brick. 8.74:1 on bone. THIS is the mark on this ground. */
+  --r-mark-ok:#6B4A44;
+  --r-alarm:#7C1810;
+  --r-on-accent:#2E0604;
+  --r-on-alarm:#F0E9E0;
+  --r-hi:#E7DED2;
+}
+
+/* ---------- explicit no-ops ---------- */
+/* Written down rather than silently remapped, per _roles.md. */
+.reg-ember.m-pink,.reg-ember.m-peri,.reg-ember.m-butter{ /* no-op: EMBER has no pastel axis */ }
+.reg-ember.m-loose{ /* no-op: a wavering line reads as a fault on this register */ }

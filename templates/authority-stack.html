@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>authority-stack — D8 — S1</title>
+
+<!-- AUTHORITY-STACK — D8 · BORROWED AUTHORITY. Built 2026-08-22.
+
+     A VARIANT of peer-proof-stack, not a new crossing. D8 and D9 are one shape
+     aimed at two sources of belief, so they share a chassis; building D8 fresh
+     off Lenny's INT-007 alone would have been a single-source crossing, which
+     §17c forbids. Inheriting the fused body is the legal route.
+
+     WHAT CHANGES, and it is the whole point:
+       - Names are SHOWN, not redacted. Here the identity IS the payload.
+       - The title under each name does the arguing, so it is set at weight.
+       - The rail carries the AFFILIATION, not an outcome.
+       - The order still escalates to the shortest, bluntest line.
+
+     WHEN TO USE WHICH: D8 needs names the reader already respects. With unknown
+     sources it reads as filler and D9 is the correct intent instead.
+
+     Specimen content only. Quotes here are placeholders and attribute nothing to
+     a real person. Never invent a quote or a title on a publishable asset. -->
+
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/apas.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+  @import url("../assets/fonts/fonts.css");
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#1a1918;display:flex;align-items:center;justify-content:center;
+       min-height:100vh;padding:30px}
+
+  .canvas{--cw:1000px;
+    width:var(--cw);position:relative;overflow:hidden;
+    background:var(--r-ground);color:var(--r-ink);
+    font-family:var(--r-label);padding:44px 46px 34px}
+  .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38;z-index:9}
+
+  h2{font-family:var(--r-display);font-weight:var(--r-display-weight);
+     letter-spacing:var(--r-display-track);text-transform:var(--r-display-case);
+     font-size:36px;line-height:1.02;margin-bottom:6px}
+  .sub{font-size:14px;color:var(--r-ink-soft);margin-bottom:28px}
+
+  /* the stack + the rail, locked to one grid so every leader lands level */
+  .stack{display:grid;grid-template-columns:1fr 200px;gap:0 26px}
+  .row{display:contents}
+
+  /* ---- the message card. NATIVE CHROME KEPT: avatar, name, timestamp,
+         reactions, reply count. Restyling these is what destroys the evidence. */
+  .msg{background:var(--r-surface);border:var(--r-stroke) solid var(--r-ink);
+       border-radius:var(--r-radius);padding:14px 16px 12px;margin-bottom:14px}
+  .who{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+  /* the avatar is a TONAL step, never an accent. The comment above claims the
+     rail dot is the frame's only colour, and an accent-filled avatar would make
+     that a lie three times over. */
+  .av{width:28px;height:28px;flex:0 0 28px;border-radius:50%;
+      background:color-mix(in srgb, var(--r-ink) 14%, transparent);
+      border:var(--r-stroke) solid var(--r-ink)}
+  .nm{font-size:14px;font-weight:700}
+  .ti{font-size:12px;color:var(--r-ink-soft);margin-top:1px}
+  .ts{font-size:12px;color:var(--r-ink-soft);margin-left:auto}
+  .body{font-size:14.5px;line-height:1.5}
+
+  /* ---- THE REDACTION. Not a blur and not a black bar: a flat tonal block at
+         the height of the text it replaces, so the sentence keeps its rhythm and
+         the reader can see exactly how much was withheld. */
+  .rd{display:inline-block;vertical-align:baseline;height:1em;
+      border-radius:3px;background:color-mix(in srgb, var(--r-ink) 22%, transparent);
+      margin:0 .12em;transform:translateY(.14em)}
+  .rd-s{width:64px} .rd-m{width:112px} .rd-l{width:168px}
+
+  /* reactions + replies stay. They are the evidence other people cared. */
+  .reacts{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .pill{font-size:12px;border:1px solid color-mix(in srgb, var(--r-ink) 28%, transparent);
+        border-radius:100px;padding:2px 8px;color:var(--r-ink-soft)}
+  .replies{font-size:12px;color:var(--r-ink-soft);margin-left:4px}
+
+  /* ---- THE RAIL. Two words, a leader, and the frame's only colour. */
+  .rail{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .lead{flex:1;height:var(--r-stroke);min-height:1px;
+        background:color-mix(in srgb, var(--r-ink) 30%, transparent)}
+  .dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--r-mark)}
+  .lab{font-size:15px;font-weight:700;line-height:1.15}
+
+  /* the last card is the shortest and the bluntest: length decreasing reads as
+     confidence increasing (Lenny's INT-007). Give it the weight to match. */
+  .row:last-of-type .body{font-size:17px;font-weight:700}
+
+  .foot{display:flex;justify-content:space-between;align-items:baseline;
+        margin-top:18px;padding-top:14px;
+        border-top:var(--r-stroke) solid color-mix(in srgb, var(--r-ink) 20%, transparent);
+        font-size:12px;color:var(--r-ink-soft)}
+  .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+          text-transform:var(--r-display-case);color:var(--r-ink)}
+</style>
+</head>
+
+<!-- swap this one class to re-register: reg-keel | reg-datum -->
+<body class="reg-keel m-pink m-light m-tidy">
+
+<div class="canvas" data-surface="S1">
+
+  <h2>Specimen only</h2>
+  <div class="sub">Replace with real quotes, sourced and linked. Never invent a quote or a title.</div>
+
+  <div class="stack">
+
+    <div class="row">
+      <div class="msg">
+        <div class="who"><div class="av"></div><div><div class="nm">Name Surname</div><div class="ti">Title that does the arguing</div></div>
+          <span class="ts">source &#8599;</span></div>
+        <div class="body">Placeholder quote. A verbatim line from someone the reader already respects, pasted exactly as they said it.</div>
+        <div class="reacts"><span class="pill">20</span><span class="pill">14</span>
+          <span class="pill">5</span><span class="replies">9 replies</span></div>
+      </div>
+      <div class="rail"><span class="lead"></span><span class="dot"></span>
+        <span class="lab">Where they sit</span></div>
+    </div>
+
+    <div class="row">
+      <div class="msg">
+        <div class="who"><div class="av"></div><div><div class="nm">Name Surname</div><div class="ti">Title that does the arguing</div></div>
+          <span class="ts">source &#8599;</span></div>
+        <div class="body">Placeholder quote, longer than the one below it, because the stack narrows as it goes.</div>
+        <div class="reacts"><span class="pill">10</span><span class="pill">4</span>
+          <span class="replies">4 replies</span></div>
+      </div>
+      <div class="rail"><span class="lead"></span><span class="dot"></span>
+        <span class="lab">Where they sit</span></div>
+    </div>
+
+    <div class="row">
+      <div class="msg">
+        <div class="who"><div class="av"></div><div><div class="nm">Name Surname</div><div class="ti">Title that does the arguing</div></div>
+          <span class="ts">source &#8599;</span></div>
+        <div class="body">Shortest, bluntest, last.</div>
+        <div class="reacts"><span class="pill">20</span><span class="pill">11</span>
+          <span class="replies">17 replies</span></div>
+      </div>
+      <div class="rail"><span class="lead"></span><span class="dot"></span>
+        <span class="lab">Where they sit</span></div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <span>Quoted verbatim. Every line carries a working source link.</span>
+    <span><b>simi anand</b></span>
+  </div>
+</div>
+
+</body>
+</html>

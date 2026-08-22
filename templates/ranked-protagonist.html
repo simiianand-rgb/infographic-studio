@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>ranked-protagonist — B3 — S1</title>
+<!-- B3 · DISTRIBUTION. A §17c FUSION, 2026-08-22.
+
+     LENNY'S INT-029/INT-031 brings the RANKED TABLE THAT IS SECRETLY A CHART:
+     hand-drawn circled numerals in an otherwise typeset table, the label riding
+     the end of its own bar so length and identity are read in one movement.
+     It ranks beautifully and argues nothing — every row is equal.
+
+     CODIE'S INT-038 brings the PROTAGONIST: in her two-bar comparison only the
+     bar she is arguing FOR is painted, the other left neutral grey. It argues
+     hard and compares only two things.
+
+     FUSED: a full ranked distribution where exactly ONE row is the protagonist.
+     The reader gets the whole field AND is told where to look, which neither
+     source does alone. Ranking is the evidence; the marked row is the claim.
+
+     Rationed per §18: one filled row, everything else neutral. No legend. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/apas.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;align-items:flex-start;justify-content:center;
+   min-height:100vh;padding:30px}
+ .canvas{width:940px;background:var(--r-ground);color:var(--r-ink);
+   font-family:var(--r-label);padding:42px 46px 30px;position:relative;overflow:hidden}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+   background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38;z-index:9}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);
+    letter-spacing:var(--r-display-track);text-transform:var(--r-display-case);
+    font-size:33px;line-height:1.02;margin-bottom:4px}
+ .sub{font-size:14px;color:var(--r-ink-soft);margin-bottom:24px}
+ .row{display:flex;align-items:center;gap:12px;padding:8px 0;
+   border-bottom:1px solid color-mix(in srgb, var(--r-ink) 14%, transparent)}
+ /* Lenny's: the hand-made numeral inside a machine frame */
+ .n{width:30px;height:30px;flex:0 0 30px;border:2px solid var(--r-ink);border-radius:50%;
+   display:flex;align-items:center;justify-content:center;
+   font-family:var(--r-voice);font-size:20px;font-weight:700;line-height:1}
+ .track{flex:1;display:flex;align-items:center;gap:11px}
+ /* Codie's: neutral by default. The field is context, not the argument. */
+ .bar{height:22px;border:2px solid var(--r-ink);border-radius:6px;
+   background:color-mix(in srgb, var(--r-ink) 13%, transparent)}
+ .lb{font-size:14.5px;font-weight:600;white-space:nowrap}
+ .v{font-size:13.5px;color:var(--r-ink-soft);font-variant-numeric:tabular-nums}
+ /* the ONE protagonist row */
+ .row.me .bar{background:var(--r-accent)}
+ .row.me .lb{font-weight:800;font-size:16px}
+ .row.me .n{background:var(--r-mark);color:var(--r-ground);border-color:var(--r-mark)}
+ .row.me{border-bottom-color:var(--r-ink)}
+ .foot{display:flex;justify-content:space-between;margin-top:18px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb, var(--r-ink) 20%, transparent);
+   font-size:12.5px;color:var(--r-ink-soft)}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+   text-transform:var(--r-display-case);color:var(--r-ink)}
+</style></head>
+<body class="reg-keel m-pink m-light m-tidy">
+<div class="canvas" data-surface="S1">
+  <h2>Where the hours actually go</h2>
+  <div class="sub">Specimen figures. Replace with real measured data or delete the frame.</div>
+
+  <div class="row"><span class="n">1</span><span class="track">
+    <span class="bar" style="width:74%"></span><span class="lb">Meetings</span></span>
+    <span class="v">14.5 h</span></div>
+  <div class="row"><span class="n">2</span><span class="track">
+    <span class="bar" style="width:58%"></span><span class="lb">Email and Slack</span></span>
+    <span class="v">11.4 h</span></div>
+  <div class="row me"><span class="n">3</span><span class="track">
+    <span class="bar" style="width:41%"></span><span class="lb">Actual thinking</span></span>
+    <span class="v">8.0 h</span></div>
+  <div class="row"><span class="n">4</span><span class="track">
+    <span class="bar" style="width:30%"></span><span class="lb">Reviewing other people's work</span></span>
+    <span class="v">5.9 h</span></div>
+  <div class="row"><span class="n">5</span><span class="track">
+    <span class="bar" style="width:18%"></span><span class="lb">Admin</span></span>
+    <span class="v">3.5 h</span></div>
+
+  <div class="foot"><span>The ranking is the evidence. The one marked row is the claim.</span>
+    <span><b>simi anand</b></span></div>
+</div></body></html>

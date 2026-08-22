@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>specimen-grid — D6 — S1</title>
+<!-- D6 · DEFINITION BY EXAMPLE. NOT a §17c crossing: a contact sheet is a
+     general convention (and one this studio already builds for its own intake),
+     not a device decoded from a corpus.
+     THE RULE: a definition is circular without an instance. Show the instances
+     and let the caption do only the naming. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/apas.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;align-items:flex-start;justify-content:center;min-height:100vh;padding:30px}
+ .canvas{width:960px;background:var(--r-ground);color:var(--r-ink);font-family:var(--r-label);
+   padding:42px 46px 30px;position:relative;overflow:hidden}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+   background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38;z-index:9}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);letter-spacing:var(--r-display-track);
+   text-transform:var(--r-display-case);font-size:33px;line-height:1.02;margin-bottom:4px}
+ .sub{font-size:14px;color:var(--r-ink-soft);margin-bottom:24px;max-width:64ch}
+ .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+ .sp{border:var(--r-stroke) solid var(--r-ink);border-radius:var(--r-radius);
+   background:var(--r-surface);padding:15px 16px 14px}
+ .sp .q{font-size:15px;line-height:1.35;font-weight:600;margin-bottom:10px}
+ .sp .why{font-size:12.5px;color:var(--r-ink-soft);line-height:1.45;
+   padding-top:9px;border-top:1px solid color-mix(in srgb, var(--r-ink) 18%, transparent)}
+ .sp.no{background:transparent}
+ .tag{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+   font-weight:700;margin-bottom:8px;padding:2px 7px;border-radius:4px;
+   background:var(--r-accent);color:var(--r-on-accent)}
+ .sp.no .tag{background:transparent;border:1px solid var(--r-ink-soft);color:var(--r-ink-soft)}
+ .foot{display:flex;justify-content:space-between;margin-top:20px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb, var(--r-ink) 20%, transparent);
+   font-size:12.5px;color:var(--r-ink-soft)}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+   text-transform:var(--r-display-case);color:var(--r-ink)}
+</style></head>
+<body class="reg-keel m-pink m-light m-tidy">
+<div class="canvas" data-surface="S1">
+  <h2>What "a device" actually means</h2>
+  <div class="sub">Specimen. A definition is circular without instances, so these are the definition. The caption only names them.</div>
+  <div class="grid">
+    <div class="sp"><span class="tag">is</span>
+      <div class="q">"Draw the projected value as a dashed outline with the solid actual at its base."</div>
+      <div class="why">Executable without seeing the image. Names what to do.</div></div>
+    <div class="sp"><span class="tag">is</span>
+      <div class="q">"Label the two tails with what living at each end would mean, not with values."</div>
+      <div class="why">Transfers to any topic and any palette.</div></div>
+    <div class="sp"><span class="tag">is</span>
+      <div class="q">"Grey out what identifies, leave everything else untouched."</div>
+      <div class="why">Carries its own reason: the redaction is the proof.</div></div>
+    <div class="sp no"><span class="tag">is not</span>
+      <div class="q">"Warm cream background with a pink accent."</div>
+      <div class="why">That is a skin. It describes a look, not a move.</div></div>
+    <div class="sp no"><span class="tag">is not</span>
+      <div class="q">"Make it feel premium and editorial."</div>
+      <div class="why">Not executable. Two people would build different things.</div></div>
+    <div class="sp no"><span class="tag">is not</span>
+      <div class="q">"A bar chart."</div>
+      <div class="why">A form, not a move. It says nothing about the argument.</div></div>
+  </div>
+  <div class="foot"><span>Three that are, three that are not. The contrast is the definition.</span><span><b>simi anand</b></span></div>
+</div></body></html>

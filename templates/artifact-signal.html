@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>artifact-signal — D10 — S1</title>
+<!-- D10 · ARTIFACT SIGNAL. Adopted 2026-08-20 (was P3). From Lenny's INT-022.
+     Job: prove a substantial written thing EXISTS and show its weight, without
+     delivering any of it.
+
+     THE BODY IS DELIBERATELY UNREADABLE. That is the mechanism, not a legibility
+     failure, so the gates must not be satisfied by enlarging it. Only the title
+     and the byline stay readable: the reader must know exactly what the artifact
+     is and that they cannot consume it here.
+
+     Honest only when the full text really is available elsewhere. Otherwise it
+     is a tease. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/apas.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;align-items:flex-start;justify-content:center;min-height:100vh;padding:30px}
+ .canvas{width:900px;background:var(--r-ground-alt);color:var(--r-ink);
+   font-family:var(--r-label);padding:52px 60px;position:relative;overflow:hidden;
+   display:flex;align-items:center;justify-content:center}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+   background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38;z-index:9}
+ /* the document as a physical object */
+ .sheet{width:560px;background:var(--r-surface);
+   border:var(--r-stroke) solid var(--r-ink);border-radius:3px;
+   box-shadow:var(--r-shadow);padding:38px 40px 34px;position:relative}
+ .curl{position:absolute;top:0;right:0;width:44px;height:44px;
+   background:var(--r-ground-alt);border-left:var(--r-stroke) solid var(--r-ink);
+   border-bottom:var(--r-stroke) solid var(--r-ink);border-radius:0 3px 0 8px}
+ .title{font-family:var(--r-display);font-weight:var(--r-display-weight);
+   letter-spacing:var(--r-display-track);text-transform:var(--r-display-case);
+   font-size:27px;line-height:1.06;margin-bottom:6px;max-width:80%}
+ .by{font-size:15px;color:var(--r-ink-soft);margin-bottom:22px}
+ /* the body: present, weighted, and not readable. Bars, not text — nothing is
+    hidden from a reader who zooms, because there was never anything there. */
+ .col{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+ .ln{height:5px;border-radius:2px;margin-bottom:9px;
+   background:color-mix(in srgb, var(--r-ink) 20%, transparent)}
+ .ln.s{width:62%} .ln.m{width:84%} .ln.g{margin-bottom:20px}
+ .stamp{position:absolute;left:40px;bottom:-14px;font-size:13px;
+   background:var(--r-ground-alt);padding:0 8px;color:var(--r-ink-soft)}
+</style></head>
+<body class="reg-keel m-pink m-light m-tidy">
+<div class="canvas" data-surface="S1">
+  <div class="sheet">
+    <div class="curl"></div>
+    <div class="title">You are going to lose the ability to think</div>
+    <div class="by">Simi Anand · 3,500 words</div>
+    <div class="col">
+      <div><div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="ln s g"></div>
+        <div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="ln"></div>
+        <div class="ln s g"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div></div>
+      <div><div class="ln m"></div><div class="ln"></div><div class="ln s g"></div>
+        <div class="ln"></div><div class="ln"></div><div class="ln m"></div><div class="ln s g"></div>
+        <div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div></div>
+    </div>
+    <div class="stamp">the whole thing, at simianand.com</div>
+  </div>
+</div></body></html>

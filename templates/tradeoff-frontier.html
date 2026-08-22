@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>tradeoff-frontier — A4 — S1</title>
+<!-- A4 · TRADEOFF. §17c FUSION, 2026-08-22.
+     Lenny's INT-008 brings TWO-TONE HEADER, ONE BODY: assert the distinction once
+     at the top, then let the rows read as neutral parallel statements.
+     Codie's INT-041 brings GREY PATH VERSUS MARKED PATH: render the option you
+     are arguing against entirely neutral with dashed connectors, the one you are
+     arguing for marked with solid. Line treatment carries the verdict, so no
+     label ever has to say "bad".
+     Fused: a tradeoff where BOTH columns are stated fairly and the cost line at
+     the foot of each is what differs. A tradeoff that hides one side is not a
+     tradeoff, it is a pitch. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/apas.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;align-items:flex-start;justify-content:center;min-height:100vh;padding:30px}
+ .canvas{width:960px;background:var(--r-ground);color:var(--r-ink);font-family:var(--r-label);
+   padding:42px 46px 30px;position:relative;overflow:hidden}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;
+   background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38;z-index:9}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);letter-spacing:var(--r-display-track);
+   text-transform:var(--r-display-case);font-size:33px;line-height:1.02;margin-bottom:4px}
+ .sub{font-size:14px;color:var(--r-ink-soft);margin-bottom:26px}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ .col{border:var(--r-stroke) solid var(--r-ink);border-radius:var(--r-radius);overflow:hidden}
+ .hd{padding:12px 16px;font-size:17px;font-weight:800;
+   background:color-mix(in srgb, var(--r-ink) 12%, transparent)}
+ .col.pick .hd{background:var(--r-accent);color:var(--r-on-accent)}
+ .rows{padding:6px 16px 14px}
+ .r{padding:11px 0;font-size:14.5px;
+   border-bottom:1px dashed color-mix(in srgb, var(--r-ink) 22%, transparent)}
+ .col.pick .r{border-bottom-style:solid}
+ .r:last-child{border-bottom:0}
+ .cost{margin-top:4px;padding:12px 16px 14px;font-size:14.5px;
+   border-top:2px solid var(--r-ink)}
+ .cost b{display:block;font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+   color:var(--r-ink-soft);margin-bottom:4px}
+ .foot{display:flex;justify-content:space-between;margin-top:20px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb, var(--r-ink) 20%, transparent);
+   font-size:12.5px;color:var(--r-ink-soft)}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);
+   text-transform:var(--r-display-case);color:var(--r-ink)}
+</style></head>
+<body class="reg-keel m-pink m-light m-tidy">
+<div class="canvas" data-surface="S1">
+  <h2>Ship it weekly, or ship it right</h2>
+  <div class="sub">Specimen. State both sides fairly, then name what each one costs.</div>
+  <div class="grid">
+    <div class="col"><div class="hd">Ship weekly</div><div class="rows">
+      <div class="r">You learn from real readers, not from guessing</div>
+      <div class="r">The habit survives a bad week</div>
+      <div class="r">Nothing sits in a drawer</div></div>
+      <div class="cost"><b>What it costs</b>Some pieces go out thinner than you wanted, and you know which ones.</div></div>
+    <div class="col pick"><div class="hd">Ship when it is right</div><div class="rows">
+      <div class="r">Every piece can carry your full standard</div>
+      <div class="r">Fewer things to be embarrassed by later</div>
+      <div class="r">Deeper work becomes possible</div></div>
+      <div class="cost"><b>What it costs</b>Months pass. The audience forgets. The standard quietly becomes the excuse.</div></div>
+  </div>
+  <div class="foot"><span>Both sides stated fairly. Only the cost line differs.</span><span><b>simi anand</b></span></div>
+</div></body></html>

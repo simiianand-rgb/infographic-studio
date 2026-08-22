@@ -69,7 +69,17 @@ wrapper, the template is wrong.
 - `lennys.css` — decoded from the 2026-08-19 scrape, measured from pixels. A reference register:
   used to prove a recreation is faithful, never used for Simi's or APAS's own output.
 - `keel.css` — Simi's. KEEL v5 tactile-editorial, ported from `brand/tactile.css`.
-- `apas.css` — blocked on the APAS register migration (STEERSMAN + DATUM). Not written yet.
+- `apas.css` — APAS.AI. Written 2026-08-22, unblocking this line. Deck black `#0C0B0A` and ivory
+  `#F1EFE5` grounds, gold `#C8962E` as a RATIONED mark rather than a paintable accent, Inter plus
+  Playfair Display, flat, hard-edged. Sourced from the `apas-brand/` repo, which the APAS project
+  CLAUDE.md ranks above the OBSIDIAN and AURUM skills, so where OBSIDIAN disagreed (pure black and
+  white grounds, gold as a paintable weapon, gold `#D4A017`) the brand repo won. Modes: `.m-light`,
+  `.m-poster` (the one sanctioned uppercase), `.m-sky` (the RegOS pop, which REPLACES gold rather
+  than joining it). APAS only. Never Simi.
+
+  Worth recording: STEERSMAN's measured gold is `#C8962E`, the same value the brand ships, and its
+  law ("no second accent", achromatic figures) is the law DATUM reached independently. The port took
+  DATUM's shape rather than KEEL's for exactly that reason.
 
 ## Known limit, stated rather than hidden
 

@@ -1,25 +1,147 @@
 {
   "note": "Drift audit, method ported from the Lenny corpus study findings 8 and 9. Cohesion lives in the ground colour and the crop, never the artwork.",
-  "generated": "2026-08-20",
+  "generated": "2026-08-22",
   "root": "outputs",
   "periods": [
     {
       "period": "2026-08",
-      "n": 60,
-      "distinct_dominant_colours": 7,
-      "colours_per_10_renders": 1.2,
+      "n": 155,
+      "distinct_dominant_colours": 11,
+      "colours_per_10_renders": 0.7,
       "modal_aspect": 0.8,
-      "modal_crop_share": 0.85,
-      "distinct_aspects": 10,
-      "white_share": 0.0
+      "modal_crop_share": 0.555,
+      "distinct_aspects": 32,
+      "white_share": 0.006
     }
   ],
-  "scored_publishable": 60,
-  "excluded_experiment": 102,
+  "scored_publishable": 155,
+  "excluded_experiment": 106,
   "unjudgeable_no_sidecar": 60,
-  "tells": [],
-  "flagged": [],
+  "tells": [
+    "modal crop share under 60% in 2026-08 \u2014 the canvas is not one size"
+  ],
+  "flagged": [
+    {
+      "file": "outputs/gap-rows-forest/v01_20260820_1732.png",
+      "period": "2026-08",
+      "dominant": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "aspect": 0.824,
+      "is_white": true,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    }
+  ],
   "renders": [
+    {
+      "file": "outputs/_cover-family.png",
+      "period": "2026-08",
+      "dominant": "#7B7973",
+      "rgb": [
+        123,
+        121,
+        115
+      ],
+      "aspect": 0.261,
+      "is_white": false,
+      "tier": "experiment",
+      "surface": null,
+      "surface_declared": false,
+      "off_canvas": false,
+      "unjudgeable": true
+    },
+    {
+      "file": "outputs/_dek-specimen-2/v01_20260820_1753.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 0.711,
+      "is_white": false,
+      "tier": "experiment",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/_dek-specimen-2/v02_20260820_1753.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.0,
+      "is_white": false,
+      "tier": "experiment",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/_dek-specimen-2/v03_20260820_1754.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 0.908,
+      "is_white": false,
+      "tier": "experiment",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/_dek-specimen-2/v04_20260820_1754.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 0.864,
+      "is_white": false,
+      "tier": "experiment",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/_dek-specimen/v01_20260820_1746.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 0.915,
+      "is_white": false,
+      "tier": "experiment",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
     {
       "file": "outputs/_dk-comparison/v01_20260812_1754.png",
       "period": "2026-08",
@@ -1330,40 +1452,6 @@
       "unjudgeable": true
     },
     {
-      "file": "outputs/_surface-test/v01_20260820_1731.png",
-      "period": "2026-08",
-      "dominant": "#EFEAE0",
-      "rgb": [
-        239,
-        234,
-        224
-      ],
-      "aspect": 0.8,
-      "is_white": false,
-      "tier": "experiment",
-      "surface": "S3",
-      "surface_declared": false,
-      "off_canvas": false,
-      "unjudgeable": false
-    },
-    {
-      "file": "outputs/_surface-test/v02_20260820_1732.png",
-      "period": "2026-08",
-      "dominant": "#FFFFFF",
-      "rgb": [
-        255,
-        255,
-        255
-      ],
-      "aspect": 0.842,
-      "is_white": true,
-      "tier": "experiment",
-      "surface": "S4",
-      "surface_declared": true,
-      "off_canvas": true,
-      "unjudgeable": false
-    },
-    {
       "file": "outputs/_test-comparison/v01_20260807_1339.png",
       "period": "2026-08",
       "dominant": "#F4F4F4",
@@ -1755,6 +1843,907 @@
       "unjudgeable": true
     },
     {
+      "file": "outputs/anatomy-specimen/v01_20260821_2356.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE2",
+      "rgb": [
+        240,
+        235,
+        226
+      ],
+      "aspect": 0.427,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/anatomy-specimen/v02_20260822_0001.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE2",
+      "rgb": [
+        240,
+        235,
+        226
+      ],
+      "aspect": 2.174,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/artifact-signal/v01_20260821_2357.png",
+      "period": "2026-08",
+      "dominant": "#EAE4D5",
+      "rgb": [
+        234,
+        228,
+        213
+      ],
+      "aspect": 0.385,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/artifact-signal/v02_20260822_0002.png",
+      "period": "2026-08",
+      "dominant": "#EAE4D5",
+      "rgb": [
+        234,
+        228,
+        213
+      ],
+      "aspect": 1.899,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bodyface-a-inter-as-built/v01_20260821_1138.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.102,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bodyface-b-fraunces-alt/v01_20260821_1138.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.102,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bodyface-c-inter-opened/v01_20260821_1138.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.102,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bodyface-d-fraunces-large/v01_20260821_1138.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.102,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bodyface-d2-fraunces-31/v01_20260821_1140.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.102,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bodyface-e-inter-26/v01_20260821_1140.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.102,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bodyface-f-fraunces-26/v01_20260821_1140.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.102,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bodyface-g-inter-31/v01_20260821_1141.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.102,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bright-a/v01_20260820_1747.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bright-w1/v01_20260820_1747.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bright-w2/v01_20260820_1747.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bright-w3/v01_20260820_1748.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/bright-w4/v01_20260820_1748.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c10-inverted-u-dark/v01_20260820_1802.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 1.385,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c10-inverted-u/v01_20260820_1735.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.385,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c10-inverted-u/v02_20260820_1736.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.385,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c10-inverted-u/v03_20260820_1758.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.385,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c3-dashed-doomed-path-bone/v01_20260820_1804.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S3",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c3-dashed-doomed-path-bone/v02_20260820_1808.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S3",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c3-dashed-doomed-path/v01_20260820_1739.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S3",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c3-dashed-doomed-path/v02_20260820_1740.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S3",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c3-dashed-doomed-path/v03_20260820_1758.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S3",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c3-dashed-doomed-path/v04_20260820_1809.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S3",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c7-walk-away-line-dark/v01_20260820_1802.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 2.038,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c7-walk-away-line/v01_20260820_1737.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.636,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c7-walk-away-line/v02_20260820_1738.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c7-walk-away-line/v03_20260820_1738.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 2.038,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/c7-walk-away-line/v04_20260820_1758.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 2.038,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/claim-ink-fraunces-26-trimmed/v01_20260821_2355.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 1.403,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/claim-ink-fraunces-26-trimmed/v02_20260821_2355.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 1.403,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/claim-ink-fraunces-26/v01_20260821_2354.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 1.102,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f1-claim/v01_20260821_1211.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE1",
+      "rgb": [
+        240,
+        235,
+        225
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f2-tool/v01_20260821_1211.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE1",
+      "rgb": [
+        240,
+        235,
+        225
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f2-tool/v02_20260821_1214.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE1",
+      "rgb": [
+        240,
+        235,
+        225
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f3-scene/v01_20260821_1211.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE1",
+      "rgb": [
+        240,
+        235,
+        225
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f3-scene/v02_20260821_1214.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE1",
+      "rgb": [
+        240,
+        235,
+        225
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f4-struck/v01_20260821_1211.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE1",
+      "rgb": [
+        240,
+        235,
+        225
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f4-struck/v02_20260821_1214.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE1",
+      "rgb": [
+        240,
+        235,
+        225
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f5-receipt/v01_20260821_1211.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE1",
+      "rgb": [
+        240,
+        235,
+        225
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f6-collision/v01_20260821_1212.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE1",
+      "rgb": [
+        240,
+        235,
+        225
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f6-collision/v02_20260821_1214.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE1",
+      "rgb": [
+        240,
+        235,
+        225
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f7-plate/v01_20260821_1212.png",
+      "period": "2026-08",
+      "dominant": "#EAE3D5",
+      "rgb": [
+        234,
+        227,
+        213
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-f7-plate/v02_20260821_1212.png",
+      "period": "2026-08",
+      "dominant": "#EAE3D5",
+      "rgb": [
+        234,
+        227,
+        213
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-hero/v01_20260820_2138.png",
+      "period": "2026-08",
+      "dominant": "#EAE3D5",
+      "rgb": [
+        234,
+        227,
+        213
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-hero/v02_20260820_2139.png",
+      "period": "2026-08",
+      "dominant": "#EAE3D5",
+      "rgb": [
+        234,
+        227,
+        213
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-hero/v03_20260820_2140.png",
+      "period": "2026-08",
+      "dominant": "#EAE3D5",
+      "rgb": [
+        234,
+        227,
+        213
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-hero/v04_20260820_2140.png",
+      "period": "2026-08",
+      "dominant": "#22211F",
+      "rgb": [
+        34,
+        33,
+        31
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-hero/v05_20260820_2146.png",
+      "period": "2026-08",
+      "dominant": "#242424",
+      "rgb": [
+        36,
+        36,
+        36
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/cover-hero/v06_20260820_2147.png",
+      "period": "2026-08",
+      "dominant": "#242424",
+      "rgb": [
+        36,
+        36,
+        36
+      ],
+      "aspect": 1.905,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S2",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
       "file": "outputs/cream-v2-numbered/v01_20260819_2012.png",
       "period": "2026-08",
       "dominant": "#EFEAE0",
@@ -1891,6 +2880,91 @@
       "unjudgeable": true
     },
     {
+      "file": "outputs/dimopt-a/v01_20260820_1741.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/dimopt-b/v01_20260820_1741.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/dimopt-c/v01_20260820_1741.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/dimopt-cur/v01_20260820_1741.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/dimopt-e/v01_20260820_1741.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
       "file": "outputs/figure-fidelity-test/v01_20260819_1531.png",
       "period": "2026-08",
       "dominant": "#E6E0D2",
@@ -1957,6 +3031,261 @@
       "surface_declared": false,
       "off_canvas": false,
       "unjudgeable": true
+    },
+    {
+      "file": "outputs/gap-rows-b/v04_20260820_1758.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-b/v05_20260820_1759.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-b/v06_20260820_2120.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-forest/v01_20260820_1732.png",
+      "period": "2026-08",
+      "dominant": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "aspect": 0.824,
+      "is_white": true,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-forest/v02_20260820_1732.png",
+      "period": "2026-08",
+      "dominant": "#041914",
+      "rgb": [
+        4,
+        25,
+        20
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-forest/v03_20260820_1734.png",
+      "period": "2026-08",
+      "dominant": "#041914",
+      "rgb": [
+        4,
+        25,
+        20
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-forest/v04_20260820_1810.png",
+      "period": "2026-08",
+      "dominant": "#041914",
+      "rgb": [
+        4,
+        25,
+        20
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-forest/v05_20260820_2120.png",
+      "period": "2026-08",
+      "dominant": "#041914",
+      "rgb": [
+        4,
+        25,
+        20
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-graphite/v01_20260820_1736.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-graphite/v02_20260820_1752.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-graphite/v03_20260820_1752.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-graphite/v04_20260820_1753.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-graphite/v05_20260820_1808.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-graphite/v06_20260820_1809.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows-graphite/v07_20260820_2120.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
     },
     {
       "file": "outputs/gap-rows/v01_20260820_1706.png",
@@ -2027,6 +3356,91 @@
       "unjudgeable": true
     },
     {
+      "file": "outputs/gap-rows/v05_20260820_1758.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows/v06_20260820_1759.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/gap-rows/v07_20260820_2120.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "social-square",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/instrument-worksheet/v01_20260821_2356.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE2",
+      "rgb": [
+        240,
+        235,
+        226
+      ],
+      "aspect": 0.385,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/instrument-worksheet/v02_20260822_0001.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE2",
+      "rgb": [
+        240,
+        235,
+        226
+      ],
+      "aspect": 1.331,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
       "file": "outputs/isotype-unit-array/v01_20260820_1554.png",
       "period": "2026-08",
       "dominant": "#2B2A28",
@@ -2061,6 +3475,23 @@
       "unjudgeable": true
     },
     {
+      "file": "outputs/isotype-unit-array/v03_20260820_1758.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S3",
+      "surface_declared": false,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
       "file": "outputs/kleon-checklist/v01_20260818_2301.png",
       "period": "2026-08",
       "dominant": "#2B2A28",
@@ -2076,6 +3507,108 @@
       "surface_declared": false,
       "off_canvas": false,
       "unjudgeable": true
+    },
+    {
+      "file": "outputs/kleon-claim-page-ink/v01_20260820_2139.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 1.102,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/kleon-claim-page/v01_20260820_2123.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 0.964,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/kleon-claim-page/v02_20260820_2124.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 0.964,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/kleon-claim-page/v03_20260820_2125.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.311,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/kleon-claim-page/v04_20260820_2138.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.311,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/kleon-claim-page/v05_20260820_2139.png",
+      "period": "2026-08",
+      "dominant": "#EFEAE0",
+      "rgb": [
+        239,
+        234,
+        224
+      ],
+      "aspect": 1.102,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "essay-inline",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
     },
     {
       "file": "outputs/kleon-flowchart/v01_20260818_2301.png",
@@ -2127,6 +3660,23 @@
       "surface_declared": false,
       "off_canvas": false,
       "unjudgeable": true
+    },
+    {
+      "file": "outputs/kleon-node-map/v02_20260820_1758.png",
+      "period": "2026-08",
+      "dominant": "#2B2A28",
+      "rgb": [
+        43,
+        42,
+        40
+      ],
+      "aspect": 0.8,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S3",
+      "surface_declared": false,
+      "off_canvas": false,
+      "unjudgeable": false
     },
     {
       "file": "outputs/kleon-quadrant/v01_20260818_2301.png",
@@ -2520,6 +4070,125 @@
       "unjudgeable": true
     },
     {
+      "file": "outputs/orientation-spine/v01_20260821_2357.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE2",
+      "rgb": [
+        240,
+        235,
+        226
+      ],
+      "aspect": 0.402,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/orientation-spine/v02_20260822_0001.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE2",
+      "rgb": [
+        240,
+        235,
+        226
+      ],
+      "aspect": 2.166,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/peer-proof-stack/v01_20260821_2323.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE2",
+      "rgb": [
+        240,
+        235,
+        226
+      ],
+      "aspect": 1.524,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/peer-proof-stack/v02_20260821_2324.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE2",
+      "rgb": [
+        240,
+        235,
+        226
+      ],
+      "aspect": 1.52,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/peer-proof-stack/v03_20260821_2324.png",
+      "period": "2026-08",
+      "dominant": "#1A1A1A",
+      "rgb": [
+        26,
+        26,
+        26
+      ],
+      "aspect": 1.534,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/peer-proof-stack/v04_20260821_2325.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE2",
+      "rgb": [
+        240,
+        235,
+        226
+      ],
+      "aspect": 1.52,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/peer-proof-stack/v05_20260821_2325.png",
+      "period": "2026-08",
+      "dominant": "#041914",
+      "rgb": [
+        4,
+        25,
+        20
+      ],
+      "aspect": 1.534,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
       "file": "outputs/quote-a-struck-dark/v01_20260819_2035.png",
       "period": "2026-08",
       "dominant": "#2B2A28",
@@ -2637,6 +4306,40 @@
       "surface_declared": false,
       "off_canvas": false,
       "unjudgeable": true
+    },
+    {
+      "file": "outputs/range-honest/v01_20260822_1617.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE2",
+      "rgb": [
+        240,
+        235,
+        226
+      ],
+      "aspect": 2.182,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
+    },
+    {
+      "file": "outputs/ranked-protagonist/v01_20260822_1617.png",
+      "period": "2026-08",
+      "dominant": "#F0EBE2",
+      "rgb": [
+        240,
+        235,
+        226
+      ],
+      "aspect": 2.171,
+      "is_white": false,
+      "tier": "publishable",
+      "surface": "S1",
+      "surface_declared": true,
+      "off_canvas": false,
+      "unjudgeable": false
     },
     {
       "file": "outputs/role-contract-proof/intents/A1-C5_grid-vs-graph.png",
