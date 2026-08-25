@@ -118,6 +118,15 @@ job (`visuals.md` §17c).
 - Pill chips, **no monospace labels**. **No emoji, no box-shadow.** Footer always visible.
 - Naming: outputs are `outputs/<topic-slug>/v##_YYYYMMDD_HHMM.{png,html}`. Never overwrite; version increments.
 
+## NEW TYPEFACE? RUN THE BUY-CHECK FIRST (2026-08-25)
+
+`python3 scripts/typecheck.py <font-or-dir> [--emit-css "Family Name"]` — **before** a face is
+wired into a token, a template or `fonts.css`. It measures family-naming splits, accents that
+are mapped to the bare letter, unicase, whether the weight ladder is real, the hairline in px
+(which is where a body floor actually comes from), and whether the italics are drawn. Exits 1
+on a hard finding. Law + rationale: `brand/design-rules.md` § THE BUY-CHECK. A finding does not
+disqualify a face; it decides its role, which then gets written next to the token.
+
 ## Files
 - `brand/` — tokens, infographic CSS, design-rules (the rubric). `assets/` — `headshot.png`, `fonts/`, `logos/`.
 - `templates/` — the 4 layouts. `scripts/` — `render.mjs`, `audit.mjs`, `figqc.mjs`, `qa-check.mjs`. `outputs/` — renders. `references/` — Charlie Hills teardown + figures.

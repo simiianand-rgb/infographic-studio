@@ -52,6 +52,48 @@ The engine now has two modes, chosen per piece:
 - **Sharp mode (KEEL posters)** — `brand/tokens.css` + `brand/infographic.css`, fixed 1080×1350. For authority/business pieces. Rules above.
 - **Hand-drawn mode (WBW-inspired explainer)** — `brand/tokens.css` + `brand/handdrawn.css`, white background, **handwriting type** (**Casual Human** titles + Shantell Sans body + Caveat marker annotations — see THE HAND below), **rough.js** wobble for diagrams/arrows, variable size/aspect (**newsletter-native**). For explainer/story pieces and inline newsletter graphics. Archetypes: `handdrawn-unit-grid` (the "one unit tiled to scale" mechanic), `handdrawn-annotated` (central object + marker callouts). Reverse-engineered from `Reference Library/Craft Studies/Tim Urban/Reference_Tim-Urban-Graphics-System_v1.md`. Same grounding gate: real or `[VERIFY]` counts only; drawn characters read as illustration, never fabricated data.
 
+## THE BUY-CHECK — no face enters the register unmeasured (2026-08-25)
+
+**Run `python3 scripts/typecheck.py <font-or-dir>` before a new typeface is wired into
+anything.** Not after it looks right in a mockup. Before.
+
+Three faces arrived in one day and every one carried a defect the vendor page did not
+mention, each of which decided that face's role: Casual Human is unicase and maps every
+accented character to its bare letter; Editorial Today splits three of its nine styles
+into separate families that each declare themselves Regular, and its Regular hairline is
+sub-pixel at body size. None of that is exotic. It is what stock packs are like.
+
+The check reports six things and exits 1 on a hard finding, so it can gate a build:
+
+1. **Family naming** — does the pack split its weights across families? That is the trap
+   where `font-weight:600` silently returns a faux-bolded Regular. `--emit-css` prints a
+   corrected single-family `@font-face` block.
+2. **Coverage** — and specifically whether accented characters are *absent* or, worse,
+   **mapped to the bare letter**. The second is silent: no missing-glyph box, no warning,
+   the mark simply gone.
+3. **Case** — unicase detection by topology, not proportion. A hand face draws its
+   "lowercase" capitals as separate glyphs with natural variation, so measuring bounding
+   boxes proves nothing; a real lowercase `e` and `g` carry more contours than `E` and `G`.
+4. **Weight** — ink area per style, so a claimed 100 that weighs like a 300 is visible,
+   and a ladder that is not really a ladder fails hard.
+5. **Stroke contrast and the size floor** — the hairline in px at a target size. Under
+   1px it will not survive a 1× screen. That is where the body floor comes from. A
+   monoline face says so instead of reporting a meaningless number.
+6. **Italics** — drawn or merely flagged, and which weights have no italic at all.
+
+**It reads files, not taste.** It cannot tell you whether the face is any good, whether
+it is Simi's, or what the licence permits. Look at the specimen too, always.
+
+**Why it is a script.** Same reason as `docshell.py`: a rule you have to remember is a
+rule you skip on the day you are in a hurry. It has already caught an error of mine —
+I told Simi from a screenshot that Casual Human's Bold "barely differs" from its Regular.
+Measured, the Bold carries **1.53× the ink**, a stronger step than Editorial Today's Bold
+at 1.34×. Eyeballing a weight at card size is not measuring it.
+
+**When a finding fires, it does not disqualify the face — it decides the role.** Write
+the limits into this file next to the token, then wire it. That is how both faces above
+ended up correctly scoped instead of correctly rejected.
+
 ## THE BODY SERIF — Editorial Today supersedes Fraunces (2026-08-25)
 
 KEEL's body, quote and byline serif is **Editorial Today**, another face Simi bought rather than one
@@ -219,6 +261,7 @@ real work in any of them, that one takes `.tz-dek alt` rather than a new rule.
 The quote archetype was rebuilt: a whole block of rounded Shantell + double-underline read plain/AI-slop. Now **Fraunces** (expressive display serif, self-hosted, `WONK`/`SOFT` axes on) + an oversized quote mark + the key word (`#hot`) **hand-circled once** (no double underline). Eyebrow/byline are warm gray that clears WCAG AA. Fraunces is in the font set + audit allowlist. Rejected alternates kept as `_drafts/quote-display` (Bricolage statement) and `_drafts/quote-note` (Fraunces-italic legal-pad note) if we want them as modes later. **Lesson (standing):** big body text needs a display face with character (serif or Bricolage), never a rounded sans in bulk.
 
 ## Revision log
+- 2026-08-25 — v0.x: **THE BUY-CHECK — `scripts/typecheck.py`, a gate on any new typeface.** Six checks (family-naming splits, coverage including accents silently mapped to the bare letter, unicase by topology, real weight ladder by ink area, stroke contrast and the hairline in px, drawn-vs-flagged italics), exits 1 on a hard finding, `--emit-css` prints a corrected single-family `@font-face` block. Written after three faces in one day each carried a defect the vendor page did not mention. **Two of its tests were rewritten after the first version failed to reproduce known defects**, which is the reason the tool exists: cmap presence does NOT prove a diacritic is drawn (Casual Human maps Á to the glyph named A, so the accent is silently gone), and unicase cannot be detected from proportions because a hand face draws its capitals twice with natural variation — it has to be read from topology, `e` and `g` against `E` and `G`. Negative-tested both ways: fires on Casual Human (unicase + 40 bare accents), fires on Editorial Today (split family, Thin claiming 100 while weighing 300), stays quiet on the real lowercase. It also caught an error of mine — I had told Simi from a screenshot that Casual Human's Bold barely differs from its Regular; measured, it carries 1.53× the ink, a stronger step than Editorial Today's Bold at 1.34×. That claim is corrected wherever it was written. Law: § THE BUY-CHECK.
 - 2026-08-25 — v0.x: **THE BODY SERIF — Editorial Today supersedes Fraunces on `--tz-body` and `--r-label`, on Simi's call ("swap it out, I like it way better"), scoped by her follow-up to BODY TEXT ONLY.** Her own licensed face (9 styles), installed to `~/Library/Fonts` and self-hosted as `assets/fonts/editorialtoday_*.woff2` with nine `@font-face` blocks in `fonts.css`. Display (Bricolage), the dek (Inter), `--tz-dek-alt` and the `handdrawn-quote` display serif were all deliberately NOT touched — the mandate was body. Added to the `sharp` / `handdrawn` / `tactile` allowlists in `audit.mjs`, to `KEEL_FAMS` in `datumqc.mjs` (a KEEL face in a DATUM artifact must fail, and that list is the only thing that catches it), and to the font-paint check in `pdf.mjs`. Fraunces kept everywhere it was: superseded, not deleted, so pre-swap artifacts still audit clean. **Three findings measured off the OTFs before wiring**: the vendor ships Thin/SemiBold/ExtraBold as separate families each declaring itself Regular, so `font-weight:600` against the vendor naming silently returns a faux-bolded Regular (fixed by re-declaring all nine under one family); Regular's hairline is 0.64px at 16px, sub-pixel on a 1× screen, which is why 15px is the floor; and the face called Thin carries the ink of a 300 and is declared 300 here. No style has an ellipsis glyph. Full template sweep re-audited after the swap. Specimen: `brand/editorialtoday_specimen.html`.
 - 2026-08-25 — v0.x: **THE HAND — Casual Human replaces Shantell Sans on hand-drawn titles and becomes the studio's handwriting source of truth.** Simi's own licensed face (TomatStudio), installed to `~/Library/Fonts` and self-hosted as `assets/fonts/casualhuman_{regular,bold}.woff2` + two `@font-face` blocks in `fonts.css`. New tokens `--hd-hand` (handdrawn.css) and `--tz-hand` (tactile.css); `.hd-title` now reads the token with Shantell Sans as fallback, so a template opts out with one inline override rather than a font-family edit. Added to the `handdrawn` and `tactile` allowlists in `audit.mjs` so it passes `font-allowlist` instead of tripping `font-loaded` as a silent fallback. **Two limits measured off the OTFs before any of this was wired**: the face is unicase (lowercase renders as small caps) and carries no diacritics at all (Á É Í Ñ Ó Ü render bare, silently). That is why the swap is scoped to titles and labels, why Caveat keeps the sentence-case margin note, and why Shantell Sans keeps hand-drawn body copy. All 6 hand-drawn templates re-audited after the change: 100/100, 0 hard, 0 soft. Renders read back at `outputs/_casualhuman-test-annotated/` and `outputs/_casualhuman-test-unitgrid/`. Specimen: `brand/casualhuman_specimen.html` (all six doc modes, fonts embedded). OTF masters + vendor readme kept beside the woff2 in `assets/fonts/`.
 - 2026-08-20 — v0.x: **`opacity` BANNED as a dimming mechanism for text, all modes.** New hard check `no-opacity-dimming` in `audit.mjs`, plus effective-opacity collection (an element's opacity times every ancestor's). Negative-tested before shipping: re-adding `opacity:.72` to c3 drops it to 55/100 with 1 hard fail, so the gate is proven to fire rather than assumed to. Swept all 33 tactile templates plus the hand-drawn and forest/graphite sets; one genuine violation found (`handdrawn-ladder`, inline `opacity:.82/.95` on bar labels) and fixed with `color-mix` against each bar's own fill. Also fixed a real parser bug the sweep exposed: the `rgb()` helper mis-read `color(srgb 0.848 …)` as `rgb(1,1,1)`. Pre-existing unrelated soft fails left alone and logged: `tactile-stat` still trips the butter-on-cream value problem, which is the open VE1b cream-register rebuild, not this change.
