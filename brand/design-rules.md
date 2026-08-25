@@ -128,8 +128,11 @@ allowlist so artifacts built before today keep auditing clean. No new KEEL work 
 `datumqc.mjs`. A KEEL face inside a DATUM artifact is a register violation and that list is the only
 thing that catches it — a new KEEL face not added there passes silently.
 
-**Licence [VERIFY]**, same open question as Casual Human: confirm the terms before this face ships
-inside a public site's CSS.
+**Licence [VERIFY]** — the open question is written up once, for both licensed faces, at
+`assets/fonts/LICENCE-OPEN-QUESTION.md`. Short version: local rendering is not in doubt;
+**serving the font file from a public site is the clause that varies**, and the vendor could
+not be established from the files. The site patch is deliberately prepared and unapplied
+until that is answered.
 
 ## THE HAND — Casual Human is the handwriting source of truth (2026-08-25)
 
