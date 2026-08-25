@@ -125,7 +125,7 @@ It was never a missing code. It was a missing group.
 
 | Code | Intent | Why prose fails | Forms | Status |
 |---|---|---|---|---|
-| E1 | **Instrument** — this is not for reading, it is for using | A description of a checklist is not a checklist | Fill-in-the-blank template, checklist with real boxes, scorecard, worksheet, decision sheet | ✅ decoded Kleon KLE-030 + KLE-040; ⛔ no template yet. **Adopted 2026-08-20.** |
+| E1 | **Instrument** — this is not for reading, it is for using | A description of a checklist is not a checklist | Fill-in-the-blank template, checklist with real boxes, scorecard, worksheet, decision sheet, **the refusal instrument** (2026-08-25) | ✅ decoded Kleon KLE-030 + KLE-040; ✅ built `instrument-worksheet` (2026-08-22, this row said "no template yet" until 2026-08-25); ✅ built `refusal-instrument` (APAS agent page v8). **Adopted 2026-08-20.** |
 
 **The test:** can the reader ACT with it? If they can only understand it, it belongs in A–D. It must also be
 usable at its destination — printable, screenshottable, fillable. An instrument that cannot be used is a
@@ -912,6 +912,40 @@ The calibration test is the one that produced S1: render the same figure at the 
 pixel size, put it beside the same figure drawn at structure fidelity, and raise the ratio until the two
 read as different kinds of mark at a glance. Log the result here and drop the "untested" flag.
 
+### EARNED ELEVATION — a second channel that carries role (added 2026-08-25)
+
+§14 says fidelity carries the role. This is the same law in a different channel, found on a web surface
+rather than an illustration, and it generalises further than either of them.
+
+**The device (`earned-elevation`):** pick one visual property, give it to exactly one semantic class, and
+give it to nothing else. The property stops being decoration and becomes a predicate. On the APAS agent
+page the property is elevation and the class is the product: every artifact showing the software carries a
+shadow, and no content card, plate, list row, note or panel carries one. The result is that depth on that
+page reads as a sentence, *this is the software and it is real*, which is exactly the claim a page selling
+unseen software most needs to make and least deserves to be believed on.
+
+**The general form, which is the transferable part:** a rationed property means something. An unrationed
+one means nothing. This is why §14's fidelity dial works, why `payload-mark` works, and why a page that
+shadows everything has no way to say anything with a shadow.
+
+**Motion is the same channel and takes the same ration.** On the same page only artifacts reveal, drift
+and animate; prose never moves. Two rations, two predicates, one law. Steep, the decoded source, rations
+elevation but not motion — extending it was ours, and it is the half that made the page feel like software
+rather than a document with pictures in it.
+
+**Three rules it carries:**
+
+1. **One property, one class, no exceptions.** The first exception destroys the predicate, because the
+   reader can no longer infer the class from the property. This is not a style preference; it is what
+   makes the device legible at all.
+2. **Ration the property the reader would otherwise read as "premium".** Shadow, motion, saturation and
+   scale all default to meaning "important". Spending them on importance is spending them on nothing.
+3. **Say what the property means in the README, not only in the CSS.** A rationed property is invisible as
+   a rule and looks like an inconsistency to the next editor, who will "fix" it by adding a shadow to a
+   card. The APAS repo README carries this one for exactly that reason.
+
+**Its §19 tier is a MEASURED SWAP, and that is a correction to §19 — see the qualification added there.**
+
 ### Addendum to both register blocks (§8)
 
 Append verbatim to INK and to BONE. Does not replace anything in §8.
@@ -1085,6 +1119,9 @@ The audit trail. A device not listed here has not crossed, whatever else a doc s
 | 2026-08-20 | `payload-mark` | register rule, not an intent | **SOLO ADOPT** · port tier: **MEASURED SWAP** (it is colour by definition) | Codie INT-042 + INT-048, single source. **Fusion declined because the device is irreducible** — one small coloured object in an achromatic frame has no separable components to blend with a second source. There is nothing to weave. Differentiation is carried instead by the pigment: oxblood on bone, butter on ink, never CT's bright red. See the payload exception in §14. |
 | 2026-08-20 | `kleon-venn` / the empty lens named from outside | **A5** | **SOLO ADOPT** · port tier: **MEASURED SWAP** (the leader is the accent) | Austin Kleon `9.27.54`, single source. Fusion declined: no second source in the corpus holds the move (Jun Yuh's rings sit on a quadrant, the Hagy venns are unsourced) and waiting would have left a live `figqc` text-over-text defect standing. Logged in full at the Log entry below; entered here so this register stays complete. |
 
+| 2026-08-25 | `earned-elevation` | register rule, not an intent | FUSION · port tier: **MEASURED SWAP** (see the §19 qualification it forced) | Steep (elevation given only to floating product artifacts, never to content cards) + our own §14 role contract (a non-colour channel encodes role, not importance) + our own extension of the ration to MOTION, which the source does not do. Proven on the APAS agent page v8. Steep's palette, serif, 24px radius and white canvas were all discarded; nothing but the rationing crossed. |
+| 2026-08-25 | `refusal-instrument` | **E1** (variant) | FUSION · port tier: **FREE** (absence and ruled geometry, no pigment) | Kleon KLE-030 + KLE-040 (the fill-in-the-blank form) + Steep (the floating product artifact as the surface it is served on) + our own honest-numbers refusal, which is what supplies the reason the blanks exist. Two outside sources. |
+
 **Rule refinements this first run forced, both worth keeping:**
 
 1. **Simi's own existing devices count as a fusion partner.** Codie + our §14 encoding is a real fusion,
@@ -1100,6 +1137,38 @@ The audit trail. A device not listed here has not crossed, whatever else a doc s
 
 ## Log
 
+- 2026-08-25 — **Two devices crossed from a Steep decode, and the decode corrected §19.** Both were built
+  on the APAS agent-cohort landing page v8 before they were named, which is the wrong order but the honest
+  record. Steep is a serif-on-white analytics page with a peach accent; **none of its palette, type, radius
+  or spacing crossed**, which is the §17c weave working rather than a tribute act.
+  **`earned-elevation` (register rule, FUSION).** Ration one visual property to exactly one semantic class
+  and it stops being decoration and becomes a predicate. On the page the property is elevation and the
+  class is the product, so depth means *this is the software and it is real* — the claim a page selling
+  unseen software most needs and least deserves to be believed on. The generalisation is the transferable
+  half: **a rationed property means something, an unrationed one means nothing**, which is the same law
+  §14's fidelity dial and `payload-mark` are both instances of. We extended the ration to MOTION, which
+  Steep does not do, and that extension is what made the page read as software rather than a document with
+  pictures in it. Written up at §14 EARNED ELEVATION.
+  **`refusal-instrument` (E1 variant, FUSION).** Where the argument reaches the place a claim would
+  normally sit, put the instrument that would produce the claim, with every value blank. The APAS page
+  refuses to multiply a salary by hours saved, so where a savings chart would go there is a baseline card
+  with ruled empty fields and a two-line gestural mark carrying no numbers. **It converts a refusal into a
+  surface.** A page that declines to state a number normally leaves a hole the reader scores as evasion;
+  an empty instrument reads as rigour, because it shows the method and hands it over. E1 already carried
+  "the blanks are the product" as a rule, so what is new is not the form but the PLACEMENT — this is a
+  rhetorical rule about where an instrument earns its keep. Its one hard constraint: **legal only where
+  the refusal is real.** On a page that makes the claim elsewhere it is decoration, and it implies a rigour
+  the page is not practising.
+  **The correction §19 forced, which is the most useful thing this run produced.** §19's FREE row lists
+  *depth* as costing nothing to port. Building the twin proved that is too broad: a drop shadow works by
+  subtracting light, so on charcoal there is nothing left to subtract. The two grounds needed different
+  *constructions*, not one constant — the ivory version's 4% hairline ring does no work on charcoal and had
+  to be removed, and the shadows went from 26% to 55%. **New rule: any channel that works by subtracting
+  light is ground-dependent and costs a measurement, whatever the FREE row calls it.** Geometry, position
+  and count are free because they neither add nor subtract light. Shadow, glow and scrim all trade in it.
+  The free way to carry elevation is a hairline offset or an overlap, both of which are geometry.
+  **One drift fixed in passing:** the §1 E1 row still read "no template yet" although
+  `instrument-worksheet.html` was built on 2026-08-22 and the intents JSON already recorded it.
 - 2026-08-22 — **APAS shipped as a register (`registers/apas.css`), unblocking the "not written yet" line in
   `_roles.md`.** Deck black `#0C0B0A` and ivory `#F1EFE5` grounds, both measured; gold `#C8962E`; Inter plus
   Playfair Display; flat; hard-edged. `audit.mjs` gained an `apas` mode, its font allowlist and its palette,
@@ -1537,6 +1606,31 @@ and nothing else.** Not by how complex it looks, not by how many marks it has.
 | **FREE** | fidelity (filled vs hollow) · line style (dashed vs solid) · geometry, position, depth · count | None of these has a contrast to invert. They mean the same thing on any ground | **`c7-walk-away-line`**: the whole twin was ONE constant, `#211f1b` → `#f2f1ec`. Nothing was re-measured because there was no pigment to re-measure. `audit.mjs` reports `no accent surfaces found` |
 | **A MEASURED SWAP** | anything colour-carried | The pigment must be re-checked against §13's table, and the right answer is usually a different pigment, not the same one adjusted | **`c10-inverted-u`**: oxblood 9.03:1 on cream and **1.44:1** on charcoal; butter 11.52:1 on charcoal and **1.13:1** on cream. Near mirror images. **`c3`**: same swap, but only its accent moved — dashed-versus-solid crossed untouched |
 | **BLOCKED** | a meaning whose only working pigment is unavailable on the other ground | There is no twin, only a second design | Not hit yet. It is the predictable failure once a device needs a hue the other ground bans |
+
+### Qualification (2026-08-25): depth is free, a cast shadow is not
+
+The FREE row lists **depth** among the channels that cost nothing to port. Building `earned-elevation`
+across a warm-ivory ground and a warm-charcoal one proved that claim is too broad, and the distinction
+it hides is worth keeping.
+
+**Depth is free. A drop shadow is a pigment wearing depth's clothes.** A cast shadow works by darkening
+what is behind it, so on a dark ground there is nothing left to darken and the elevation vanishes. The
+APAS page needed two different specifications, not one constant:
+
+| Ground | Specification | What changed |
+|---|---|---|
+| Warm ivory `#F4F2EA` | a hairline ring at 4% plus two charcoal-keyed shadows at 26% and 18% | the baseline |
+| Warm charcoal `#141310` | the ring dropped entirely, one shadow at **55%** and one at 40%, both further offset | **the construction changed, not only the value** |
+
+That is more than a measured swap of a value; the light ground's ring does no work on charcoal and had to
+be removed, so the two are not the same device with a different number. The tier is still MEASURED SWAP
+rather than BLOCKED, because elevation does survive both grounds. But it survives by being rebuilt.
+
+**The rule this yields, and it belongs with the §19 test:** if a channel works by *subtracting* light, it
+is ground-dependent and costs a measurement, whatever the FREE row calls it. Geometry, position and count
+are free because they add nothing and subtract nothing. Shadow, glow and scrim all trade in light and all
+cost. The honest way to carry elevation for free is a hairline offset or an overlap, both of which are
+geometry.
 
 ### The design consequence, which is the point of writing this down
 
