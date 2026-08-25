@@ -48,7 +48,10 @@ const GROUNDS = {
 /* §3.2 two families and no third. Mono is permitted for code only. */
 const ALLOWED_FAMS = ["Instrument Serif", "Inter"];
 /* §7 never blended. These belong to KEEL and must not appear on any ground. */
-const KEEL_FAMS = ["Bricolage Grotesque", "Fraunces", "Archivo Black", "Caveat", "Shantell Sans", "Libre Caslon Text", "Space Grotesk"];
+// "Editorial Today" and "Casual Human" joined this list 2026-08-25 when they became KEEL faces
+// (the body serif and the hand). A KEEL face in a DATUM artifact is a register violation, and this
+// list is the only thing that catches it - a new KEEL face that is not added here passes silently.
+const KEEL_FAMS = ["Bricolage Grotesque", "Editorial Today", "Fraunces", "Archivo Black", "Casual Human", "Caveat", "Shantell Sans", "Libre Caslon Text", "Space Grotesk"];
 
 /* §8 four radii, not ten. 50% is the marker circle. */
 const RADII = [0, 4, 11, 14];

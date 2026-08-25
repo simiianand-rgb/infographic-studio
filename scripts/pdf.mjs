@@ -38,6 +38,9 @@ await page.evaluate(async () => { if (document.fonts?.ready) await document.font
 // prove the faces actually painted rather than silently falling back
 const fontCheck = await page.evaluate(() => ({
   bricolage: document.fonts.check("800 27px 'Bricolage Grotesque'"),
+  // the KEEL body serif. Editorial Today since 2026-08-25; Fraunces still checked so a
+  // pre-swap document that legitimately uses it does not read as a silent fallback.
+  editorial: document.fonts.check("400 12px 'Editorial Today'"),
   fraunces: document.fonts.check("400 12px 'Fraunces'"),
   loaded: document.fonts.size,
 }));
@@ -54,5 +57,5 @@ await browser.close();
 
 const kb = (fs.statSync(out).size / 1048576).toFixed(2);
 console.log(`wrote ${path.relative(process.cwd(), out)}  ${kb} MB`);
-console.log(`fonts: Bricolage=${fontCheck.bricolage} Fraunces=${fontCheck.fraunces} faces=${fontCheck.loaded}`);
+console.log(`fonts: Bricolage=${fontCheck.bricolage} EditorialToday=${fontCheck.editorial} Fraunces=${fontCheck.fraunces} faces=${fontCheck.loaded}`);
 if (msgs.length) console.log("console:", msgs.slice(0, 5).join(" | "));

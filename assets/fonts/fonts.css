@@ -968,3 +968,101 @@
   font-display: swap;
   src: url(./playfairdisplay_latin_italic.woff2) format('woff2');
 }
+
+/* ---- Casual Human (2 faces) — Simi's PURCHASED hand. TomatStudio, licensed 2026.
+   The handwriting source of truth for display + short labels. UNICASE (lowercase
+   renders as small caps) and carries NO diacritics, so it never takes body copy,
+   never takes a sentence-case margin note, and never sets a word with an accent.
+   Caveat keeps the annotation layer for exactly that reason. ---- */
+@font-face {
+  font-family: 'Casual Human';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./casualhuman_regular.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Casual Human';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(./casualhuman_bold.woff2) format('woff2');
+}
+
+/* ---- Editorial Today (9 faces) — Simi's PURCHASED serif. Licensed 2026-08-25.
+   THE KEEL BODY / QUOTE / BYLINE SERIF as of 2026-08-25, superseding Fraunces (--tz-body,
+   --r-label). Moderate stroke contrast, measured 2.2:1 at Regular.
+
+   THE VENDOR PACK IS MIS-NAMED AND THAT IS FIXED HERE. Thin, SemiBold and ExtraBold ship
+   as their OWN families ("Editorial Today Thin" / "SemBd" / "ExtBd"), each declaring itself
+   Regular; only Regular/Italic/Bold/BoldItalic share "Editorial Today". Asking the vendor
+   naming for weight 600 silently returns a faux-bolded Regular. Every face below is
+   re-declared under ONE family at its true weight, so `font-weight:600` works. Do not
+   "correct" these back to the vendor names.
+
+   Two limits: the face the vendor calls Thin carries the ink of a 300 and is declared 300
+   here, not 100, because that is what it weighs. SemiBold has no italic. There is no
+   ellipsis glyph in any style - type three periods. ---- */
+@font-face {
+  font-family: 'Editorial Today';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(./editorialtoday_thinitalic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Editorial Today';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(./editorialtoday_thin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Editorial Today';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./editorialtoday_italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Editorial Today';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./editorialtoday_regular.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Editorial Today';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(./editorialtoday_semibold.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Editorial Today';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(./editorialtoday_bolditalic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Editorial Today';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(./editorialtoday_bold.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Editorial Today';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url(./editorialtoday_extrabolditalic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Editorial Today';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(./editorialtoday_extrabold.woff2) format('woff2');
+}

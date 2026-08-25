@@ -681,7 +681,7 @@ two," it was **what the invariant IS**. Kleon and Ruben Hassid make the *ground*
 two grounds and stays instantly recognizable because his invariant is the **hand**. Simi already owns an
 invariant that survives both grounds:
 
-> **THE INVARIANT = type + hand + mark.** Bricolage Grotesque 800 · Fraunces · the hand-drawn stroke
+> **THE INVARIANT = type + hand + mark.** Bricolage Grotesque 800 · Editorial Today (body; superseded Fraunces 2026-08-25) · the hand-drawn stroke
 > (rough.js, `kleon-marks.js`) · the highlight mark. **The ground is NOT the invariant.**
 
 Two grounds only cost recognition if the ground *was* the signature. It is not.

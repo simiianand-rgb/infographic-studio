@@ -8,7 +8,7 @@
 ## INVARIANTS — on every graphic, always
 - **Ground:** warm cream `#f5f0e6` + riso grain overlay. Never flat `#ffffff`.
 - **Ink:** warm near-black `#211f1b`. This + bold type is the CONTRAST engine that does the scroll-STOP job (the palette is low-arousal by design, so the ink and type carry attention, not saturated color).
-- **Type:** **Bricolage Grotesque 800** (display) + **Fraunces** (serif body / quote / byline). Caveat = marginalia annotations only. No generic marker fonts.
+- **Type:** **Bricolage Grotesque 800** (display) + **Editorial Today** (serif body / quote / byline, Simi's own licensed face — **superseded Fraunces 2026-08-25**, body role only) + **Casual Human** (the hand). Caveat = marginalia annotations only. No generic marker fonts.
 - **The MARK (the logo motif):** the **highlight** — a marker highlight block behind the key word + a loose hand-drawn underline (rough.js). This is the one recurring mark, carried straight from the website. It appears on the key object of every graphic. (Locked shape; see the color note below.)
 
 ## VARIABLE — the one light-touch layer (Hybrid model)
@@ -49,8 +49,15 @@ The **mark SHAPE is constant; its COLOR shifts by pillar** as gentle wayfinding.
 - Low-saturation pastels on cream = **low arousal + high warmth** = safe, unintimidating, a little playful — the color rendering of "too smart for the soft-girl internet, too human for the AI-bro internet." STOP power comes from ink + Bricolage 800 + the one mark, not from loud color.
 
 ## Humanization dial (3 levels kept — decision deferred, 2026-08-12)
-Handwriting is the **annotation layer, not the type** (body stays Bricolage/Fraunces). Three levels, all kept as options until Simi picks a default:
-1. **clean** — highlight mark + Fraunces byline only.
+
+> **Which hand (2026-08-25).** In KEEL the handwriting is still the annotation layer and the levels
+> below are unchanged, but the FACE is now named: **Casual Human**, Simi's own licensed hand
+> (`--tz-hand`). Caveat is not retired — it keeps every role below that needs lowercase, because
+> Casual Human is unicase and carries no diacritics. Read the rule before using either:
+> `design-rules.md` § THE HAND. Specimen: `casualhuman_specimen.html`.
+
+Handwriting is the **annotation layer, not the type** (body stays Bricolage/Editorial Today). Three levels, all kept as options until Simi picks a default:
+1. **clean** — highlight mark + Editorial Today byline only.
 2. **handwritten (light)** — + Caveat script signature + one handwritten margin aside + loose hand underline ("a smart friend marked it up"). Likely default.
 3. **handwritten + frame + doodle (full)** — + a hand-torn rough border + a hand asterisk (zine/scrapbook). Occasional, not every piece.
 Demos: `_drafts/human-a.html` (light), `_drafts/human-b.html` (full); renders in `outputs/_hu-*`. To wire: a `humanization` option (off/light/full) per piece.

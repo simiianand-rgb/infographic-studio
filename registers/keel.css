@@ -2,7 +2,8 @@
    keel.css — SIMI's register. KEEL v5 "Tactile-Editorial".
    Values ported from brand/tactile.css, which is itself ported from the live
    site (simianand-site globals.css, tz- scope). Warm cream + riso grain,
-   Bricolage Grotesque 800 display, Fraunces serif, pastel pink/periwinkle/
+   Bricolage Grotesque 800 display, Editorial Today serif body (superseded
+   Fraunces 2026-08-25), pastel pink/periwinkle/
    butter, hard offset shadows on ink-outlined blocks, Caveat for marginalia.
 
    Never mixed with an APAS register. Engine is shared; skin is not.
@@ -27,7 +28,11 @@
   --r-display-weight:800;
   --r-display-track:-0.02em;
   --r-display-case:lowercase;   /* KEEL sets display lowercase */
-  --r-label:'Fraunces', Georgia, serif;
+  /* THE BODY SERIF. Editorial Today as of 2026-08-25, superseding Fraunces on Simi's call.
+     Moves in lockstep with --tz-body in brand/tactile.css; the two must never drift.
+     BODY ONLY: display stays Bricolage, the dek stays Inter, and the quote card's oversized
+     serif is untouched. Fraunces stays declared and allowlisted so older artifacts render. */
+  --r-label:'Editorial Today', Georgia, serif;
   /* THE DEK — the line under a bolded headline. Ruled to Inter 2026-08-20 (design-rules.md).
      Carried here so the role-variable layer and brand/tactile.css cannot drift apart. */
   --r-dek:'Inter', system-ui, sans-serif;

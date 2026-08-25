@@ -1,13 +1,13 @@
 /* ============================================================
    tactile.css — KEEL v5 "Tactile-Editorial" for infographics.
    Ported from the live site (simianand-site globals.css, the tz- scope):
-   warm cream + riso grain, lowercase Archivo Black display, Fraunces serif
-   body, baby-pink / periwinkle / butter pastels, HARD offset shadows
+   warm cream + riso grain, lowercase Archivo Black display, EDITORIAL TODAY serif
+   body (Simi's own licensed face, superseding Fraunces 2026-08-25), baby-pink / periwinkle / butter pastels, HARD offset shadows
    on bold ink-outlined blocks, tilted sticker chips, blurred color blobs,
    pink/peri highlighter, hand-drawn marks. This is Simi's real aesthetic.
    ============================================================ */
 
-@import url("../assets/fonts/fonts.css"); /* self-hosted Archivo Black + Fraunces + Space Grotesk + Caveat */
+@import url("../assets/fonts/fonts.css"); /* self-hosted Archivo Black + Editorial Today + Fraunces (superseded) + Space Grotesk + Caveat + Casual Human */
 
 :root{
   --paper:#f5f0e6; --paper2:#efe8d9; --ink:#211f1b; --ink-soft:#4a453b;
@@ -16,8 +16,16 @@
   /* --coral:#ef9078 RETIRED 2026-08-20 (Simi: off-brand, 'I don't like that color').
      Superseded, not deleted: oxblood carries the consequence role it used to hold. */
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.38'/></svg>");
-  /* Type: Bricolage Grotesque 800 display + Fraunces serif body/quote (KEEL v5 locked). Caveat = marginalia only. */
-  --tz-display:'Bricolage Grotesque'; --tz-body:'Fraunces'; --tz-grotesk:'Space Grotesk'; --tz-script:'Caveat';
+  /* Type: Bricolage Grotesque 800 display + EDITORIAL TODAY serif body/quote. Caveat = marginalia only.
+     2026-08-25: Editorial Today (Simi's own licensed face) SUPERSEDES Fraunces on --tz-body, on her
+     call. Fraunces is not deleted - it stays declared in fonts.css and on the audit allowlist so
+     older artifacts keep rendering, but no new KEEL work reaches for it. */
+  --tz-display:'Bricolage Grotesque'; --tz-body:'Editorial Today'; --tz-grotesk:'Space Grotesk'; --tz-script:'Caveat';
+  /* THE HAND — Casual Human, Simi's own licensed face (2026-08-25), and the only handwriting
+     allowed to carry a headline, label or drawn caption. It is UNICASE and carries NO diacritics,
+     so it never takes body copy and never sets an accented word. --tz-script (Caveat) keeps the
+     sentence-case margin note for exactly that reason. Two hands, two jobs; see design-rules.md. */
+  --tz-hand:'Casual Human';
   /* THE DEK — the line directly under a bolded headline. Inter as of 2026-08-20 (Simi rejected the
      serif there). Fraunces is kept as an opt-in alternate, not deleted. See design-rules.md. */
   --tz-dek:'Inter'; --tz-dek-alt:'Fraunces';

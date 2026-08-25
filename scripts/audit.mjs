@@ -13,9 +13,15 @@ import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 
 const BRAND_FONTS = {
-  sharp: ["Bricolage Grotesque", "Inter", "Libre Caslon Text", "Fraunces"],
-  handdrawn: ["Shantell Sans", "Caveat", "Bricolage Grotesque", "Inter", "Libre Caslon Text", "Fraunces"],
-  tactile: ["Bricolage Grotesque", "Fraunces", "Space Grotesk", "Caveat", "Inter", "Archivo Black"],
+  // "Editorial Today" is Simi's own licensed serif (2026-08-25) and is now the KEEL BODY face
+  // (--tz-body / --r-label), superseding Fraunces. Fraunces stays on every list it was on:
+  // superseded, not deleted, so artifacts built before the swap still audit clean.
+  sharp: ["Bricolage Grotesque", "Inter", "Libre Caslon Text", "Editorial Today", "Fraunces"],
+  // "Casual Human" is Simi's own licensed hand (2026-08-25) and the handwriting source of
+  // truth for both hand-bearing modes. Caveat stays alongside it, not under it: Casual Human
+  // is unicase with no diacritics, so the sentence-case margin note is still Caveat's job.
+  handdrawn: ["Casual Human", "Shantell Sans", "Caveat", "Bricolage Grotesque", "Inter", "Libre Caslon Text", "Editorial Today", "Fraunces"],
+  tactile: ["Bricolage Grotesque", "Editorial Today", "Fraunces", "Space Grotesk", "Casual Human", "Caveat", "Inter", "Archivo Black"],
   // DATUM (formerly Forest Green Serif). Invariant 2: two type roles and NO third.
   // Instrument Serif for display, Inter for everything else. Mono is code-only and is
   // deliberately absent here, so a mono label trips the allowlist rather than passing quietly.

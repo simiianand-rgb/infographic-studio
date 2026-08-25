@@ -91,8 +91,14 @@
   --ink-blue:#2b5566; --ink-pink:#6d3a62; --ink-green:#2f5a43; --ink-yellow:#7a5a1a}
 .hd-canvas.jewel .hd-title{color:var(--ink-green)} .hd-canvas.jewel .accent{color:var(--ink-pink)}
 
-/* ---- title: bold hand-drawn sans (WBW = bold title, one accent word) ---- */
-.hd-title{font-family:'Shantell Sans', sans-serif;font-weight:700;line-height:1.0;letter-spacing:-.01em;
+/* ---- title: THE HAND (WBW = bold title, one accent word).
+   Casual Human as of 2026-08-25 — Simi's own licensed face, and the source of truth for
+   handwriting in this studio. It is unicase, so a title set in it reads as caps by
+   construction; keep titles short and never put an accented word in one (the face has no
+   diacritics and drops the mark silently). A template that needs lowercase overrides the
+   ONE token: style="--hd-hand:'Shantell Sans'". ---- */
+.hd-canvas{--hd-hand:'Casual Human'}
+.hd-title{font-family:var(--hd-hand),'Shantell Sans',sans-serif;font-weight:700;line-height:1.0;letter-spacing:-.01em;
   color:var(--ink-blue); margin:0}
 .hd-title .accent{color:var(--ink-pink)}
 .hd-sub{font-family:'Caveat', cursive;font-weight:600;color:#444;line-height:1.15;margin-top:10px}

@@ -50,7 +50,75 @@ Deterministic checks (`scripts/qa-check.mjs`) + this visual rubric → **≥95/1
 ## Two modes
 The engine now has two modes, chosen per piece:
 - **Sharp mode (KEEL posters)** — `brand/tokens.css` + `brand/infographic.css`, fixed 1080×1350. For authority/business pieces. Rules above.
-- **Hand-drawn mode (WBW-inspired explainer)** — `brand/tokens.css` + `brand/handdrawn.css`, white background, **handwriting type** (Shantell Sans display + Caveat marker annotations), **rough.js** wobble for diagrams/arrows, variable size/aspect (**newsletter-native**). For explainer/story pieces and inline newsletter graphics. Archetypes: `handdrawn-unit-grid` (the "one unit tiled to scale" mechanic), `handdrawn-annotated` (central object + marker callouts). Reverse-engineered from `Reference Library/Craft Studies/Tim Urban/Reference_Tim-Urban-Graphics-System_v1.md`. Same grounding gate: real or `[VERIFY]` counts only; drawn characters read as illustration, never fabricated data.
+- **Hand-drawn mode (WBW-inspired explainer)** — `brand/tokens.css` + `brand/handdrawn.css`, white background, **handwriting type** (**Casual Human** titles + Shantell Sans body + Caveat marker annotations — see THE HAND below), **rough.js** wobble for diagrams/arrows, variable size/aspect (**newsletter-native**). For explainer/story pieces and inline newsletter graphics. Archetypes: `handdrawn-unit-grid` (the "one unit tiled to scale" mechanic), `handdrawn-annotated` (central object + marker callouts). Reverse-engineered from `Reference Library/Craft Studies/Tim Urban/Reference_Tim-Urban-Graphics-System_v1.md`. Same grounding gate: real or `[VERIFY]` counts only; drawn characters read as illustration, never fabricated data.
+
+## THE BODY SERIF — Editorial Today supersedes Fraunces (2026-08-25)
+
+KEEL's body, quote and byline serif is **Editorial Today**, another face Simi bought rather than one
+a session picked. Tokens: `--tz-body` (tactile.css) and `--r-label` (registers/keel.css). **Those two
+move together or the register drifts** — the role-variable layer and the tactile layer are the same
+decision written twice.
+
+**Scope is BODY ONLY, on Simi's wording.** Display stays Bricolage Grotesque 800. The dek stays Inter
+(`--tz-dek`, ruled 2026-08-20). The quote card's oversized serif in `handdrawn-quote` is display, not
+body, and was left alone. `--tz-dek-alt` still points at Fraunces: it is an opt-in alternate nobody
+reaches for, and repointing it would be a dek decision made under a body mandate.
+
+**Fraunces is superseded, not deleted.** It stays declared in `fonts.css` and on every `audit.mjs`
+allowlist so artifacts built before today keep auditing clean. No new KEEL work reaches for it.
+
+**Three things measured off the OTFs, which change how it is set:**
+1. **The vendor pack is mis-named, and `fonts.css` fixes it.** Thin, SemiBold and ExtraBold ship as
+   their own families (`Editorial Today Thin` / `SemBd` / `ExtBd`), each declaring itself Regular.
+   Ask the vendor naming for weight 600 and you silently get a faux-bolded Regular. All nine faces
+   are re-declared here under one family at their true weights. Never "correct" them back.
+2. **The hairline is sub-pixel at body size.** Regular's thin stroke is 0.64px at 16px type — under
+   one device pixel on a 1× screen, where it goes patchy. **15px is the floor**, and it looks thinner
+   on a dark ground than a light one. The 15px audit floor already enforces this by accident; the
+   reason is now written down.
+3. **The weights are genuine** (ink area 0.81 / 1.00 / 1.18 / 1.34 / 1.45 relative to Regular), but
+   the face called **Thin is a Light** — it declares weight 100, carries the ink of a 300, and is
+   declared 300 here because that is what it weighs. Its contrast is 3.1:1 and its hairline is 0.40px
+   at 16px, so it is **display sizes only**. SemiBold has no italic. **No style has an ellipsis
+   glyph** — type three periods.
+
+**Register hygiene:** Editorial Today is now a KEEL face, so it was added to `KEEL_FAMS` in
+`datumqc.mjs`. A KEEL face inside a DATUM artifact is a register violation and that list is the only
+thing that catches it — a new KEEL face not added there passes silently.
+
+**Licence [VERIFY]**, same open question as Casual Human: confirm the terms before this face ships
+inside a public site's CSS.
+
+## THE HAND — Casual Human is the handwriting source of truth (2026-08-25)
+
+Every handwriting face in this studio before today was picked by a session, not by Simi. **Casual
+Human is hers**: bought and licensed from TomatStudio, installed on her machine, self-hosted here as
+`assets/fonts/casualhuman_{regular,bold}.woff2`. When a graphic needs to look handwritten, this is
+the hand. It is not a suggestion or one option in a menu.
+
+**Invoke it whenever a mark has to read as written by a person rather than set by a machine:**
+a hand-drawn explainer title · a label or callout on a drawn figure · a caption under a diagram ·
+an on-screen word in a video frame · a cover where the format calls for the hand · a chart
+annotation pointing at the one number that matters. Token: `--hd-hand` (hand-drawn mode) and
+`--tz-hand` (KEEL/tactile). Never hard-code the family name.
+
+**Two hard limits, measured off the files, not guessed:**
+1. **It is unicase.** Lowercase renders as a smaller capital. A title set in it reads as caps by
+   construction — fine and strong at title size, wrong for anything long. **Never body copy.**
+2. **It carries no diacritics.** Á É Í Ñ Ó Ü come out bare as A E I N O U, with no missing-glyph
+   box and no warning. A name or loanword with an accent is **silently wrong**, which is worse than
+   visibly broken. Any accented word goes in another face, every time.
+
+**Which is why Caveat stays.** Casual Human is the loud hand; Caveat is the quiet one. The
+sentence-case margin note, the aside, the "smart friend marked it up" annotation is still Caveat's
+job, because that job needs lowercase and Casual Human does not have it. Two hands, two jobs. This
+is a division of labour, not a leftover. Shantell Sans keeps hand-drawn **body** text for the same
+reason. A template that genuinely needs a lowercase title overrides one token:
+`style="--hd-hand:'Shantell Sans'"`.
+
+**Licence [VERIFY].** Stock-pack licences usually cover commercial use but not redistribution or
+large-scale webfont embedding. The woff2 files here are self-hosted for Simi's own renders. Confirm
+the terms before this face ships inside a public site's CSS.
 
 ## MODE MENU (hand-drawn) — pick per graphic
 Two independent axes; add classes to `.hd-canvas`, compose freely (e.g. `kraft`, `editorial grain`, `blueprint graph`). Default = candy palette on warm paper.
@@ -151,6 +219,8 @@ real work in any of them, that one takes `.tz-dek alt` rather than a new rule.
 The quote archetype was rebuilt: a whole block of rounded Shantell + double-underline read plain/AI-slop. Now **Fraunces** (expressive display serif, self-hosted, `WONK`/`SOFT` axes on) + an oversized quote mark + the key word (`#hot`) **hand-circled once** (no double underline). Eyebrow/byline are warm gray that clears WCAG AA. Fraunces is in the font set + audit allowlist. Rejected alternates kept as `_drafts/quote-display` (Bricolage statement) and `_drafts/quote-note` (Fraunces-italic legal-pad note) if we want them as modes later. **Lesson (standing):** big body text needs a display face with character (serif or Bricolage), never a rounded sans in bulk.
 
 ## Revision log
+- 2026-08-25 — v0.x: **THE BODY SERIF — Editorial Today supersedes Fraunces on `--tz-body` and `--r-label`, on Simi's call ("swap it out, I like it way better"), scoped by her follow-up to BODY TEXT ONLY.** Her own licensed face (9 styles), installed to `~/Library/Fonts` and self-hosted as `assets/fonts/editorialtoday_*.woff2` with nine `@font-face` blocks in `fonts.css`. Display (Bricolage), the dek (Inter), `--tz-dek-alt` and the `handdrawn-quote` display serif were all deliberately NOT touched — the mandate was body. Added to the `sharp` / `handdrawn` / `tactile` allowlists in `audit.mjs`, to `KEEL_FAMS` in `datumqc.mjs` (a KEEL face in a DATUM artifact must fail, and that list is the only thing that catches it), and to the font-paint check in `pdf.mjs`. Fraunces kept everywhere it was: superseded, not deleted, so pre-swap artifacts still audit clean. **Three findings measured off the OTFs before wiring**: the vendor ships Thin/SemiBold/ExtraBold as separate families each declaring itself Regular, so `font-weight:600` against the vendor naming silently returns a faux-bolded Regular (fixed by re-declaring all nine under one family); Regular's hairline is 0.64px at 16px, sub-pixel on a 1× screen, which is why 15px is the floor; and the face called Thin carries the ink of a 300 and is declared 300 here. No style has an ellipsis glyph. Full template sweep re-audited after the swap. Specimen: `brand/editorialtoday_specimen.html`.
+- 2026-08-25 — v0.x: **THE HAND — Casual Human replaces Shantell Sans on hand-drawn titles and becomes the studio's handwriting source of truth.** Simi's own licensed face (TomatStudio), installed to `~/Library/Fonts` and self-hosted as `assets/fonts/casualhuman_{regular,bold}.woff2` + two `@font-face` blocks in `fonts.css`. New tokens `--hd-hand` (handdrawn.css) and `--tz-hand` (tactile.css); `.hd-title` now reads the token with Shantell Sans as fallback, so a template opts out with one inline override rather than a font-family edit. Added to the `handdrawn` and `tactile` allowlists in `audit.mjs` so it passes `font-allowlist` instead of tripping `font-loaded` as a silent fallback. **Two limits measured off the OTFs before any of this was wired**: the face is unicase (lowercase renders as small caps) and carries no diacritics at all (Á É Í Ñ Ó Ü render bare, silently). That is why the swap is scoped to titles and labels, why Caveat keeps the sentence-case margin note, and why Shantell Sans keeps hand-drawn body copy. All 6 hand-drawn templates re-audited after the change: 100/100, 0 hard, 0 soft. Renders read back at `outputs/_casualhuman-test-annotated/` and `outputs/_casualhuman-test-unitgrid/`. Specimen: `brand/casualhuman_specimen.html` (all six doc modes, fonts embedded). OTF masters + vendor readme kept beside the woff2 in `assets/fonts/`.
 - 2026-08-20 — v0.x: **`opacity` BANNED as a dimming mechanism for text, all modes.** New hard check `no-opacity-dimming` in `audit.mjs`, plus effective-opacity collection (an element's opacity times every ancestor's). Negative-tested before shipping: re-adding `opacity:.72` to c3 drops it to 55/100 with 1 hard fail, so the gate is proven to fire rather than assumed to. Swept all 33 tactile templates plus the hand-drawn and forest/graphite sets; one genuine violation found (`handdrawn-ladder`, inline `opacity:.82/.95` on bar labels) and fixed with `color-mix` against each bar's own fill. Also fixed a real parser bug the sweep exposed: the `rgb()` helper mis-read `color(srgb 0.848 …)` as `rgb(1,1,1)`. Pre-existing unrelated soft fails left alone and logged: `tactile-stat` still trips the butter-on-cream value problem, which is the open VE1b cream-register rebuild, not this change.
 - 2026-08-20 — v0.x: **the DEK moves from Fraunces to Inter, register-wide.** Simi rejected the serif under the bolded headline. New `.tz-dek` class + `--tz-dek` / `--tz-dek-alt` tokens in `tactile.css`, so the spec lives in ONE place instead of being re-declared per template. Applied to all 7 tactile templates that carry a dek (c10-inverted-u, c7-walk-away-line, c3-dashed-doomed-path, gap-rows, gap-rows-b, isotype-unit-array, kleon-node-map). Eyebrows (`.eye`), in-figure italic annotations and card body copy are explicitly NOT in scope. Diagnosis that produced the spec: the corporate feeling came from the SETTINGS (24px / 1.32 / soft grey / deferential), not from Inter — proved by a third option that kept Inter, went smaller and airier, and read as the most corporate of the set. Specimens kept at `_drafts/dek-specimen.html` and `_drafts/dek-specimen-2.html`.
 - 2026-08-07 — v0: seeded from KEEL v1. Poster scale set (title 76–98px, body 21–28px).
