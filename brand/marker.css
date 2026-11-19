@@ -1,0 +1,115 @@
+/* ============================================================
+   marker.css — MARKER MODE. The third mode, added 2026-08-25 on Simi's call.
+
+   THE THESIS, in one line: ONE hand does everything, and hierarchy comes from
+   size and weight alone.
+
+   That is the whole difference from hand-drawn mode. Hand-drawn mode is a
+   COMMITTEE - Shantell Sans sets the body, Caveat writes the margin notes,
+   Casual Human takes the titles, and rough.js wobbles the shapes. Three hands
+   plus a filter, each doing a job the others cannot. Marker mode is one voice.
+   Walona Handraw is the only hand in this studio with a real lowercase that
+   still reads at 14px, so it is the only one that CAN hold a whole surface
+   without help. That capability is the mode; the look is downstream of it.
+
+   Consequence, and it is load-bearing: there is no second face to reach for
+   when a level of hierarchy is needed. There is 400, there is 700, and there is
+   size. If a layout needs a fourth signal, the layout is too complicated - that
+   is the constraint doing its job, not the mode failing.
+
+   WHAT THIS MODE IS FOR
+   The surfaces where the argument should feel handed to you rather than
+   published at you: an explainer, a story frame, a personal aside on the site,
+   a caption card, a newsletter figure that should not look designed.
+
+   WHAT IT IS NOT FOR
+   Anything that has to read as trusted rather than liked. Numbers, comparisons,
+   data, a proof card, anything with a citation. Those are DATUM's job. A marker
+   hand carrying a statistic reads as a claim someone made up, which is exactly
+   backwards from what a statistic needs to do.
+
+   THE ONE HARD RULE
+   Walona maps 40 accented characters to their BARE letter. A-acute renders as a
+   plain A with no missing-glyph box and no warning. Because this mode sets BODY
+   COPY, and body copy is where names live, that risk is much larger here than it
+   is for a titles-only hand. `scripts/audit.mjs` carries a hard
+   `marker-no-accents` check. Do not disable it; write the name in another face
+   or do not put it in this mode.
+
+   Reuses the colour tokens from tokens.css. The hand carries the mode; the
+   palette is shared, exactly as in hand-drawn mode.
+   ============================================================ */
+
+@import url("../assets/fonts/fonts.css");
+
+.mk-canvas, .mk-canvas *{box-sizing:border-box}
+
+.mk-canvas{
+  position:relative; overflow:hidden;
+  /* warm paper, never stark white - the standing rule from design-rules.md */
+  background:#faf6ee; color:#241f19;
+  font-family:'Walona Handraw', 'Shantell Sans', system-ui, sans-serif;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  /* width/height set inline per template, newsletter-native like hand-drawn mode */
+
+  --mk-ink:#241f19;
+  --mk-soft:#6b6154;      /* demoted text. A TOKEN, never opacity - see the 2026-08-20 ban. */
+  --mk-paper:#faf6ee;
+}
+
+/* ---- THE TYPE SCALE. Four steps, and there is deliberately no fifth. ----
+   The jumps are large because a marker hand has no small-caps, no italic and no
+   third weight to signal a level with. Size has to do that work alone, so the
+   steps must be unmistakable rather than tasteful. */
+.mk-title{font-weight:700; font-size:clamp(44px,7vw,104px); line-height:1.02;
+  letter-spacing:-.005em; margin:0; text-wrap:balance}
+.mk-lead {font-weight:400; font-size:clamp(22px,2.6vw,34px); line-height:1.32;
+  margin:0; max-width:30ch}
+.mk-body {font-weight:400; font-size:19px; line-height:1.55; margin:0; max-width:62ch}
+.mk-label{font-weight:700; font-size:15px; line-height:1.2; letter-spacing:.01em;
+  text-transform:none}   /* NOT wide-tracked uppercase: that is the banned AI eyebrow */
+
+/* Emphasis inside a marker line is WEIGHT, because the family has no italic.
+   Do not synthesise one - a slanted marker hand reads as a rendering bug. */
+.mk-em{font-weight:700}
+.mk-dim{color:var(--mk-soft)}
+
+/* 14px is the floor and it is measured, not chosen: Walona is monoline at 0.9:1
+   with a 1.10px hairline at 16px, so unlike Editorial Today it does NOT go
+   sub-pixel. It stops being comfortable before it stops being legible. */
+.mk-fine{font-weight:400; font-size:14px; line-height:1.45; color:var(--mk-soft)}
+
+/* ---- THE ONE ORNAMENT: the highlight, carried over from KEEL.
+   Marker mode inherits the brand's single recurring mark and adds nothing of its
+   own. A mode that invents ornament stops being a mode and becomes a theme. ---- */
+.mk-hi{background:var(--peri,#aab4f6); padding:0 .12em; border-radius:5px;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone; color:var(--mk-ink)}
+.mk-hi--pink{background:var(--pink,#f6bcd2)}
+.mk-hi--butter{background:var(--butter,#f6e3a2)}
+
+/* svg layer for the drawn marks (underline, circle, arrow), same contract as
+   hand-drawn mode so rough.js templates port across without a rewrite */
+.mk-svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:5}
+.mk-layer{position:relative; z-index:2}
+
+/* ---- PAPER VARIANTS. Same axis as hand-drawn mode's mode menu, so the two
+   modes stay learnable as one system rather than two vocabularies. ---- */
+.mk-canvas.grain::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mk-canvas.ruled{background:
+  repeating-linear-gradient(to bottom, transparent 0 63px, rgba(36,31,25,.05) 63px 64px), #faf6ee}
+.mk-canvas.dotgrid{background:
+  radial-gradient(rgba(36,31,25,.10) 1.4px, transparent 1.5px) 0 0 / 34px 34px, #faf6ee}
+
+/* DARK. Marker holds up on dark better than a high-contrast serif does, because
+   monoline strokes do not thin out when the ground inverts. */
+.mk-canvas.dark{background:#292826; color:#f2f1ec;
+  --mk-ink:#f2f1ec; --mk-soft:#b9b3a7; --mk-paper:#292826}
+.mk-canvas.dark .mk-hi{color:#211f1b}
+
+/* ---- FOOTER, always visible, same contract as every other mode ---- */
+.mk-foot{position:absolute; right:34px; bottom:24px; z-index:7;
+  font-weight:700; font-size:17px; color:var(--mk-soft)}
+.mk-foot b{color:var(--mk-ink)}

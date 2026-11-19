@@ -1,9 +1,16 @@
-import puppeteer from "puppeteer";
-const SP = "/private/tmp/claude-501/-Users-simianand-Documents-CLAUDE-PROJECTS-Projects-SIMI-OS/964753ce-44c6-4ff1-861e-b65739da4a8f/scratchpad";
-const b = await puppeteer.launch({ headless: "new" });
+// Scratch: screenshot the visual-system explainer at desktop width.
+// Repointed to a repo-relative path on extraction; it used to carry an absolute
+// /Users/simianand/... URL that only resolved on one machine.
+import puppeteer from 'puppeteer';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const target = path.resolve(here, '../How-The-Visual-System-Works_v1.html');
+
+const b = await puppeteer.launch();
 const p = await b.newPage();
-await p.setViewport({ width: 1000, height: 900, deviceScaleFactor: 2 });
-await p.goto("file:///Users/simianand/Documents/CLAUDE%20PROJECTS/Projects/SIMI%20OS/Projects/Infographic%20Studio/How-The-Visual-System-Works_v1.html", { waitUntil: "networkidle0" });
-await p.evaluate(() => document.fonts.ready);
-await (await p.$("figure svg")).screenshot({ path: SP + "/explainer_diagram.png" });
+await p.setViewport({ width: 1440, height: 2400, deviceScaleFactor: 2 });
+await p.goto(pathToFileURL(target).href, { waitUntil: 'networkidle0' });
+await p.screenshot({ path: path.resolve(here, '../_shot4.png'), fullPage: true });
 await b.close();

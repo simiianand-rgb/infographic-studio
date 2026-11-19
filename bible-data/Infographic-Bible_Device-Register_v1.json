@@ -1,0 +1,361 @@
+{
+  "_comment": "Device register decoded from the scraped-infographics corpus. Engine only: devices are transferable moves, executable without seeing the source. No skin, no palette, no layout copied.",
+  "decoded": 48,
+  "corpus_total": 48,
+  "remaining": 0,
+  "novelty_rate": "43 distinct devices from 48 items. 5 true repeats, all inside one creator's templated chart family (line chart, ranked bar).",
+  "last_decode": "2026-08-27 · Opa-locka consent order deck (APAS)",
+  "devices": [
+    {
+      "id": "DEV-01",
+      "name": "trend-with-callout-flag",
+      "class": "data-viz",
+      "intent": "prove a trend and mark its turn",
+      "device": "Plot the series. Attach a hand-lettered flag to the ONE point that carries the argument, joined by a short leader line. Headline is the current value; a delta chip sits under it."
+    },
+    {
+      "id": "DEV-02",
+      "name": "stack-labelled-by-mark",
+      "class": "data-viz",
+      "intent": "show composition and total at once",
+      "device": "Segment each bar by contributor, identify each segment with its own mark instead of a legend, float the total above the bar, and drop the y-axis entirely. Gaps between segments, not a continuous stack."
+    },
+    {
+      "id": "DEV-03",
+      "name": "testimony-stack",
+      "class": "infographic",
+      "intent": "trust by convergence",
+      "device": "Stack 3-5 cards. Each carries a person's name, their credential, and one thing they said. Independent voices arriving at the same place is the argument; no chart can make it."
+    },
+    {
+      "id": "DEV-04",
+      "name": "named-equation",
+      "class": "infographic",
+      "intent": "coin a portable model",
+      "device": "Set a pseudo-formula as the headline (A = B + C - D). The formula is the takeaway and must survive being repeated aloud. Any illustration is atmosphere and must not carry meaning."
+    },
+    {
+      "id": "DEV-05",
+      "name": "two-panel-contrast",
+      "class": "comic",
+      "intent": "recognition through self-deprecation",
+      "device": "Same scene twice. Change exactly ONE variable between panels. Label each panel with who it is. Draw it deliberately crudely so it reads as an aside, not a brand asset."
+    },
+    {
+      "id": "DEV-06",
+      "name": "arc-with-threshold-post",
+      "class": "infographic",
+      "intent": "locate the reader on a path",
+      "device": "Draw a curve through named stages. Plant a hard vertical divider at the transition point. The DIVIDER is the argument; the curve is only its carrier. Directional arrows under each half say what changes."
+    },
+    {
+      "id": "DEV-07",
+      "name": "card-triad-with-audience-bubble",
+      "class": "infographic",
+      "intent": "taxonomy you self-identify into",
+      "device": "3 cards, each a type. Overlap a hand-lettered speech bubble on the top edge of each carrying what the AUDIENCE says about that type, not what the type says about itself. One mark per card."
+    },
+    {
+      "id": "DEV-08",
+      "name": "ranked-bar-inline-label",
+      "class": "data-viz",
+      "intent": "league table",
+      "device": "Horizontal bars, rank number in a circle at left, name and value sitting inline at the end of each bar. No axis, no legend, no gridlines. Sorted descending."
+    },
+    {
+      "id": "DEV-09",
+      "name": "object-and-torn-headline",
+      "class": "cover",
+      "intent": "signal category and scale before reading",
+      "device": "Drawn object at one side carrying the piece's subject. Headline opposite with ONE word on a rough highlight band. A hand-lettered promise chip states the scale."
+    },
+    {
+      "id": "DEV-10",
+      "name": "capability-matrix",
+      "class": "infographic",
+      "intent": "show the gaps",
+      "device": "Rows are stages, columns are options, cells hold a mark where coverage exists. The EMPTY cells are the finding. Never fill an empty cell with a dash or a zero."
+    },
+    {
+      "id": "DEV-11",
+      "name": "two-column-contrast-table",
+      "class": "infographic",
+      "intent": "define A by holding it against B",
+      "device": "Paired rows, one claim per side. Bold only the word that differs between the pair. Header row carries the two names."
+    },
+    {
+      "id": "DEV-12",
+      "name": "failure-annotated-flow",
+      "class": "infographic",
+      "intent": "show where a process breaks",
+      "device": "Vertical chain of boxed steps. Flag each step's failure mode out to the side in a different hand. Terminal box takes a different fill to show the bad outcome. Margin marks act as a keyed legend."
+    },
+    {
+      "id": "DEV-13",
+      "name": "chrome-framed-artifact",
+      "class": "screenshot",
+      "intent": "this is the real thing, not a diagram",
+      "device": "Render the actual artifact inside an application window frame. Overlay hand-lettered annotation on top of it. The frame is the credibility claim."
+    },
+    {
+      "id": "DEV-14",
+      "name": "one-disagreeing-row",
+      "class": "infographic",
+      "intent": "define correctness by a single failure",
+      "device": "Table where most rows agree and exactly ONE disagrees. Tint the disagreeing row differently. Converge arrows on the rule the mismatch teaches."
+    },
+    {
+      "id": "DEV-15",
+      "name": "figure-with-inward-callouts",
+      "class": "infographic",
+      "intent": "make attributes feel internal",
+      "device": "Faceless human figure at one side. Numbered items opposite, each with a pictogram, each with an arrow pointing BACK INTO the figure. The inward arrow is what stops it being a list."
+    },
+    {
+      "id": "DEV-16",
+      "name": "redacted-receipt-wall",
+      "class": "promo",
+      "intent": "social proof through unfaked volume",
+      "device": "Real message screenshots stacked, identifying details greyed out, each annotated with a plain outcome label. The redaction bars ARE the credibility signal: they prove nothing was staged."
+    },
+    {
+      "id": "DEV-17",
+      "name": "object-collage-cover",
+      "class": "cover",
+      "intent": "show scope by showing the parts",
+      "device": "Cluster overlapping drawn objects, each hand-labelled with one stage word. Headline opposite. The collage previews the piece's structure before a word is read."
+    },
+    {
+      "id": "DEV-18",
+      "name": "object-with-term-cloud",
+      "class": "infographic",
+      "intent": "name the vocabulary the reader lacks",
+      "device": "One drawn object standing for the artifact, with terms floating out in bubbles. Vary bubble size to imply frequency WITHOUT claiming data."
+    },
+    {
+      "id": "DEV-19",
+      "name": "engraved-scene-one-accent",
+      "class": "infographic",
+      "intent": "make an abstract claim land with zero words",
+      "device": "Monochrome engraving-style scene on ivory. Exactly ONE object in a single accent colour, and that object carries the entire argument. No text at all. THE ACCENT MUST BE A LEGIBLE OBJECT, never an amorphous area: a shape the eye cannot name reads as a printing error, not as emphasis.",
+      "concept_law": "A cover needs a WRONGNESS the viewer has to resolve, not a depiction of the idea. Sand that will not fall. A finish line walking away. A ladder missing its middle rungs. Test before generating: does a stranger double-take, then work out why? An image that merely illustrates the argument is a diagram with better rendering and will not earn a click.",
+      "proven": "2026-08-26. Round one produced four calm illustrations, all rejected. Round two applied the concept law, same style, and all four landed.",
+      "worked_examples": "Projects/Infographic Studio/covers/newsletter/README.md (6 usable, 2 instructive failures)",
+      "negative_prompts_required": [
+        "no signature, no artist mark (the model invents a convincing fake engraver's signature)",
+        "bold silhouette, reads at small size (a cover is decided at ~400px in an inbox)"
+      ]
+    },
+    {
+      "id": "DEV-20",
+      "name": "unit-vs-bulk-split",
+      "class": "infographic",
+      "intent": "make a per-unit argument visible",
+      "device": "Two panels, same object at two quantities, price above each, hard divider between. Draw the quantity to scale so the eye does the arithmetic instead of the caption."
+    },
+    {
+      "id": "DEV-21",
+      "name": "scale-disparity-pair",
+      "class": "infographic",
+      "intent": "make a gap felt through relative size",
+      "device": "Two drawn objects at wildly mismatched scale. Label each via a leader line to an underlined caption. Float a small 'vs.' on a curved arrow between them. Size IS the claim."
+    },
+    {
+      "id": "DEV-22",
+      "name": "curve-annotated-with-questions",
+      "class": "data-viz",
+      "intent": "locate the reader by what they are asking",
+      "device": "Plot the curve through its dip. Annotate each stage with the QUESTION a reader at that stage is asking, hand-lettered, not with a stage name. Mark the intervention point with a filled circle."
+    },
+    {
+      "id": "DEV-23",
+      "name": "tiers-as-physical-objects",
+      "class": "promo",
+      "intent": "make an abstract tier feel holdable",
+      "device": "Render each pricing or access tier as a physical object (badge, card, pass). Show contents as a grid of marks. Front and rotate the tier you want chosen."
+    },
+    {
+      "id": "DEV-24",
+      "name": "bracket-annotated-artifact",
+      "class": "infographic",
+      "intent": "teach structure by segmenting a real thing",
+      "device": "Show the real artifact. Run square brackets down one edge grouping ranges of it, each bracket hand-labelled with the JOB that section performs."
+    },
+    {
+      "id": "DEV-25",
+      "name": "closed-loop-cycle",
+      "class": "infographic",
+      "intent": "show a process with no end",
+      "device": "Steps around a circle, arrows between, one pictogram per step, and the TITLE in the dead centre. The centre title is what stops it being a wheel of nothing."
+    },
+    {
+      "id": "DEV-26",
+      "name": "reference-table-as-product-surface",
+      "class": "screenshot",
+      "intent": "make capability legible as a menu",
+      "device": "Two-column table, command and purpose, rendered as if it were the product's own output. Beneath it, onboarding lines keyed to scenarios rather than features."
+    },
+    {
+      "id": "DEV-27",
+      "name": "bare-dialogue-card",
+      "class": "screenshot",
+      "intent": "show the interaction unedited",
+      "device": "One rounded card holding nothing but the actual exchange, floated on flat ground with a shadow. ZERO annotation. The restraint is the credibility claim."
+    },
+    {
+      "id": "DEV-28",
+      "name": "curled-corner-document",
+      "class": "infographic",
+      "intent": "turn writing into a keepable object",
+      "device": "Render the whole piece as a page with a curled corner and a drop shadow. The curl converts a screenshot into a possession."
+    },
+    {
+      "id": "DEV-29",
+      "name": "credential-grid-cards",
+      "class": "infographic",
+      "intent": "authority by institution and scale",
+      "device": "Person card: portrait, name, one line of what they did, then a row of company marks each carrying a valuation. The marks and numbers do the credentialing; no adjectives."
+    },
+    {
+      "id": "DEV-30",
+      "name": "figure-with-abstract-emission",
+      "class": "cover",
+      "intent": "signal an interior topic without depicting it",
+      "device": "Line-drawn figure with an abstract organic burst emanating from it. Headline opposite. Use when the subject is psychological and any literal image would be worse."
+    },
+    {
+      "id": "DEV-31",
+      "name": "object-with-negating-verdict",
+      "class": "infographic",
+      "intent": "a warning that lands as an image",
+      "device": "Single object drawn in engraving style. Attach a short verdict by a long curved leader to the ONE detail that justifies it."
+    },
+    {
+      "id": "DEV-32",
+      "name": "meme-format-assertion",
+      "class": "meme",
+      "intent": "state a position and invite the argument",
+      "device": "Borrow a culturally fixed template and substitute only the claim. The template's existing meaning does the framing; you supply one sentence."
+    },
+    {
+      "id": "DEV-33",
+      "name": "concentric-pressure-pair",
+      "class": "infographic",
+      "intent": "make a leverage argument geometric",
+      "device": "Two circles at different sizes. Arrows pointing INWARD on one, OUTWARD on the other. Label beneath. Direction plus size carries everything; no numbers."
+    },
+    {
+      "id": "DEV-34",
+      "name": "projected-column-drawn-differently",
+      "class": "data-viz",
+      "intent": "show a forecast without letting it pass as fact",
+      "device": "Solid columns for what happened. Draw the forecast column as a dashed ghost outline with only the realised portion solid inside, and label it projected."
+    },
+    {
+      "id": "DEV-35",
+      "name": "exploded-slice-capture",
+      "class": "infographic",
+      "intent": "show how little of a whole gets captured",
+      "device": "Circle filled with repeated symbols, one wedge pulled clear. Label both parts by curved arrow. Symbol DENSITY quantifies; no percentages."
+    },
+    {
+      "id": "DEV-36",
+      "name": "framed-poster-deadpan",
+      "class": "promo",
+      "intent": "position through self-awareness",
+      "device": "Set a flat self-aware line as if it were a framed gallery print. The frame plus the deadpan is the whole joke."
+    },
+    {
+      "id": "DEV-37",
+      "name": "ranked-table-with-identity-marks",
+      "class": "data-viz",
+      "intent": "league table with provenance",
+      "device": "Rank chip, identity mark (flag, logo), name, value, and the bar in its own column. The mark makes each row an entity rather than a label."
+    },
+    {
+      "id": "DEV-38",
+      "name": "two-branch-consequence-tree",
+      "class": "infographic",
+      "intent": "show two strategies compounding to opposite ends",
+      "device": "Vertical divider with 'vs.' on it. Each side: input tiles flowing down arrows into an outcome box. One side ends badly, one well. The tree shape is the argument."
+    },
+    {
+      "id": "DEV-39",
+      "name": "bipolar-threshold-line",
+      "class": "infographic",
+      "intent": "define a decision boundary",
+      "device": "One horizontal line, two colours meeting at an open circle. Label the boundary above with a down arrow, and put the consequence in a box beneath it."
+    },
+    {
+      "id": "DEV-40",
+      "name": "two-bar-accent-and-neutral",
+      "class": "data-viz",
+      "intent": "one comparison, no chart furniture",
+      "device": "Two bars. One in the accent, one in grey. Values above, names below, no axis and no gridlines. The colour asymmetry does the arguing."
+    },
+    {
+      "id": "DEV-41",
+      "name": "inverted-u-named-optimum",
+      "class": "data-viz",
+      "intent": "argue for a middle",
+      "device": "Curve peaking mid-range. Annotate the peak with the payoff and BOTH tails with their distinct failure mode. Mark the x-axis with hollow circles and fill only the optimum."
+    },
+    {
+      "id": "DEV-42",
+      "name": "quote-over-engraved-scene",
+      "class": "infographic",
+      "intent": "borrowed authority made atmospheric",
+      "device": "Full-bleed engraving, quotation set large across the top, attribution beneath. The scene illustrates the quote's END STATE, never its literal content."
+    },
+    {
+      "id": "DEV-43",
+      "name": "evolution-row",
+      "class": "infographic",
+      "intent": "show that iteration simplifies",
+      "device": "Three generations of ONE object, left to right, getting visibly simpler. Hand-lettered instruction pointing at the first and at the last. Works only if the object genuinely simplified."
+    },
+    {
+      "id": "DEV-44",
+      "name": "sequence-with-repeat",
+      "class": "process",
+      "intent": "C1 · show waste by repetition, not by assertion",
+      "device": "Draw the SAME object three times across a left-to-right sequence where step 3 is visually identical to step 1. The viewer sees the repeat before reading a word, so 'we paid twice' needs no sentence. Middle panel carries the interruption in the one alert colour. Close on the cost figure alone, oversized, with no verb.",
+      "source": "Opa-locka consent order deck, 2026-08-27, pave-dig-pave"
+    },
+    {
+      "id": "DEV-45",
+      "name": "duty-against-carrier",
+      "class": "magnitude",
+      "intent": "B1 · make an obligation feel heavy by drawing what holds it",
+      "device": "Render the obligation as countable units at a human cadence (one square = one week), filling most of the frame. Directly beneath, at true relative scale, draw the single thing carrying it. The imbalance does the arguing. Never state the ratio; let the area difference state it.",
+      "source": "Opa-locka consent order deck, 2026-08-27, 26 squares against one figure"
+    },
+    {
+      "id": "DEV-46",
+      "name": "terminated-flow",
+      "class": "process",
+      "intent": "C2 · locate a blockage without naming the blocker",
+      "device": "An upward chain of solid steps, each with an arrow, ending in a hard X at the tier before the destination. The unreached tier is drawn in dashed outline so it reads as absent rather than uninvolved. The consequence sits in the empty space to the right of the break. Blames a structure, not a person, which is what makes it usable in a room containing the person.",
+      "source": "Opa-locka consent order deck, 2026-08-27, the report goes up and stops"
+    },
+    {
+      "id": "DEV-47",
+      "name": "doors-open-and-closed",
+      "class": "decision",
+      "intent": "C3 · reframe scarcity as unavailability",
+      "device": "Draw all options as equal-weight containers so none is pre-ranked. Strike through the unavailable one with a single diagonal and put the REASON directly beneath it, not in a legend. Open options get a heavier stroke. A closing line states what the open ones have in common, converting a list into an argument.",
+      "source": "Opa-locka consent order deck, 2026-08-27, four ways a city pays"
+    },
+    {
+      "id": "DEV-48",
+      "name": "done-then-open-ledger",
+      "class": "contrast",
+      "intent": "A1 · earn the right to name what is unfinished",
+      "device": "Two stacked blocks, same width. The first is filled and lists completed work. The second is outline-only in the alert colour and lists what remains. Acknowledging the finished work first removes the defensive reading from the second block. Use when the audience owns the record being critiqued.",
+      "source": "Opa-locka consent order deck, 2026-08-27, done and still open"
+    }
+  ],
+  "open_item": "none. Corpus fully decoded 2026-08-25.",
+  "law": "Engine only. Every entry is a transferable move executable without seeing the source. No palette, layout or look is carried across.",
+  "cover_library": "Projects/Infographic Studio/covers/newsletter/ — reusable newsletter cover art in the engraved register. One per piece; the rest are inventory."
+}

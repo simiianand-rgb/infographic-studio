@@ -1066,3 +1066,30 @@
   font-display: swap;
   src: url(./editorialtoday_extrabold.woff2) format('woff2');
 }
+
+/* ---- Walona Handraw (2 faces) — Simi's PURCHASED marker hand. Licensed 2026-08-25.
+   THE FACE OF *MARKER MODE* (brand/marker.css), where it carries display, body and label
+   on its own. It is the only hand in this studio with a real lowercase that survives at
+   reading size: monoline at 0.9:1 contrast, hairline 1.10px at 16px, x-height 73% of cap.
+   That is why it gets a mode and Casual Human does not.
+
+   HARD LIMIT, same as Casual Human and far more dangerous here because this mode sets BODY
+   COPY: 40 accented characters map to their BARE letter. A-acute renders as A, n-tilde as n,
+   with no missing-glyph box and no warning. `audit.mjs` has a `marker-no-accents` hard check
+   for exactly this - do not disable it.
+   Also absent: en dash, em dash, ellipsis. The em dash is banned by the copy gate anyway.
+   Vendor ships Web-PS/Web-TT folders, so these woff2 are the vendor's own, not a conversion. ---- */
+@font-face {
+  font-family: 'Walona Handraw';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./walonahandraw_regular.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Walona Handraw';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(./walonahandraw_bold.woff2) format('woff2');
+}

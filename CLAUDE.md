@@ -1,5 +1,14 @@
 # Infographic Studio — operating rules (auto-loads when working in this folder)
 
+> **The cross-tool contract is [`AGENTS.md`](AGENTS.md). Read it first.** It holds the rules that
+> every tool shares: the registers, the surface law, the commands, the gates, the hard bans.
+> This file is the deeper standing context — register internals, the reference-library map, the
+> known gaps — and it does not restate what `AGENTS.md` already says. One rule, one home.
+>
+> **This repo is canon for the visual engine.** The Infographic Bible print in `simi-os` is
+> upstream of it and wins on conflict; `bible-data/` holds pinned read-only copies of the parts
+> the gates read. Extracted from `simi-os/Projects/Infographic Studio/` on 2026-11-19.
+
 This studio turns a one-line prompt into a **publishable, on-brand infographic**: prompt → KEEL-seeded HTML/CSS → QA loop → **1080×1350 PNG** you own and post. KEEL work here is Simi's personal brand only and never APAS; **DATUM work is global** and may be used for APAS, One Water, or any venture (APAS keeps OBSIDIAN/AURUM for its own register).
 
 ## THREE REGISTERS, and none is the default (2026-08-19; DATUM went global 2026-08-20; EMBER added 2026-08-22)
@@ -117,6 +126,18 @@ job (`visuals.md` §17c).
 - Bricolage display headline; **one** Libre Caslon italic accent word max; Inter body ≥16px.
 - Pill chips, **no monospace labels**. **No emoji, no box-shadow.** Footer always visible.
 - Naming: outputs are `outputs/<topic-slug>/v##_YYYYMMDD_HHMM.{png,html}`. Never overwrite; version increments.
+
+## MARKER MODE — the third mode (2026-08-25)
+
+`brand/marker.css`, class `.mk-canvas`, face **Walona Handraw** (Simi's own). **One hand does
+everything and hierarchy is size and weight alone** — that is the mode, not a look. It earned it
+on capability: the only hand here with a real lowercase that still reads at 14px, so it can hold
+a whole surface without the hand-drawn mode's committee of Shantell + Caveat + Casual Human.
+For explainers, story frames, personal asides, newsletter figures. **Never for data** — a marker
+hand carrying a statistic reads as invented. **HARD RULE: no accented characters.** The face maps
+40 of them to their bare letter silently, and this mode sets body copy, so `audit.mjs` gates it
+with `marker-no-accents`. Also live on the site as `--font-tz-marker` + the `.mk` scope, where
+there is NO gate. Law: `brand/design-rules.md` § MARKER MODE.
 
 ## NEW TYPEFACE? RUN THE BUY-CHECK FIRST (2026-08-25)
 

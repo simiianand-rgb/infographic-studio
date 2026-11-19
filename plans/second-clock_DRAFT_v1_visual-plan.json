@@ -1,0 +1,250 @@
+{
+  "draft": "Projects/Content/Engine/03_COLLATERAL/00_IDEAS/second-clock_DRAFT_v1.md",
+  "generated": "2026-08-25",
+  "beats": [
+    {
+      "heading": "they never charged you for the knowledge",
+      "line": 1,
+      "words": 229,
+      "signals": []
+    },
+    {
+      "heading": "a credential stops sorting once everyone has one",
+      "line": 15,
+      "words": 350,
+      "signals": []
+    },
+    {
+      "heading": "the degree moved the money without moving the work",
+      "line": 33,
+      "words": 423,
+      "signals": []
+    },
+    {
+      "heading": "the moat is real. the drawbridge is fake.",
+      "line": 59,
+      "words": 511,
+      "signals": []
+    },
+    {
+      "heading": "every manufactured deadline starts with a named shortage",
+      "line": 85,
+      "words": 542,
+      "signals": [
+        "data-viz"
+      ]
+    },
+    {
+      "heading": "a guess becomes a fact by losing its hedge",
+      "line": 115,
+      "words": 385,
+      "signals": []
+    },
+    {
+      "heading": "assembly is the one part you cannot read your way into",
+      "line": 137,
+      "words": 309,
+      "signals": []
+    },
+    {
+      "heading": "one exit is a verdict, two is a pattern",
+      "line": 153,
+      "words": 267,
+      "signals": []
+    }
+  ],
+  "plan": [
+    {
+      "id": "V01",
+      "kind": "framework",
+      "concept": "the laundering chain: the 1993 sentence losing its qualifier across four dates, the 1994 step marked as the cut",
+      "location": "a guess becomes a fact by losing its hedge",
+      "origin": "ledger:stage-2",
+      "intent": "C2",
+      "surface": "S1",
+      "text_bearing": "FULL-COPY",
+      "producer": "B",
+      "option_kind": "css-mode",
+      "template": "failure-rail | loop-ring",
+      "option_a": "reg-keel m-pink m-light m-loose",
+      "option_b": "reg-datum m-light m-tidy",
+      "register_hint": "either; DATUM if it is evidence, KEEL if it is a story device",
+      "evidence": [],
+      "note": null,
+      "strip_test": "Cut it. If the point survives unchanged it was decoration and it is cut.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "V02",
+      "kind": "artifact",
+      "concept": "one 1966 computing-school ad. The reader's own feed supplies the 2026 version, which is stronger than showing both",
+      "location": "every manufactured deadline starts with a named shortage",
+      "origin": "ledger:stage-2",
+      "intent": "D6",
+      "surface": "S1",
+      "text_bearing": "LABELS",
+      "producer": "B",
+      "option_kind": "css-mode",
+      "template": "annotated-specimen",
+      "option_a": "reg-keel m-pink m-light m-loose",
+      "option_b": "reg-datum m-light m-tidy",
+      "register_hint": "either",
+      "evidence": [],
+      "note": null,
+      "strip_test": "Cut it. If the point survives unchanged it was decoration and it is cut.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "V03",
+      "kind": "data-viz",
+      "concept": "the real 0.4 point gap beside the version being forwarded. Its subject is a laundered number",
+      "location": "every manufactured deadline starts with a named shortage",
+      "origin": "ledger:stage-2",
+      "intent": "B3",
+      "surface": "S1",
+      "text_bearing": "DATA",
+      "producer": "B",
+      "option_kind": "css-mode",
+      "template": "ranked-bars | ghost-bar",
+      "option_a": "reg-keel m-pink m-light m-loose",
+      "option_b": "reg-datum m-light m-tidy",
+      "register_hint": "job is to be TRUSTED -> DATUM leads (§16 tie-breaker)",
+      "evidence": [],
+      "note": null,
+      "strip_test": "Cut it. If the point survives unchanged it was decoration and it is cut.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "V04",
+      "kind": "artifact",
+      "concept": "what each option asks of the guest. Horse ride: book, walk, mount. Cooler: reach. The ask asymmetry is the insight and it is spatial",
+      "location": "the moat is real. the drawbridge is fake.",
+      "origin": "ledger:stage-3",
+      "intent": "D6",
+      "surface": "S1",
+      "text_bearing": "LABELS",
+      "producer": "B",
+      "option_kind": "css-mode",
+      "template": "annotated-specimen",
+      "option_a": "reg-keel m-pink m-light m-loose",
+      "option_b": "reg-datum m-light m-tidy",
+      "register_hint": "either",
+      "evidence": [],
+      "note": null,
+      "strip_test": "Cut it. If the point survives unchanged it was decoration and it is cut.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "V05",
+      "kind": "framework",
+      "concept": "the credential ratchet: the requirement climbing from diploma to degree to master's while the work stays flat",
+      "location": "a credential stops sorting once everyone has one",
+      "origin": "ledger:stage-3",
+      "intent": "C2",
+      "surface": "S1",
+      "text_bearing": "FULL-COPY",
+      "producer": "B",
+      "option_kind": "css-mode",
+      "template": "failure-rail | loop-ring",
+      "option_a": "reg-keel m-pink m-light m-loose",
+      "option_b": "reg-datum m-light m-tidy",
+      "register_hint": "either; DATUM if it is evidence, KEEL if it is a story device",
+      "evidence": [],
+      "note": null,
+      "strip_test": "Cut it. If the point survives unchanged it was decoration and it is cut.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "V06",
+      "kind": "illustration",
+      "concept": "the pattern, the cloth, the offcut. Closes without explaining. BLOCKED on the brother beat's permission",
+      "location": "one exit is a verdict, two is a pattern",
+      "origin": "ledger:stage-3",
+      "intent": "D1",
+      "surface": "S1",
+      "text_bearing": "NONE",
+      "producer": "A",
+      "option_kind": "prompt-register",
+      "template": null,
+      "option_a": "REGISTER: BONE (black on warm bone, in-body)",
+      "option_b": "REGISTER: INK (bone-white on black)",
+      "register_hint": "KEEL (image-gen, her illustrative register)",
+      "evidence": [],
+      "note": null,
+      "strip_test": "Cut it. If the point survives unchanged it was decoration and it is cut.",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "V07",
+      "kind": "data-viz",
+      "concept": "ATM installs against teller employment, both rising. STRIP TEST FLAG: the tellers are four sentences inside another section and may not earn a frame. Surfaced, not auto-applied",
+      "location": "a guess becomes a fact by losing its hedge",
+      "origin": "ledger:stage-2",
+      "intent": "B3",
+      "surface": "S1",
+      "text_bearing": "DATA",
+      "producer": "B",
+      "option_kind": "css-mode",
+      "template": "ranked-bars | ghost-bar",
+      "option_a": "reg-keel m-pink m-light m-loose",
+      "option_b": "reg-datum m-light m-tidy",
+      "register_hint": "job is to be TRUSTED -> DATUM leads (§16 tie-breaker)",
+      "evidence": [],
+      "note": null,
+      "strip_test": "Cut it. If the point survives unchanged it was decoration and it is cut.",
+      "status": "PROPOSED"
+    }
+  ],
+  "dropped_from_ledger": [
+    {
+      "kind": "artifact",
+      "armed_at": "stage-6",
+      "concept": "DEAD. The search-results inventory, proposed as the cover. Its subject was an overclaim caught 2026-08-25",
+      "anchor": "Every result on the first page is selling a course",
+      "still_in_draft": false
+    },
+    {
+      "kind": "data-viz",
+      "armed_at": "stage-2",
+      "concept": "DEAD. Electricity: commercial availability against majority-of-manufacturing-power. Died when Stage 2 demoted the lag argument",
+      "anchor": "majority of American manufacturing power",
+      "still_in_draft": false
+    },
+    {
+      "kind": "framework",
+      "armed_at": "stage-2",
+      "concept": "DEAD. Group drive against unit drive. Carried the lag argument",
+      "anchor": "group drive",
+      "still_in_draft": false
+    },
+    {
+      "kind": "artifact",
+      "armed_at": "stage-2",
+      "concept": "DEAD. David 1990 against Fiszbein 2024, the disagreement card",
+      "anchor": "Fiszbein",
+      "still_in_draft": false
+    },
+    {
+      "kind": "data-viz",
+      "armed_at": "stage-2",
+      "concept": "DEAD. The Fidelity benchmark with its seven assumptions stripped. Orphaned when section 3 became the Harvard degree data",
+      "anchor": "1x your salary",
+      "still_in_draft": false
+    },
+    {
+      "kind": "artifact",
+      "armed_at": "stage-2",
+      "concept": "DEAD. Two fertility datasets. Excluded by Simi's decision 2026-08-24",
+      "anchor": "French birth records",
+      "still_in_draft": false
+    }
+  ],
+  "ratified": false,
+  "rules": [
+    "Visuals ship LAST, on locked writing. No mid-draft placeholders.",
+    "producer = f(text_bearing): anything carrying text or numbers is Producer B.",
+    "Two mode options per visual, never one — the editorial choice stays Simi's.",
+    "The strip test is a judgment call and is surfaced, never auto-applied.",
+    "Nothing renders until ratified:true."
+  ]
+}

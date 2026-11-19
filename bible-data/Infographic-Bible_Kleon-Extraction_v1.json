@@ -1,0 +1,3380 @@
+{
+ "version": 1,
+ "method": "PASS 2 fan-out, 8 DECODER agents x 6 images, 2026-08-19. Controlled vocabulary shipped verbatim in every prompt; 3 gold records few-shot.",
+ "verification": "2026-08-21 UNATTRIBUTED-SET CLOSE-OUT. All 52 records carry transcription_verified=true. Attribution now resolves as: 45 records name a verifier from the earlier passes; 4 (KLE-027 / 041 / 048 / 052) were authored directly from the pixels on 2026-08-20 per `coverage`, so they are verified by construction; the remaining 3 (KLE-005 / 026 / 050) carried the flag with no verifier recorded and were opened and checked on 2026-08-21. KLE-005 and KLE-026 were correct. KLE-050 was INCOMPLETE, carrying 5 of 7 dot annotations, and was corrected from the pixels. STILL OPEN, carried forward from the VE14 close-out: of 23 pre-existing records re-checked, all 23 transcriptions were correct in substance (KLE-017 was truncated mid-item) but 5 of 23 carried a WRONG `form` value. The fan-out drifts toward a small form vocabulary: it called hand-ruled tables `struck-pair` and `specimen-grid`, numbered lists `checklist`, and a fully drawn desk `annotated-photo`. Trust `text_verbatim` on this file more than `form`. A form-value audit across all 54 devices has NOT been run and is the real remaining verification debt on this shelf. SUPERSEDES the earlier '30 of 52 records are pixel-verified' line, which was written at VE14 close-out and never updated after the pass that followed it; it contradicted the records for a day.",
+ "known_failure": "An earlier single-agent pass fabricated a transcription at self-reported confidence high. All 48 records here also self-report high, so confidence is recorded but NOT treated as evidence.",
+ "count": 52,
+ "records": [
+  {
+   "id": "KLE-001",
+   "depicts": "Black hand-lettering on white in four lines, above two hand-drawn cartoon faces separated by a drawn plus sign, each face captioned with a hand-lettered name.",
+   "text_verbatim": [
+    "THIS IS A BOOK OF ART LESSONS I LEARNED FROM MY CREATIVE KIDS.",
+    "OWEN",
+    "+",
+    "JULES"
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "D3",
+   "intent_gap": null,
+   "form": "lettering-card",
+   "device": "Two named, drawn faces sign the claim, so the source is visible",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "BONE",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The claim must be typeset; what survives is the credited-source portraits joined by a plus.",
+   "priority": 2,
+   "descriptor": "book-of-lessons-from-my-kids",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.23.42 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 1, 2026-08-20",
+   "register_fit_was": "INK",
+   "register_fit_correction": "Black lettering on white. Its own `depicts` field says so; INK is bone-on-black.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Hand-lettered statement dominates; a two-portrait '+' sum sits below it. Lettering leads, and the vocabulary has no equation/portrait-sum form, so the value stands. Flagged as the second instance of the drawn-sum move alongside KLE-033."
+  },
+  {
+   "id": "KLE-002",
+   "depicts": "A newspaper page almost entirely blacked out with a ragged torn right edge; eight small white rectangles of untouched newsprint type remain, scattered down the page in a loose diagonal.",
+   "text_verbatim": [
+    "when",
+    "the",
+    "future",
+    "comes",
+    "all",
+    "Experts",
+    "become",
+    "students"
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "A3",
+   "intent_gap": null,
+   "form": "artifact-photo",
+   "device": "Black out an existing page until only the words of your line survive",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND-MID",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The redaction move works on typeset text so it survives; the newsprint grain and torn edge are Kleon's signature, not hers.",
+   "priority": 1,
+   "descriptor": "blackout-experts-become-students",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.24.06 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 1, 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Photographed blacked-out book page, torn edge and bleed-through visible. Form describes the capture; the blackout move is carried by device. This image is the source for K13, one of the 4 unmapped devices."
+  },
+  {
+   "id": "KLE-003",
+   "depicts": "Black page: a hand-drawn circled numeral 1 followed by three lines of large white hand-lettering, above a white-bordered black-and-white photograph of a rod-and-ball construction toy assembled on pavement with a child sitting on grass behind it.",
+   "text_verbatim": [
+    "1",
+    "THROW OUT THE INSTRUCTIONS."
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "D3",
+   "intent_gap": null,
+   "form": "chapter-opener",
+   "device": "A photo of the result sits under the rule the lettering just gave",
+   "surface_native": "S2",
+   "surface_portable": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "Numbered rule stacked over an evidence photo ports directly; the lettering must become typeset and the circled numeral becomes an annotation mark.",
+   "priority": 1,
+   "descriptor": "throw-out-the-instructions-opener",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.24.18 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 1, 2026-08-20",
+   "form_was": "two-panel-split",
+   "form_correction": "Not a two-panel split. Circled numeral, oversized lettered command, then a halftone photo in a torn frame. Same composition as 4.25.02.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Circled numeral 1, oversized command, halftone photo in torn frame. Confirms the earlier two-panel-split correction."
+  },
+  {
+   "id": "KLE-004",
+   "depicts": "A narrow white strip carrying one line of black hand-lettering in all caps, slightly tilted, ending in a period.",
+   "text_verbatim": [
+    "DON'T CALL IT ART."
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "A2",
+   "intent_gap": null,
+   "form": "lettering-card",
+   "device": "State it as a ban and leave the replacement word unnamed",
+   "surface_native": "S2",
+   "surface_portable": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "BONE",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "Pure lettering with no structure; typeset it and only the negation-as-title move carries over.",
+   "priority": 2,
+   "descriptor": "dont-call-it-art-title",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.24.23 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 1, 2026-08-20",
+   "register_fit_was": "INK",
+   "register_fit_correction": "Black lettering on a white strip. Same contradiction with `depicts` as KLE-001.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Type only, black on white."
+  },
+  {
+   "id": "KLE-005",
+   "depicts": "White hand-drawn crossed axes on black with arrowheads on all four ends. The vertical axis is labelled at top and bottom, the horizontal axis at left and right with the words set sideways. Three quadrants hold a short hand-lettered label; the lower-right quadrant holds a five-line hand-lettered list.",
+   "text_verbatim": [
+    "PERFECTION",
+    "IMPERFECTION",
+    "UNINTENDED",
+    "DELIBERATE",
+    "DUMB LUCK",
+    "BORING MASTERY",
+    "MISTAKES AND FAILURE",
+    "PUNK ROCK, CHANCE OPERATIONS, WABI-SABI, NAVAJO RUGS, ETC."
+   ],
+   "intent_primary": "A5",
+   "intent_secondary": "D6",
+   "intent_gap": null,
+   "form": "quadrant",
+   "device": "One cell holds examples instead of a label, marking where you want to be",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 1,
+   "descriptor": "perfection-intention-quadrant",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.24.38 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, unattributed-set close-out 2026-08-21",
+   "verification_note": "confirmed correct against pixels, all 8 strings and the quadrant form",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Crossed axes, four labelled quadrants. Checked against pixels on 2026-08-21."
+  },
+  {
+   "id": "KLE-006",
+   "depicts": "Two hand-lettered white phrases on black, one stacked above the other, ringed by two long curved white arrows forming a closed loop.",
+   "text_verbatim": [
+    "MESS AROUND",
+    "FIND OUT"
+   ],
+   "intent_primary": "C2",
+   "intent_secondary": "D4",
+   "intent_gap": null,
+   "form": "loop-diagram",
+   "device": "Two arrows close the pair into a loop, so the method never ends",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 1,
+   "descriptor": "mess-around-find-out-loop",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.24.50 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 1, 2026-08-20",
+   "form_was": "flowchart",
+   "form_correction": "Not a flowchart: no branch, no decision, no terminal. Two nodes and two curved arrows closing a cycle.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Two nodes, two curved arrows closing a cycle, no branch or terminal. Confirms the earlier flowchart correction."
+  },
+  {
+   "id": "KLE-007",
+   "depicts": "White marker lettering on near-black fills the top two-thirds: a circled numeral 2 followed by a four-line headline. Below it a black-and-white grainy photo of a barefoot child mid-jump on a lawn sits inside a rough white torn-edge frame.",
+   "text_verbatim": [
+    "(2) DON'T TAKE THINGS TOO SERIOUSLY."
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "D6",
+   "intent_gap": null,
+   "form": "chapter-opener",
+   "device": "Put a photo of the behavior under the command; skip the explanation",
+   "surface_native": "S2",
+   "surface_portable": [
+    "S2",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND-MID",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The headline-plus-demonstrating-photo structure ports; the marker lettering must be set in display type.",
+   "priority": 2,
+   "descriptor": "dont-take-things-too-seriously-opener",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.25.02 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "WRONG",
+   "form_audit_note": "MISS BY THE EARLIER PASS. Circled numeral 2, oversized lettered command, halftone photo in a torn frame: structurally identical to KLE-003. KLE-003's own correction note says 'Same composition as 4.25.02', which IS this record's source file, so the twin was identified and then not corrected.",
+   "form_was": "lettering-card",
+   "form_correction": "2026-08-21 FORM AUDIT: MISS BY THE EARLIER PASS. Circled numeral 2, oversized lettered command, halftone photo in a torn frame: structurally identical to KLE-003. KLE-003's own correction note says 'Same composition as 4.25.02', which IS this record's source file, so the twin was identified and then not corrected."
+  },
+  {
+   "id": "KLE-008",
+   "depicts": "White hand-drawn rules on near-black divide the page into two columns and six rows. Each column has a hand-lettered header and five stacked cells of hand-lettered phrases facing each other across the vertical rule.",
+   "text_verbatim": [
+    "TRAGEDY",
+    "COMEDY",
+    "SPECIAL HERO",
+    "ORDINARY PERSON",
+    "TAKES ON THE WORLD",
+    "GETS INTO TROUBLE",
+    "BLOOD, SWEAT, TEARS",
+    "LAUGHTER, IMPROVISATION, WIT",
+    "SUCCESS IS THEIR UNDOING",
+    "FAILS OVER AND OVER",
+    "ENDS WITH DEATH (A FUNERAL)",
+    "ENDS WITH A BEGINNING (A WEDDING)"
+   ],
+   "intent_primary": "A1",
+   "intent_secondary": "D5",
+   "intent_gap": null,
+   "form": "comparison-table",
+   "device": "One rule down the middle; every row answers itself across the line",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 1,
+   "descriptor": "tragedy-vs-comedy-table",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.25.13 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 1, 2026-08-20",
+   "form_was": "two-panel-split",
+   "form_correction": "Not a two-panel split. Hand-ruled two columns by five rows, one concept per row. Same error class as KLE-046.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Hand-ruled 2 columns x 5 rows, TRAGEDY vs COMEDY. Confirms the earlier two-panel-split correction."
+  },
+  {
+   "id": "KLE-009",
+   "depicts": "White hand-lettering on near-black: a title line, then a horizontal row of nine small hand-drawn outlined shapes reading as a sun and a line of planets including a ringed one, then two paragraphs of hand-lettered body copy with one underlined word.",
+   "text_verbatim": [
+    "COSMICOMIC PERSPECTIVE",
+    "[book body copy not transcribed]"
+   ],
+   "intent_primary": "D6",
+   "intent_secondary": "D3",
+   "intent_gap": null,
+   "form": "headline-over-body",
+   "device": "Coin the concept in the title, then two named real anecdotes",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The doodle frieze under a coined title survives as an annotation band; the hand-lettered body must be typeset.",
+   "priority": 2,
+   "descriptor": "cosmicomic-perspective-page",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.25.27 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "WRONG",
+   "form_audit_note": "Not a lettering card: a display headline, a strip of drawn planet glyphs, then two paragraphs of running body copy. Structurally this is KLE-010's form. One difference worth ruling on: KLE-010's body is machine-set serif and the register clash IS device K42, whereas this body is hand-lettered throughout. Same structure, different register, so this is a variant of K42 rather than an instance.",
+   "form_was": "lettering-card",
+   "form_correction": "2026-08-21 FORM AUDIT: Not a lettering card: a display headline, a strip of drawn planet glyphs, then two paragraphs of running body copy. Structurally this is KLE-010's form. One difference worth ruling on: KLE-010's body is machine-set serif and the register clash IS device K42, whereas this body is hand-lettered throughout. Same structure, different register, so this is a variant of K42 rather than an instance."
+  },
+  {
+   "id": "KLE-010",
+   "depicts": "A white page with a black hand-lettered heading centered at the top and two paragraphs of typeset serif body copy below it, the second paragraph indented.",
+   "text_verbatim": [
+    "PLAY THE FOOL.",
+    "[book body copy not transcribed]"
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "D6",
+   "intent_gap": null,
+   "form": "headline-over-body",
+   "device": "Three-word hand heading over machine-set serif body; hierarchy by hand alone",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1",
+    "S2"
+   ],
+   "axis_hand_machine": "MID",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "BOTH",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The layout (short imperative display line over serif body) ports directly; the heading must become Bricolage display rather than marker.",
+   "priority": 1,
+   "descriptor": "play-the-fool-chapter-page",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.25.36 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 2, 2026-08-20",
+   "form_was": "lettering-card",
+   "form_correction": "Not a lettering card. A hand-lettered display headline over machine-set justified serif body copy: this IS device K42, on a page that had been dismissed as prose.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Hand-lettered display headline over machine-set justified serif body. Confirms K42 and the earlier lettering-card correction."
+  },
+  {
+   "id": "KLE-011",
+   "depicts": "White hand-drawn line art on near-black: a title at top, two large filled blob shapes each holding hand-lettered words, five short arrows numbered in small circles running from left blob to right blob, five long arcs looping back, and one arc that breaks out of the loop and arrows down to a hand-lettered line.",
+   "text_verbatim": [
+    "THE FIVE WHYS",
+    "ASK WHY",
+    "GET ANSWER",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "THE UNIVERSE BECOMES MYSTERIOUS"
+   ],
+   "intent_primary": "C2",
+   "intent_secondary": "C1",
+   "intent_gap": null,
+   "form": "loop-diagram",
+   "device": "Number the same loop five times, then let one arrow escape it",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 1,
+   "descriptor": "five-whys-loop",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.25.55 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "WRONG",
+   "form_audit_note": "SAME ERROR CLASS THE PASS ALREADY FIXED TWICE AND MISSED HERE. THE FIVE WHYS has no decision node and no branch: two nodes, five numbered arcs looping ASK WHY back from GET ANSWER, and one exit to a terminal. By the file's own stated criterion, used to correct KLE-006 and KLE-047, absence of a branch condition disqualifies flowchart. It is a counted loop with an exit.",
+   "form_was": "flowchart",
+   "form_correction": "2026-08-21 FORM AUDIT: SAME ERROR CLASS THE PASS ALREADY FIXED TWICE AND MISSED HERE. THE FIVE WHYS has no decision node and no branch: two nodes, five numbered arcs looping ASK WHY back from GET ANSWER, and one exit to a terminal. By the file's own stated criterion, used to correct KLE-006 and KLE-047, absence of a branch condition disqualifies flowchart. It is a counted loop with an exit."
+  },
+  {
+   "id": "KLE-012",
+   "depicts": "White marker lettering on near-black: a circled numeral 3 and a three-line headline above a black-and-white photo of a young child at a round table beside a wall of paper trays and bins of supplies. Three hand-lettered captions sit around the photo, each joined to a spot in it by a curved hand-drawn arrow.",
+   "text_verbatim": [
+    "(3) GIVE YOURSELF TIME, SPACE, AND MATERIALS.",
+    "MAKE A SPACE",
+    "FILL IT WITH MATERIALS",
+    "FIND TIME TO GO THERE"
+   ],
+   "intent_primary": "D6",
+   "intent_secondary": "D5",
+   "intent_gap": null,
+   "form": "annotated-photo",
+   "device": "Arrow each noun of the headline onto the spot proving it exists",
+   "surface_native": "S2",
+   "surface_portable": [
+    "S2",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND-MID",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "Arrow-annotating a real photo with the headline's own words ports; the lettering becomes typeset callouts with drawn arrows kept as annotation.",
+   "priority": 1,
+   "descriptor": "time-space-materials-annotated-photo",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.26.13 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 2, 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "ARGUABLE",
+   "form_audit_note": "NEEDS YOUR RULING. Composition is circled numeral 3, oversized lettered command, halftone photo in a torn frame: the same series as KLE-003 (1) and KLE-007 (2), both chapter-opener. This one adds three hand-lettered callouts with arrows into the photo. Question is whether an added annotation layer changes the FORM or is a device on top of it. Consistency argues chapter-opener with the annotation carried in device.",
+   "form_audit_proposed": "chapter-opener"
+  },
+  {
+   "id": "KLE-013",
+   "depicts": "A black-and-white photo of a small blond child in headphones standing at a stack of synthesizers, held inside a rough hand-painted white frame on a black field; below the photo, hand-lettered white capitals struck through by a single thick horizontal line, with a second uncrossed line of hand-lettering beneath it.",
+   "text_verbatim": [
+    "PLAY IT SAFE",
+    "MAKE IT SAFE TO PLAY"
+   ],
+   "intent_primary": "A3",
+   "intent_secondary": "A2",
+   "intent_gap": null,
+   "form": "struck-pair",
+   "device": "Strike the cliche, then reorder its own words into the replacement",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND-MID",
+   "axis_type_image": "IMAGE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The strike mark is annotation and survives; both phrases must be typeset rather than lettered.",
+   "priority": 1,
+   "descriptor": "play-it-safe-strike-pair",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.26.27 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "PLAY IT SAFE struck, MAKE IT SAFE TO PLAY set plain below. The torn-frame photo above is illustrative and there is no circled numeral, so this is not the chapter-opener series."
+  },
+  {
+   "id": "KLE-014",
+   "depicts": "A black-and-white photo of a Casio keyboard resting on a small wooden step stool beside a toilet, on hexagonal tile floor, held inside a rough hand-painted white frame on a black field, with one line of hand-lettered white capitals below.",
+   "text_verbatim": [
+    "FIND A GOOD HIDING SPOT."
+   ],
+   "intent_primary": "D6",
+   "intent_secondary": "D1",
+   "intent_gap": null,
+   "form": "artifact-photo",
+   "device": "An abstract instruction is proved by one absurdly specific photographed place",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND-MID",
+   "axis_type_image": "IMAGE-AS-IMAGE",
+   "text_bearing": "LABELS",
+   "register_fit": "BOTH",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 2,
+   "descriptor": "hiding-spot-bathroom-keyboard",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.26.40 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 2, 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Photographed object in situ, keyboard on a stool in a bathroom, torn frame, single lettered caption beneath."
+  },
+  {
+   "id": "KLE-015",
+   "depicts": "White hand-drawn boxes and arrows on black: a top question box whose first noun is struck through and replaced branches left to YES and right to NO; YES leads down a column of three further question boxes, each splitting, with every NO arm routed by long arrows into one wide box at the bottom.",
+   "text_verbatim": [
+    "IS THE BABY ARTIST CRYING?",
+    "YES",
+    "NO",
+    "HUNGRY?",
+    "TIRED?",
+    "NEED TO USE THE BATHROOM?",
+    "EAT A SNACK",
+    "TAKE A NAP",
+    "STOP AND GO RIGHT AWAY!",
+    "BACK TO WORK, YOU BIG BABY!"
+   ],
+   "intent_primary": "C3",
+   "intent_secondary": "A3",
+   "intent_gap": null,
+   "form": "flowchart",
+   "device": "Strike one word in the top question so the whole chart changes subject",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 1,
+   "descriptor": "is-the-artist-crying-flowchart",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.27.15 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "A genuine flowchart: a decision question, YES/NO branch boxes, three parallel decision paths, and a terminal. Also carries the strike-with-replacement device in its header, BABY struck to ARTIST, same move as KLE-017."
+  },
+  {
+   "id": "KLE-016",
+   "depicts": "A photographed sheet of creased white paper on a black field, carrying black hand-lettering: a dense scribbled ball of loops at the top, then an underlined question, then six lines of body lettering in which one word is underlined.",
+   "text_verbatim": [
+    "WHY MAKE STUFF?",
+    "NOT NECESSARILY TO FEEL THE WAY YOU FELT WHEN YOU WERE A KID, BUT TO FEEL THE WAY YOU WANTED TO FEEL WHEN YOU WERE A KID..."
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "A3",
+   "intent_gap": null,
+   "form": "lettering-card",
+   "device": "Repeat the clause and change one underlined word; the swap is the claim",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The paper texture, scribble and underline survive as marks; the body copy must be typeset, not lettered.",
+   "priority": 1,
+   "descriptor": "why-make-stuff-wanted-to-feel",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.27.29 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 2, 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "ARGUABLE",
+   "form_audit_note": "NEEDS YOUR RULING. Not a plain lettering card: an underlined question heading over a running body paragraph, and the whole thing is a photographed crumpled sheet with visible paper texture, which is the artifact-photo signal used on KLE-002. Two competing forms. Separately, the scribble ball at the top is the source instance of K20, one of the 4 unmapped devices.",
+   "form_audit_proposed": "headline-over-body"
+  },
+  {
+   "id": "KLE-017",
+   "depicts": "White hand-lettering on black: an underlined heading whose last two words are struck through, with a replacement phrase written small above the strike, followed by five numbered items with hand-drawn circled numerals.",
+   "text_verbatim": [
+    "HOW TO READ LIKE [MY KIDS / struck: AN ARTIST]:",
+    "1 READ OR HAVE SOMEONE READ TO YOU EVERY SINGLE DAY OF YOUR EXISTENCE.",
+    "2 ONLY READ BOOKS THAT YOU LIKE.",
+    "3 WHEN YOU FIND A BOOK YOU LOVE, READ IT OVER AND OVER AGAIN.",
+    "4 ALWAYS HAVE BOOKS AROUND. MAX OUT YOUR LIBRARY CARD. FILL EVERY INCH OF YOUR ROOM WITH BOOKS.",
+    "5 HAVE YOUR GIGANTIC ROOMMATE LIMIT YOUR SCREEN TIME SO THERE'S NOTHING ELSE TO DO."
+   ],
+   "intent_primary": "D5",
+   "intent_secondary": "A3",
+   "intent_gap": null,
+   "form": "numbered-list",
+   "device": "Strike the expected authority in the title and write the real one above it",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The struck title plus written-in replacement ports as annotation over typeset display; the five items must be typed.",
+   "priority": 1,
+   "descriptor": "how-to-read-like-my-kids",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.27.55 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "form_was": "checklist",
+   "form_correction": "Not a checklist: no boxes. Numbered 1-5, and the header carries a strike with its replacement written ABOVE the struck words.",
+   "transcription_correction": "Item 4 was truncated - the third sentence was missing. The header's strike order was also reversed: MY KIDS is written above the struck AN ARTIST.",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Circled numerals 1-5, no checkboxes. Confirms the earlier checklist correction. Header carries the strike-with-replacement-above device."
+  },
+  {
+   "id": "KLE-018",
+   "depicts": "White hand-lettering and hand-ruled lines on black: a title with two asterisk marks, three column headings, and a four-row three-column table whose middle and right cells each hold a quoted line; two asterisk footnotes run under the table.",
+   "text_verbatim": [
+    "HOW TO TALK TO A KID* ABOUT ART**",
+    "WHEN",
+    "INSTEAD OF",
+    "TRY",
+    "* OR ANYONE ELSE",
+    "** OR ANYTHING ELSE"
+   ],
+   "intent_primary": "A1",
+   "intent_secondary": "C3",
+   "intent_gap": null,
+   "form": "comparison-table",
+   "device": "Situation column left, the wrong sentence and its swap in quotes beside it",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "BOTH",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The ruled grid and the asterisk footnotes that widen the audience both survive; every cell must be typeset.",
+   "priority": 1,
+   "descriptor": "instead-of-try-talk-to-a-kid",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.28.06 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "form_was": "specimen-grid",
+   "form_correction": "Not a specimen grid: hand-ruled 3-column x 4-row table with a situation column, WHEN / INSTEAD OF / TRY.",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Hand-ruled 3 columns x 4 rows, WHEN / INSTEAD OF / TRY. Confirms the earlier specimen-grid correction. Also carries a double-asterisk footnote device."
+  },
+  {
+   "id": "KLE-019",
+   "depicts": "A photographed sheet of lined, three-hole-punched notebook paper on a black background, filled with black marker hand-lettering: a three-line heading with a hand-drawn underline, then a quoted passage, and an attribution dash-name on the bottom line.",
+   "text_verbatim": [
+    "A PRAYER TO THE ANGEL OF UNCERTAINTY",
+    "\"PLEASE DON'T LET ME SCREW IT UP, BUT JUST SCREW IT UP A LITTLE BIT. (JUST ENOUGH TO MAKE IT INTERESTING.)\"",
+    "— SALLY MANN"
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "D2",
+   "intent_gap": null,
+   "form": "quote-card",
+   "device": "Real lined paper and punch holes stand in for a title card",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The paper artifact and underline can port as texture; the marker lettering must become typeset.",
+   "priority": 1,
+   "descriptor": "prayer-angel-of-uncertainty",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.28.32 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 2, 2026-08-20",
+   "transcription_correction": "The quote itself was missing; only the title and the attribution had been captured. Not a fabrication, an omission.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Underlined title, quotation, attribution to Sally Mann. Sits on a photographed ruled spiral pad, the same substrate as KLE-025 and KLE-031, but the quote-plus-attribution structure is what defines it."
+  },
+  {
+   "id": "KLE-020",
+   "depicts": "White marker hand-lettering on a near-black ground, all caps, filling the full frame across ten evenly spaced lines with no illustration, no heading and no attribution.",
+   "text_verbatim": [
+    "ONE DAY YOU'LL MAKE SOMETHING AND YOU WON'T KNOW WHAT IT IS. IT'LL BE SOMETHING YOU'VE NEVER SEEN BEFORE. YOU MIGHT NOT EVEN LIKE IT AT FIRST, BUT IT GIVES YOU GOOSEBUMPS. THERE'S SOMETHING TO IT. YOU'LL WANT TO SHOW IT TO SOMEBODY ELSE, SOMEBODY YOU TRUST. THEY WON'T KNOW WHAT IT IS, EITHER, AT FIRST. YOU'LL BOTH STARE AT IT FOR A BIT, SCRATCHING YOUR HEADS."
+   ],
+   "intent_primary": "D1",
+   "intent_secondary": "C1",
+   "intent_gap": null,
+   "form": "lettering-card",
+   "device": "Second-person future tense narrates the reader's own scene step by step",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "A full paragraph carried entirely by hand-lettering; in Simi's system it must be set in type, so only the second-person narration and the black field survive.",
+   "priority": 2,
+   "descriptor": "one-day-youll-make-something",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.28.40 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 2, 2026-08-20",
+   "transcription_correction": "Marked '[book body copy not transcribed]' when the entire image is hand lettering, which is the point of the device (K7, type as the whole image). Now transcribed in full.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Defensible, but flags a VOCABULARY GAP. This is a full page of hand-lettered running prose with no headline and no illustration. lettering-card is currently doing double duty for a four-word statement (KLE-004) and a ten-line paragraph (this). If the bank ever keys templates off form, those two need separating."
+  },
+  {
+   "id": "KLE-021",
+   "depicts": "On a black field, a line of white hand-lettering above and another below a black-and-white photograph edged with a rough white painted border; in the photo a small child sits outdoors holding up a large sheet of paper that covers their face, bearing a child's marker drawing.",
+   "text_verbatim": [
+    "WHAT IS THIS THING YOU MADE?",
+    "YOU MIGHT CALL IT ART."
+   ],
+   "intent_primary": "D6",
+   "intent_secondary": "A5",
+   "intent_gap": null,
+   "form": "artifact-photo",
+   "device": "A question above the photo, its answer below, so the image sits inside the sentence",
+   "surface_native": "S2",
+   "surface_portable": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND-MID",
+   "axis_type_image": "IMAGE-AS-IMAGE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 1,
+   "descriptor": "what-is-this-thing-you-made",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.28.47 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "WRONG",
+   "form_audit_note": "NOTHING IS ANNOTATED. A photo in a torn frame with one lettered line above and one below. No callouts, no arrows, no labels pointing into the image. This establishes the test that separates the two forms: annotation points INTO the picture, captions bracket it. By that test KLE-012 is the only genuine annotated-photo in the set and this one is a captioned artifact photo, matching KLE-014.",
+   "form_was": "annotated-photo",
+   "form_correction": "2026-08-21 FORM AUDIT: NOTHING IS ANNOTATED. A photo in a torn frame with one lettered line above and one below. No callouts, no arrows, no labels pointing into the image. This establishes the test that separates the two forms: annotation points INTO the picture, captions bracket it. By that test KLE-012 is the only genuine annotated-photo in the set and this one is a captioned artifact photo, matching KLE-014."
+  },
+  {
+   "id": "KLE-022",
+   "depicts": "White chalk-like hand-drawing on black: a heading, then four overlapping circles each labelled inside, with arrows radiating outward from each circle to hand-lettered author-and-title captions, the titles underlined; one arrow to the lower right is dashed.",
+   "text_verbatim": [
+    "BOOKS ARE MADE OUT OF BOOKS...",
+    "CREATIVITY + ART",
+    "NEURO-DIVERSITY",
+    "KIDS + PARENTING",
+    "UNSCHOOLING"
+   ],
+   "intent_primary": "D3",
+   "intent_secondary": "C4",
+   "intent_gap": null,
+   "form": "venn",
+   "device": "Overlapping topic circles fan out to named sources, so the bibliography becomes the map",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "BOTH",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 1,
+   "descriptor": "books-made-out-of-books-venn",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.28.59 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Four overlapping circles with labelled intersections. Arrows fan out to book citations, which adds a node-map layer, but the overlapping-set structure is the form."
+  },
+  {
+   "id": "KLE-023",
+   "depicts": "White hand-drawn boxes and arrows on black: a top box arrows down into a question box, which arrows left to a YES box and right to a NO box; each arrows down into a further box.",
+   "text_verbatim": [
+    "YOU WANT TO READ A BOOK ABOUT X",
+    "IS THERE A BOOK ABOUT X?",
+    "YES",
+    "NO",
+    "READ IT",
+    "WRITE IT"
+   ],
+   "intent_primary": "C3",
+   "intent_secondary": "A1",
+   "intent_gap": null,
+   "form": "flowchart",
+   "device": "A binary branch where the failure branch issues the harder instruction",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 1,
+   "descriptor": "book-about-x-flowchart",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.30.04 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Genuine flowchart: premise box, decision question, YES/NO branch, two terminals."
+  },
+  {
+   "id": "KLE-024",
+   "depicts": "White hand-lettering on black: an underlined two-word heading ending in a colon, then four items each preceded by a small empty hand-drawn square checkbox, with a dash-and-name attribution set right at the bottom.",
+   "text_verbatim": [
+    "EVERY DAY:",
+    "HEAR A LITTLE SONG",
+    "READ A GOOD POEM",
+    "SEE A FINE PICTURE",
+    "SPEAK A FEW REASONABLE WORDS",
+    "— GOETHE"
+   ],
+   "intent_primary": "D5",
+   "intent_secondary": "C3",
+   "intent_gap": null,
+   "form": "checklist",
+   "device": "Empty checkboxes turn a borrowed quote into a daily to-do",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "Checkboxes, underline and the attribution placement port; the lettering itself must be typeset.",
+   "priority": 1,
+   "descriptor": "every-day-goethe-checklist",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.30.26 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 3, 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Four actual square checkboxes. This is the anchor instance that makes the checklist / numbered-list distinction executable: boxes mean checklist, numerals do not."
+  },
+  {
+   "id": "KLE-025",
+   "depicts": "Photograph of a spiral-bound lined notepad on black, filled with black marker hand-lettering: an underlined heading over ten hand-numbered items in circled digits.",
+   "text_verbatim": [
+    "SOME NOTES TO MYSELF",
+    "HOW TO BE HAPPY",
+    "1 READ OLD BOOKS.",
+    "2 GO FOR LONG WALKS.",
+    "3 PLAY THE PIANO.",
+    "4 MAKE ART WITH KIDS.",
+    "5 WATCH SCREWBALL COMEDIES.",
+    "6 LISTEN TO SOUL MUSIC.",
+    "7 WRITE IN A DIARY.",
+    "8 TAKE NAPS.",
+    "9 LOOK AT THE MOON.",
+    "10 MAKE DUMB LISTS."
+   ],
+   "intent_primary": "D5",
+   "intent_secondary": "D6",
+   "intent_gap": null,
+   "form": "numbered-list",
+   "device": "The last item names the list itself, so the form self-deprecates",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The numbered list and closing self-reference port; the notepad photo and marker hand must become typeset on a paper-texture card.",
+   "priority": 1,
+   "descriptor": "how-to-be-happy-ten-item-list",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.30.36 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "WRONG",
+   "form_audit_note": "MISS OF THE EXACT CLASS ALREADY CORRECTED THREE TIMES. Circled numerals 1 to 10 on a photographed spiral pad, no checkboxes anywhere. Same correction as KLE-017, KLE-031 and KLE-036 received.",
+   "form_was": "checklist",
+   "form_correction": "2026-08-21 FORM AUDIT: MISS OF THE EXACT CLASS ALREADY CORRECTED THREE TIMES. Circled numerals 1 to 10 on a photographed spiral pad, no checkboxes anywhere. Same correction as KLE-017, KLE-031 and KLE-036 received."
+  },
+  {
+   "id": "KLE-026",
+   "depicts": "White hand-lettering on near-black in three rows. Each row has a left phrase crossed out by a thick hand-drawn X and a second phrase standing uncrossed to its right.",
+   "text_verbatim": [
+    "TURN ON",
+    "LOG OFF",
+    "TUNE IN",
+    "MUTE ALL",
+    "DROP OUT",
+    "CARRY ON"
+   ],
+   "intent_primary": "A2",
+   "intent_secondary": "A3",
+   "intent_gap": null,
+   "form": "struck-pair",
+   "device": "Strike out a known slogan phrase-by-phrase; set the replacement plain beside it",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The X-strike and the three-row pairing port as a template; the marker lettering must be typeset with a drawn strike as the only hand element.",
+   "priority": 1,
+   "descriptor": "turn-on-tune-in-drop-out-struck-triple",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.30.54 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, unattributed-set close-out 2026-08-21",
+   "verification_note": "confirmed correct against pixels, all 6 strings and the struck-pair form",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Three struck phrases with plain replacements. Checked against pixels on 2026-08-21."
+  },
+  {
+   "id": "KLE-027",
+   "depicts": "Single square comic panel on a dense hand-hatched ground, torn white border. Two skull-headed figures in silhouette, each with a speech balloon; the left balloon is solid black with white lettering, the right balloon is solid white with black lettering.",
+   "text_verbatim": [
+    "LEONARDO DA VINCI WOKE UP IN THE MORNING AND MADE A LIST OF WHAT HE WANTED TO LEARN THAT DAY",
+    "I WAKE UP AND CHECK THE NEWS ON MY PHONE"
+   ],
+   "intent_primary": "A1",
+   "intent_secondary": "D7",
+   "intent_gap": null,
+   "form": "comic-panel",
+   "device": "Flip the ground between the two speech balloons, so the opposition is carried by black-against-white rather than by any label saying who is who",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "IMAGE-WITH-TYPE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": "The ground-flipped balloon pair needs no drawing skill and no colour; the two characters can be any two marks.",
+   "priority": 1,
+   "descriptor": "da-vinci-vs-my-phone",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.31.04 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "VERIFY",
+   "note": "Attribution flagged: this is one of the two more-illustrated panels the folder README marked [VERIFY]. Hatched ground and skull-headed figures sit outside the pure-lettering sample. Do not credit without a second source.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Single panel in a torn frame, two skull characters, two speech balloons. Series with KLE-028 and KLE-038."
+  },
+  {
+   "id": "KLE-028",
+   "depicts": "Four-panel comic on black, each panel a grey speckled field holding two crude skull-headed figures facing each other, with black and white hand-lettered speech bubbles above them.",
+   "text_verbatim": [
+    "NEVER PAY FOR WI-FI",
+    "READ A BOOK",
+    "WRITE A LETTER",
+    "PLAY GAMES",
+    "DRAW COMICS",
+    "STARE OUT THE WINDOW",
+    "QUESTION YOUR LIFE CHOICES",
+    "CONTEMPLATE DEATH",
+    "BUT NEVER PAY FOR WI-FI",
+    "AMEN"
+   ],
+   "intent_primary": "D5",
+   "intent_secondary": "D1",
+   "intent_gap": null,
+   "form": "multi-panel-comic",
+   "device": "Open on a rule, list alternatives across panels, close by repeating the rule",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The bookend-repetition structure and escalating list port; the drawn characters and lettered bubbles do not.",
+   "priority": 2,
+   "descriptor": "never-pay-for-wifi-four-panel",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.31.17 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 3, 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Four panels, same two characters, call-and-response across the grid."
+  },
+  {
+   "id": "KLE-029",
+   "depicts": "Book page: two lines of oversized black brush hand-lettering fill the top third, with three paragraphs of justified serif typeset body copy below.",
+   "text_verbatim": [
+    "LEARN HOW TO SAY NO.",
+    "[book body copy not transcribed]"
+   ],
+   "intent_primary": "C9",
+   "intent_secondary": "D4",
+   "intent_gap": null,
+   "form": "headline-over-body",
+   "device": "Set the section claim as an oversized drawn headline, then drop into typeset prose",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND-MID",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "BOTH",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The oversized-headline-over-body-copy proportion ports directly; the brush lettering becomes a heavy typeset display face.",
+   "priority": 1,
+   "descriptor": "learn-how-to-say-no-section-opener",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.31.26 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "WRONG",
+   "form_audit_note": "MISS OF AN ALREADY-CORRECTED CLASS. Oversized hand-lettered headline over machine-set justified serif body. This is the same register clash as KLE-010, which was corrected from lettering-card to headline-over-body and named as device K42. This is a second clean K42 instance and it was left behind.",
+   "form_was": "lettering-card",
+   "form_correction": "2026-08-21 FORM AUDIT: MISS OF AN ALREADY-CORRECTED CLASS. Oversized hand-lettered headline over machine-set justified serif body. This is the same register clash as KLE-010, which was corrected from lettering-card to headline-over-body and named as device K42. This is a second clean K42 instance and it was left behind."
+  },
+  {
+   "id": "KLE-030",
+   "depicts": "Photograph of a crumpled white sheet on black carrying black marker hand-lettering laid out as a short letter, with a long blank rule after the salutation and another blank rule below the sign-off.",
+   "text_verbatim": [
+    "DEAR ________,",
+    "THANKS SO MUCH FOR THINKING OF ME.",
+    "UNFORTUNATELY, I MUST DECLINE.",
+    "BEST WISHES,",
+    "________"
+   ],
+   "intent_primary": "D6",
+   "intent_secondary": "C3",
+   "intent_gap": null,
+   "form": "artifact-photo",
+   "device": "Leave the name and signature blank so the reader can use the template",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "Fill-in-the-blank rules and the crumpled-paper artifact framing port; the lettering must be typeset.",
+   "priority": 1,
+   "descriptor": "decline-letter-fill-in-blank",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.31.33 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 3, 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Photographed crumpled sheet, hand-lettered fill-in-the-blank decline letter with ruled blanks."
+  },
+  {
+   "id": "KLE-031",
+   "depicts": "Photograph of a small spiral-bound lined notepad on black, tilted slightly, with black marker hand-lettering: an underlined heading over three items numbered in circled digits.",
+   "text_verbatim": [
+    "HOW TO STAY ALIVE",
+    "1 FIND SOMETHING THAT KEEPS YOU SPIRITUALLY ALIVE",
+    "2 TURN IT INTO A JOB THAT LITERALLY KEEPS YOU ALIVE",
+    "3 OOPS! GO BACK TO STEP ONE"
+   ],
+   "intent_primary": "C1",
+   "intent_secondary": "A3",
+   "intent_gap": null,
+   "form": "numbered-list",
+   "device": "Number a three-step list whose last step sends you back to the first",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The loop-closing final step is the whole move and ports as copy; the notepad photo and marker lettering must be typeset.",
+   "priority": 1,
+   "descriptor": "how-to-stay-alive-loop-list",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.31.57 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 3, 2026-08-20",
+   "form_was": "checklist",
+   "form_correction": "No checkboxes. Circled numerals 1-3 on photographed spiral-pad paper.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Circled numerals 1-3 on a photographed spiral pad, no boxes. Confirms the earlier checklist correction."
+  },
+  {
+   "id": "KLE-032",
+   "depicts": "White hand-lettering on black: a two-line question at the top with a long underline beneath it, then eight lines of hand-lettered body text, with the words NOW and KEEP separately underlined.",
+   "text_verbatim": [
+    "WHO ARE YOU TRYING TO IMPRESS?",
+    "IF YOU GET LUCKY ONE DAY AND A BIG AUDIENCE SHOWS UP FOR WHAT YOU DO, CHANCES ARE THERE WILL BE ONLY A HANDFUL OF PEOPLE WHOSE OPINION MEANS ANYTHING TO YOU, SO YOU MIGHT AS WELL IDENTIFY THOSE PEOPLE NOW, MAKE GIFTS FOR THEM, AND KEEP MAKING GIFTS FOR THEM..."
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "C3",
+   "intent_gap": null,
+   "form": "headline-over-body",
+   "device": "A question heads the card; only two words inside get underlined",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The heading-rule and the two stress underlines survive; the lettered paragraph must be typeset.",
+   "priority": 2,
+   "descriptor": "who-are-you-trying-to-impress",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.33.14 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 3, 2026-08-20",
+   "transcription_correction": "Marked '[book body copy not transcribed]' when the entire card is hand lettering. Same omission as KLE-020. NOW and KEEP are underlined, which is the stress (law KL1).",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "WRONG",
+   "form_audit_note": "Underlined hand-lettered question heading over a hand-lettered body paragraph. Same structure as KLE-009 and KLE-016. Body is hand-set rather than machine-set, so it is the all-hand variant of K42.",
+   "form_was": "lettering-card",
+   "form_correction": "2026-08-21 FORM AUDIT: Underlined hand-lettered question heading over a hand-lettered body paragraph. Same structure as KLE-009 and KLE-016. Body is hand-set rather than machine-set, so it is the all-hand variant of K42."
+  },
+  {
+   "id": "KLE-033",
+   "depicts": "White hand-lettering on black arranged as an arithmetic sum: a circled numeral 5, then a line, a plus sign starting the second line, a long horizontal rule underneath, and a single line below the rule.",
+   "text_verbatim": [
+    "5",
+    "THE ORDINARY",
+    "+ EXTRA ATTENTION",
+    "THE EXTRAORDINARY"
+   ],
+   "intent_primary": "A3",
+   "intent_secondary": "D4",
+   "intent_gap": null,
+   "form": "lettering-card",
+   "device": "Stack the claim as an addition sum; the rule does the equals",
+   "surface_native": "S2",
+   "surface_portable": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The sum layout and rule port directly; the lettering must become type, and the circled numeral a set numeral.",
+   "priority": 1,
+   "descriptor": "ordinary-plus-attention-sum",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.33.24 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "ARGUABLE",
+   "form_audit_note": "NEEDS YOUR RULING, AND IT IS A VOCABULARY GAP. Circled numeral 5, then a literal sum: two terms, a horizontal rule, and a result below it. Type-only, so lettering-card is defensible, but the argument IS the arithmetic layout. The same sum move appears in KLE-001 (two portraits joined by +) and KLE-042 (dad + mom = you). Three instances and no form to hold them.",
+   "form_audit_proposed": "equation"
+  },
+  {
+   "id": "KLE-034",
+   "depicts": "White hand-drawn line art on black: an underlined title above two columns of three outlined ovals each, with straight arrows fanning from each left oval to right ovals, the lines crossing in the middle.",
+   "text_verbatim": [
+    "POSSIBILITIES",
+    "GOOD PERSON",
+    "MEDIOCRE PERSON",
+    "BAD PERSON",
+    "GOOD ART",
+    "MEDIOCRE ART",
+    "BAD ART"
+   ],
+   "intent_primary": "C5",
+   "intent_secondary": "A3",
+   "intent_gap": null,
+   "form": "node-map",
+   "device": "Wire every left node to every right node so the pairing cancels",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 1,
+   "descriptor": "person-to-art-possibilities",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.33.40 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 4, 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Three person nodes mapped to three art nodes by all nine possible arrows. A complete bipartite map, and the exhaustiveness is the point."
+  },
+  {
+   "id": "KLE-035",
+   "depicts": "White hand-lettering on black: the same sentence written out sixteen times on sixteen slightly uneven lines, each ending in a period.",
+   "text_verbatim": [
+    "I WILL NOT ARGUE WITH STRANGERS ON THE INTERNET."
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "D1",
+   "intent_gap": null,
+   "form": "lettering-card",
+   "device": "Write one vow sixteen times so the page reads as punishment lines",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The repetition device ports; the chalkboard read depends on each line being redrawn slightly differently, which set type cannot do.",
+   "priority": 2,
+   "descriptor": "not-argue-with-strangers-repetition",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.33.54 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 4, 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Sixteen identical hand-lettered lines. Type only; the device is punishment-line repetition."
+  },
+  {
+   "id": "KLE-036",
+   "depicts": "White hand-lettering on black: a two-line heading ending in a colon with a heavy underline beneath, then two numbered items marked with circled 1 and circled 2, with RESURRECT underlined in the last line.",
+   "text_verbatim": [
+    "IF YOU CAN'T COME UP WITH YOUR OWN IDEA:",
+    "1 IDENTIFY A POPULAR IDEA THAT YOU DESPISE AND WOULD LIKE TO DESTROY.",
+    "2 FIND AN OLD OPPOSITE IDEA THAT EVERYONE'S FORGOTTEN AND RESURRECT IT."
+   ],
+   "intent_primary": "C3",
+   "intent_secondary": "D5",
+   "intent_gap": null,
+   "form": "numbered-list",
+   "device": "Name the stuck moment in the heading, then give exactly two numbered moves",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "Conditional heading, rule, circled numerals and the single stress underline port; the lettering must be typeset.",
+   "priority": 1,
+   "descriptor": "cant-come-up-with-an-idea-recipe",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.34.06 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "form_was": "checklist",
+   "form_correction": "Not a checklist: no boxes, two numbered steps.",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Underlined conditional heading, circled numerals 1-2, no boxes. Confirms the earlier checklist correction."
+  },
+  {
+   "id": "KLE-037",
+   "depicts": "White hand-drawn boxes, arrows and one oval on black: a title above two top boxes, each arrowing straight down to a bottom box and also diagonally into a central oval, which arrows diagonally out to both bottom boxes.",
+   "text_verbatim": [
+    "POTENTIAL REACTIONS",
+    "THIS IS GOOD",
+    "THIS IS TRASH",
+    "BUT",
+    "I LIKE IT",
+    "I DON'T LIKE IT"
+   ],
+   "intent_primary": "A1",
+   "intent_secondary": "A5",
+   "intent_gap": null,
+   "form": "node-map",
+   "device": "Route the crossing paths through one shared BUT node between the rows",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 1,
+   "descriptor": "potential-reactions-but-node",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.34.17 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "WRONG",
+   "form_audit_note": "No question and no decision condition. Two judgement boxes fan through a BUT pivot into two preference boxes, four arrows, all combinations. That is the same all-combinations bipartite structure as KLE-034, which is filed as node-map. Fails the same flowchart test that produced the KLE-006 and KLE-047 corrections.",
+   "form_was": "flowchart",
+   "form_correction": "2026-08-21 FORM AUDIT: No question and no decision condition. Two judgement boxes fan through a BUT pivot into two preference boxes, four arrows, all combinations. That is the same all-combinations bipartite structure as KLE-034, which is filed as node-map. Fails the same flowchart test that produced the KLE-006 and KLE-047 corrections."
+  },
+  {
+   "id": "KLE-038",
+   "depicts": "White-bordered square panel on a dark ground: a densely hatched sky and hillside, with two skull-headed figures in black silhouette each raising a picket sign. Each sign carries hand-lettering in two stacked lines.",
+   "text_verbatim": [
+    "LESS DESPAIR",
+    "MORE REPAIR"
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "A1",
+   "intent_gap": null,
+   "form": "comic-panel",
+   "device": "Put the slogan pair on protest signs so a claim reads as a demand",
+   "surface_native": "S2",
+   "surface_portable": [
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "IMAGE-AS-IMAGE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The two-sign staging and the rhyming less/more pair port; the hatched skull-figure scene needs a drawn stand-in Simi does not have.",
+   "priority": 2,
+   "descriptor": "less-despair-more-repair-picket-signs",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.34.24 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 4, 2026-08-20",
+   "form_was": "lettering-card",
+   "form_correction": "Not a lettering card. A drawn scene on a hatched ground in a torn frame, and the THIRD image in the two-skull-character series with 4.31.04 and 4.31.17.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Single panel in a torn frame on a hatched ground, two skull characters with picket signs. Confirms the earlier lettering-card correction. Third in the character series with KLE-027 and KLE-028."
+  },
+  {
+   "id": "KLE-039",
+   "depicts": "White hand-lettering on a near-black ground in two columns. Six words in the left column each have a hand-drawn X struck through them; five phrases stand unstruck in the right column.",
+   "text_verbatim": [
+    "SECONDS",
+    "HEARTBEATS",
+    "DAYS",
+    "SUNRISES",
+    "WEEKS",
+    "MONTHS",
+    "MOON PHASES",
+    "QUARTERS",
+    "SEASONS",
+    "YEARS",
+    "THE RETURN OF SPRING"
+   ],
+   "intent_primary": "A3",
+   "intent_secondary": "A2",
+   "intent_gap": null,
+   "form": "struck-pair",
+   "device": "X out the units of one system; leave their replacements clean and unmarked",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The strike marks must stay hand-drawn; the word pairs themselves must be typeset in her display face.",
+   "priority": 1,
+   "descriptor": "seconds-to-heartbeats-struck-pair",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.34.43 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Six struck terms with plain replacements set to the right. Note WEEKS and MONTHS share a single replacement, so the mapping is not strictly one to one."
+  },
+  {
+   "id": "KLE-040",
+   "depicts": "Black hand-lettering on white, ranged left, nine items each preceded by a small empty hand-drawn square. A domain name on the final line is underlined by hand. Lower half of the page is blank.",
+   "text_verbatim": [
+    "SWITCH YOUR PHONE TO AIRPLANE MODE.",
+    "DRAW UP SOME LISTS.",
+    "HIRE A CHILD TO TEACH YOU TO PLAY.",
+    "MAKE A GIFT FOR SOMEONE.",
+    "TIDY UP.",
+    "LIE DOWN FOR A NAP.",
+    "TAKE A LONG WALK.",
+    "GIVE A COPY OF THIS BOOK TO SOMEONE WHO NEEDS TO READ IT.",
+    "SIGN UP FOR MY FREE WEEKLY NEWSLETTER AT: AUSTINKLEON.COM."
+   ],
+   "intent_primary": "D5",
+   "intent_secondary": "C3",
+   "intent_gap": null,
+   "form": "checklist",
+   "device": "Hide the CTA as the last checkbox so the ask inherits the list's momentum",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "BONE",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "Checkbox squares and the URL underline stay drawn; the nine lines must be typed. This one is black-on-white, unlike most of the corpus.",
+   "priority": 1,
+   "descriptor": "closing-checklist-with-newsletter-cta",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.35.04 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Nine items, every one with a square checkbox. Second anchor for the boxes-mean-checklist rule alongside KLE-024."
+  },
+  {
+   "id": "KLE-041",
+   "depicts": "Hand-drawn flowchart, white on black. One question box at the top, YES and NO boxes on either side, both routed down into a single terminal box, which loops back up to the question.",
+   "text_verbatim": [
+    "IS IT WORTH STEALING?",
+    "YES",
+    "NO",
+    "MOVE ON TO THE NEXT THING"
+   ],
+   "intent_primary": "C3",
+   "intent_secondary": "C2",
+   "intent_gap": null,
+   "form": "flowchart",
+   "device": "Send both branches of the binary to the SAME terminal, then loop the terminal back to the question, so the chart's real claim is that the answer never changes what you do next",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "IMAGE-WITH-TYPE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": "Four boxes and five arrows. Nothing here depends on the hand except the wobble.",
+   "priority": 1,
+   "descriptor": "is-it-worth-stealing",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.45.06 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Steal Like an Artist lineage",
+   "attribution_confidence": "CONFIRMED",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Genuine flowchart: a question, a YES/NO branch, and a return path. Both branches converge on the same box, which is the joke, not a structural fault."
+  },
+  {
+   "id": "KLE-042",
+   "depicts": "White line drawing on black. Hand-lettering across the top reads as an equation. Below it three blocky figures: the left with horizontal stripes across its torso, the middle with vertical stripes, holding hands; the right stands apart with a torso of crossed lines forming a grid. A wide hand-drawn brace spans all three and points down to a single lettered word.",
+   "text_verbatim": [
+    "DAD",
+    "+",
+    "MOM",
+    "=",
+    "YOU",
+    "GENETICS"
+   ],
+   "intent_primary": "D2",
+   "intent_secondary": "C2",
+   "intent_gap": null,
+   "form": "equation",
+   "device": "Give each input one visual property; the output literally overlays both",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The combine-two-properties-into-one move ports to any two inputs; the figures need drawing or a flat-shape substitute.",
+   "priority": 1,
+   "descriptor": "dad-plus-mom-equals-you-genetics",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.45.17 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "WRONG",
+   "form_audit_note": "Nothing is exploded. Nothing is separated into components or pulled apart along an axis. It is a literal equation, DAD + MOM = YOU, with three drawn figures under the terms and a brace annotating the whole as GENETICS. This is the THIRD instance of the sum device after KLE-001 and KLE-033, which strengthens the case for adding equation to the vocabulary.",
+   "form_audit_proposed": null,
+   "form_was": "exploded-diagram",
+   "form_correction": "2026-08-21 FORM AUDIT, applied after Simi approved adding `equation` to the vocabulary. Nothing is exploded: no component is separated from an assembly and no axis of disassembly exists. The image is a literal equation, DAD + MOM = YOU, set as three terms with a drawn figure beneath each and a brace annotating the whole as GENETICS. exploded-diagram was the fan-out reaching for the nearest diagram word."
+  },
+  {
+   "id": "KLE-043",
+   "depicts": "White on black. Twelve hand-drawn framed portrait tiles of different faces scattered across the field at varying sizes and tilts, joined by hand-drawn arrows. One arrow enters the lowest tile from beneath a single lettered word; from that tile arrows fan up-left, up, and up-right to three mid tiles, and each on to further tiles.",
+   "text_verbatim": [
+    "START"
+   ],
+   "intent_primary": "C5",
+   "intent_secondary": "C1",
+   "intent_gap": null,
+   "form": "node-map",
+   "device": "Label only the entry node; let every branch run off unlabelled and unended",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The single-entry fan-out structure ports directly; the drawn portrait tiles become photos or typeset name cards.",
+   "priority": 1,
+   "descriptor": "start-node-influence-fanout",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.45.32 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 4, 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "A START portrait fanning out through arrows to eleven further portraits. An influence tree, correctly a node map."
+  },
+  {
+   "id": "KLE-044",
+   "depicts": "White line drawing on black filling the frame: two cliff faces drawn as white outlined masses, one left and one right, separated by a black wedge of empty space that widens downward. A small stick figure stands on the left cliff edge, head bowed toward the gap. Hand-lettering sits inside each cliff mass.",
+   "text_verbatim": [
+    "WHAT WE ARE",
+    "WHAT WE WANT TO BE"
+   ],
+   "intent_primary": "D2",
+   "intent_secondary": "A1",
+   "intent_gap": null,
+   "form": "two-panel-split",
+   "device": "Make the empty space between the two labels the actual subject",
+   "surface_native": "S2",
+   "surface_portable": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "Two labelled masses with a load-bearing void between them ports as flat shapes; only the figure on the edge needs drawing.",
+   "priority": 1,
+   "descriptor": "what-we-are-vs-want-to-be-chasm",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.45.49 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "ARGUABLE",
+   "form_audit_note": "NEEDS YOUR RULING, AND IT QUESTIONS THE FORM ITSELF. This is one continuous drawn scene, two cliff edges with a chasm, not two panels: there is no divider and no frame. More importantly it is now the ONLY record carrying two-panel-split, because the other two uses (KLE-003, KLE-008) were both corrected away from it. A form value that was wrong every other time it was used, and is questionable here, may be a bucket the fan-out invented rather than a real form.",
+   "form_audit_proposed": null
+  },
+  {
+   "id": "KLE-045",
+   "depicts": "White hand-drawn line art on black: a wall clock top-left with an arrow pointing left at it from a hand-lettered label; below, a four-legged table drawn in perspective holding an open book and a fountain pen, with curved arrows pointing at the tabletop and at the table from labels at right.",
+   "text_verbatim": [
+    "THE SCRIPT",
+    "THE PROPS",
+    "THE STAGE"
+   ],
+   "intent_primary": "D2",
+   "intent_secondary": "C4",
+   "intent_gap": null,
+   "form": "annotated-diagram",
+   "device": "Label ordinary objects with theatre roles so a desk reads as a set",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The drawn objects and arrows survive; the three labels must be typed.",
+   "priority": 1,
+   "descriptor": "clock-table-script-props-stage",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.45.58 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "form_was": "annotated-photo",
+   "form_correction": "Not a photograph: clock, desk, book and pen are all hand-drawn.",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Clock, table, book and pen all hand-drawn, three callouts with arrows pointing into the drawing. Confirms the earlier annotated-photo correction and passes the arrows-point-into-it annotation test."
+  },
+  {
+   "id": "KLE-046",
+   "depicts": "White hand-lettered two-column table on black. A vertical rule runs down the centre with a circled VS. at the top; a heading sits over each column, and six ruled rows each hold one term on the left and one on the right.",
+   "text_verbatim": [
+    "GOOD THEFT",
+    "VS.",
+    "BAD THEFT",
+    "HONOR",
+    "DEGRADE",
+    "STUDY",
+    "SKIM",
+    "STEAL FROM MANY",
+    "STEAL FROM ONE",
+    "CREDIT",
+    "PLAGIARIZE",
+    "TRANSFORM",
+    "IMITATE",
+    "REMIX",
+    "RIP OFF"
+   ],
+   "intent_primary": "A1",
+   "intent_secondary": "D5",
+   "intent_gap": null,
+   "form": "comparison-table",
+   "device": "One verb per side per row, so each line reads as a swap",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The centre rule, circled VS. and row rules survive; all 15 terms must be typed.",
+   "priority": 1,
+   "descriptor": "good-theft-vs-bad-theft-table",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.46.10 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "form_was": "struck-pair",
+   "form_correction": "Not a struck pair: nothing is struck. Two hand-ruled columns, six rows, a circled VS. sitting on the divider.",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Hand-ruled 2 columns x 6 rows with a circled VS. on the divider. Confirms the earlier struck-pair correction; nothing is struck."
+  },
+  {
+   "id": "KLE-047",
+   "depicts": "Three stacked stages on black. Top: a numbered hand-lettered line above a row of nine small framed portrait drawings. Middle: grey hand-drawn bracket lines linking the frames down into three grey arrows, with a numbered label between them, and below each arrow a cluster of three of the same portraits. Bottom: three grey arrows leading to three circled question marks over a numbered hand-lettered line.",
+   "text_verbatim": [
+    "GATHER THE BRANCHES ON YOUR TREE",
+    "MIX + MATCH",
+    "MAKE WHAT THEY WOULD MAKE"
+   ],
+   "intent_primary": "C2",
+   "intent_secondary": "C1",
+   "intent_gap": null,
+   "form": "process-diagram",
+   "device": "Reuse the same nine portraits downstream so recombination is visible",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "The three-stage recombination structure and repeated tokens survive; the numbered step lines must be typed.",
+   "priority": 1,
+   "descriptor": "influence-tree-mix-and-match",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 4.46.20 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, verification pass batch 4, 2026-08-20",
+   "form_was": "flowchart",
+   "form_correction": "Not a flowchart: no question, no branch condition, no terminal. Three numbered stages, nine portraits gathered, routed, and recombined into unknowns.",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Three numbered stages: nine portraits gathered, routed through a bus, recombined into three unknowns. No decision condition, so correctly not a flowchart. Confirms the earlier correction."
+  },
+  {
+   "id": "KLE-048",
+   "depicts": "Twelve hand-drawn outlined shapes in a loose 4-column grid, white on black, each with a curved arrow pointing from a hand-lettered caption to the shape. The shapes gain one side at a time, from a flat sliver to a circle.",
+   "text_verbatim": [
+    "ONE IDEA",
+    "TWO IDEAS",
+    "THREE IDEAS",
+    "FOUR IDEAS",
+    "FIVE IDEAS",
+    "SIX IDEAS",
+    "SEVEN IDEAS",
+    "EIGHT IDEAS",
+    "NINE IDEAS",
+    "TEN IDEAS",
+    "...",
+    "∞ IDEAS"
+   ],
+   "intent_primary": "C1",
+   "intent_secondary": "A5",
+   "intent_gap": null,
+   "form": "specimen-grid",
+   "device": "Encode the count in a COUNTABLE feature of the mark (number of sides), not in its size, and end the series with a limit case that turns the count into a joke",
+   "surface_native": "S1",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "IMAGE-WITH-TYPE",
+   "text_bearing": "LABELS",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "Nuance against the earlier read: the mark does not encode quantity by AREA, it encodes it by side count, which is exact and countable. What is still true is that the marks grow across the series, so if this device is ever used for a real count it fails ISOTYPE constraint 1 (repeat, never scale). Kleon is not making a quantity claim here.",
+   "priority": 2,
+   "descriptor": "one-idea-to-infinity",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 9.27.34 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Twelve labelled specimens in a 4x3 grid, a line through polygons to a circle, ending at infinity. A specimen grid whose sequence carries the argument."
+  },
+  {
+   "id": "KLE-049",
+   "depicts": "Two overlapping white hand-drawn circles on black, each holding hand-lettered text; a hand-drawn arrow rises from below into the lens where they overlap, and a hand-lettered line sits under the arrow's tail.",
+   "text_verbatim": [
+    "WHAT YOU LOVE",
+    "WHAT LOVES YOU BACK",
+    "IF YOU'RE LUCKY."
+   ],
+   "intent_primary": "D4",
+   "intent_secondary": "A1",
+   "intent_gap": null,
+   "form": "venn",
+   "device": "Caption the overlap with a hedge, so the diagram undercuts itself",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "BOTH",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "Two circles plus an arrow into the overlap survive; the three text blocks must be typed.",
+   "priority": 1,
+   "descriptor": "what-you-love-venn-if-youre-lucky",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 9.27.54 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Two overlapping circles with an arrow into the intersection and a caption qualifying it."
+  },
+  {
+   "id": "KLE-050",
+   "depicts": "White hand-drawn line chart on black with seven dots falling then rising in a V, each dot annotated with a hand-lettered phrase; a hand-lettered title with an asterisk sits above and an asterisked credit line below.",
+   "text_verbatim": [
+    "THE LIFE OF A PROJECT*",
+    "THIS IS THE BEST IDEA EVER",
+    "OK, THIS IS HARDER THAN I THOUGHT",
+    "THIS IS GONNA TAKE SOME WORK",
+    "THIS SUCKS—AND IT'S BORING",
+    "(DARK NIGHT OF THE SOUL)",
+    "IT WILL BE GOOD TO FINISH BECAUSE I'LL LEARN SOMETHING FOR NEXT TIME",
+    "IT'S DONE AND IT SUCKS, BUT NOT AS BAD AS I THOUGHT",
+    "* STOLEN FROM MY FRIEND MAUREEN MCHUGH"
+   ],
+   "intent_primary": "C6",
+   "intent_secondary": "D1",
+   "intent_gap": null,
+   "form": "line-chart",
+   "device": "Label every point with self-talk, so the curve becomes a script",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS-WITH-TRANSLATION",
+   "ports_note": "Unaxed V-curve with seven annotated dots plus an asterisked credit survives; annotations must be typed.",
+   "priority": 1,
+   "descriptor": "life-of-a-project-curve",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 9.28.06 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "transcription_correction": "2026-08-21 pixel verification: text_verbatim carried 5 of the 7 dot annotations. Restored 'THIS SUCKS—AND IT'S BORING' (dot 4) and 'IT WILL BE GOOD TO FINISH BECAUSE I'LL LEARN SOMETHING FOR NEXT TIME' (dot 6), and reordered all labels to match the curve left to right. Same truncation class as the KLE-017 failure.",
+   "verified_by": "main-loop pixel read, unattributed-set close-out 2026-08-21",
+   "verification_note": "transcription was incomplete, corrected from pixels, see transcription_correction",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Labelled axis-free curve with seven annotated dots. Form correct; the transcription was the defect and is fixed."
+  },
+  {
+   "id": "KLE-051",
+   "depicts": "White hand-drawn L-shaped axis pair on black with no tick marks, a curve rising steeply from the origin to an arrowhead at top right, a drawn airplane above the arrowhead, and one hand-lettered word beside each axis.",
+   "text_verbatim": [
+    "INSIGHT",
+    "DISTANCE"
+   ],
+   "intent_primary": "C6",
+   "intent_secondary": "D2",
+   "intent_gap": null,
+   "form": "line-chart",
+   "device": "Let an object fly off the curve's end so the axis word turns literal",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "LABELED-STRUCTURE",
+   "text_bearing": "LABELS",
+   "register_fit": "BOTH",
+   "ports_verdict": "PORTS",
+   "ports_note": null,
+   "priority": 1,
+   "descriptor": "insight-vs-distance-airplane",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 9.28.16 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "verified_by": "main-loop pixel read, VE14 close-out 2026-08-20",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Two labelled axes and a rising curve, with a drawn plane as the terminal marker."
+  },
+  {
+   "id": "KLE-052",
+   "depicts": "Hand-lettered checklist, white on black. Underlined header, four hand-drawn empty squares, one item each, the last item running to two lines.",
+   "text_verbatim": [
+    "YOU WILL NEED:",
+    "CURIOSITY",
+    "KINDNESS",
+    "STAMINA",
+    "A WILLINGNESS TO LOOK STUPID"
+   ],
+   "intent_primary": "D5",
+   "intent_secondary": "D4",
+   "intent_gap": null,
+   "form": "checklist",
+   "device": "Make the last item of a list of virtues the one nobody would volunteer for, so the list reads as honest rather than aspirational",
+   "surface_native": "S3",
+   "surface_portable": [
+    "S1",
+    "S3",
+    "S4"
+   ],
+   "axis_hand_machine": "HAND",
+   "axis_type_image": "TYPE-AS-IMAGE",
+   "text_bearing": "FULL-COPY",
+   "register_fit": "INK",
+   "ports_verdict": "PORTS",
+   "ports_note": "Already ported: this is the reference behind the studio's list family.",
+   "priority": 1,
+   "descriptor": "you-will-need",
+   "confidence": "high",
+   "producer": "B",
+   "src": "Reference Library/Craft Studies/Austin Kleon/source-images/Screenshot 2026-08-18 at 9.28.27 PM.png",
+   "transcription_verified": true,
+   "source": "Austin Kleon",
+   "work": "Don't Call It Art (2026)",
+   "attribution_confidence": "CONFIRMED",
+   "form_verified": true,
+   "form_checked_by": "main-loop pixel read, FORM AUDIT 2026-08-21",
+   "form_audit_verdict": "CORRECT",
+   "form_audit_note": "Four actual square checkboxes under an underlined header."
+  }
+ ],
+ "coverage": "52 of 52 source images, one record each. The earlier fan-out missed four images entirely (KLE-027 / 041 / 048 / 052); they were written from the pixels on 2026-08-20.",
+ "device_shelf": {
+  "what_this_is": "Shelf one under visuals.md 17c: Kleon's own variant library, complete and attributed, including the devices that will never be adopted. A device crosses into Simi's register only after fusion with a second source, or an explicitly logged solo adopt. Readable twin: Reference Library/Craft Studies/Austin Kleon/DEVICE-CATALOGUE.md - this JSON is the source of truth.",
+  "count": 54,
+  "devices": [
+   {
+    "id": "K1",
+    "name": "Struck-through pair",
+    "sources": [
+     "4.30.54"
+    ],
+    "intent": [
+     "A2",
+     "A3"
+    ],
+    "device": "Kill the old phrase with a hand X and set the new one plain beside it",
+    "provenance": "EXTRACTED",
+    "status": "BUILT"
+   },
+   {
+    "id": "K2",
+    "name": "2x2 quadrant",
+    "sources": [
+     "4.24.38"
+    ],
+    "intent": [
+     "A5"
+    ],
+    "device": "Hand axes with arrowheads, four labels, no legend",
+    "provenance": "EXTRACTED",
+    "status": "BUILT"
+   },
+   {
+    "id": "K3",
+    "name": "Node map",
+    "sources": [
+     "4.33.40"
+    ],
+    "intent": [
+     "C5"
+    ],
+    "device": "Hand ellipses, every left node joined to every right",
+    "provenance": "EXTRACTED",
+    "status": "BUILT"
+   },
+   {
+    "id": "K4",
+    "name": "Decision flowchart",
+    "sources": [
+     "4.45.06"
+    ],
+    "intent": [
+     "C3"
+    ],
+    "device": "Yes/no branches looping back to the question",
+    "provenance": "EXTRACTED",
+    "status": "BUILT"
+   },
+   {
+    "id": "K5",
+    "name": "Checklist",
+    "sources": [
+     "9.28.27",
+     "4.30.26"
+    ],
+    "intent": [
+     "D5"
+    ],
+    "device": "Hand-drawn empty boxes under an underlined header",
+    "provenance": "EXTRACTED",
+    "status": "BUILT"
+   },
+   {
+    "id": "K6",
+    "name": "Escalating polygon series",
+    "sources": [
+     "9.27.34"
+    ],
+    "intent": [
+     "C1"
+    ],
+    "device": "Sides increase one at a time, one idea to infinity",
+    "provenance": "EXTRACTED",
+    "status": "BUILT",
+    "caution": "Count is encoded in side COUNT, not area - but the marks grow, so this is illegal for a real quantity claim under ISOTYPE constraint 1. See KLE-048."
+   },
+   {
+    "id": "K7",
+    "name": "Type as the entire image",
+    "sources": [
+     "4.28.40",
+     "4.33.14"
+    ],
+    "intent": [
+     "D4"
+    ],
+    "device": "One passage, all-caps lettering, wide leading, nothing else on the card",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K8",
+    "name": "Substrate as punchline",
+    "sources": [
+     "4.31.33",
+     "4.27.29"
+    ],
+    "intent": [
+     "D1"
+    ],
+    "device": "Photograph the crumpled or torn paper; the format is the joke",
+    "provenance": "EXTRACTED",
+    "status": "PARTIAL"
+   },
+   {
+    "id": "K9",
+    "name": "Callback panel",
+    "sources": [
+     "4.31.17"
+    ],
+    "intent": [
+     "D7"
+    ],
+    "device": "Four panels where panel 4 repeats panel 1",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K10",
+    "name": "Hatched texture as value",
+    "sources": [
+     "4.34.24"
+    ],
+    "intent": [],
+    "device": "Dense hand-hatching does the work colour normally does",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K11",
+    "name": "Hand-torn border",
+    "sources": [
+     "4.34.24"
+    ],
+    "intent": [],
+    "device": "Rough white frame around a black-ground panel",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K12",
+    "name": "Mix-and-match branching",
+    "sources": [
+     "4.46.20"
+    ],
+    "intent": [
+     "C5",
+     "C2"
+    ],
+    "device": "Gather branches, recombine them, outputs unknown",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K13",
+    "name": "Blackout / erasure",
+    "sources": [
+     "4.24.06"
+    ],
+    "intent": [
+     "PROPOSED"
+    ],
+    "device": "Black out the page; the surviving fragments are the message",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "note": "No intent in the catalogue covers meaning revealed by removal. Tom Phillips lineage."
+   },
+   {
+    "id": "K14",
+    "name": "Halftoned photo in a torn frame",
+    "sources": [
+     "4.24.18",
+     "4.26.40",
+     "4.25.02"
+    ],
+    "intent": [
+     "D3"
+    ],
+    "device": "Push the photo to high-contrast B/W and give it a rough deckled border so it joins the ink register instead of fighting it",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K15",
+    "name": "Numbered circle chapter marker",
+    "sources": [
+     "4.24.18",
+     "4.26.13",
+     "4.25.02"
+    ],
+    "intent": [
+     "C9"
+    ],
+    "device": "A circled numeral sets position in the argument before the claim is read",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K16",
+    "name": "Two-node feedback loop",
+    "sources": [
+     "4.24.50"
+    ],
+    "intent": [
+     "C2"
+    ],
+    "device": "Two phrases, two curved arrows, no branch and no exit - the point is that it never ends",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K17",
+    "name": "Hand-ruled comparison table",
+    "sources": [
+     "4.25.13",
+     "4.46.10"
+    ],
+    "intent": [
+     "A1"
+    ],
+    "device": "Two columns, N rows, hand rules, one concept per row - scales contrast past a single pair",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K18",
+    "name": "Annotated photograph",
+    "sources": [
+     "4.26.13"
+    ],
+    "intent": [
+     "D3"
+    ],
+    "device": "A real photo in a torn frame with hand arrows and lettered labels pointing INTO it",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K19",
+    "name": "Photo with lettered caption",
+    "sources": [
+     "4.26.40"
+    ],
+    "intent": [
+     "D1",
+     "D3"
+    ],
+    "device": "Torn-frame photo, hand caption below",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K20",
+    "name": "The scribble glyph",
+    "sources": [
+     "4.27.29"
+    ],
+    "intent": [],
+    "device": "A dense scribble ball stands for mess, noise, confusion",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K21",
+    "name": "Real stationery substrate",
+    "sources": [
+     "4.28.32",
+     "4.31.57",
+     "4.30.36"
+    ],
+    "intent": [
+     "D1"
+    ],
+    "device": "Photograph ruled loose-leaf or a spiral pad and letter on it; the ground itself is the artifact",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K22",
+    "name": "Attributed quote card",
+    "sources": [
+     "4.28.32",
+     "4.30.26"
+    ],
+    "intent": [
+     "D4"
+    ],
+    "device": "Hand-lettered quote plus an em-dash attribution - the source is always visible",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K23",
+    "name": "Looping numbered list",
+    "sources": [
+     "4.31.57"
+    ],
+    "intent": [
+     "C1",
+     "C2"
+    ],
+    "device": "Step 3 sends you back to step 1 - a list that is secretly a cycle",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K24",
+    "name": "Repetition block",
+    "sources": [
+     "4.33.54"
+    ],
+    "intent": [
+     "D7"
+    ],
+    "device": "Write one sentence sixteen times, chalkboard style - repetition as emphasis and as joke",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K25",
+    "name": "Branching lineage map",
+    "sources": [
+     "4.45.32"
+    ],
+    "intent": [
+     "C5",
+     "C4"
+    ],
+    "device": "START at the base, arrows branching upward to portraits, each branching again",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "note": "Only the entry node is labelled (START). Every branch runs off unlabelled and unended, so the portraits carry identity without names and the map reads as open rather than complete. Found in the 2026-08-20 verification pass."
+   },
+   {
+    "id": "K26",
+    "name": "Annotated arc curve",
+    "sources": [
+     "9.28.06"
+    ],
+    "intent": [
+     "C6",
+     "C7"
+    ],
+    "device": "A hand line with a labelled point at every inflection, dipping to a named low then recovering",
+    "provenance": "EXTRACTED",
+    "status": "FOUND"
+   },
+   {
+    "id": "K27",
+    "name": "The asterisk generalizer",
+    "sources": [
+     "4.28.06"
+    ],
+    "intent": [
+     "A1",
+     "D5"
+    ],
+    "device": "Title the frame with the narrow, concrete case, then footnote the two nouns with '* OR ANYONE ELSE / ** OR ANYTHING ELSE'. The reader learns the specific version, then gets told it was the general law all along.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "One frame can be both a worked example and a universal claim. Our devices force a choice."
+   },
+   {
+    "id": "K28",
+    "name": "Sentence-sandwich photo",
+    "sources": [
+     "4.28.47"
+    ],
+    "intent": [
+     "D6",
+     "D3"
+    ],
+    "device": "Hand-letter the question ABOVE the photo and the answer BELOW it, so the image is the middle term of a sentence rather than an illustration of one.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Makes a photograph carry an argument without a caption that describes it - which visuals.md 15 bans."
+   },
+   {
+    "id": "K29",
+    "name": "Shared pivot node",
+    "sources": [
+     "4.34.17"
+    ],
+    "intent": [
+     "A1",
+     "C3"
+    ],
+    "device": "Two inputs, two outputs, and instead of four labelled arrows, cross the paths through ONE small labelled ellipse ('BUT') that carries the whole reversal.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Four outcomes at a glyph budget of five words. Our flow devices label every edge."
+   },
+   {
+    "id": "K30",
+    "name": "Word-math stack",
+    "sources": [
+     "4.33.24",
+     "4.45.17"
+    ],
+    "intent": [
+     "A3",
+     "D2"
+    ],
+    "device": "Set the claim as arithmetic - term, plus, term, a hand rule doing the work of the equals, result. Strongest when the result word literally contains the operands (ORDINARY + EXTRA ATTENTION = EXTRAORDINARY).",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "A reframe that reads as arithmetic rather than as an opinion. Pure type, zero drawing."
+   },
+   {
+    "id": "K31",
+    "name": "Pattern inheritance",
+    "sources": [
+     "4.45.17"
+    ],
+    "intent": [
+     "D2",
+     "C2"
+    ],
+    "device": "Give each input one distinct hatch (horizontal stripes, vertical stripes); draw the output wearing BOTH hatches superimposed as a grid. Combination shown, not asserted.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "'These two things combined into this one' without colour, and without the reader having to trust an arrow. Achromatic, so it survives our register."
+   },
+   {
+    "id": "K32",
+    "name": "The gap is the subject",
+    "sources": [
+     "4.45.49"
+    ],
+    "intent": [
+     "B1",
+     "C7"
+    ],
+    "device": "Draw two masses in the ink colour, label each, and leave the GROUND between them empty. The unlabelled space is the argument; a small figure at one edge sets the scale.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Distance felt rather than stated, using negative space only. Our magnitude devices all add marks; this one removes them."
+   },
+   {
+    "id": "K33",
+    "name": "Counted loop with an escape",
+    "sources": [
+     "4.25.55"
+    ],
+    "intent": [
+     "C2",
+     "C1"
+    ],
+    "device": "Two nodes, the same edge drawn N times and numbered 1..N, N nested return arcs of growing radius, and one arrow that leaves the system entirely to a terminal statement.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Shows HOW MANY TIMES a loop runs and what falls out of it. Our loop device (K16) cannot count and cannot exit."
+   },
+   {
+    "id": "K34",
+    "name": "Convergence on one terminal",
+    "sources": [
+     "4.27.15",
+     "4.45.06"
+    ],
+    "intent": [
+     "C3"
+    ],
+    "device": "Branch as many times as the situation deserves, then route every leaf into a single terminal box. The claim is that the branching never changed the outcome.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "A decision tree that argues instead of instructing."
+   },
+   {
+    "id": "K35",
+    "name": "Strike on the frame",
+    "sources": [
+     "4.27.15",
+     "4.27.55"
+    ],
+    "intent": [
+     "A3"
+    ],
+    "device": "Put the strike inside the QUESTION or the TITLE, not in the content - X out one word of the header and write the replacement above it, and the whole chart changes subject without redrawing a single box.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Retargeting as a visible edit. K1 strikes the claim; this strikes the frame around it."
+   },
+   {
+    "id": "K36",
+    "name": "Reorder, don't replace",
+    "sources": [
+     "4.26.27"
+    ],
+    "intent": [
+     "A3"
+    ],
+    "device": "Strike the cliche, then build the replacement out of the cliche's OWN words in a new order (PLAY IT SAFE -> MAKE IT SAFE TO PLAY).",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "The strongest form of the struck pair, because the reader does the reordering and feels the reframe as their own."
+   },
+   {
+    "id": "K37",
+    "name": "Struck vocabulary column",
+    "sources": [
+     "4.34.43"
+    ],
+    "intent": [
+     "A1",
+     "A3"
+    ],
+    "device": "Left column of struck words, right column clean, six rows - a whole lexicon swapped at once. Two rows may collapse into one replacement (WEEKS + MONTHS -> MOON PHASES).",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "variant_of": "K1",
+    "unlocks": "Scales the struck pair to a system of measurement rather than a phrase."
+   },
+   {
+    "id": "K38",
+    "name": "Operator on the rule",
+    "sources": [
+     "4.46.10"
+    ],
+    "intent": [
+     "A1"
+    ],
+    "device": "Draw the comparison operator as a circled node sitting ON the vertical divider ('VS.'), between the two column heads, so the header states the frame and the rule carries the operator.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "A two-column table that needs no title. Saves the entire headline glyph budget."
+   },
+   {
+    "id": "K39",
+    "name": "Empty lens, caption from outside",
+    "sources": [
+     "9.27.54"
+    ],
+    "intent": [
+     "A5",
+     "D4"
+    ],
+    "device": "Leave the venn overlap EMPTY, run a leader arrow into it from below, and hand-letter the name outside the circles - where the caption can also undercut the diagram ('IF YOU'RE LUCKY.').",
+    "provenance": "EXTRACTED",
+    "status": "BUILT",
+    "unlocks": "Fixes a live defect: text inside a lens is what figqc flags as text-over-text, and it is why our venn labels are cramped. Also lets the overlap carry a hedge.",
+    "built": {
+     "templates": [
+      "Projects/Infographic Studio/templates/kleon-venn.html",
+      "Projects/Infographic Studio/templates/kleon-venn-bone.html"
+     ],
+     "api": "assets/js/kleon-marks.js -> venn() + leader()",
+     "gate": "scripts/audit.mjs -> lens-empty + lens-caption, fire on data-lens=\"empty\"",
+     "crossing": "SOLO ADOPT, logged 2026-08-20 under visuals.md 17c. Fusion declined because no second source in the corpus holds this move, and the adopt is a fix to a defect our own gate already flags (text inside the lens), not a style import.",
+     "date": "2026-08-20"
+    }
+   },
+   {
+    "id": "K40",
+    "name": "Object off the curve end",
+    "sources": [
+     "9.28.16"
+    ],
+    "intent": [
+     "C6"
+    ],
+    "device": "Two hand axes, one rising curve, and a drawn object flying off the arrowhead that makes the axis word literal (a plane on DISTANCE vs INSIGHT).",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "A trend line with no data and no chart library, where the joke does the labelling. Distinct from K26, which annotates inflections."
+   },
+   {
+    "id": "K41",
+    "name": "The glyph rule",
+    "sources": [
+     "4.25.27"
+    ],
+    "intent": [
+     "C9",
+     "D2"
+    ],
+    "device": "Replace the horizontal rule under a title with a row of tiny drawn pictograms that state the subject (sun, planets, moons under COSMICOMIC PERSPECTIVE).",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "A divider that carries meaning. Our rules are decoration and would fail the strip test."
+   },
+   {
+    "id": "K42",
+    "name": "Drawn headline over typeset body",
+    "sources": [
+     "4.31.26",
+     "4.25.36"
+    ],
+    "intent": [
+     "C9",
+     "D4"
+    ],
+    "device": "Set the claim as an oversized brush-lettered headline and the argument beneath it as ordinary justified serif. The hand does the shout, the machine does the reasoning.",
+    "provenance": "EXTRACTED",
+    "status": "BUILT",
+    "unlocks": "THE PORT ANSWER for the KEEL tension. The README's read - that Kleon's surface cannot be copied without unlocking Simi's typeface - is only true if the hand is the BODY. Kleon himself keeps the hand at display size and lets type carry the prose.",
+    "note": "Second instance found in the 2026-08-20 verification pass on a page the shelf had dismissed as prose. Two instances, one creator: this strengthens the evidence, it does not satisfy the 17c fusion gate, which needs a second SOURCE.",
+    "built": {
+     "templates": [
+      "Projects/Infographic Studio/templates/kleon-claim-page.html",
+      "Projects/Infographic Studio/templates/kleon-claim-page-ink.html"
+     ],
+     "gate": "scripts/audit.mjs -> split-faces, split-scale, split-hand-not-body, split-argument-length; fire on data-split=\"claim-argument\"",
+     "surface": "essay-inline (F3), 1080x824",
+     "crossing": "SOLO ADOPT, logged 2026-08-20 under visuals.md 17c. Fusion declined: no second decoded shelf exists yet, so a claimed fusion would be manufactured. The adopt fills the one structural hole in the template set, which is that nothing else carries a paragraph.",
+     "date": "2026-08-20",
+     "two_modes": "Cream and INK. Simi ruled for two modes on 2026-08-20, overriding the KL3-derived caution that a dark reading page contradicts the corpus. The ruling stands and the cost is recorded in the file: light type on a dark ground is harder to read at length, so the long version belongs on cream.",
+     "body_face": "Inter, inherited from `.tz-dek`, per the register-wide move off Fraunces on 2026-08-20. `class=\"arg tz-dek alt\"` flips the whole argument back to Fraunces in one word. Consequence worth knowing: Bricolage over Inter is grotesque over grotesque, so the split now carries on SCALE and WEIGHT rather than on face contrast, and it sits exactly at the 2.5x gate floor.",
+     "flagged": "2026-08-20, UNRESOLVED. Simi on the Inter build: 'looks like AI slop, I do not know why I do not like the body font.' Undiagnosed, nothing ruled, nothing changed. Leading hypothesis is provenance rather than taste: both source instances carry a SERIF body under the hand claim, so a grotesque body moves the template off the device it implements. Evidence and the four-way test in Projects/Infographic Studio/NEXT.md. Do not ship a publishable artifact off this template until it is ruled."
+    }
+   },
+   {
+    "id": "K43",
+    "name": "The margin voice",
+    "sources": [
+     "4.30.36"
+    ],
+    "intent": [
+     "D1",
+     "D3"
+    ],
+    "device": "Photograph the artifact, then hand-letter the framing line OUTSIDE it, on the ground, rotated to the margin with an arrow pointing in ('SOME NOTES TO MYSELF ->').",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Separates the artifact's voice from the author's voice inside one frame, without a caption bar."
+   },
+   {
+    "id": "K44",
+    "name": "The placeholder",
+    "sources": [
+     "4.30.04",
+     "4.31.33"
+    ],
+    "intent": [
+     "C3"
+    ],
+    "device": "Leave the specific unfilled so one artifact serves every reader: a literal variable in a diagram's copy (\"A BOOK ABOUT X\"), or a ruled blank in a written artifact (\"DEAR ______,\" and an unsigned sign-off). The blank is what makes it a template.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Turns any figure or artifact into something reusable across posts. Two instances in this corpus, a diagram and a letter, which is what shows it is a principle rather than a one-off."
+   },
+   {
+    "id": "K45",
+    "name": "Inverted balloon pair",
+    "sources": [
+     "4.31.04",
+     "4.31.17",
+     "4.34.24"
+    ],
+    "intent": [
+     "A1",
+     "D7"
+    ],
+    "device": "Two speakers in one panel; one balloon solid black with white lettering, the other solid white with black lettering. The ground flip carries the opposition - no labels, no tails needed to tell them apart.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Contrast inside a single panel using only the ground. Attribution [VERIFY] - see KLE-027."
+   },
+   {
+    "id": "K46",
+    "name": "Situation-first swap table",
+    "sources": [
+     "4.28.06"
+    ],
+    "intent": [
+     "A1",
+     "D6"
+    ],
+    "device": "Three columns: WHEN (the trigger), INSTEAD OF (the wrong sentence, in quotes), TRY (the replacement, in quotes). Four rows. The quotes matter - these are things a reader will actually say out loud.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "variant_of": "K17",
+    "unlocks": "Swap advice that tells you WHEN to use it. A two-column swap table cannot."
+   },
+   {
+    "id": "K47",
+    "name": "Bibliography as venn",
+    "sources": [
+     "4.28.59"
+    ],
+    "intent": [
+     "D3",
+     "A5"
+    ],
+    "device": "Draw the topic circles overlapping, then fan arrows OUT of each to hand-lettered author-and-title pairs, titles underlined. The reading list becomes a map of the argument.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Provenance as a picture. Ten sources placed by the job they did, not listed."
+   },
+   {
+    "id": "K48",
+    "name": "Brace as group label",
+    "sources": [
+     "4.45.17"
+    ],
+    "intent": [
+     "C4"
+    ],
+    "device": "A wide hand-drawn brace under N figures, with one word beneath it naming what the group is",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Labels a set without drawing a container around it."
+   },
+   {
+    "id": "K49",
+    "name": "Role-relabel",
+    "sources": [
+     "4.45.58"
+    ],
+    "intent": [
+     "D2"
+    ],
+    "device": "Draw ordinary objects, then label them with a borrowed vocabulary from another domain (clock = THE SCRIPT, desk = THE PROPS, floor = THE STAGE). The metaphor lives entirely in the labels.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "A metaphor that needs no metaphorical drawing. Our D2 devices require illustrating the figurative scene."
+   },
+   {
+    "id": "K50",
+    "name": "Terminal self-reference",
+    "sources": [
+     "4.30.36",
+     "4.35.04"
+    ],
+    "intent": [
+     "D5"
+    ],
+    "device": "Make the last item of the list refer to the list itself ('MAKE DUMB LISTS') or carry the ask ('SIGN UP FOR MY FREE WEEKLY NEWSLETTER AT:'), so the form self-deprecates or the CTA inherits the list's momentum.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "A CTA that does not read as a CTA. Directly usable on every numbered card we ship."
+   },
+   {
+    "id": "K51",
+    "name": "Portrait credit",
+    "sources": [
+     "4.23.42"
+    ],
+    "intent": [
+     "D3",
+     "D4"
+    ],
+    "device": "Credit the source by DRAWING them: portraits of the named people joined by a plus sign under the claim, each captioned with a first name in the same hand.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Attribution without a headshot or a logo, in the same register as the claim. K22 attributes a quote with an em-dash line; this attributes an entire body of work to people, visually."
+   },
+   {
+    "id": "K52",
+    "name": "Repeat the clause, swap one word",
+    "sources": [
+     "4.27.29"
+    ],
+    "intent": [
+     "A3",
+     "D4"
+    ],
+    "device": "Write the sentence, then write it again almost identically and change ONE word, underlining the word that changed. The reader performs the comparison, and the delta is the whole claim (\"to feel the way you FELT\" against \"to feel the way you WANTED to feel\").",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "A reframe that shows its own delta. K1 strikes the wrong version and replaces it; K36 rebuilds the replacement from the cliche's words; this one keeps both versions standing so the reader sees the single word the argument turns on. Pure type, no drawing."
+   },
+   {
+    "id": "K53",
+    "name": "Quote as checklist",
+    "sources": [
+     "4.30.26"
+    ],
+    "intent": [
+     "D5",
+     "D4"
+    ],
+    "device": "Take a borrowed quotation, break it into its verbs, put a hand-drawn empty box in front of each, and keep the em-dash attribution at the bottom. The quote stops being admired and starts being done.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "A form conversion our set does not have: the quote card and the checklist are separate templates, and neither turns someone else's sentence into an action the reader can tick off while still crediting them."
+   },
+   {
+    "id": "K54",
+    "name": "The diegetic sign",
+    "sources": [
+     "4.34.24"
+    ],
+    "intent": [
+     "D4",
+     "D2"
+    ],
+    "device": "Put the claim ON an object inside the drawing rather than on the canvas: a protest sign, a banner, a placard held by a character. The words stop being a caption and become something somebody in the picture is demanding.",
+    "provenance": "EXTRACTED",
+    "status": "FOUND",
+    "unlocks": "Changes the speech act. Every quote and stance device we own STATES a claim; lettering it onto a held sign turns the same words into a demand with a person behind it, at no extra drawing cost beyond a rectangle on a stick."
+   }
+  ],
+  "laws": [
+   {
+    "id": "KL1",
+    "law": "Emphasis in a mono-weight hand is underline, size or ground - never weight.",
+    "evidence": [
+     "4.27.55",
+     "4.34.06",
+     "4.28.59",
+     "4.30.36",
+     "4.35.04"
+    ],
+    "note": "A Sharpie has one weight. Every stress in 27 images is carried by an underline, a size jump, or a ground flip. Consequence for our templates: a hand layer must not fake bold."
+   },
+   {
+    "id": "KL2",
+    "law": "The underline is the hand register's italic - titles of works are underlined.",
+    "evidence": [
+     "4.28.59",
+     "4.35.04"
+    ],
+    "note": "Typographic convention preserved inside handwriting, not abandoned by it."
+   },
+   {
+    "id": "KL3",
+    "law": "The ground flips by page FUNCTION, not by taste.",
+    "evidence": [
+     "4.31.26",
+     "4.35.04",
+     "4.25.02"
+    ],
+    "note": "Observed, n=3 plus the wider set: drawn device pages run white-on-black; pages carrying typeset reading matter and the back-of-book action list run black-on-white. Hypothesis, not yet a law - flagged rather than adopted."
+   },
+   {
+    "id": "KL4",
+    "law": "Every photograph is high-contrast B/W inside a torn white frame.",
+    "evidence": [
+     "4.25.02",
+     "4.26.27",
+     "4.28.47",
+     "4.30.36",
+     "4.31.04"
+    ],
+    "note": "Confirmed across the closing pass. This is the method that lets a real photo join a drawn register instead of fighting it."
+   },
+   {
+    "id": "KL5",
+    "law": "The claim is drawn; the argument is typeset.",
+    "evidence": [
+     "4.31.26"
+    ],
+    "note": "Generalises K42 and settles the KEEL port question."
+   },
+   {
+    "id": "KL6",
+    "law": "Structure is demoted with a THIRD VALUE, not with a thinner stroke.",
+    "evidence": [
+     "4.46.20"
+    ],
+    "note": "The corpus is achromatic in HUE, but not two-tone. Where wiring would compete with content, the connectors are drawn in mid-grey while the content stays full-strength bone. This is the value law of visuals.md §6 arrived at from the other direction: fidelity and value carry the role, and a hierarchy needs three steps, not two. Corrects the earlier 'entirely achromatic' note, which was true about hue and misleading about value."
+   }
+  ],
+  "build_log": [
+   {
+    "date": "2026-08-20",
+    "device": "K39",
+    "what": "Built into the venn templates in both registers, with the empty-lens rule enforced by audit.mjs rather than written down. The API places the two labels from the same geometry it draws with, so new copy re-fits into the lune instead of drifting into the lens. Negative-tested: moving the caption into the lens fails the audit 2 hard, score 47."
+   },
+   {
+    "date": "2026-08-20",
+    "device": "K42",
+    "what": "Built as kleon-claim-page.html. The split is enforced rather than trusted: different faces, claim at >=2.5x the body, and the hand face banned from the body per KL5. Negative-tested by collapsing the split to one face at 1.3x, which fails 2 hard. The body size came from the glyph floor rather than from taste: 1.76% of the 680px column is 11.97px, and a 1080 canvas scales by 0.63, so body type must be >=19px on canvas. Set at 26px, landing at ~16px in the column. Surface gap found: the taxonomy's label_word_budget governs LABELS, and this device is a reading page, so no surface in the table describes it."
+   },
+   {
+    "date": "2026-08-20",
+    "device": "K42",
+    "what": "Second pass on Simi's call: body moved to Inter and a dark twin added, so the device ships as a two-mode pair. Inter is installed at weight 400 with NO ITALIC, which made the old <em> unbuildable. Law KL1 from this same corpus answered it: in a mono-weight register emphasis is an underline, never weight. The stress is now drawn on the mark layer, which is the corpus teaching the port how to survive its own font lock."
+   }
+  ],
+  "not_a_device": [
+   {
+    "src": "4.24.23",
+    "why": "title fragment"
+   },
+   {
+    "src": "4.34.06",
+    "why": "instance only. Conditional header plus two numbered steps is the D5 list family already covered by K5; it fails the 17b test because our numbered-list template does this job today. Kept as evidence for law KL1 (underline as the only stress in a mono-weight hand)."
+   }
+  ],
+  "accountability": "Every one of the 52 images resolves to one of three states: cited by at least one device, cited as evidence for a law, or listed in not_a_device with a reason. Audited 2026-08-20, zero orphans.",
+  "verification_notes": [
+   {
+    "date": "2026-08-20",
+    "batch": 1,
+    "finding": "6 records verified. All 6 transcriptions correct. THREE form errors (KLE-003, KLE-006, KLE-008), all the same drift toward a small vocabulary, and TWO register_fit errors (KLE-001, KLE-004 marked INK while their own `depicts` field describes black on white). New: `4.23.42` was listed as not-a-device on the strength of the word 'cover'; it is a claim card with drawn portrait credits, now device K51. Running tally of agent-record error rate: transcriptions 29/29 correct, form 8/29 wrong."
+   },
+   {
+    "date": "2026-08-20",
+    "batch": 2,
+    "finding": "6 verified. TWO transcriptions incomplete (KLE-019 lost the entire Sally Mann quote; KLE-020 was marked 'body copy not transcribed' when the whole image is hand lettering). ONE form error (KLE-010). The important find: `4.25.36` was on the not-a-device list as 'body prose page' and is in fact a SECOND instance of K42, the hand headline over typeset body. Two of the four not-a-device rulings have now failed on inspection, which makes that list the least reliable thing on the shelf: it was written from filenames and glances rather than from the images."
+   },
+   {
+    "date": "2026-08-20",
+    "batch": 3,
+    "finding": "5 verified. ONE transcription gap (KLE-032, the third '[body copy not transcribed]' on a card that is entirely hand lettering, so the pattern is systematic rather than incidental: the fan-out treated hand lettering as body copy whenever the passage ran long). ONE form error (KLE-031). Attribution narrowing on the [VERIFY] pair: `4.31.17` and `4.31.04` share the same two skull-headed characters, the same hatched ground and the same black-balloon-against-white-balloon grammar, so they are one series. Either both are Kleon's or neither is. That halves the question without answering it."
+   },
+   {
+    "date": "2026-08-20",
+    "batch": 4,
+    "finding": "5 verified, all transcriptions correct. TWO form errors (KLE-038, KLE-047). ATTRIBUTION: the [VERIFY] set is a TRIO, not a pair. `4.31.04`, `4.31.17` and `4.34.24` share the same two skull-headed characters, hatched ground, torn frame and balloon grammar. Three images of one series is enough to say it is a consistent body of work; it is still not external proof of authorship. CRAFT CORRECTION: `4.46.20` routes its structure in MID-GREY, not bone. The corpus read 'entirely achromatic' is still true (no hue anywhere in 52 images), but the implied 'two values only' was wrong. He demotes structure with a THIRD VALUE so the portraits stay the content and the wiring recedes. Recorded as law KL6."
+   }
+  ]
+ },
+ "form_audit": {
+  "ran": "2026-08-21",
+  "scope": "all 52 records, every one opened against its source image",
+  "result": {
+   "correct": 39,
+   "wrong": 9,
+   "arguable": 4
+  },
+  "applied": 9,
+  "held": [
+   "4 arguable records still need Simi's ruling: KLE-012, KLE-016, KLE-033, KLE-044."
+  ],
+  "error_rate": "9 of 52 wrong, 17%. The VE14 spot-check estimated 5 of 23, 22%, so the drift it warned about was real and roughly the size it predicted.",
+  "the_pattern": "Every single miss is a repeat of a class the earlier passes had ALREADY identified and corrected elsewhere. checklist over numbered-list was corrected 3 times and missed on KLE-025. lettering-card over headline-over-body was corrected on KLE-010 and missed on KLE-009, KLE-029, KLE-032. flowchart with no branch was corrected on KLE-006 and KLE-047 and missed on KLE-011 and KLE-037. KLE-007 is the twin of KLE-003 and KLE-003's own correction note names KLE-007's source file. The fan-out did not fail to LEARN the rule, it failed to SWEEP the rule across every record once it had learned it. A per-record form_verified flag now exists so a partial sweep is visible instead of silent.",
+  "vocabulary_findings": [
+   "ADD `equation`: three instances now (KLE-001 portrait sum, KLE-033 term-over-rule sum, KLE-042 dad+mom=you). KLE-042 is currently filed as exploded-diagram, which is simply wrong, and cannot be fixed until this term exists.",
+   "SPLIT `lettering-card`: it holds both four-word statements (KLE-004) and full pages of running prose (KLE-020). If templates key off form, those are different templates.",
+   "QUESTION `two-panel-split`: all three uses were wrong or arguable. KLE-003 and KLE-008 were corrected away from it; KLE-044, the only remaining holder, is one continuous scene with no divider. It may be a bucket the fan-out invented.",
+   "RULE ESTABLISHED, annotated vs captioned: annotation points INTO the image (KLE-012, KLE-045); captions bracket it (KLE-014, KLE-021). This is what made KLE-021 decidable.",
+   "RULE CONFIRMED, checklist vs numbered-list: boxes mean checklist (KLE-024, KLE-040, KLE-052), numerals never do."
+  ],
+  "still_open": "4 arguable records await a ruling: KLE-012, KLE-016, KLE-033, KLE-044. Details in each record's form_audit_note.",
+  "equation_added": "2026-08-21: Simi approved `equation`. KLE-042 corrected from exploded-diagram. exploded-diagram now has zero instances and is marked RESERVED, UNUSED rather than deleted, per one-name-one-thing."
+ },
+ "form_vocabulary": {
+  "_comment": "THE FORM VOCABULARY. Created 2026-08-21. Until now this vocabulary had NO home: `method` records that it was 'shipped verbatim in every prompt', but those prompts ended with the run, so no form value on this shelf could be checked against a definition. That is the root cause of the 17% form error rate the audit found. Each term now carries a definition AND a discriminating test, written to be applied by someone looking only at the image. Scope: this shelf. If a second creator shelf is added under P1, promote this to a Bible-level file and point both shelves at it rather than copying it.",
+  "created": "2026-08-21",
+  "scope": "Infographic-Bible_Kleon-Extraction_v1.json",
+  "how_to_use": "Assign a form only if its discriminating test passes. If two tests pass, record the conflict rather than picking; see KLE-012 and KLE-016.",
+  "terms": {
+   "annotated-diagram": {
+    "definition": "A drawn (not photographed) subject carrying callout labels whose arrows point INTO the artwork.",
+    "test": "Is the subject drawn rather than photographed, AND do labels point into it? Both must hold.",
+    "instances": 1,
+    "ids": [
+     "KLE-045"
+    ]
+   },
+   "annotated-photo": {
+    "definition": "A photograph carrying callout labels whose arrows point INTO the image.",
+    "test": "Arrows must enter the picture. Lettering merely placed above or below it is a caption, not annotation, and the record is artifact-photo.",
+    "instances": 1,
+    "ids": [
+     "KLE-012"
+    ]
+   },
+   "artifact-photo": {
+    "definition": "A photograph of a physical object, page or scene, optionally captioned above or below.",
+    "test": "Is the subject captured rather than drawn, with no label pointing into it?",
+    "instances": 4,
+    "ids": [
+     "KLE-002",
+     "KLE-014",
+     "KLE-021",
+     "KLE-030"
+    ]
+   },
+   "chapter-opener": {
+    "definition": "A circled section numeral, an oversized lettered command, and a halftone photograph in a torn frame.",
+    "test": "Is there a circled numeral AND an oversized command? The photo may also carry annotation without changing the form.",
+    "instances": 2,
+    "ids": [
+     "KLE-003",
+     "KLE-007"
+    ]
+   },
+   "checklist": {
+    "definition": "Items each preceded by an empty hand-drawn box.",
+    "test": "Are there boxes? Boxes mean checklist. Numerals never do.",
+    "instances": 3,
+    "ids": [
+     "KLE-024",
+     "KLE-040",
+     "KLE-052"
+    ]
+   },
+   "comic-panel": {
+    "definition": "A single framed drawn scene with characters and speech balloons.",
+    "test": "One frame. Two or more frames is multi-panel-comic.",
+    "instances": 2,
+    "ids": [
+     "KLE-027",
+     "KLE-038"
+    ]
+   },
+   "comparison-table": {
+    "definition": "Hand-ruled columns and rows, one concept per row, compared across columns.",
+    "test": "Are there ruled cells? A ruled grid is a table even when the comparison is binary. Nothing is struck.",
+    "instances": 3,
+    "ids": [
+     "KLE-008",
+     "KLE-018",
+     "KLE-046"
+    ]
+   },
+   "equation": {
+    "definition": "Terms combined by drawn operators (+, =, or a horizontal rule acting as a fraction bar) to produce a result. The arithmetic layout IS the argument.",
+    "test": "Is there an operator or a rule line doing the work of one, with a result? Added 2026-08-21.",
+    "instances": 1,
+    "ids": [
+     "KLE-042"
+    ]
+   },
+   "exploded-diagram": {
+    "definition": "RESERVED, CURRENTLY UNUSED. A subject separated into its components along an axis of disassembly.",
+    "test": "Is a whole pulled apart into labelled parts? Its only holder, KLE-042, was moved to equation on 2026-08-21. Zero instances remain.",
+    "instances": 0,
+    "ids": []
+   },
+   "flowchart": {
+    "definition": "Boxed steps with at least one decision question and a branch, terminating in an outcome.",
+    "test": "Is there a QUESTION with a branch condition? No branch means loop-diagram, node-map or process-diagram. This is the single most-drifted term in the set.",
+    "instances": 3,
+    "ids": [
+     "KLE-015",
+     "KLE-023",
+     "KLE-041"
+    ]
+   },
+   "headline-over-body": {
+    "definition": "A display headline over a running body paragraph.",
+    "test": "Is there a heading with body copy beneath it? Machine-set body is device K42, the register clash; hand-set body is the all-hand variant. Both are this form.",
+    "instances": 4,
+    "ids": [
+     "KLE-009",
+     "KLE-010",
+     "KLE-029",
+     "KLE-032"
+    ]
+   },
+   "lettering-card": {
+    "definition": "Type-only, no illustration and no body copy beneath a heading.",
+    "test": "Is it purely lettering with no heading-plus-body structure? See open_questions: this term currently spans a four-word statement and a full page of prose.",
+    "instances": 6,
+    "ids": [
+     "KLE-001",
+     "KLE-004",
+     "KLE-016",
+     "KLE-020",
+     "KLE-033",
+     "KLE-035"
+    ]
+   },
+   "line-chart": {
+    "definition": "A plotted curve, with or without drawn axes, carrying labelled points.",
+    "test": "Is there a continuous curve or plotted line reading left to right?",
+    "instances": 2,
+    "ids": [
+     "KLE-050",
+     "KLE-051"
+    ]
+   },
+   "loop-diagram": {
+    "definition": "Nodes joined by arrows that close a cycle. May be counted and may carry an exit.",
+    "test": "Do the arrows return to their origin? A cycle with no branch condition is this, not a flowchart.",
+    "instances": 2,
+    "ids": [
+     "KLE-006",
+     "KLE-011"
+    ]
+   },
+   "multi-panel-comic": {
+    "definition": "Two or more framed drawn scenes read in sequence.",
+    "test": "Count the frames. More than one.",
+    "instances": 1,
+    "ids": [
+     "KLE-028"
+    ]
+   },
+   "node-map": {
+    "definition": "Labelled nodes joined by arrows showing mapping or fan-out, with no decision condition and no cycle.",
+    "test": "Are relationships mapped without a question being asked? Exhaustive all-combinations mapping belongs here.",
+    "instances": 3,
+    "ids": [
+     "KLE-034",
+     "KLE-037",
+     "KLE-043"
+    ]
+   },
+   "numbered-list": {
+    "definition": "Items each preceded by a numeral, usually circled, with no boxes.",
+    "test": "Are there numerals and no boxes? Corrected five times; the most common misfile is checklist.",
+    "instances": 4,
+    "ids": [
+     "KLE-017",
+     "KLE-025",
+     "KLE-031",
+     "KLE-036"
+    ]
+   },
+   "process-diagram": {
+    "definition": "Numbered stages transforming inputs into outputs, with no decision condition.",
+    "test": "Are there sequential stages that transform something, without a branch question?",
+    "instances": 1,
+    "ids": [
+     "KLE-047"
+    ]
+   },
+   "quadrant": {
+    "definition": "Crossed axes with labelled poles producing four labelled cells.",
+    "test": "Are there two crossed axes making four cells?",
+    "instances": 1,
+    "ids": [
+     "KLE-005"
+    ]
+   },
+   "quote-card": {
+    "definition": "A borrowed quotation set with its attribution.",
+    "test": "Is the text someone else's words, credited? The substrate, notebook or plain ground, does not change the form.",
+    "instances": 1,
+    "ids": [
+     "KLE-019"
+    ]
+   },
+   "specimen-grid": {
+    "definition": "Labelled specimens arrayed in a grid, where the sequence or the set carries the argument.",
+    "test": "Are there repeated comparable items in a grid, each labelled?",
+    "instances": 1,
+    "ids": [
+     "KLE-048"
+    ]
+   },
+   "struck-pair": {
+    "definition": "A struck term with its replacement set plain beside it, one or many rows.",
+    "test": "Is something crossed out with a replacement beside it? A ruled grid with nothing struck is comparison-table.",
+    "instances": 3,
+    "ids": [
+     "KLE-013",
+     "KLE-026",
+     "KLE-039"
+    ]
+   },
+   "two-panel-split": {
+    "definition": "RESERVED, UNDER REVIEW. Two framed panels set side by side.",
+    "test": "See open_questions. All three historic uses were wrong or arguable. Do not assign without ruling on whether this form is real.",
+    "instances": 1,
+    "ids": [
+     "KLE-044"
+    ]
+   },
+   "venn": {
+    "definition": "Overlapping circles whose intersection carries meaning.",
+    "test": "Do the sets overlap, and does the overlap mean something?",
+    "instances": 2,
+    "ids": [
+     "KLE-022",
+     "KLE-049"
+    ]
+   }
+  },
+  "open_questions": [
+   "lettering-card spans a four-word statement (KLE-004) and a full page of running prose (KLE-020). If templates key off form, split it.",
+   "two-panel-split: is it a real form? KLE-003 and KLE-008 were corrected away from it and KLE-044, its only holder, is one continuous scene with no divider.",
+   "equation candidates awaiting a ruling: KLE-001 (two portraits joined by +) and KLE-033 (terms over a rule). Both currently lettering-card. Only KLE-042 was moved, per Simi's instruction.",
+   "KLE-012 and KLE-016 each pass two tests. Unresolved by design."
+  ]
+ }
+}

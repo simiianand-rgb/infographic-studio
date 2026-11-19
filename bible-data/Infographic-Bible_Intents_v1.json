@@ -1,0 +1,816 @@
+{
+ "version": "1",
+ "generated_by": "hand-migrated from Projects/Infographic Studio/visuals.md 1 and 12, 2026-08-19 | 2026-08-19: seven mine pointers rewritten to the role-contract renders; C7, D3, D1 and B1 moved off empty.",
+ "groups": {
+  "A": {
+   "name": "SIMULTANEITY",
+   "law": "prose is serial, sight is parallel"
+  },
+  "B": {
+   "name": "MAGNITUDE",
+   "law": "prose states, space makes you feel"
+  },
+  "C": {
+   "name": "TOPOLOGY",
+   "law": "prose must linearize a shape"
+  },
+  "D": {
+   "name": "RECOGNITION",
+   "law": "an image is, prose only describes"
+  },
+  "E": {
+   "name": "INSTRUMENT",
+   "law": "prose tells you what to do; an instrument lets you do it"
+  }
+ },
+ "surfaces": [
+  {
+   "code": "S1",
+   "name": "INLINE",
+   "where": "essay body (Substack / FOLIO)",
+   "aspect": "~680px column, any height",
+   "dwell": "3-10s, reader already committed",
+   "text_budget": "up to ~40 words",
+   "min_glyph_pct": 1.5,
+   "register": "BONE"
+  },
+  {
+   "code": "S2",
+   "name": "HERO / COVER",
+   "where": "article cover, OG image",
+   "aspect": "16:9 or 1200x630",
+   "dwell": "<1s, competing with everything",
+   "text_budget": "<=6 words, often 0",
+   "min_glyph_pct": 6.0,
+   "register": "INK"
+  },
+  {
+   "code": "S3",
+   "name": "SOCIAL CARD",
+   "where": "LinkedIn / Threads / Substack Note",
+   "aspect": "4:5, 1080x1350",
+   "dwell": "1-3s in feed",
+   "text_budget": "<=12 words",
+   "min_glyph_pct": 3.5,
+   "register": "INK"
+  },
+  {
+   "code": "S4",
+   "name": "VIDEO FRAME",
+   "where": "HTML -> motion -> b-roll",
+   "aspect": "16:9, 1920x1080",
+   "dwell": "2-6s, cannot be re-read",
+   "text_budget": "<=7 words",
+   "min_glyph_pct": 5.5,
+   "register": "INK"
+  }
+ ],
+ "intents": [
+  {
+   "code": "A1",
+   "group": "A",
+   "name": "Contrast",
+   "gloss": "two things differ",
+   "prose_failure": "\"Unlike X, Y is...\" forces the reader to hold X in memory while reading Y",
+   "forms": [
+    "side-by-side panels",
+    "split frame",
+    "before/after"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/outputs/role-contract-proof/v01_20260819_1525.html",
+    "render": "Projects/Infographic Studio/outputs/role-contract-proof/intents/A1-C5_grid-vs-graph.png",
+    "register": "BONE",
+    "note": "Grid of boxed notes beside the same notes as nodes, one heavy path traced through. Role contract applied: described / living / insight, fidelity carrying the role. visuals.md 14.",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "A2",
+   "group": "A",
+   "name": "Elimination / negation",
+   "gloss": "what it is not",
+   "prose_failure": "Negation in prose is weak; readers remember the negated thing",
+   "forms": [
+    "struck-through pair",
+    "crossed-out word",
+    "ghosted option"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/kleon-struck-pair.html",
+    "render": "Projects/Infographic Studio/outputs/kleon-struck-pair/v03_20260818_2308.png",
+    "register": "INK",
+    "note": "audit passed, zero hard fails",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "A3",
+   "group": "A",
+   "name": "Reframe / inversion",
+   "gloss": "you think A, it's actually B",
+   "prose_failure": "This is deny-replace, which the anti-ai gate BANS as a sentence. Drawn, it survives",
+   "forms": [
+    "two-panel flip",
+    "rotated diagram",
+    "same data re-axed"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/outputs/role-contract-proof/v01_20260819_1525.html",
+    "render": "Projects/Infographic Studio/outputs/role-contract-proof/intents/A3_door-and-wall.png",
+    "register": "BONE",
+    "note": "The identical door drawn twice, wall present then removed; only the surround changes. Role contract applied: described / living / insight, fidelity carrying the role. visuals.md 14.",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "A4",
+   "group": "A",
+   "name": "Tradeoff",
+   "gloss": "you cannot have both",
+   "prose_failure": "Prose states a tension; it cannot let you test it",
+   "forms": [
+    "frontier curve",
+    "2x2",
+    "slider",
+    "seesaw"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/tradeoff-frontier.html",
+    "render": "Projects/Infographic Studio/outputs/tradeoff-frontier/v01_20260822_1624.png",
+    "register": "KEEL (renders in DATUM)",
+    "note": "§17c FUSION. Lenny's INT-008 two-tone-header-one-body (assert the distinction once, then let rows read as neutral parallel statements) fused with Codie's INT-041 grey-path-versus-marked-path (render the losing option neutral with dashed connectors, the winning one marked and solid; line treatment carries the verdict so no label says 'bad'). Fused into a tradeoff where BOTH columns are stated fairly and only the cost line differs. A tradeoff that hides one side is a pitch.",
+    "producer": "B",
+    "built": "2026-08-22"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "A5",
+   "group": "A",
+   "name": "Categorization",
+   "gloss": "where does this fall",
+   "prose_failure": "Definitional prose is dry and unmemorable",
+   "forms": [
+    "2x2 matrix",
+    "quadrant",
+    "venn",
+    "concentric rings"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/kleon-quadrant.html",
+    "render": "Projects/Infographic Studio/outputs/kleon-quadrant/v04_20260818_2309.png",
+    "register": "INK",
+    "note": "audit passed, zero hard fails",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "B1",
+   "group": "B",
+   "name": "Magnitude / scale",
+   "gloss": "how big, felt",
+   "prose_failure": "Large numbers are symbols. \"3.2 million\" registers as \"big\" and nothing more",
+   "forms": [
+    "unit grid tiled to scale",
+    "nested scale",
+    "one-thing-vs-another"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/outputs/role-contract-proof/v01_20260819_1525.html",
+    "render": "Projects/Infographic Studio/outputs/role-contract-proof/intents/B1_unfurnished-army.png",
+    "register": "BONE",
+    "note": "Magnitude by absence; eight empty chairs on leaders around one loosely drawn worker. Role contract applied: described / living / insight, fidelity carrying the role. visuals.md 14.",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "B2",
+   "group": "B",
+   "name": "Proportion",
+   "gloss": "share of a whole",
+   "prose_failure": "Percentages compare poorly across several categories",
+   "forms": [
+    "part-of-whole grid",
+    "waffle",
+    "stacked bar",
+    "treemap"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/handdrawn-unit-grid.html",
+    "render": "Projects/Infographic Studio/outputs/_hd-unit-grid/v04_20260811_1149.png",
+    "register": "BONE",
+    "note": "orphaned archetype, scores 100/100, awaiting re-skin",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "B3",
+   "group": "B",
+   "name": "Distribution",
+   "gloss": "what's typical, what's an outlier",
+   "prose_failure": "\"Most people...\" hides the shape entirely",
+   "forms": [
+    "histogram",
+    "dot plot",
+    "beeswarm",
+    "jitter"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/ranked-protagonist.html",
+    "render": "Projects/Infographic Studio/outputs/ranked-protagonist/v01_20260822_1617.png",
+    "register": "KEEL (renders in DATUM)",
+    "note": "§17c FUSION. Lenny's INT-029/031 ranked table-that-is-a-chart (hand-drawn circled numerals in a typeset frame, the label riding the end of its own bar) fused with Codie's INT-038 protagonist bar (paint only the bar you are arguing for, leave the rest neutral). Lenny's ranks and argues nothing; Codie argues and compares only two. Fused: the whole field ranked, with exactly one row marked. The ranking is the evidence, the marked row is the claim. Unblocks `ranked-bars`, which was single-source and could never cross.",
+    "producer": "B",
+    "built": "2026-08-22"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "B4",
+   "group": "B",
+   "name": "Uncertainty / range",
+   "gloss": "we don't know exactly",
+   "prose_failure": "Prose either overclaims or hedges into mush",
+   "forms": [
+    "error bars",
+    "fan chart",
+    "range band",
+    "shaded cone"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/range-honest.html",
+    "render": "Projects/Infographic Studio/outputs/range-honest/v01_20260822_1617.png",
+    "register": "KEEL (renders in DATUM)",
+    "note": "§17c FUSION. Lenny's INT-027 ghost bar (solid = counted, dashed low-opacity = projected; certainty separated by RENDERING, never by a legend) fused with Codie's INT-047, which contributes two things: the filled-versus-ring state dot as a free indicator, and — the part that matters more — labelling the TAILS WITH WHAT THEY WOULD MEAN rather than with values. Both sources independently solve 'show state by rendering'; Codie adds the semantics of the ends that Lenny's leaves silent. Carries a grounding rule in the frame: a range with no named source is a guess wearing a chart. Unblocks `ghost-bar`.",
+    "producer": "B",
+    "built": "2026-08-22"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "C1",
+   "group": "C",
+   "name": "Sequence / progression",
+   "gloss": "order matters",
+   "prose_failure": "Prose gives order but not pace or distance between steps",
+   "forms": [
+    "timeline",
+    "staircase",
+    "numbered path",
+    "escalating series"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/outputs/role-contract-proof/v01_20260819_1525.html",
+    "render": "Projects/Infographic Studio/outputs/role-contract-proof/intents/C1_ladder.png",
+    "register": "BONE",
+    "note": "Labelled rungs with two sunk below the ground line; the climber is the loosest mark in the frame. Role contract applied: described / living / insight, fidelity carrying the role. visuals.md 14.",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "C2",
+   "group": "C",
+   "name": "Process / mechanism",
+   "gloss": "how it actually works",
+   "prose_failure": "Prose describes a machine one part at a time; the machine runs all at once",
+   "forms": [
+    "exploded diagram",
+    "flow with feedback loop",
+    "cutaway"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/handdrawn-annotated.html",
+    "render": "Projects/Infographic Studio/outputs/_hd-annotated/v03_20260811_1150.png",
+    "register": "BONE",
+    "note": "orphaned archetype, scores 100/100, awaiting re-skin",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "C3",
+   "group": "C",
+   "name": "Decision",
+   "gloss": "what should I do",
+   "prose_failure": "Nested conditionals in prose are unreadable",
+   "forms": [
+    "decision tree",
+    "yes/no flowchart"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/kleon-flowchart.html",
+    "render": "Projects/Infographic Studio/outputs/kleon-flowchart/v02_20260818_2302.png",
+    "register": "INK",
+    "note": "audit passed, zero hard fails",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "C4",
+   "group": "C",
+   "name": "Structure / hierarchy",
+   "gloss": "what contains what",
+   "prose_failure": "Nesting depth is invisible in a paragraph",
+   "forms": [
+    "tree",
+    "nested boxes",
+    "org chart",
+    "layer stack"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/hierarchy-tree.html",
+    "render": "Projects/Infographic Studio/outputs/hierarchy-tree/v01_20260822_1624.png",
+    "register": "KEEL (renders in DATUM)",
+    "note": "NOT a crossing. A nested tree is a general structural convention, not a device decoded from any corpus, so nothing needed fusing. One rationed mark on the branch being argued (§18); depth carries the structure.",
+    "producer": "B",
+    "built": "2026-08-22"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "C5",
+   "group": "C",
+   "name": "Network",
+   "gloss": "who connects to whom",
+   "prose_failure": "Prose cannot express \"everything touches everything\"",
+   "forms": [
+    "node-link",
+    "lattice",
+    "hub-and-spoke",
+    "radial"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/kleon-node-map.html",
+    "render": "Projects/Infographic Studio/outputs/kleon-node-map/v01_20260818_2301.png",
+    "register": "INK",
+    "note": "audit passed, zero hard fails",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "C6",
+   "group": "C",
+   "name": "Change over time",
+   "gloss": "trend",
+   "prose_failure": "A list of yearly values is not a shape",
+   "forms": [
+    "line",
+    "slope graph",
+    "sparkline",
+    "small multiples"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/slope-finding.html",
+    "render": "Projects/Infographic Studio/outputs/slope-finding/v01_20260822_1624.png",
+    "register": "KEEL (renders in DATUM)",
+    "note": "§17c LOGGED SOLO ADOPT. Device: number-as-headline (title the chart with its FINDING, never its topic). Single source: Lenny's INT-014/025/026/030. Fusion declined because this is a near-universal editorial convention rather than anyone's property; §17c permits a solo adopt when the device, source and reason are logged, and this is that log. Everything else is generic slope-graph convention.",
+    "producer": "B",
+    "built": "2026-08-22"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "C7",
+   "group": "C",
+   "name": "Threshold / tipping point",
+   "gloss": "the moment it flips, and the line you SET",
+   "prose_failure": "Prose says \"eventually\"; it cannot mark where. In its NORMATIVE reading, prose can state a standard but cannot show a case's position against it.",
+   "forms": [
+    "annotated line",
+    "cliff",
+    "marked axis crossing",
+    "the open loop",
+    "the walk-away line"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/outputs/role-contract-proof/v01_20260819_1525.html",
+    "render": "Projects/Infographic Studio/outputs/role-contract-proof/intents/C7_open-loop.png",
+    "register": "BONE",
+    "note": "Broken ring, signal entering the break, the heaviest mark on the gap itself. Role contract applied: described / living / insight, fidelity carrying the role. visuals.md 14.",
+    "producer": "B"
+   },
+   "surfaces_legal": null,
+   "variants": [
+    {
+     "name": "walk-away line",
+     "added": "2026-08-20",
+     "source": "Codie Sanchez INT-046",
+     "device": "One axis, two named regions, a HOLLOW marker at the boundary as the only unfilled node on the line, filled dots closing both ends, and the CONSEQUENCE (not a definition) on a dashed leader.",
+     "encoding": "filled-vs-hollow — a FIDELITY encoding, so it runs achromatic. The source's red/green is not required and is off-register.",
+     "mine": {
+      "template": "Projects/Infographic Studio/templates/c7-walk-away-line.html",
+      "twin": "Projects/Infographic Studio/templates/c7-walk-away-line-dark.html",
+      "register": "BONE + INK",
+      "producer": "B"
+     }
+    }
+   ]
+  },
+  {
+   "code": "C8",
+   "group": "C",
+   "name": "Geography / space",
+   "gloss": "where",
+   "prose_failure": "Place names are not a mental map",
+   "forms": [
+    "map",
+    "cartogram",
+    "floorplan"
+   ],
+   "mine": null,
+   "surfaces_legal": null
+  },
+  {
+   "code": "C9",
+   "group": "C",
+   "name": "Orientation",
+   "gloss": "where you are in the argument",
+   "prose_failure": "Long-form loses the reader; prose recaps are boring",
+   "forms": [
+    "argument spine",
+    "chapter map",
+    "progress rail"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/orientation-spine.html",
+    "render": "Projects/Infographic Studio/outputs/orientation-spine/v02_20260822_0001.png",
+    "register": "KEEL (renders in DATUM)",
+    "note": "A five-stop argument spine with exactly one filled station and four rings. Same diameter, two states, no legend — the free state indicator corroborated across Codie INT-047 and DATUM §15.",
+    "producer": "B",
+    "built": "2026-08-22"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "D1",
+   "group": "D",
+   "name": "Relatability",
+   "gloss": "that's me, self-identification",
+   "prose_failure": "Describing a familiar experience is slower than showing its artifact",
+   "forms": [
+    "artifact comparison: phone screens, DMs, receipts, calendars, inbox"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/outputs/role-contract-proof/v01_20260819_1525.html",
+    "render": "Projects/Infographic Studio/outputs/role-contract-proof/intents/D1_empty-page.png",
+    "register": "BONE",
+    "note": "One artifact scene, no person: open laptop, one cursor stroke, phone face down, cold mug. Role contract applied: described / living / insight, fidelity carrying the role. visuals.md 14.",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "D2",
+   "group": "D",
+   "name": "Analogy / metaphor",
+   "gloss": "unfamiliar is like familiar",
+   "prose_failure": "Abstractions stay abstract; a stated metaphor is still words",
+   "forms": [
+    "conceptual scene",
+    "one metaphor per frame"
+   ],
+   "mine": {
+    "template": null,
+    "render": "Projects/Infographic Studio/hero-sketches/2026-08-19_intent-transfer-test/INK_D2-metaphor_amplifier_arrow-fixed.png",
+    "register": "INK",
+    "note": "arrow direction corrected, input squiggle now legible",
+    "producer": "A"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "D3",
+   "group": "D",
+   "name": "Proof / evidence",
+   "gloss": "I'm not making this up",
+   "prose_failure": "A claim about a result is not the result",
+   "forms": [
+    "screenshot the artifact itself",
+    "receipts",
+    "raw output"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/outputs/role-contract-proof/v01_20260819_1525.html",
+    "render": "Projects/Infographic Studio/outputs/role-contract-proof/intents/D3_provenance-tree.png",
+    "register": "BONE",
+    "note": "A claim with three named roots beside the same claim with nothing under it. Role contract applied: described / living / insight, fidelity carrying the role. visuals.md 14.",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "D4",
+   "group": "D",
+   "name": "Stance / the sticky line",
+   "gloss": "the claim itself, screenshot-ready",
+   "prose_failure": "A great line buried in a paragraph never travels",
+   "forms": [
+    "quote card",
+    "pull card"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/tactile-quote.html",
+    "render": "Projects/Infographic Studio/outputs/_dk-quote/v01_20260812_1754.png",
+    "register": "BONE",
+    "note": "cream register, predates the ground-flip law",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "D5",
+   "group": "D",
+   "name": "Enumeration",
+   "gloss": "here are the N things",
+   "prose_failure": "A prose list is skimmed, not retained",
+   "forms": [
+    "numbered card",
+    "checklist",
+    "inventory"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/kleon-checklist.html",
+    "render": "Projects/Infographic Studio/outputs/kleon-checklist/v01_20260818_2301.png",
+    "register": "INK",
+    "note": "audit passed, zero hard fails",
+    "producer": "B"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "D6",
+   "group": "D",
+   "name": "Definition by example",
+   "gloss": "what this actually looks like",
+   "prose_failure": "Definitions are circular without an instance",
+   "forms": [
+    "specimen grid",
+    "contact sheet",
+    "before/after gallery"
+   ],
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/specimen-grid.html",
+    "render": "Projects/Infographic Studio/outputs/specimen-grid/v01_20260822_1624.png",
+    "register": "KEEL (renders in DATUM)",
+    "note": "NOT a crossing. A contact sheet is a general convention and one this studio already builds for its own intake. Three instances that ARE and three that are NOT: the contrast is the definition, and the caption only names them.",
+    "producer": "B",
+    "built": "2026-08-22"
+   },
+   "surfaces_legal": null
+  },
+  {
+   "code": "D7",
+   "group": "D",
+   "name": "Pattern interrupt",
+   "gloss": "reset attention, no information job",
+   "prose_failure": "Sustained density exhausts; prose cannot break its own rhythm",
+   "forms": [
+    "joke drawing",
+    "GIF",
+    "marginal doodle",
+    "aside"
+   ],
+   "mine": {
+    "recipe": "Projects/Infographic Studio/visuals.md §9 · D7 PATTERN INTERRUPT",
+    "template": "Producer B path only: templates/kleon-*.html + handdrawn-*.html",
+    "render": null,
+    "register": "KEEL",
+    "producer": "A or B — see note",
+    "built": "2026-08-22",
+    "note": "A PROMPT RECIPE, not an HTML template, and that is the point: D7 is the only intent whose PRODUCER is not decided by the intent. A wordless doodle is Producer A; a captioned comic is Producer B; both are D7, and the decoded evidence (Kleon four-panels, Charlie Hills two-panels) is mostly the captioned kind. Ask whether the joke needs words, then route. Image-gen never gets the caption. §17c FUSION: Charlie Hills INT-001 volume asymmetry + Codie INT-044 formality inversion — both jokes carried by RENDERING rather than wording, which is what makes them usable in a visual system. PLACEMENT is inherited from the humor engine, not invented: drop it where the piece has gone ranty or heavy, never over a sincere line, and never two frames apart from another visual."
+   },
+   "surfaces_legal": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "code": "C10",
+   "group": "C",
+   "name": "Non-monotonic optimum",
+   "gloss": "both extremes fail, the win is interior",
+   "prose_failure": "Prose can say \"too little is bad, too much is bad\" but cannot show the peak or where it sits. Stating both failures serially loses the single fact that they are two ends of ONE curve.",
+   "forms": [
+    "rise-and-fall curve with both failure regions annotated",
+    "the unnumbered axis",
+    "three markers with only the winner filled"
+   ],
+   "why_not_A4": "A4 tradeoff is the near miss and is a DIFFERENT SHAPE: a tradeoff is a monotonic exchange along a frontier where any point is defensible. This is a PEAK — both ends are simply wrong.",
+   "grounding_note": "The UNNUMBERED AXIS is the load-bearing part. Naming the axes while carrying no numbers and no ticks buys the authority of a chart while making no data claim, which under the OS grounding law is the honest form for a relationship believed but unmeasured. The abuse is the mirror image: drawing this curve over a relationship that is actually monotonic is a fabricated claim wearing a chart's clothes.",
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/c10-inverted-u.html",
+    "twin": "Projects/Infographic Studio/templates/c10-inverted-u-dark.html",
+    "register": "BONE (oxblood 9.03:1) + INK (butter 11.52:1)",
+    "producer": "B",
+    "note": "Crossed to shelf two by FUSION (visuals.md 17d): Codie INT-047 + Urban's annotation arrow + our own 9b hairline dashed leader. Two encodings, neither colour: filled-vs-hollow markers, and aside-vs-claim (dashed tether with NO arrowhead for the failures, a real arrowhead for the peak)."
+   },
+   "surfaces_legal": null,
+   "adopted": "2026-08-20",
+   "source": "Codie Sanchez INT-047"
+  },
+  {
+   "code": "D8",
+   "group": "D",
+   "name": "Borrowed authority",
+   "gloss": "look who already says this",
+   "prose_failure": "Naming who agrees with you is not the same as letting them say it in their own voice, with their own face beside it. Prose flattens four sources into one sentence and loses the fact that there are four.",
+   "forms": [
+    "a stack of verbatim quotes as native platform cards",
+    "titles that do the arguing (OpenAI CPO, Anthropic CPO)",
+    "chrome kept: avatar, handle, verification badge, timestamp",
+    "ordered so the shortest and bluntest lands last"
+   ],
+   "rules": [
+    "The payload is WHO is speaking and HOW MANY agree, not the evidence itself. If the frame carries data, it is D3, not this.",
+    "Keep the native chrome. Restyling a borrowed quote into your own card destroys the thing that made it evidence.",
+    "The house accent stands down. Borrowed material is not retouched.",
+    "Needs names the reader already respects. With unknown sources it reads as filler — use D9 instead."
+   ],
+   "adopted": "2026-08-20",
+   "provenance": "Decoded from Lenny's Newsletter INT-007 (the credibility stack), batch 2026-08-19. Adopted with D9. Drafted under the provisional label 'P1'; see the D9 provenance warning about P-number collisions across concurrent sessions.",
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/authority-stack.html",
+    "render": "Projects/Infographic Studio/outputs/authority-stack/v01_20260822_1624.png",
+    "register": "KEEL (renders in DATUM)",
+    "note": "A VARIANT of the fused peer-proof chassis, deliberately NOT a fresh crossing. Building D8 off Lenny's INT-007 alone would be single-source, which §17c forbids; inheriting the D9 body is the legal route, and it is also true to the finding that D8 and D9 are one shape aimed at two sources of belief. What changes: names shown rather than redacted, the title set at weight because here the identity IS the payload, and the rail carries affiliation instead of an outcome.",
+    "producer": "B",
+    "built": "2026-08-22"
+   },
+   "surfaces_legal": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "code": "D9",
+   "group": "D",
+   "name": "Peer proof",
+   "gloss": "people like you already did this",
+   "prose_failure": "Saying 'our members close deals' is a claim by the author. Showing five of them saying it, in their own words, with their names withheld, is not.",
+   "forms": [
+    "redacted screenshots of real member or client messages",
+    "identifying spans covered, everything else untouched",
+    "reaction counts and reply counts kept",
+    "a right-hand rail: two words per item on a leader"
+   ],
+   "rules": [
+    "THE REDACTION IS THE MECHANISM. Covering what identifies is what proves the material was real enough to need protecting. A cleaned-up testimonial proves nothing.",
+    "Anonymity is load-bearing. The reader is not meant to think 'an expert said this', they are meant to think 'someone like me did this'. That is what separates this from D8.",
+    "Never fabricate. This is the one intent whose entire mechanism is that the evidence is untouched, so an invented message does not merely weaken it, it inverts it.",
+    "Keep the reaction counts. They are the evidence that other people cared, and they cost nothing."
+   ],
+   "adopted": "2026-08-20",
+   "provenance": "Decoded from Codie Sanchez INT-036 (redacted community proof), Codie batch 2026-08-20. Adopted with D8, which came from Lenny's INT-007.\nPROVENANCE WARNING: this was drafted under the provisional label 'P4', and a CONCURRENT SESSION independently used 'P4' in the same decode file for a different concept (Threshold / the line, INT-046, subsequently ruled not a new intent and folded into C7). The provisional P-numbers are NOT a stable key — they collided the moment two sessions ran at once, the same way the index's float version did on 2026-08-20. Cite the EVIDENCE IMAGE ID, never the P-number.",
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/peer-proof-stack.html",
+    "render": "Projects/Infographic Studio/outputs/peer-proof-stack/v04_20260821_2325.png",
+    "register": "KEEL (also renders in DATUM)",
+    "note": "A §17c FUSION, not a port: Lenny's stack + escalation (INT-007) fused with Codie's redaction + annotation rail (INT-036), plus the rationed mark. Neither source has the other half. Specimen content only — the template refuses to run on invented proof.",
+    "producer": "B"
+   },
+   "surfaces_legal": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "code": "C11",
+   "group": "C",
+   "name": "Anatomy of an artifact",
+   "gloss": "here is how this thing is built",
+   "prose_failure": "Describing the parts of a made thing forces the reader to hold the object and the explanation apart. Marking it up keeps them in one place, and keeps the artifact readable AS ITSELF.",
+   "forms": [
+    "the specimen shown whole and unaltered",
+    "square brackets down the margin, each spanning one section",
+    "each bracket labelled with that section's JOB, never its content",
+    "the same object twice: once clean, once annotated"
+   ],
+   "rules": [
+    "Label the FUNCTION, not the content. A bracket that restates what the line says is a caption, not an anatomy.",
+    "The artifact stays whole and untouched. Redrawing it to make it tidy destroys the claim that this is the real thing.",
+    "Show it clean FIRST where the surface allows. Annotating on first sight teaches the labels instead of the object.",
+    "Distinct from C2: C2 is a mechanism in the world unfolding over time. This is a static, human-authored object being dissected."
+   ],
+   "adopted": "2026-08-20",
+   "provenance": "Decoded from Lenny's INT-011 (a prompt with margin brackets) and INT-009 (the same prompt shown plain first). Drafted under the provisional label 'P2'.",
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/anatomy-specimen.html",
+    "render": "Projects/Infographic Studio/outputs/anatomy-specimen/v02_20260822_0001.png",
+    "register": "KEEL (renders in DATUM)",
+    "note": "A prompt shown whole and unaltered with margin brackets naming each section's JOB, never restating its content. Monospace was the obvious choice for the specimen and was rejected: the studio bans monospace labels, and the fencing plus the [BEGIN]/[END] markers carry the specimen reading without it.",
+    "producer": "B",
+    "built": "2026-08-22"
+   },
+   "surfaces_legal": [
+    "S1"
+   ]
+  },
+  {
+   "code": "D10",
+   "group": "D",
+   "name": "Artifact signal",
+   "gloss": "a substantial thing exists here, and this is its shape",
+   "prose_failure": "Saying 'I wrote a long piece about this' is a claim. Showing the piece as an object, at a size where no word can be read, is evidence of its existence and its weight without delivering any of it.",
+   "forms": [
+    "a document rendered as a physical sheet with a curled corner and a hard shadow",
+    "body text deliberately below the legibility floor",
+    "only the title and byline kept readable"
+   ],
+   "rules": [
+    "It is DELIBERATELY non-comprehensible. That is the job, not a failure of the glyph floor, and the gates must not be satisfied by enlarging the body.",
+    "Only honest when the full text is genuinely available elsewhere. Otherwise it is a tease.",
+    "Keep the title and the byline above the floor: the reader must know exactly what the artifact is and that they cannot consume it here."
+   ],
+   "adopted": "2026-08-20",
+   "provenance": "Decoded from Lenny's INT-022 (a full essay drawn as a paper sheet). Drafted under the provisional label 'P3'.",
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/artifact-signal.html",
+    "render": "Projects/Infographic Studio/outputs/artifact-signal/v02_20260822_0002.png",
+    "register": "KEEL (renders in DATUM)",
+    "note": "A 3,500-word essay drawn as a paper object with a curled corner. The body is bars, not shrunken text, so nothing is hidden from a reader who zooms: there was never anything there. Only title and byline stay readable.",
+    "producer": "B",
+    "built": "2026-08-22"
+   },
+   "surfaces_legal": [
+    "S1",
+    "S2",
+    "S3"
+   ]
+  },
+  {
+   "code": "E1",
+   "group": "E",
+   "name": "Instrument",
+   "gloss": "this is not for reading, it is for using",
+   "prose_failure": "A description of a checklist is not a checklist. Prose can tell someone the steps; only an instrument lets them run the steps and mark their place.",
+   "forms": [
+    "fill-in-the-blank template",
+    "checklist with real boxes",
+    "a scorecard, a worksheet, a decision sheet the reader completes"
+   ],
+   "rules": [
+    "The test is whether the reader can ACT with it. If they can only understand it, it belongs in A-D.",
+    "It must be usable at its destination: printable, screenshottable, or fillable. An instrument that cannot be used is a picture of an instrument.",
+    "Leave real space. The blanks are the product, so the empty area is not dead space and the dead-space check must not be applied to it.",
+    "Its own success measure: not 'was it understood' but 'was it completed'."
+   ],
+   "adopted": "2026-08-20",
+   "provenance": "Resolves the Bible's long-standing candidate 26th intent, open since the Kleon decode (KLE-030 fill-in-the-blank decline letter, KLE-040 closing checklist). It sat unresolved because it was never a missing CODE — it was a missing GROUP. The four original groups are all modes of comprehension; this one is not.",
+   "mine": {
+    "template": "Projects/Infographic Studio/templates/instrument-worksheet.html",
+    "render": "Projects/Infographic Studio/outputs/instrument-worksheet/v02_20260822_0001.png",
+    "register": "KEEL (renders in DATUM)",
+    "note": "A four-question worksheet with real checkboxes and ruled blanks. THE BLANKS ARE THE PRODUCT: the dead-space check must not fire on this artifact, which is the gate consequence group E carries.",
+    "producer": "B",
+    "built": "2026-08-22"
+   },
+   "surfaces_legal": [
+    "S1"
+   ],
+   "variants": [
+    {
+     "name": "refusal instrument",
+     "added": "2026-08-25",
+     "source": "Kleon KLE-030 + KLE-040 (the fill-in-the-blank form) fused with Steep (the floating product artifact as the surface it is served on) and our own honest-numbers refusal, which supplies the reason the blanks exist",
+     "device": "Where the argument reaches the point a claim would normally sit, serve the INSTRUMENT that would produce that claim, with every value left blank. Ruled empty fields, a two-line gestural mark carrying no axes and no numbers, and a caption naming whose measurement fills it. The blanks are addressed to the reader, not left over from the layout.",
+     "why_it_wins": "It converts a refusal into a surface. A page that declines to state a number normally leaves a hole the reader scores as evasion; an empty instrument reads as rigour, because it shows the method that would produce the number and then hands the method over.",
+     "encoding": "absence, ruled lines and geometry. No pigment, so the 19 port tier is FREE.",
+     "constraint": "Legal only where the refusal is real. On a page that makes the same class of claim elsewhere it is decoration, and worse, it implies a rigour the page is not practising.",
+     "surface_family": "F3 COMMITTED (explanatory diagram in a web section). Legacy code S1.",
+     "mine": {
+      "built_in": "Projects/APAS AI/04_SALES-&-MARKETING/Education/APAS_Agent-Cohort_Landing-Page_v8.html",
+      "selector": ".art (the Baseline card, hour one)",
+      "register": "APAS FIRSTLIGHT. Engine crosses, skin does not.",
+      "producer": "B",
+      "built": "2026-08-25",
+      "note": "No standalone template in the studio yet. It was built inside the page, which is the honest record; extract it if a second use appears."
+     }
+    }
+   ]
+  }
+ ],
+ "changelog": [
+  "2026-08-22: D7 pattern interrupt RESOLVED with a PROMPT RECIPE (visuals.md §9), closing the 'needs its own rules' flag it has carried since the catalogue was written. Producers now 30 of 31; the only intent without one is C8 geography, deferred as a job with no content behind it. The finding that made the recipe necessary: D7 is the single intent where producer = f(text_bearing) does not resolve from the intent alone, because a wordless doodle and a captioned comic are both D7. Placement was INHERITED from the humor engine rather than invented, which is the first time a visual intent has taken its rule from the verbal side of the OS.",
+  "2026-08-22: BUILT the last five buildable intents — A4 tradeoff-frontier (fusion), C4 hierarchy-tree, C6 slope-finding (LOGGED SOLO ADOPT), D6 specimen-grid, D8 authority-stack (variant of the fused D9 chassis). Producers now 29 of 31. THE TWO REMAINING ARE DELIBERATE, NOT BACKLOG: D7 pattern interrupt is Producer A and wants a prompt recipe rather than an HTML template, and C8 geography is deferred as a job with no content behind it. Two §17c decisions worth remembering: C4 and D6 needed no fusion because a tree and a contact sheet are general conventions rather than decoded devices, and D8 avoided a single-source crossing by inheriting the already-fused D9 body instead of being rebuilt from Lenny's alone.",
+  "2026-08-22: TWO FUSIONS BUILT, B3 ranked-protagonist and B4 range-honest. Both were BLOCKED rather than missing: working single-source builds existed (ranked-bars, ghost-bar) that §17c would not let cross. Codie supplied the second source for each. Producers now 24 of 31. Remaining without a producer: A4, C4, C6, C8, D6, D7, D8 — of which D7 wants a PROMPT RECIPE not a template (Producer A) and C8 geography is deferred as a job with no content behind it.",
+  "2026-08-22: BUILT four of the thirteen producer-less intents — E1 instrument-worksheet, C11 anatomy-specimen, C9 orientation-spine, D10 artifact-signal. All four pass audit with zero hard fails. Producers now 22 of 31. SCOPING NOTE on the other nine, because 'thirteen missing templates' was the wrong frame: D7 pattern interrupt is Producer A and wants a PROMPT RECIPE, not an HTML template; B3 distribution and B4 uncertainty already have working single-source builds (ranked-bars, ghost-bar) that are BLOCKED BY §17c until fused with a second source, and Codie now supplies partners for both; C8 geography is deferred as a job Simi has no content for, and building it because a list has a row would be the wrong reason. That leaves A4, C4, C6, D6 and D8 as genuine remaining builds.",
+  "2026-08-20 (second ruling): ADOPTED C11 anatomy of an artifact (was P2), D10 artifact signal (was P3), and E1 instrument — which required a NEW GROUP E. 28 intents -> 31, four groups -> five. THE RULING SPLIT THREE WAYS rather than collapsing into one code as first framed: P2 is a comprehension job and belongs in C beside the other shape-revealing intents; D10 and E1 are both non-comprehension but they are not the same job — D10 SIGNALS that a thing exists and is deliberately unreadable, E1 is USED and must be completable. E1 also closes the candidate 26th intent that has been open since the Kleon decode; it was never a missing code, it was a missing group. Group E carries a consequence for the gates: the dead-space check must not fire on an instrument, because its blanks are the product.",
+  "2026-08-20: ADOPTED D8 borrowed authority (proposed as P1, Lenny's INT-007) and D9 peer proof (proposed as P4, Codie INT-036). 26 intents -> 28. (Counted at write time, not assumed: C10 non-monotonic optimum was added by a concurrent session the same day, so the catalogue was already 26 when D8/D9 landed. Two sessions are working this corpus — C10 appears to come from the same Codie curve this batch decoded as C7, which is worth reconciling rather than leaving as two readings of one image.) They are a PAIR: the same shape aimed at two sources of belief, authority and peer, which is why they were ruled on together. D9 ships with a template (peer-proof-stack), D8 does not yet. STILL PROPOSED and NOT adopted: P2 the annotated specimen, P3 text-as-texture, and the Bible's own earlier candidate 26th intent (visuals whose job is to be USED rather than understood). Those three should take D10+ when ruled on — do not reuse D8/D9. PROVISIONAL LABELS ARE NOT IDENTITY: 'P4' was used by two sessions for two different concepts in the same file on the same day. Adopted intents carry real codes and cite the evidence image; the P-numbers are scratch and should not be referenced after adoption.",
+  {
+   "date": "2026-08-20",
+   "change": "C10 Non-monotonic optimum ADDED (25 -> 26 intents). C7 WIDENED to its normative reading and given the walk-away-line variant. Both ruled by Simi off the Codie Sanchez decode.",
+   "why_it_matters": "This file had DIVERGED from Projects/Infographic Studio/visuals.md 1, which already carried C10 and the widened C7. Two lists of the same taxonomy disagreeing is the exact 'one name, one thing' failure the OS forbids. visuals.md is the working catalogue; THIS file is what the Bible print builds from, so a code that lives in only one of them is invisible in whichever surface you happen to be reading."
+  },
+  "2026-08-25: E1 gained its first VARIANT, `refusal instrument`, fused from Kleon KLE-030/040 + a Steep decode + our own honest-numbers refusal, and built on the APAS agent-cohort landing page v8. E1 already carried ‘the blanks are the product’ as a rule, so the new material is PLACEMENT, not form: an instrument earns its keep at the exact point a page is declining to make a claim. Registered in full at visuals.md 17d. The same run added the register rule `earned-elevation` (visuals.md 14) and forced a qualification to 19: depth is free to port, but a cast shadow is a pigment, because it works by subtracting light and a dark ground has none left to subtract."
+ ]
+}

@@ -6,11 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The size floors are DATA, not code. Single source of truth:
-// Reference Library/Craft Studies/Infographic Bible/Infographic-Bible_Surfaces_v1.json
+// The size floors are DATA, not code. Vendored copy, pinned by bible-data/SOURCES.json;
+// the Infographic Bible in simi-os is upstream and wins on conflict.
+// Check freshness with: python3 bible-data/repin.py --check
 const SURFACES_JSON = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  '../../../Reference Library/Craft Studies/Infographic Bible/Infographic-Bible_Surfaces_v1.json');
+  '../bible-data/Infographic-Bible_Surfaces_v1.json');
 let FLOORS = {}, WORDS = {}, FAMILY = {};
 try {
   const doc = JSON.parse(fs.readFileSync(SURFACES_JSON, 'utf8'));
@@ -24,8 +25,16 @@ try {
     const id = String(v).split(' ')[0];
     if (FLOORS[id] != null) { FLOORS[k] = FLOORS[id]; WORDS[k] = WORDS[id]; FAMILY[k] = FAMILY[id]; }
   }
+  if (Object.keys(FLOORS).length === 0) throw new Error('taxonomy parsed but carries no glyph floors');
 } catch (e) {
-  console.error('WARNING: could not read the surface taxonomy, glyph floors are OFF.', e.message);
+  // This used to warn and carry on. A gate that cannot find its law does not pass
+  // the figure, it fails the run: a silent "floors are OFF" is how an undersized
+  // label ships looking audited. See bible-data/SOURCES.json for why this is vendored.
+  console.error('FAIL  the surface taxonomy is unreadable, so the glyph floors cannot be enforced.');
+  console.error(`      wanted: ${SURFACES_JSON}`);
+  console.error(`      cause:  ${e.message}`);
+  console.error('      fix:    python3 bible-data/repin.py --pull');
+  process.exit(2);
 }
 
 const file = process.argv[2];

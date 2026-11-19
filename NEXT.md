@@ -1,3 +1,37 @@
+# Infographic Studio — where we left off (2026-08-25)
+
+> **TWO DEFECTS IN `scripts/stage6.py`, found 2026-08-25 on the first real Stage 6 run.** The orchestrator
+> is right about WHAT to build, WHERE it goes and WHICH register. It dropped 6 of 13 backfilled ledger
+> candidates on their anchors with nobody telling it which were dead, and it blocked an unsourced number
+> until Stage 2 supplied the link. Both defects are in the HOW.
+>
+> **D1 · It dispatches to five templates that do not exist.** `failure-rail`, `loop-ring`,
+> `annotated-specimen`, `ranked-bars`, `ghost-bar` are all absent from `templates/`. The script HAS a
+> `HOLD` branch for exactly this, with a correct comment that saying "template None" would look like a
+> plan when it is a hole. The branch never fires, because the `TEMPLATE` map assigns every kind a
+> non-empty string, so a truthiness check on `r["template"]` always passes. **The dispatch reports clean
+> against templates nobody has built.** Fix is either building the five or pointing `TEMPLATE` at real
+> files and letting `HOLD` do its job.
+>
+> **D2 · Its KEEL option proposes an accent that fails the gate.** Every option pair offers
+> `reg-keel m-pink m-light`. The GROUND-FLIP COROLLARY in `brand/visual-brand-bible.md` (2026-08-19)
+> measures baby pink at **1.42:1 on cream** and 9.15:1 on charcoal, and `accent-salience` soft-fails
+> below 3:1. So option A as generated cannot pass `audit.mjs`. The same table carries the fix: the light
+> register's usable pink is **deep rose `#b8547f` at 4.01:1**, not baby pink. The option generator
+> predates the corollary and needs the ground-flip rule so it substitutes by ground instead of proposing
+> one pastel for both.
+>
+> **Evidence:** `plans/second-clock_DRAFT_v1_visual-plan.json` and its ledger. The one visual built by
+> hand that day (`outputs/laundering-chain/v04`) passes audit 100/100 only because it was rendered on the
+> DARK ground against the corollary. Following the plan would have failed it.
+>
+> **Standing lesson, third instance this week:** the ledger has to be WRITTEN as Stages 0 to 5 arm it.
+> This run's ledger lived in a run-state markdown file and in conversation, so the first Stage 6 pass
+> found 1 visual of 7 and said so in its first line. Backfilling it took ten minutes and immediately
+> produced the full plan plus six correct drops.
+
+---
+
 # Infographic Studio — where we left off (2026-08-20)
 
 > **VE14 is CLOSED (2026-08-20).** The Austin Kleon corpus is fully decoded — 52 of 52 images, 50 devices,

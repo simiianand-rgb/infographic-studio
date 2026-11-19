@@ -7,8 +7,8 @@ description: "Make a publishable, on-brand visual: decide whether a picture is o
 
 Operational steps. Law lives in `visuals.md` (the intent library, the register blocks, the role contract,
 the caption recipe, the surface taxonomy, the borrowing law) and `brand/design-rules.md` (the QA rubric).
-The map is `The-Picture-Machine_v1.html`. Where we left off is `NEXT.md`. Work from inside
-`Projects/Infographic Studio/`.
+The map is `The-Picture-Machine_v1.html`. Where we left off is `NEXT.md`. Work from the root of
+the `infographic-studio` repo; every path below is relative to it.
 
 **Never quote an inventory in here.** Templates and devices change weekly; the two commands in step 3 read
 what actually exists. This file was stale by 35 templates once. Do not do it again.
@@ -44,11 +44,13 @@ simultaneity, magnitude, topology, or recognition? The intent is the lookup key 
 **b. Look up the DEVICE before the template.** The device library holds far more moves than the template
 folder does, and a device is written to be executable without seeing the source image.
 
-```bash
-python3 "../../Reference Library/Craft Studies/Infographic Bible/shelf_audit.py"   # health of the shelf
-```
-The shelf itself: `Infographic-Bible_Kleon-Extraction_v1.json` → `device_shelf` (50 devices, 5 laws,
-`intent` on each). Readable twin: `Craft Studies/Austin Kleon/DEVICE-CATALOGUE.md`.
+**The shelf, readable, in this repo:** `bible-data/DEVICE-SHELF.md` — 54 devices and 6 laws as a flat
+table with the `intent` codes and which of them has a template here. Source of that table:
+`bible-data/Infographic-Bible_Kleon-Extraction_v1.json` → `device_shelf`. Regenerate it with
+`python3 bible-data/make-device-shelf.py` after pulling a newer extraction.
+
+The shelf's corpus-health auditor (`shelf_audit.py`) stayed in simi-os on purpose: it needs the Bible's
+source images and index, so it cannot run from here. Run it there when you care about coverage.
 **Most devices have no template yet.** That is normal: a device is a recipe, and building it into a
 template is a small job you can do inside this run.
 
@@ -66,7 +68,7 @@ the `visuals.md` log naming the device, the single source, and why fusion was de
 
 **A surface is defined by the pixel width where the DECISION happens, not by the export size.** A YouTube
 thumbnail exports at 1280 and is decided at about 168. Five families, 22 surfaces, in
-`Infographic-Bible_Surfaces_v1.json` and `visuals.md` §16.
+`bible-data/Infographic-Bible_Surfaces_v1.json` and `visuals.md` §16.
 
 **Declare it on the canvas** (`<div class="tz-canvas" data-surface="S3">`) or the gates cannot judge the
 piece against its own law. Absent, `render.mjs` infers from aspect and warns.
@@ -84,6 +86,30 @@ piece against its own law. Absent, `render.mjs` infers from aspect and warns.
 
 **a. Copy gate first.** Route every word through `anti-ai-language-gate`. No em dashes, no emoji,
 deny-replace ≤1. **Every number is real or `[VERIFY]`.** Never invent a stat, a quote or a credential.
+
+**a1. NO EYEBROW.** None, ever, on a figure. Hard-checked by `no-eyebrow`. The headline names the
+entity, so the eyebrow restates orientation nobody needed. This is a REPEAT ruling.
+
+**a2. THE FIGURE OWNS THE ROOM** (Simi's ruling 2026-08-30; law in `brand/design-rules.md`). Three
+things, and the first two are hard-checked by `audit.mjs` so you cannot skip them by accident:
+
+- **A figure embedded in a piece carries NO caption and NO source paragraph.** The prose is already
+  on the page; a caption under the picture just restates it. Declare `data-embedded="essay"` on the
+  canvas and `figure-copy-ban` enforces it. A figure that travels ALONE (S3 share card) keeps its
+  caption — `visuals.md` §15 still governs those. **A banned caption carrying a source does not lose
+  the source; it moves to the essay's figure credit line.**
+- **Declare `data-finding="<entity>,<number>"` on the canvas.** The headline must contain every token
+  you declare. `picture-headline-specificity` hard-fails a missing declaration and hard-fails a
+  headline that drifted off it. This exists because the PICTURE-HEADLINE LAW dates to 2026-08-10 and
+  was violated anyway at 100/100 ("the comparison was rigged before it started" — no entity, no
+  number, pure metaphor). Then read the headline ALONE with the picture covered: you must know
+  exactly what the picture proves. Headline and image have to gel like a hook.
+- **Vary the TYPE across a set, not just the subject.** A run of five conceptual metaphors is
+  decoration with different props. Spread across quantity (ISOTYPE), rank, composition, matrix
+  (the empty-cell finding), specimen, timeline, table. If the piece has real numbers and every
+  figure you made is a drawing of an idea, you skipped the data. Shop the scraped library:
+  `bible-data/Infographic-Bible_Intake-Decode_v1.json` → `variants_proposed` (19) and
+  `studio_feed.templates_to_build`.
 
 **b. Producer routing is a grounding rule, not a taste rule** (`visuals.md` §10). Text-bearing work is
 Producer B (HTML here). **Image generation may never render text or numbers** — it invents labels and a
@@ -105,6 +131,14 @@ insight, carried by fidelity, achromatic) and §15 (the caption recipe: 12–16 
 the turn, never describes the drawing) are law.
 
 ## 6 · GATE — all of them, in order, before Simi sees it
+
+> **A 100/100 IS NOT COMPLIANCE.** It means nothing the linter tests for is broken. Between
+> 2026-08-29 and 2026-08-30, five figures scored 100/100 while breaking four of Simi's standing
+> rulings, all four of which were already written down. **Read
+> `brand/design-rules.md` § THE ENFORCEMENT REGISTER before you present anything**: it lists every
+> ruling against the check that enforces it, and the five that NOTHING enforces. `audit.mjs` prints
+> those five at the end of every run. Work them by hand. If you are about to show her a figure and
+> you have not covered the picture and read the headline alone, you are not finished.
 
 ```bash
 node scripts/render.mjs   _drafts/<slug>.html <slug>   # -> outputs/<slug>/v##_date_time.png + html + json sidecar

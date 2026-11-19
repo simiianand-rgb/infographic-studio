@@ -1,0 +1,54 @@
+{
+  "_comment": "THE ENRICHMENT BANK — shelf one, per Borrowing Law §17c. The decode captures INTENT (what job) and DEVICE (what move). Neither captures the third thing: the small concrete marks that make a frame feel made rather than generated. Flags beside city names. An avatar on a quote. A source mark in the corner. A drawn numeral. These are not devices — a frame works without them — and they are not skin, because they survive a register swap. They are ENRICHMENTS, and they were being lost because the schema had no slot for them. Simi caught this: the ranked-bars rebuild omitted the flags Lenny's puts on every row, and nothing in the pipeline would ever have noticed.",
+  "version": "1.0",
+  "created": "2026-08-20",
+  "trigger": "Simi, 2026-08-20: 'you didn't put the flags... you need to be able to think beyond the intent anywhere where you can add a little bit more visual variety.'",
+
+  "the_test": {
+    "rule": "An enrichment earns its place only if it is IDENTITY-BEARING or PROVENANCE-BEARING. It must answer 'which one is this' or 'where did this come from'. If it answers neither, it is decoration and it does not go in.",
+    "why_this_test": "It is checkable, and it is the difference between detail and clutter. A flag beside 'Bengaluru' says WHICH place without making the reader parse the word. A gradient behind the same row says nothing.",
+    "the_checkable_form": "IF a row, card, node or bar NAMES AN ENTITY, that entity gets a mark. A list of named things with no marks is under-enriched — the reader is being made to read what they could have recognised.",
+    "the_counter_rule": "Enrichment is bounded by the surface. Below roughly 24px a stroked mark becomes a grey smudge, so the mark has to change form rather than shrink. The ranked-bars rebuild proved this twice: accurate stroked flags rendered as empty boxes, and the fix was not a bigger flag but a different mark — a two-letter chip, which is legible at any size and does not import borrowed colour."
+  },
+
+  "catalogue": [
+    {"mark": "entity flag / country mark", "bearing": "identity", "seen_in": ["INT-029"],
+     "creator": "Lenny's",
+     "note": "On every row naming a place. Lenny's uses emoji flags. Simi's studio bans emoji, and national colours are borrowed colour which this system stands down for, so the port is a two-letter chip in the label face."},
+    {"mark": "hand-drawn circled rank numeral", "bearing": "identity", "seen_in": ["INT-029", "INT-031"],
+     "creator": "Lenny's", "note": "One hand-made element is enough to break the spreadsheet feeling."},
+    {"mark": "avatar disc on a quote", "bearing": "identity", "seen_in": ["INT-007"], "creator": "Lenny's",
+     "note": "Plus the verification badge and handle. Stripping the native chrome destroys the evidence."},
+    {"mark": "company logo as a data unit", "bearing": "identity", "seen_in": ["INT-028"], "creator": "Lenny's",
+     "note": "Replaces both the colour key and the legend."},
+    {"mark": "valuation under a logo", "bearing": "identity", "seen_in": ["INT-023"], "creator": "Lenny's",
+     "note": "Turns a name into a magnitude the reader can weigh."},
+    {"mark": "co-brand split to opposite corners", "bearing": "provenance", "seen_in": ["INT-014", "INT-029"],
+     "creator": "Lenny's", "note": "Data source bottom-left, publisher bottom-right. Both small."},
+    {"mark": "framework credit line", "bearing": "provenance", "seen_in": ["INT-015"], "creator": "Lenny's",
+     "note": "Small bold name at the foot. Costs nothing, buys provenance."},
+    {"mark": "repeated glyph + footer legend", "bearing": "identity", "seen_in": ["INT-010"], "creator": "Lenny's",
+     "note": "A star on each judged step, defined once. Carries a whole category of annotation with no added words."},
+    {"mark": "per-step icon, drawn not iconographic", "bearing": "identity", "seen_in": ["INT-013"], "creator": "Lenny's",
+     "note": "One small object per node. Without it, six evenly spaced discs read as a slide template."},
+    {"mark": "directional arcs between nodes", "bearing": "identity", "seen_in": ["INT-013"], "creator": "Lenny's",
+     "note": "Not decoration: six discs in a circle is a hexagon. The arcs are what make it a LOOP with a direction."},
+    {"mark": "NEW corner flag on an item", "bearing": "identity", "seen_in": ["INT-024"], "creator": "Lenny's",
+     "note": "Lets one artwork be updated over time without a redesign."},
+    {"mark": "torn-tape verdict label", "bearing": "identity", "seen_in": ["INT-014"], "creator": "Lenny's",
+     "note": "Sits between enrichment and device — the tape is enrichment, the conclusion written on it is the device."}
+  ],
+
+  "producer_rule": {
+    "question": "When an enrichment needs artwork, does it come from image-gen or from code?",
+    "answer": "SYSTEM ICONOGRAPHY IS ALWAYS PRODUCER B — inline SVG stroked in currentColor. Not a style preference: a generated PNG icon cannot inherit the accent when the mode rotates, cannot invert for dark mode, and cannot waver in loose mode. It is a fixed raster in a system whose whole point is that one markup yields many legal outputs. The moment a mode swaps, a raster icon is wrong and every other mark on the frame is right.",
+    "when_image_gen_IS_correct": "The illustrative layer, where there is no text, no data and no mode dependency: covers, hero objects, the figure in a portrait card, a metaphor illustration. Producer A already owns exactly this. INT-005, INT-016, INT-019 and INT-020 are all Producer A covers, and generating those is the correct use of an image tool.",
+    "the_seam": "Producer B draws anything that must respond to a register or a mode. Producer A draws anything that only has to be beautiful once."
+  },
+
+  "open": [
+    "The catalogue is one creator deep. Every entry says 'Lenny's' because that is the only corpus decoded. It is a hypothesis about enrichment until a second creator corroborates.",
+    "The checkable form (named entity implies a mark) is not yet enforced anywhere. It belongs in scripts/audit.mjs alongside the no-literal-colour check.",
+    "Proposed as visuals.md §18. NOT appended — canon is never auto-edited."
+  ]
+}

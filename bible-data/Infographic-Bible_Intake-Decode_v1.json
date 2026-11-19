@@ -1,0 +1,2981 @@
+{
+  "_comment": "INTAKE DECODE — batch 2026-08-19. One record per scraped image, decoded into the five layers: JOB (intent/surface/producer), STRATEGY (the transferable moves), SKIN (measured, swappable), PORTABILITY, and PROVENANCE. Engine is shared, skin is not: every 'device' here is written so it can be executed without seeing the image, and every colour is measured from pixels by palette_probe.py rather than named by a model. Intent classification is OPEN — an image may FIT an existing code, be a VARIANT of one, or be UNMATCHED and held in proposed_intents until Simi rules. Nothing here enters the intent catalogue automatically.",
+  "version": "1.0",
+  "source_ledger": "Infographic-Bible_Intake-Ledger_v1.json",
+  "source_palette": "Infographic-Bible_Intake-Palette_v1.json",
+  "method": {
+    "sweep": "THE SWEEP RULE (added 2026-08-21, after the Kleon form audit). A correction is not finished when the record is fixed. It is finished when every OTHER record has been re-scanned for the same class of error. Fire this on any decoded corpus, not only the one that prompted it.\\n\\nWHY: the 2026-08-21 audit of all 52 Kleon records found 9 wrong `form` values, 17%. Every single one was a repeat of a class an earlier pass had ALREADY identified and corrected somewhere else. checklist-over-numbered-list was corrected three times and still missed on KLE-025. lettering-card-over-headline-over-body was corrected on KLE-010 and missed on KLE-009, KLE-029 and KLE-032. flowchart-with-no-branch was corrected on KLE-006 and KLE-047 and missed on KLE-011 and KLE-037. Worst of all, KLE-007 is the structural twin of KLE-003 and KLE-003's own correction note NAMES KLE-007's source file as the same composition: the twin was identified in writing and then not corrected. The passes did not fail to LEARN the rules. They failed to SWEEP them. That is a process defect, not a judgement problem, and it is invisible unless you look for it.\\n\\nTHE PROCEDURE, on every correction: (1) State the CLASS, not the instance. Not 'KLE-025 is not a checklist' but 'items with numerals and no boxes are never checklists'. (2) Re-scan every other record against that class before closing the pass. (3) Record the sweep, including the records you checked and left alone. A sweep that found nothing must still be written down, otherwise the next session cannot tell an unswept corpus from a clean one. (4) Stamp per-record, never only in a summary. A per-record flag makes a partial sweep visible; a summary sentence hides it.\\n\\nCOROLLARY, the same failure in another costume: a summary or rollup field that is hand-written drifts from the records it summarises and is then quoted as if it were true. On 2026-08-20 this file's sibling shelf carried a `verification` line reading '30 of 52 records are pixel-verified' while every record already said otherwise, and it was quoted into a strategic plan before anyone counted. Regenerate summary fields from the records, or write them with the date and the pass that produced them so staleness is legible.",
+    "colour": "Measured. palette_probe.py median-cuts each image to 16 clusters, takes the ground from the border ring, the ink from the darkest cluster holding area, and ranks accents by chroma weighted by the square root of coverage. Two bugs were found and fixed while running it, both worth remembering: (1) SALIENCE IS NOT AREA — an area-ranked palette reported 'no accent' on three line charts whose entire subject is an orange line under 1% of pixels; (2) HLS SATURATION LIES at the extremes — it scores near-white cream at ~1.0 and elected cream as the accent. Absolute chroma, (max-min)/255, is the correct measure.",
+    "colour_caveat": "On thin-stroke marks, median cut returns anti-aliased BLENDS of accent-against-ground (e.g. #D38232, #C6925E) rather than the accent itself. Cross-image agreement resolves it: the same orange appears pure where the mark is a solid fill. Do not treat a muddy brown from a line chart as a palette entry.",
+    "type": "Classified and measured relatively, NOT named from pixels. A font cannot be reliably identified from a raster; any name here is tagged [VERIFY] and is a shortlist, not a fact. The site CSS was pulled to try to resolve this and DID NOT — see source_registers.lennys_note.",
+    "intent": "Open classification. fit | variant | unmatched. Unmatched images are held in proposed_intents with their evidence.",
+    "text_verbatim": "Transcribed by direct inspection. The Bible's standing rule after a decoder agent fabricated a transcription at self-reported high confidence: a decoder's confidence is not evidence.",
+    "borrowing_law": "THE BORROWING LAW (Infographic Studio visuals.md §17, approved 2026-08-20). Fires on EVERY decoded corpus, not only the one that prompted it. (17a) The hand is a SIGNAL, not a style: hand-drawn irregularity is load-bearing evidence of human authorship, the visual counterpart of the anti-ai-language-gate, and may never be traded away for polish. §14's role contract still governs WHERE it goes — hand on the described and living layers, the insight layer stays exact. (17b) Select for UNIQUENESS OF COMMUNICATION, not attractiveness: a finding earns STRATEGY-layer status only if it is executable-unseen AND names the §1 intent it serves plus what the current best producer for that intent fails to do. If that second half cannot be written it is a LOOK, and it stays in the SKIN layer. (17c) WEAVE, NEVER SUBSTITUTE — two permanently separate shelves. Shelf one is this file: the per-creator variant library, attributed, complete, INCLUDING devices that will never be adopted, so a device that looked useless in one batch stays findable later. Shelf two is Simi's register (visuals.md §1/§9/§9b). A device crosses from shelf one to shelf two ONLY after fusion with a device from at least one other source, OR on an explicitly logged solo adopt naming the device, the single source, and why fusion was declined. One source in, one device out with the colours changed is imitation with a paint job."
+  },
+  "source_registers": {
+    "lennys_graphic": {
+      "id": "lennys-graphic",
+      "what": "The register the INFOGRAPHICS are drawn in. This is the one that ports.",
+      "ground_primary": "#FFF3EC",
+      "ground_secondary": "#FDD5B5",
+      "ground_note": "TWO grounds, used deliberately: the pale cream carries data and reference figures, the deeper peach carries covers, concept cards and anything editorial. The ground itself is a channel — it tells you what kind of thing you are looking at before you read a word.",
+      "ink": "#1D1712",
+      "ink_note": "Warm near-black, never pure #000. Measured ink/ground contrast runs 11:1 to 19:1 across the batch.",
+      "accent_primary": "#F5891E",
+      "accent_primary_note": "The signature orange. Appears pure at 4-13% coverage wherever the mark is a solid fill (INT-004, INT-027, INT-031, INT-029, INT-005). Contrast against cream ground: 2.27:1 — a VALUE-weak accent that works only because it is surrounded by high-contrast ink. Worth noting against the Studio's value law.",
+      "accent_secondary": "#FFB101",
+      "accent_secondary_note": "Yellow, used for highlight-marker sweeps behind numbers and for the LLM-as-judge stars. Never a primary data colour.",
+      "accent_tertiary": "#A98467",
+      "accent_tertiary_note": "Warm brown/taupe, the third data series. Deliberately the weakest of the three.",
+      "white_card": "#FFFFFF",
+      "white_card_note": "Pure white is reserved for CARDS sitting on the peach ground. White is a shape here, not a background.",
+      "chromatic_load": "0.05 to 0.30 of the frame. The system is mostly ground and ink; colour is an event.",
+      "type": {
+        "display": {
+          "classification": "Heavy neo-grotesque sans, high x-height, tight apertures, near-zero tracking, sentence case",
+          "weight": "700-800",
+          "case": "sentence",
+          "verify_shortlist": [
+            "Söhne Kräftig",
+            "Founders Grotesk Bold",
+            "Inter Display Bold",
+            "a Substack house face"
+          ],
+          "verified": false
+        },
+        "annotation": {
+          "classification": "Brush/marker script, all caps, slight forward slant, uneven baseline",
+          "weight": "single weight",
+          "case": "upper",
+          "role": "Carries ONLY commentary and emotional lines. Never data, never a headline, never body copy.",
+          "verify_shortlist": [
+            "Permanent Marker",
+            "a custom brush face"
+          ],
+          "verified": false
+        },
+        "label": {
+          "classification": "Same grotesque family, regular to medium, mixed case, tabular figures in charts",
+          "weight": "400-600",
+          "case": "mixed"
+        },
+        "hierarchy": "display >> label > annotation by size, but annotation reads LOUDEST because it is the only voice in a different classification. Ratios not yet measured to the pixel — flagged as a follow-up rather than estimated here.",
+        "scale_estimate_status": "NOT MEASURED. Do not quote a ratio from this record."
+      },
+      "geometry": {
+        "corner_radius": "large and consistent, ~2.5% of frame width, on cards, bars and speech bubbles alike",
+        "stroke": "heavy uniform black outline on every foreground object, no variable weight",
+        "shadow": "hard offset shadow, no blur, same-hue darker — a sticker/cutout look, not a drop shadow",
+        "bar_ends": "rounded, matching the card radius, so the whole system shares one corner language"
+      },
+      "texture": "Flat vector. No grain, no paper, no riso. The hand-made feeling comes entirely from the marker type and the torn-tape shapes, never from the surface."
+    },
+    "lennys_web": {
+      "id": "lennys-web",
+      "what": "The register lennysnewsletter.com is BUILT in. Pulled live 2026-08-19. Included because it is genuinely different from the graphic register, which is itself the finding.",
+      "accent": "#F47C55",
+      "accent_note": "Salmon. NOT the graphic orange #F5891E. Same brand, two different accents.",
+      "body_type": "Spectral (Google, serif, 400/600) — @font-face confirmed live",
+      "ui_type": "SF Pro Display / system stack",
+      "ground": "#FFFFFF",
+      "detail": "#E6E6E6",
+      "verified": true
+    },
+    "lennys_note": "THE CSS PULL ANSWERED A DIFFERENT QUESTION THAN THE ONE ASKED. The site's fonts (Spectral serif body, SF Pro UI) are NOT the fonts in the graphics, and the site's accent (#F47C55 salmon) is NOT the graphics' accent (#F5891E orange). The graphics are rasters made in a design tool and embedded; their type is baked in and unresolvable from the web stack. The generalisable rule this produced is registered as a finding: a brand has a WEB register and a GRAPHIC register and they are not the same register. Simi's own system has the same split (KEEL web vs KEEL graphic) and nothing currently names it.",
+    "ct_web": {
+      "id": "ct-web",
+      "batch": "2026-08-20",
+      "what": "The register contrariantthinking.co is BUILT in. Pulled live 2026-08-20 from the Webflow stylesheet (ct-rd-staging.webflow.shared.*.min.css), read as @font-face src URLs rather than inferred.",
+      "type": {
+        "sans": {
+          "name": "ABC Monument Grotesk",
+          "foundry": "Dinamo",
+          "weights_loaded": [
+            "Regular",
+            "Regular Italic",
+            "Medium",
+            "Medium Italic",
+            "Bold",
+            "Bold Italic"
+          ],
+          "verified": true
+        },
+        "serif": {
+          "name": "Austin News Headline Condensed",
+          "foundry": "Commercial Type",
+          "weights_loaded": [
+            "Light",
+            "Light Italic",
+            "Extrabold"
+          ],
+          "verified": true,
+          "note": "ONLY display weights are loaded. There is no text weight, which is the evidence that their serif is a HEADLINE face and never carries body copy or a dek."
+        }
+      },
+      "the_finding": "CT's serif never carries the line under a headline. Display serif for the statement, neutral grotesque for everything underneath. Lenny's is the same shape of system (Spectral body on site, grotesque + marker in the graphics). In BOTH decoded creators the working face under a headline is a neutral grotesque.",
+      "consequence_for_simi": "Directly caused the 2026-08-20 dek ruling: the tactile register's dek moved from Fraunces to Inter. Fraunces was not wrong for being a serif, it was wrong for being a soft low-contrast old-style doing a body job in a display slot that CT would not give a serif at all. Recorded in Infographic Studio/brand/design-rules.md.",
+      "caveat": "WEB REGISTER ONLY. Same standing rule as lennys_note: a brand's web register is not its graphic register. CT's graphics are rasters with their type baked in and 10 of the 17 files in the 2026-08-20 batch were image-model output, so those are approximations of a licensed face at best. Do NOT claim the graphics use Austin.",
+      "verified": true
+    },
+    "ct_covers": {
+      "id": "ct-covers",
+      "batch": "2026-08-20",
+      "what": "The register CT's ARTICLE COVERS are drawn in. 127 covers harvested and measured. Corpus + assets in Reference Library/Craft Studies/Codie Sanchez/.",
+      "measured": {
+        "ground": {
+          "dark": 82,
+          "bone_light": 38,
+          "mid": 7
+        },
+        "dominant_hue": {
+          "cyan_teal": 62,
+          "red_family": 29,
+          "other": "single digits"
+        },
+        "families": {
+          "F1 teal-on-charcoal icon": 70,
+          "P1 series plate over photo": 32,
+          "F2 achromatic engraving on bone": 16,
+          "F3 engraving on bone + one warm mark": 5,
+          "P2 product/report mockup": 2,
+          "P3 headline card over photo": 1,
+          "P4 bare photograph": 1
+        }
+      },
+      "the_finding": "CT RUNS AT LEAST FOUR REGISTERS AND THEY ARE SURFACE-SCOPED. The 17 in-body graphics decoded the same day split into achromatic-engraving / hand-marker-red / corporate-infographic. The COVER majority is teal-on-charcoal (65 of 127), which does not appear in the body batch at all. She does not have one look, she has a look per surface. Porting 'the CT style' from one surface to another would import the wrong register.",
+      "title_cover_coupling": "THREE couplings, aligning with the device families. ILLUSTRATES THE TITLE (F1, 70): one metaphor object for the title's core noun, no scene, no text. NAMES THE SERIES AND IGNORES THE TITLE (P1, 32): a plate carries CONTRARIAN ACADEMY / Growth BOARDROOM / CONTRARIAN THINKING over generic stock photography. DEPICTS THE SITUATION (F2/F3, 21): a scene, sometimes with one small red payload mark. THE HEADLINE FINDING: 32 of 127 covers — one in four — are DELIBERATELY NOT ABOUT THE ARTICLE. The cover answers 'which show is this', the title answers 'what is it about', and she splits those across two assets instead of crushing them into one. The transferable move is the SPLIT, not any drawing: decide whether a cover serves the ARTICLE or the SERIES before designing it. A cover doing both does neither. The single P3 headline-card cover is the legal escape hatch — it serves both by giving each its own LAYER rather than blending them (n=1, a sighting).",
+      "card_vs_hero": "SAME ARTWORK. Verified two ways on the 18 retrievable pairs: stem comparison, then LOOKING at all 18 side by side (_cards/_card-vs-hero.png) — every stem-flagged difference was visually identical. What differs is the EXPORT: 12/18 og images are an explicit -1200x675 social crop and 16/18 are a different UPLOAD of the same picture. One artwork, three placements.",
+      "caveat": "127 is NEARLY complete, not complete. sitemap.xml (126) missed a live linked article; the index is a curated Finsweet landing page exposing 18. No full-archive page exists. Card data covers 18 only.",
+      "verified": true,
+      "series_plate_split": {
+        "CONTRARIAN ACADEMY": 17,
+        "Growth BOARDROOM": 11,
+        "CONTRARIAN THINKING": 4
+      },
+      "hand_pass": "2026-08-20. A measured pass was corrected BY LOOKING and 41 of 127 covers (32%) were re-binned. TWO DISTINCT MEASUREMENT FAILURES, both general: (1) A SKIN MEASUREMENT CANNOT SEE A DEVICE — the old F4 'photographic' and F6 'other/mixed' bins were never families, they were ONE device (a series wordmark plate over a photo) scattered across bins, because photographs vary wildly in ground and chroma while a compositional/typographic device is invisible to colour. Two more plates hid in the engraving bins (a dark photo measures like an engraving, a pale concrete floor measures as bone). (2) IT UNDER-READS A SMALL ACCENT — five teal-icon covers measured as achromatic because their teal is one small element among greys. Salience is not area, for the THIRD time in this study. Consequence: measure the skin, classify the DEVICE by looking, never let a colour bin stand in for a device family, and treat the disagreement between the two passes as the signal."
+    },
+    "ct_newsletters": {
+      "id": "ct-newsletters",
+      "batch": "2026-08-20",
+      "what": "The 66-issue Jan-Aug 2026 newsletter corpus. Seam 3. Files in Reference Library/Craft Studies/Codie Sanchez/.",
+      "headline_finding": "SHE RUNS ONE CHASSIS, NOT SEVERAL FORMATS, and this REVERSED the premise the Substack Format Bible was created on. Case study (35) vs essay (31): 1572 vs 1398 words, 9 vs 8 editorial images, 171 vs 159 words per image, 5 vs 6 bold lead-ins, 5 vs 5 lists. Nothing separates them. Her variety comes from the SUBJECT and the COVER, not the architecture. Cadence roughly alternates (45/65 transitions, 69%) but is not strict.",
+      "measured_spine": {
+        "n_issues": 66,
+        "words_median": 1509,
+        "editorial_images_median": 9,
+        "words_per_image": 171,
+        "bold_leadins_median": 6,
+        "words_between_leadins": 255,
+        "heading_tags_median": 1,
+        "lists_median": 5,
+        "blockquotes_median": 0,
+        "furniture_per_issue": 7
+      },
+      "structure_finding": "SHE DOES NOT USE HEADINGS. Median 1 real heading tag per issue; sections are marked by a BOLD SENTENCE opening a paragraph, one per ~255 words. A heading is a LABEL, a bold lead-in is a SENTENCE, so it can carry an argument or a turn where a label can only name a topic. Her lead-ins read as a spine on their own.",
+      "image_placement": "EVEN, not front-loaded. By word offset across the five fifths: 212 / 184 / 165 / 150 / 212. No hero-then-nothing pattern. One evidenced exception: her most personal issue carries ONE editorial image, which is the same restraint rule as the F-3 cover.",
+      "memes": "SETTLED BY AN IMAGE PASS 2026-08-20. All 593 unique editorial images in the window were downloaded and LOOKED AT. Memes are 37 of 593, 6.2% — split into borrowed template with swapped caption (13), borrowed cultural still used for tone (11), and MEME GRAMMAR WITH HER OWN ART (13). Filename detection had found 3 (0.5%): a 12x UNDERCOUNT. They CLUSTER on cultural moments, not on a schedule — 20 of 66 issues use any, median 1 among those, and the heaviest by far is the 4 July issue (The Founding Owners, 5). Screenshots remain 16.8% and are the larger relief-and-proof channel. LIMIT: single-rater at thumbnail scale; tier 3 is the soft boundary because a captioned two-panel is meme grammar AND a legitimate A1 contrast device. Tiers 1 and 2 are unambiguous.",
+      "title_triage": "35 of 66 are 'How [person] bought/built [a business]' SMB-acquisition case studies and are NOT Simi's lane — zero keeps. The 31 essays hold the overlap; 10 are adaptable by ANGLE (cross-domain collision, picks-and-shovels AI, K-shaped world, credential collapse, gendered career fork, inaction-as-cost).",
+      "method_scars": "v1 of the harvester measured three things wrong and all would have been quotable-and-false: body ran into the 'Keep Reading' rail (+4-5 images/issue), position computed against a fixed 240k HTML window (so everything landed in 'the top 20%'), and sponsor furniture counted as editorial. A NAME-BASED furniture filter does not generalise — it caught one sponsor block and missed the rest, leaving furniture median 0 against a hand-checked 7. RECURRENCE works: an asset in >=3 different issues is chrome, editorial art appears once. That rule reproduced the hand count exactly (7=7). Standing lesson: check ONE issue by eye before believing 66; every error was found that way and none by the aggregate, which looked plausible each time.",
+      "not_measured": [],
+      "verified": true,
+      "meme_transferable": "Tier 3 — meme GRAMMAR with her own art, e.g. a two-panel comparison captioned in each half — is the only tier that survives Simi's register. It buys the recognition of the form without borrowing anyone's picture, which is the same engine-not-skin split as the borrowing law.",
+      "cta_seating": "Measured 2026-08-20. Median 2 OWN CTAs per issue (p90 4); external links in the body median 0 because sponsor content lives in the furniture block. 53% of own CTAs sit in the final fifth and the LAST one is at a median 0.96 of the piece. The middle is not empty (15/18/15/12 across the first four fifths), so the shape is ONE SEEDED EARLY, THE REAL ONE LANDED AT THE FINISH LINE. Earn the read, then ask.",
+      "the_close": "TWO LAYERS. (1) A prose landing: median 16 words, 80% address the reader as 'you', 31% open imperative, flat second-person affirmations rather than flourishes. (2) A STANDING BOILERPLATE CTA BLOCK appended: one exact sentence closes 20 of 65 issues, there are only 45 distinct final lines across 65, and 37% of issues end on a verbatim repeat. She does not write a new close weekly; she writes a landing and appends a fixed unit. A FAILED INFERENCE IS RECORDED WITH IT: one strong issue suggested anaphora + CTA-as-last-rung + ending on a question; across 65 issues that is 6% and 5%. One issue is enough to spot a candidate and never enough to name a rule."
+    }
+  },
+  "records": [
+    {
+      "id": "INT-001",
+      "creator": "Charlie Hills",
+      "class": "comic",
+      "intent": {
+        "code": "D1",
+        "match": "fit",
+        "also": [
+          "A1"
+        ]
+      },
+      "surface_native": "S3",
+      "producer": "A",
+      "text_bearing": "FULL-COPY",
+      "text_verbatim": [
+        "and here's a summary of what I just explained",
+        "claude, every time.",
+        "Show me.",
+        "me, every time."
+      ],
+      "devices": [
+        {
+          "name": "The volume asymmetry",
+          "do": "Two panels, same scene, same figure. One character's speech bubble is enormous and filled with illegible squiggle-text; the other's is two words. Never say which is better — the SIZE says it. The joke is the ratio, not the words."
+        },
+        {
+          "name": "Illegible text as a mass",
+          "do": "When the point is 'too much of it', draw the text as wavy lines rather than words. A reader recognises the shape of a wall of text faster than they can read a label saying 'a wall of text'."
+        },
+        {
+          "name": "Deadpan under-caption",
+          "do": "Label each panel with a flat four-word caption in lowercase ('claude, every time.'). The flatness does the comedy; an exclamation would kill it."
+        }
+      ],
+      "skin": {
+        "ground": "#FEFEFE",
+        "ink": "#474747",
+        "accent": null,
+        "chromatic_load": 0.0,
+        "type": "Single marker/handwriting face throughout, lowercase, no hierarchy at all",
+        "note": "ACHROMATIC. Zero colour, zero grey fills. The only system in this batch with no accent whatsoever."
+      },
+      "portability": {
+        "ports": [
+          "the volume asymmetry",
+          "illegible-text-as-mass",
+          "the deadpan caption"
+        ],
+        "does_not_port": [
+          "the hand-drawn line quality"
+        ],
+        "surfaces": [
+          "S1",
+          "S3"
+        ],
+        "failure_mode": "Typeset this and it dies. The wobble is what makes the squiggle read as parody rather than as a loading state."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-002",
+      "creator": "Dan Koe",
+      "class": "data-viz",
+      "intent": {
+        "code": "C1",
+        "match": "fit",
+        "also": [
+          "C6"
+        ]
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "FULL-COPY",
+      "devices": [
+        {
+          "name": "The arc that turns",
+          "do": "Plot stages on a curve that rises and then falls, so the shape argues that the later stages are a RETURN rather than more of the same climb. A ladder would have made the opposite argument with identical labels."
+        },
+        {
+          "name": "The hard divider as thesis",
+          "do": "One heavy vertical rule at the exact midpoint, with a named regime on each side. The whole claim of the graphic is that a line exists there."
+        }
+      ],
+      "skin": {
+        "ground": "#FFFFFF",
+        "ink": "#2B1817",
+        "accent": null,
+        "chromatic_load": 0.04,
+        "note": "Red-to-yellow gradient curve, green divider, blue arrows. FOUR unrelated hues with no system. This is the weakest skin in the batch."
+      },
+      "portability": {
+        "ports": [
+          "the arc that turns",
+          "the hard divider as thesis"
+        ],
+        "does_not_port": [
+          "everything about its execution"
+        ],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Reproducing this look would import clip-art energy. Take the geometry, rebuild the skin."
+      },
+      "note": "Not Dan Koe's own work — a third-party ego-development diagram he reproduced. Decoded for its structure only. Credit unresolved: [VERIFY] original source before any use.",
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-003",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "A5",
+        "match": "fit",
+        "also": [
+          "D1"
+        ]
+      },
+      "surface_native": "S3",
+      "producer": "B",
+      "text_bearing": "FULL-COPY",
+      "text_verbatim": [
+        "The three founder archetypes",
+        "\"I IDENTIFY WITH YOU\"",
+        "\"I TRUST YOU\"",
+        "\"I'D FOLLOW YOU\"",
+        "The \"Problem\" founder",
+        "The \"Insight\" founder",
+        "The \"Vision\" founder"
+      ],
+      "devices": [
+        {
+          "name": "The felt line in the bubble",
+          "do": "Give each category two labels: a neutral typeset NAME on the card, and above it, in marker caps inside a speech bubble, the sentence the AUDIENCE would say about it. The bubble carries the feeling, the card carries the definition. Readers remember the bubble."
+        },
+        {
+          "name": "Colour-graded bubbles, uniform cards",
+          "do": "Vary the bubbles across the accent set (orange, yellow, taupe) while keeping every card identical white. Difference lives in one channel only, so the set reads as parallel rather than as a ranking."
+        },
+        {
+          "name": "Icon as afterthought",
+          "do": "Drop a small icon bottom-right of each card, below the text, never above it. It confirms the category after reading rather than competing to define it."
+        }
+      ],
+      "skin": {
+        "ground": "#FDD5B5",
+        "ink": "#1D1712",
+        "accent": "#F5BC42",
+        "card": "#FFFFFF",
+        "chromatic_load": 0.11
+      },
+      "portability": {
+        "ports": [
+          "the felt line in the bubble",
+          "colour-graded-one-channel",
+          "icon-as-afterthought"
+        ],
+        "does_not_port": [
+          "the peach ground"
+        ],
+        "surfaces": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "failure_mode": "If the bubble text is descriptive rather than something a person would actually say, the device collapses into a subtitle."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-014",
+      "creator": "Lenny's",
+      "class": "data-viz",
+      "intent": {
+        "code": "C6",
+        "match": "fit",
+        "also": [
+          "C7"
+        ]
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "DATA",
+      "devices": [
+        {
+          "name": "The number IS the headline",
+          "do": "Set the datapoint itself ('6,301 open PM jobs') as the H1, at display weight. Never title a chart with its topic; title it with its finding."
+        },
+        {
+          "name": "Marker-highlight the delta",
+          "do": "Put the change figure directly under the headline with a hand-drawn yellow highlighter sweep behind it. The sweep says 'a human decided this mattered' in a frame full of machine-drawn line."
+        },
+        {
+          "name": "Torn-tape verdict",
+          "do": "Where the line does something notable, attach a torn-tape label in marker caps stating the CONCLUSION ('MOST OPEN PM ROLES IN 2.5 YEARS'), joined to the point by a thin leader. The chart shows; the tape argues."
+        },
+        {
+          "name": "Co-brand at the foot",
+          "do": "Data source mark bottom-left, publisher mark bottom-right. Provenance and authorship split to opposite corners, both small."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF3EC",
+        "ink": "#2F261C",
+        "accent": "#F5891E",
+        "chromatic_load": 0.05,
+        "note": "Accent reported as #D38232 — an anti-aliasing blend of the orange line against cream. True line colour is the batch orange."
+      },
+      "portability": {
+        "ports": [
+          "number-as-headline",
+          "marker-highlight-the-delta",
+          "torn-tape-verdict",
+          "corner-split co-brand"
+        ],
+        "does_not_port": [],
+        "surfaces": [
+          "S1",
+          "S3"
+        ],
+        "failure_mode": "On S4 the axis labels fall under the glyph floor. Data intents are illegal in a video frame."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-025",
+      "creator": "Lenny's",
+      "class": "data-viz",
+      "intent": {
+        "code": "C6",
+        "match": "fit"
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "DATA",
+      "devices": [
+        {
+          "name": "Series-consistent template",
+          "do": "Run the identical frame, type scale and accent across every chart in a set, changing only the data and the headline. The set becomes recognisable as a family, and a reader who learned to read one can read all of them without re-orienting."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF3EC",
+        "ink": "#1F1D1A",
+        "accent": "#F5891E",
+        "chromatic_load": 0.02
+      },
+      "portability": {
+        "ports": [
+          "series-consistent template"
+        ],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Same as INT-014."
+      },
+      "note": "Sibling of INT-014/026/030. Decoded once as a family; four records, one device.",
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-026",
+      "creator": "Lenny's",
+      "class": "data-viz",
+      "intent": {
+        "code": "C6",
+        "match": "fit"
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "DATA",
+      "devices": [
+        {
+          "name": "(family member)",
+          "do": "See INT-025."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF3EC",
+        "ink": "#1A1816",
+        "accent": "#F5891E",
+        "chromatic_load": 0.02
+      },
+      "portability": {
+        "ports": [],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Same as INT-014."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-030",
+      "creator": "Lenny's",
+      "class": "data-viz",
+      "intent": {
+        "code": "B2",
+        "match": "variant",
+        "variant_of": "B2",
+        "variant_note": "A proportion shown as a time series of one percentage, with the CURRENT value boxed large in the top-right corner. The box is doing the work of a big-number stat card while the line supplies the history. Neither B2 nor C6 alone describes it."
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "DATA",
+      "devices": [
+        {
+          "name": "Current-value box",
+          "do": "When a series matters less than where it stands today, box the latest value large in a corner and let the line run underneath as context. The reader gets the answer first and the history second."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF3EC",
+        "ink": "#0D0D0C",
+        "accent": "#F5891E",
+        "chromatic_load": 0.02
+      },
+      "portability": {
+        "ports": [
+          "current-value box"
+        ],
+        "surfaces": [
+          "S1",
+          "S3"
+        ],
+        "failure_mode": "Same as INT-014."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-027",
+      "creator": "Lenny's",
+      "class": "data-viz",
+      "intent": {
+        "code": "B1",
+        "match": "fit",
+        "also": [
+          "B4"
+        ]
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "DATA",
+      "devices": [
+        {
+          "name": "The ghost bar",
+          "do": "Draw a projected or incomplete value as a dashed outline filled at low opacity, with the solid actual value seated at its base. Certainty and forecast are separated by RENDERING rather than by a legend, so no one has to read a key to know which is real."
+        },
+        {
+          "name": "Value above bar, always",
+          "do": "Print the figure above each bar in display weight. Removes the axis-reading tax entirely; the axis becomes decoration."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF3EC",
+        "ink": "#271F18",
+        "accent": "#F5891E",
+        "accent_coverage": 0.116,
+        "chromatic_load": 0.19
+      },
+      "portability": {
+        "ports": [
+          "the ghost bar",
+          "value-above-bar"
+        ],
+        "surfaces": [
+          "S1",
+          "S3"
+        ],
+        "failure_mode": "The ghost bar only reads if the dash and the fill drop TOGETHER. Dashed-but-solid reads as a different category, not as a forecast."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-028",
+      "creator": "Lenny's",
+      "class": "data-viz",
+      "intent": {
+        "code": "B2",
+        "match": "variant",
+        "variant_of": "B2",
+        "variant_note": "Stacked proportion where each segment is identified by a LOGO instead of a colour and a legend. The encoding channel is brand recognition, not hue. Genuinely distinct from B2 as catalogued."
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "DATA",
+      "devices": [
+        {
+          "name": "Logo-as-unit stacking",
+          "do": "Build each stacked bar from white cells, one per contributor, each holding that contributor's logo. The reader identifies every segment at a glance with no legend and no colour coding, and segment order becomes readable as rank."
+        },
+        {
+          "name": "Absence as data",
+          "do": "Let a contributor's cell simply vanish from years where it does not qualify. The gap is legible without annotation."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF3EC",
+        "ink": "#0A1728",
+        "accent": null,
+        "chromatic_load": 0.03,
+        "note": "The only Lenny's data graphic with NO house accent. The logos supply all the colour, so the system stands down. Deliberate and worth copying: when borrowed colour enters the frame, the brand accent leaves."
+      },
+      "portability": {
+        "ports": [
+          "logo-as-unit stacking",
+          "absence-as-data",
+          "stand-down-the-accent"
+        ],
+        "does_not_port": [],
+        "surfaces": [
+          "S1",
+          "S3"
+        ],
+        "failure_mode": "Needs recognisable marks. With unknown brands it is strictly worse than a coloured stack."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-029",
+      "creator": "Lenny's",
+      "class": "data-viz",
+      "intent": {
+        "code": "B3",
+        "match": "fit",
+        "also": [
+          "C8"
+        ]
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "DATA",
+      "devices": [
+        {
+          "name": "Table that is secretly a chart",
+          "do": "Rank rows with hand-drawn circled numerals, name them with a flag plus a label, print the value, then run a bar in the last column. Reads as a list, compares as a chart."
+        },
+        {
+          "name": "Hand-drawn numerals in a machine frame",
+          "do": "Draw the rank numbers as circled marker glyphs inside an otherwise typeset table. One hand-made element per frame is enough to break the spreadsheet feeling."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF3EC",
+        "ink": "#604633",
+        "accent": "#F58D26",
+        "chromatic_load": 0.08
+      },
+      "portability": {
+        "ports": [
+          "table-that-is-a-chart",
+          "hand-drawn numerals in a machine frame"
+        ],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Above ~12 rows the bars stop being comparable and it is just a table."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-031",
+      "creator": "Lenny's",
+      "class": "data-viz",
+      "intent": {
+        "code": "B3",
+        "match": "fit"
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "DATA",
+      "devices": [
+        {
+          "name": "Label rides the bar",
+          "do": "Place each label and value at the END of its bar rather than in a left column. The eye follows the bar to its own name, so length and identity are read in one movement, and the frame needs no gutter."
+        },
+        {
+          "name": "Rank weight decay",
+          "do": "Set the top few names at heavier weight than the tail. The list announces its own head."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF3EC",
+        "ink": "#252321",
+        "accent": "#F5891E",
+        "chromatic_load": 0.1
+      },
+      "portability": {
+        "ports": [
+          "label rides the bar",
+          "rank weight decay"
+        ],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Fails when the longest bar leaves no room for its own label. Needs a max-length rule."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-004",
+      "creator": "Lenny's",
+      "class": "data-viz",
+      "intent": {
+        "code": "B3",
+        "match": "fit"
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "DATA",
+      "devices": [
+        {
+          "name": "(family member)",
+          "do": "Same top-20 pattern as INT-031, applied to a filtered subset. The device is the SUBSET CUT: run the identical chart on 'all' and on 'AI only' so the two frames can be read against each other. The comparison lives between the images, not inside one."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF3EC",
+        "ink": "#43382C",
+        "accent": "#F5891E",
+        "chromatic_load": 0.12
+      },
+      "portability": {
+        "ports": [
+          "the subset cut"
+        ],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Only works if both frames are identical in every respect except the filter."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-005",
+      "creator": "Lenny's",
+      "class": "cover",
+      "intent": {
+        "code": "D6",
+        "match": "fit",
+        "also": [
+          "D2"
+        ]
+      },
+      "surface_native": "S2",
+      "producer": "A",
+      "text_bearing": "TITLE-ONLY",
+      "text_verbatim": [
+        "What people are vibe coding",
+        "50+ REAL EXAMPLES"
+      ],
+      "devices": [
+        {
+          "name": "Highlight-swipe the load-bearing word",
+          "do": "Run a torn white marker sweep behind ONLY the two words that carry the idea ('vibe coding'). The rest of the title sits plain on the ground. The eye lands on the swipe first and the sentence assembles around it."
+        },
+        {
+          "name": "Quantity as a physical stack",
+          "do": "Illustrate '50+ examples' as a leaning pile of identical objects rather than as a number. Volume is felt, not read."
+        },
+        {
+          "name": "Marker subtitle under typeset title",
+          "do": "Set the promise line in marker caps below the typeset headline. Two voices: the publication states, the human promises."
+        }
+      ],
+      "skin": {
+        "ground": "#FDD5B5",
+        "ink": "#000000",
+        "accent": "#F68A1E",
+        "chromatic_load": 0.19
+      },
+      "portability": {
+        "ports": [
+          "highlight-swipe the load-bearing word",
+          "quantity as a physical stack",
+          "two-voice title"
+        ],
+        "surfaces": [
+          "S2",
+          "S3"
+        ],
+        "failure_mode": "Swiping more than two or three words turns the highlight into a background and the emphasis is gone."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-006",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "A5",
+        "match": "variant",
+        "variant_of": "A5",
+        "variant_note": "A capability MATRIX: categories across the top, capability rows down the side, membership shown by presence or absence of a logo in the cell. A5 as catalogued covers naming categories; this compares them on a fixed set of axes. Closer to a feature grid than to a taxonomy."
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "LABELS",
+      "devices": [
+        {
+          "name": "Empty cell as the finding",
+          "do": "Fill cells with a logo where the capability exists and leave them a flat tint where it does not. The SHAPE of the emptiness is the argument — a column that is full at the top and hollow below tells the whole story before any label is read."
+        },
+        {
+          "name": "Grouped columns with a count",
+          "do": "Number each category header with a circled numeral and give it a two-line name. Turns a matrix into three named things being compared, rather than twelve columns."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF3EC",
+        "ink": "#38302D",
+        "accent": "#FDD4B7",
+        "chromatic_load": 0.3,
+        "note": "Peach used as the CELL FILL here rather than as ground — the same colour doing a different job in a different frame."
+      },
+      "portability": {
+        "ports": [
+          "empty cell as the finding",
+          "grouped columns with a count"
+        ],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Needs the empty cells to be visible as cells. Delete the empty tint and the pattern disappears."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-007",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "D8",
+        "match": "fit",
+        "adopted": "2026-08-20",
+        "was": "unmatched, proposed as P1",
+        "note": "D8. D8 and D9 were adopted together as a pair."
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "FULL-COPY",
+      "devices": [
+        {
+          "name": "The credibility stack",
+          "do": "Stack three or four verbatim quotes as native platform cards, each with a face, a name, and a title that does the arguing ('OpenAI CPO', 'Anthropic CPO'). Do not paraphrase and do not add commentary. The claim is carried entirely by who is saying it and how many of them agree."
+        },
+        {
+          "name": "Keep the native chrome",
+          "do": "Leave the avatar, the handle, the verification badge and the timestamp in place. Stripping them into your own quote style destroys the thing that makes it evidence."
+        },
+        {
+          "name": "Escalate to the shortest",
+          "do": "Order the stack so it ends on the briefest, bluntest line ('evals are surprisingly often all you need'). Length decreasing reads as confidence increasing."
+        }
+      ],
+      "skin": {
+        "ground": "#FDD4B7",
+        "ink": "#6E6D6C",
+        "card": "#FFFFFF",
+        "accent": null,
+        "chromatic_load": 0.06,
+        "note": "House accent stands down completely. Same rule as INT-028: when borrowed material enters the frame, the brand colour leaves so the borrowed thing reads as un-retouched."
+      },
+      "portability": {
+        "ports": [
+          "the credibility stack",
+          "keep the native chrome",
+          "escalate to the shortest"
+        ],
+        "does_not_port": [],
+        "surfaces": [
+          "S1",
+          "S3"
+        ],
+        "failure_mode": "Needs names the reader already respects. With unknown sources it reads as filler."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-008",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "A1",
+        "match": "fit"
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "FULL-COPY",
+      "text_verbatim": [
+        "Software Testing vs. Agent Evals",
+        "Software is deterministic",
+        "LLM agents are non-deterministic"
+      ],
+      "devices": [
+        {
+          "name": "Two-tone header, one body",
+          "do": "Give the two compared columns different header fills (orange, yellow) and identical body treatment. The distinction is asserted once, at the top, then the rows are read as neutral parallel statements."
+        },
+        {
+          "name": "Bold only the operative word",
+          "do": "In each cell, embolden the single word the row turns on — 'deterministic', 'non-deterministic', 'data'. The reader can scan only the bold and still get the argument."
+        },
+        {
+          "name": "Title carries the vs.",
+          "do": "Put the comparison in the title with an explicit 'vs.' set in a lighter weight between two heavy terms. The weight drop on 'vs.' makes the two sides read as the content."
+        }
+      ],
+      "skin": {
+        "ground": "#FFFFFF",
+        "ink": "#473725",
+        "accent": "#F09E20",
+        "accent_secondary": "#FFC700",
+        "chromatic_load": 0.3
+      },
+      "portability": {
+        "ports": [
+          "two-tone header one body",
+          "bold only the operative word",
+          "title carries the vs."
+        ],
+        "surfaces": [
+          "S1",
+          "S3"
+        ],
+        "failure_mode": "Emboldening more than one word per cell removes the scan path."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-009",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "C11",
+        "match": "fit",
+        "adopted": "2026-08-20",
+        "was": "variant, proposed as P2",
+        "note": "C11. Ruled 2026-08-20."
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "FULL-COPY",
+      "devices": [
+        {
+          "name": "The dark window as authenticity marker",
+          "do": "Present technical material inside a rendered terminal or editor window, traffic-light dots included, on the brand ground. The chrome says 'this is the real artifact' before a word is read."
+        },
+        {
+          "name": "Swap the data for the drawing",
+          "do": "Inside a real code block, replace the placeholder payload with illustrated speech bubbles. The structure stays literal, the payload becomes legible. Shows the shape of a prompt and its content at once."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF5EB",
+        "window": "#0C0E10",
+        "ink": "#FFFFFF",
+        "accent": "#F5891E",
+        "syntax": [
+          "#F5891E",
+          "#7CB342"
+        ],
+        "chromatic_load": 0.06
+      },
+      "portability": {
+        "ports": [
+          "dark window as authenticity marker",
+          "swap the data for the drawing"
+        ],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Code type below the glyph floor on any surface but S1."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-011",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "C11",
+        "match": "fit",
+        "adopted": "2026-08-20",
+        "was": "unmatched, proposed as P2",
+        "note": "C11. Ruled 2026-08-20."
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "FULL-COPY",
+      "devices": [
+        {
+          "name": "The margin bracket",
+          "do": "Set the artifact whole and unaltered, then run square brackets down the right margin, each spanning the lines of one section and labelled in marker caps with that section's JOB ('SET THE ROLE', 'PROVIDE THE GOAL'). The artifact stays readable as itself; the teaching sits outside the frame."
+        },
+        {
+          "name": "Same object twice, plain then annotated",
+          "do": "Show the specimen once clean and once bracketed, as separate frames. The reader meets it as a thing, then meets it as a lesson. Annotating on first sight teaches the labels instead of the object."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF5EB",
+        "window": "#0F1112",
+        "accent": "#F5891E",
+        "chromatic_load": 0.05
+      },
+      "portability": {
+        "ports": [
+          "the margin bracket",
+          "same object twice, plain then annotated"
+        ],
+        "does_not_port": [],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Brackets must label the FUNCTION of each part, not restate its content. Restating makes it a caption."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-010",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "C2",
+        "match": "fit",
+        "also": [
+          "C3"
+        ]
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "FULL-COPY",
+      "devices": [
+        {
+          "name": "Failure rail",
+          "do": "Run the happy path as a vertical spine of neutral boxes, then hang each failure mode off it to the right in marker caps behind an arrow. Two columns: what should happen, what goes wrong at that exact step. A process diagram that argues about risk instead of describing flow."
+        },
+        {
+          "name": "Terminal box in alarm colour",
+          "do": "Render the final outcome box in a wrong-answer pink/red while every upstream box stays neutral. Colour is spent once, on the consequence."
+        },
+        {
+          "name": "Star the judged steps",
+          "do": "Mark the steps needing a specific technique with a repeated glyph and define it once in a footer legend. One symbol carries a whole category of annotation without adding words to the frame."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF5EB",
+        "ink": "#2C2622",
+        "accent": "#FFAD92",
+        "accent_secondary": "#FFB101",
+        "chromatic_load": 0.09
+      },
+      "portability": {
+        "ports": [
+          "failure rail",
+          "terminal box in alarm colour",
+          "star the judged steps"
+        ],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Colouring more than the terminal box flattens the escalation."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-012",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "A1",
+        "match": "variant",
+        "variant_of": "A1",
+        "variant_note": "A four-column judgement table where the CONTRAST IS AN ERROR: two columns agree on two rows and disagree on the third, and the disagreement is the subject. Not a comparison of two things — a demonstration of a mismatch."
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "FULL-COPY",
+      "devices": [
+        {
+          "name": "Highlight the disagreeing row only",
+          "do": "Run a green/red verdict pair down two columns. Where they agree, tint the pills neutral yellow. Where they disagree, tint that ONE row pink. The reader finds the failure without being told which row to look at."
+        },
+        {
+          "name": "Arrows that state the goal",
+          "do": "Point two arrows up from a footer note ('Eval should match human label') into the two columns being compared. The frame ends with its own success criterion."
+        }
+      ],
+      "skin": {
+        "ground": "#261A14",
+        "ink": "#FFF5EB",
+        "accent": "#FF840A",
+        "chromatic_load": 0.29,
+        "note": "The batch's only INVERTED frame — dark ground, light ink. Accent contrast leaps to 6.9:1 against 2.27:1 on cream. Their strongest value contrast, on their densest table."
+      },
+      "portability": {
+        "ports": [
+          "highlight the disagreeing row only",
+          "arrows that state the goal",
+          "invert the ground for the densest frame"
+        ],
+        "surfaces": [
+          "S1",
+          "S3"
+        ],
+        "failure_mode": "Tinting every row kills it. Exactly one row may be marked."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-013",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "C2",
+        "match": "fit",
+        "also": [
+          "C1"
+        ]
+      },
+      "surface_native": "S3",
+      "producer": "B",
+      "text_bearing": "LABELS",
+      "text_verbatim": [
+        "Evaluating production AI",
+        "COLLECT DATA FROM PRODUCTION LLM",
+        "ADD HUMAN LABELS",
+        "CREATE DATASET OF FAILURE MODES",
+        "WRITE YOUR EVAL",
+        "TEST YOUR EVAL ON THE DATASET",
+        "ITERATE ON YOUR AGENT + EVAL"
+      ],
+      "devices": [
+        {
+          "name": "Title in the eye of the loop",
+          "do": "Put the process name in the dead centre of the ring, at display weight, with the steps orbiting it. A linear list of the same six steps would not have said 'this never ends'; the ring says it structurally."
+        },
+        {
+          "name": "One icon per step, drawn not iconographic",
+          "do": "Give each step a small hand-drawn object rather than a UI glyph. Keeps a six-step diagram from reading as a slide."
+        },
+        {
+          "name": "Closing arrow in a second weight",
+          "do": "Draw the return arrow as a paired curve in a lighter tint so the loop closes visibly without competing with the forward steps."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF5EB",
+        "ink": "#060505",
+        "accent": "#F5891E",
+        "accent_secondary": "#FFB101",
+        "chromatic_load": 0.12
+      },
+      "portability": {
+        "ports": [
+          "title in the eye of the loop",
+          "drawn icons not glyphs",
+          "closing arrow in a second weight"
+        ],
+        "surfaces": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "failure_mode": "Above about seven steps the ring becomes unreadable and should become a spine."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-015",
+      "creator": "Lenny's",
+      "class": "data-viz",
+      "intent": {
+        "code": "C1",
+        "match": "fit",
+        "also": [
+          "C7"
+        ]
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "LABELS",
+      "devices": [
+        {
+          "name": "The confidence dip",
+          "do": "Draw a journey as a curve that rises, falls into a trough, and climbs past its start. Annotate each inflection with the QUESTION the person is asking at that moment, not with a stage name. The reader locates themselves by their own question."
+        },
+        {
+          "name": "The intervention disc",
+          "do": "Place one filled circle over the point on the curve where your product or method acts, labelled with what it does. Names where the offer sits inside a journey without turning the frame into an ad."
+        },
+        {
+          "name": "Credit line, small, bottom-left",
+          "do": "Attribute the framework to a named person in small bold at the foot. Costs nothing, buys provenance."
+        }
+      ],
+      "skin": {
+        "ground": "#FFF5EB",
+        "ink": "#080706",
+        "accent": "#FFB101",
+        "accent_secondary": "#F5891E",
+        "chromatic_load": 0.07
+      },
+      "portability": {
+        "ports": [
+          "the confidence dip",
+          "the intervention disc",
+          "credit line"
+        ],
+        "surfaces": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "failure_mode": "Annotating with stage names instead of questions turns a felt curve into a diagram."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-016",
+      "creator": "Lenny's",
+      "class": "cover",
+      "intent": {
+        "code": "D2",
+        "match": "fit"
+      },
+      "surface_native": "S2",
+      "producer": "A",
+      "text_bearing": "TITLE-ONLY",
+      "devices": [
+        {
+          "name": "Named-object cluster",
+          "do": "Build the illustration from three or four labelled objects (PREP, STORIES, PRACTICE, PROGRESS) arranged around a central window. The cover previews the piece's structure while still reading as a picture."
+        },
+        {
+          "name": "Partner mark as an object in the scene",
+          "do": "Place the sponsor or tool logo as a physical pill inside the illustration rather than in a corner. Integrated, and unmissable."
+        }
+      ],
+      "skin": {
+        "ground": "#FDD5B5",
+        "ink": "#020202",
+        "accent": "#F99A41",
+        "chromatic_load": 0.13
+      },
+      "portability": {
+        "ports": [
+          "named-object cluster",
+          "partner mark as an object in the scene"
+        ],
+        "surfaces": [
+          "S2"
+        ],
+        "failure_mode": "Above four labelled objects the cover becomes a diagram and stops working at thumbnail size."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-017",
+      "creator": "Lenny's",
+      "class": "screenshot",
+      "intent": {
+        "code": "D3",
+        "match": "variant",
+        "variant_of": "D3",
+        "variant_note": "Unretouched product UI used as evidence that a thing exists and works. The move is the REFUSAL to design it."
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "FULL-COPY",
+      "devices": [
+        {
+          "name": "The undesigned screenshot",
+          "do": "Drop the raw interface on the brand ground with a rounded crop and a hard offset shadow, and change nothing inside it. Redrawing it would make the reader wonder whether it is real. The framing is the only brand contribution."
+        },
+        {
+          "name": "Ground + shadow as the only wrapper",
+          "do": "Two moves make any foreign rectangle belong to the system: seat it on the brand ground, give it the house corner radius and offset shadow. Nothing else."
+        }
+      ],
+      "skin": {
+        "ground": "#FDD5B5",
+        "ink": "#9C8D88",
+        "accent": null,
+        "chromatic_load": 0.02
+      },
+      "portability": {
+        "ports": [
+          "the undesigned screenshot",
+          "ground + shadow as the only wrapper"
+        ],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Illegible on any surface smaller than S1. This is an inline-only move."
+      },
+      "note": "First-look read said 'likely rejected at decode'. That was wrong. Simi's instinct to decode all 31 caught a real device: the deliberate non-design of a screenshot is a trust move, and the wrapper recipe is reusable.",
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-018",
+      "creator": "Lenny's",
+      "class": "screenshot",
+      "intent": {
+        "code": "D3",
+        "match": "variant",
+        "variant_of": "D3"
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "FULL-COPY",
+      "devices": [
+        {
+          "name": "(family member)",
+          "do": "Same wrapper recipe as INT-017. The pair also demonstrates SEQUENCE-BY-SCREENSHOT: two consecutive states of the same tool shown in order, so the reader watches it work rather than reading that it works."
+        }
+      ],
+      "skin": {
+        "ground": "#FDD5B5",
+        "ink": "#716964",
+        "accent": null,
+        "chromatic_load": 0.03
+      },
+      "portability": {
+        "ports": [
+          "sequence-by-screenshot"
+        ],
+        "surfaces": [
+          "S1"
+        ],
+        "failure_mode": "Same as INT-017."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-019",
+      "creator": "Lenny's",
+      "class": "cover",
+      "intent": {
+        "code": "D2",
+        "match": "fit",
+        "also": [
+          "D5"
+        ]
+      },
+      "surface_native": "S2",
+      "producer": "A",
+      "text_bearing": "TITLE-ONLY",
+      "devices": [
+        {
+          "name": "The object that holds the terms",
+          "do": "Draw one physical object standing for the whole subject (a book labelled 'AI glossary') and let the terms float above it as speech bubbles at MIXED SIZES. Size variation implies there are more than are shown."
+        },
+        {
+          "name": "Vocabulary as a preview",
+          "do": "Show six or seven actual terms from inside the piece on the cover. The reader self-selects on whether those words are unfamiliar."
+        }
+      ],
+      "skin": {
+        "ground": "#FDD4B9",
+        "ink": "#1D1713",
+        "accent": "#F5891E",
+        "chromatic_load": 0.14
+      },
+      "portability": {
+        "ports": [
+          "the object that holds the terms",
+          "vocabulary as a preview"
+        ],
+        "surfaces": [
+          "S2",
+          "S3"
+        ],
+        "failure_mode": "Uniform bubble sizes make it read as a complete list rather than a sample."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-020",
+      "creator": "Lenny's",
+      "class": "cover",
+      "intent": {
+        "code": "D4",
+        "match": "fit",
+        "also": [
+          "D2"
+        ]
+      },
+      "surface_native": "S2",
+      "producer": "A",
+      "text_bearing": "TITLE-ONLY",
+      "devices": [
+        {
+          "name": "Outline figure, filled aura",
+          "do": "Draw the person as an unfilled outline and put all the colour and energy in the abstract shapes bursting behind them. The reader projects themselves into the empty figure. A rendered face would have cast someone else in the role."
+        },
+        {
+          "name": "Guest credit in marker under the title",
+          "do": "Set 'WITH [NAME]' in marker caps below a typeset title. Guest is credited without competing with the idea."
+        }
+      ],
+      "skin": {
+        "ground": "#FDD5B5",
+        "ink": "#2B2521",
+        "accent": "#F5891E",
+        "accent_set": [
+          "#F5891E",
+          "#FFB101",
+          "#A98467"
+        ],
+        "chromatic_load": 0.16
+      },
+      "portability": {
+        "ports": [
+          "outline figure, filled aura",
+          "guest credit in marker"
+        ],
+        "surfaces": [
+          "S2",
+          "S3"
+        ],
+        "failure_mode": "Fill the figure and the projection collapses. The emptiness is the mechanism."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-021",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "C4",
+        "match": "fit",
+        "also": [
+          "D5"
+        ]
+      },
+      "surface_native": "S3",
+      "producer": "B",
+      "text_bearing": "LABELS",
+      "text_verbatim": [
+        "The wisdom stack",
+        "THE NEW INNER GAME",
+        "Discernment",
+        "Trusting conflict",
+        "Willingness to fail",
+        "Positive self-talk"
+      ],
+      "devices": [
+        {
+          "name": "Attach the list to a body",
+          "do": "Run a numbered list beside a figure with a curved arrow from each item pointing back into the person. Converts an abstract list into a set of properties something HAS. Same four words, different claim."
+        },
+        {
+          "name": "Ghost the figure, solid the list",
+          "do": "Render the person at very low contrast and the list at full ink. The figure is a container, not the subject."
+        },
+        {
+          "name": "Named stack as a title",
+          "do": "Give the list a proprietary name ('The wisdom stack') with the piece's title as a marker sub-line. The list becomes a framework someone can cite."
+        }
+      ],
+      "skin": {
+        "ground": "#F6D5BC",
+        "ink": "#060404",
+        "accent": "#FFB101",
+        "chromatic_load": 0.1
+      },
+      "portability": {
+        "ports": [
+          "attach the list to a body",
+          "ghost the figure solid the list",
+          "named stack as a title"
+        ],
+        "surfaces": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "failure_mode": "Raise the figure's contrast and it competes with the list, which is the actual content."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-022",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "D10",
+        "match": "fit",
+        "adopted": "2026-08-20",
+        "was": "unmatched, proposed as P3",
+        "note": "D10. Ruled 2026-08-20."
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "TEXT-AS-TEXTURE",
+      "devices": [
+        {
+          "name": "Text as an object, not as text",
+          "do": "Render a whole document as a paper sheet with a curled corner and a hard shadow, at a scale where the body is unreadable. It communicates 'there is a complete piece of writing here, and here is its shape' — a promise of substance, not the substance."
+        },
+        {
+          "name": "Readable title on an unreadable body",
+          "do": "Keep only the title and the byline above the glyph floor. The reader knows exactly what the artifact is and that they cannot consume it here, which is the point if it lives behind a link."
+        }
+      ],
+      "skin": {
+        "ground": "#FDD5B5",
+        "ink": "#6A6562",
+        "sheet": "#FFFFFF",
+        "accent": null,
+        "chromatic_load": 0.03
+      },
+      "portability": {
+        "ports": [
+          "text as an object",
+          "readable title on an unreadable body"
+        ],
+        "surfaces": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "failure_mode": "Only honest when the full text is genuinely available elsewhere. Otherwise it is a tease."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-023",
+      "creator": "Lenny's",
+      "class": "infographic",
+      "intent": {
+        "code": "D3",
+        "match": "fit",
+        "also": [
+          "A5"
+        ]
+      },
+      "surface_native": "S1",
+      "producer": "B",
+      "text_bearing": "FULL-COPY",
+      "devices": [
+        {
+          "name": "Portrait card with a credential line",
+          "do": "One card per person: illustrated portrait in a filled disc, name at display weight, then a single sentence that is pure credential ('Stripe's 28th employee, Notion's 40th, Linear's 35th'). No bio, no title — the specific number IS the authority."
+        },
+        {
+          "name": "Logos with valuations underneath",
+          "do": "Run the company marks along the card foot with a figure below each. Converts a name into a magnitude the reader can weigh."
+        },
+        {
+          "name": "Broken grid for an odd count",
+          "do": "For five cards, run two on top and three offset below rather than forcing a 3+2 grid. Keeps a small set from reading as an incomplete table."
+        }
+      ],
+      "skin": {
+        "ground": "#FDD5B5",
+        "ink": "#29221D",
+        "card": "#FFF3EA",
+        "accent": "#F5891E",
+        "chromatic_load": 0.09
+      },
+      "portability": {
+        "ports": [
+          "portrait card with a credential line",
+          "logos with valuations underneath",
+          "broken grid for an odd count"
+        ],
+        "surfaces": [
+          "S1",
+          "S3"
+        ],
+        "failure_mode": "A vague credential line ('product leader') kills it. The device runs on the specific number."
+      },
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-024",
+      "creator": "Lenny's",
+      "class": "promo",
+      "intent": {
+        "code": "B1",
+        "match": "variant",
+        "variant_of": "B1",
+        "variant_note": "Magnitude expressed as a COUNT OF LOGOS on a physical object. The quantity is felt by density rather than stated."
+      },
+      "surface_native": "S2",
+      "producer": "A",
+      "text_bearing": "TITLE-ONLY",
+      "devices": [
+        {
+          "name": "Offer as a physical artifact",
+          "do": "Draw the intangible thing (a bundle, a membership) as an object a person could hold — here, lanyard badges on straps. Makes an abstract offer feel like a possession."
+        },
+        {
+          "name": "Tier by density",
+          "do": "Show two tiers side by side where the higher tier's card is visibly denser with logos. The reader compares by texture, before reading a single name."
+        },
+        {
+          "name": "NEW corner flags",
+          "do": "Fold a small dark corner triangle over individual items to mark additions. Lets one artwork be updated over time without a redesign."
+        }
+      ],
+      "skin": {
+        "ground": "#FDD5B5",
+        "ink": "#44352C",
+        "accent": "#F5891E",
+        "chromatic_load": 0.15
+      },
+      "portability": {
+        "ports": [
+          "offer as a physical artifact",
+          "tier by density",
+          "NEW corner flags"
+        ],
+        "surfaces": [
+          "S2",
+          "S3"
+        ],
+        "failure_mode": "Needs logos the audience recognises, and enough of them that density is legible."
+      },
+      "note": "First-look read said 'likely rejected'. Wrong again — tier-by-density and offer-as-artifact are directly reusable for Simi's own offer pages.",
+      "batch": "2026-08-19"
+    },
+    {
+      "id": "INT-032",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "CT_NL_43026_Graphics__12_.png",
+      "px": "2538x1669",
+      "aspect": 1.52,
+      "text_verbatim": [
+        "CONTRARIAN THINKING",
+        "The Ceiling Effect",
+        "Your vision",
+        "vs.",
+        "Your team's ceiling"
+      ],
+      "job": {
+        "intent": "A1 contrast + B1 magnitude",
+        "classification": "fit",
+        "surface": "S1 inline",
+        "producer": "B (drawn line art + typeset labels; text-bearing)",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE paired-object-scale-with-label-rules: two objects of the same KIND (both buildings) drawn at extreme relative scale on one shared ground line. A toy block tower at left, a skyscraper at right.",
+        "Each object's label sits on a horizontal rule drawn at that object's TOP edge, so the rule is simultaneously a text underline and a height marker. The gap between the two rules is the argument.",
+        "A single thin curved arrow arcs from the low label up to the tall object, with the word 'vs.' floating at its apex. One arrow, two heads, no legend.",
+        "A human figure appears at ~4% of frame height beside the small tower. It is not a character and has no face detail: it is a SCALE UNIT that makes the toy tower legible as small."
+      ],
+      "skin": {
+        "ground": "#F0EDE4",
+        "ink": "#222221",
+        "ink_ground_contrast": 13.6,
+        "accent": null,
+        "accent_coverage": "0%",
+        "type": "[VERIFY] display = high-contrast transitional serif, tight, sentence case; labels = geometric grotesk, bold, sentence case. Names withheld: not identifiable from a raster."
+      },
+      "portability": {
+        "verdict": "HIGH",
+        "failure_mode": "Dies if the two objects are of different kinds. Toy tower vs skyscraper works because both are buildings, so scale is the ONLY variable. Block vs rocket would read as a category difference and the magnitude claim would vanish."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "A1 contrast where the contrast IS magnitude",
+        "what_our_producer_fails": "Our A1 recipe (§9) splits the frame with a wobbly vertical and contrasts TEXTURE (tangled vs calm). It has no way to contrast SIZE while keeping both objects in one continuous space. The shared ground line is what we lack."
+      }
+    },
+    {
+      "id": "INT-033",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "CT_NL_43026_Graphics__11_.jpeg",
+      "px": "3780x1847",
+      "aspect": 2.05,
+      "text_verbatim": [
+        "CONTRARIAN THINKING",
+        "Don't do this",
+        "$$$",
+        "$"
+      ],
+      "job": {
+        "intent": "A3 reframe/inversion + A2 elimination",
+        "classification": "variant",
+        "variant_of": "A2",
+        "what_makes_it_distinct": "The negated option is not struck through or ghosted; it is drawn at full fidelity and hero size, and the CORRECTION hangs off it as a small attached object.",
+        "surface": "S1 inline",
+        "producer": "B",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE tag-swap: the thing being criticised is drawn large and beautifully (a sports car). A price hang-tag dangles from it, and printed ON the tag is the thing you should have bought instead (a small economy car) plus its price order of magnitude.",
+        "Magnitude is carried by repeated currency glyphs baked into the drawing itself, not by a label: '$$$' sits on the car's bumper, a single '$' on the tag. Three characters versus one IS the ratio claim.",
+        "The verdict text ('Don't do this') sits in the empty upper field and reaches the tag by a single long hairline leader that curves around the object's silhouette rather than crossing it.",
+        "The desirable object gets MORE craft than the recommended one. The drawing does not editorialise; the tag does."
+      ],
+      "skin": {
+        "ground": "#F3F0E7",
+        "ink": "#000000",
+        "ink_ground_contrast": 18.4,
+        "accent": null,
+        "accent_coverage": "0%",
+        "type": "[VERIFY] display italic-adjacent serif for the verdict; glyph-only elsewhere."
+      },
+      "portability": {
+        "verdict": "HIGH",
+        "failure_mode": "Requires an object category that genuinely carries a hang-tag or receipt in life. Forcing a tag onto an abstract subject makes it a sticker and the device collapses into a caption."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "A2 elimination without weakening the negated thing",
+        "what_our_producer_fails": "Our A2 device is Kleon's struck pair, which DEFACES the rejected option. That reads as scolding. This carries the same correction while letting the rejected thing stay attractive, which is closer to how Simi argues."
+      }
+    },
+    {
+      "id": "INT-034",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "CT_NL_43026_Graphics__6_.png",
+      "px": "3976x1902",
+      "aspect": 2.09,
+      "text_verbatim": [
+        "CONTRARIAN THINKING",
+        "Big Mind Score = Vision + Evidence - Fear",
+        "?"
+      ],
+      "job": {
+        "intent": "D4 stance / D5 enumeration, fused",
+        "classification": "unmatched",
+        "surface": "S1 inline",
+        "producer": "B",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE formula-as-headline: the thesis is typeset as a pseudo-equation in display serif at headline size. The operators (= + -) do the structural work a bulleted list would otherwise do, but in one line and in one read.",
+        "The minus term is the payload. Two things add, one subtracts, and the subtracted term is the counterintuitive claim.",
+        "Below, an anatomical engraving of the subject noun sits at ~25% frame height, followed by a short rule and a lone question mark. The rule-then-? is an OPEN LOOP: the graphic states the formula and refuses the answer, handing the reader back to the body text."
+      ],
+      "skin": {
+        "ground": "#F0EDE4",
+        "ink": "#070706",
+        "ink_ground_contrast": 17.2,
+        "accent": null,
+        "accent_coverage": "0%",
+        "type": "[VERIFY] high-contrast display serif, sentence case, tight tracking; the '?' is set in a grotesk, so two families intentionally collide."
+      },
+      "portability": {
+        "verdict": "MEDIUM",
+        "failure_mode": "Only works when the claim genuinely has 3 or fewer terms and one is subtractive. A four-term equation reads as maths homework and loses the aphorism quality entirely."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "a compressed multi-part stance",
+        "what_our_producer_fails": "Our D4 quote family sets a sentence and decorates the ground. It has no device for a claim with INTERNAL STRUCTURE. The equation makes the structure visible without a diagram, which also means it survives at S3 thumbnail size where a diagram would not."
+      }
+    },
+    {
+      "id": "INT-035",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "CT_NL_43026_Graphics__10___1_.png",
+      "px": "3976x2903",
+      "aspect": 1.37,
+      "text_verbatim": [
+        "CONTRARIAN THINKING",
+        "“If you want to build a ship, don't drum up people to collect wood and assign them tasks; instead, teach them to long for the vast and endless sea.”",
+        "Antoine de Saint-Exupéry"
+      ],
+      "job": {
+        "intent": "D4 quote card",
+        "classification": "variant",
+        "variant_of": "D4",
+        "what_makes_it_distinct": "The ground is not decorated, it is the quote's own metaphor rendered literally at full-bleed.",
+        "surface": "S2 hero",
+        "producer": "B",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE quote-over-its-own-metaphor: a full-bleed engraving-style scene depicts the literal content of the quote (people on a shore, timber stacked at their feet, a ship on the horizon).",
+        "The scene is COMPOSED for the type: the horizon sits low, so the upper 40% is near-empty sky and the quote lands in real negative space rather than on a scrim or a darkened overlay.",
+        "The quote's abstract noun is given actual extent. 'The vast and endless sea' occupies the widest uninterrupted band in the frame, so the drawing supplies the scale the words only assert.",
+        "Attribution is set small, centred, roman, at roughly one third the quote's size, immediately under the closing mark. No rule, no box, no dateline."
+      ],
+      "skin": {
+        "ground": "#F1EDE4",
+        "ink": "#5C5A57",
+        "ink_ground_contrast": 5.9,
+        "accent": null,
+        "accent_coverage": "0%",
+        "note": "Measured ink is mid-grey because the frame is dominated by fine hatching, not solid mass. The quote type itself is far darker than 5.9:1; the probe reports the scene, not the headline. Do not read this row as a contrast failure.",
+        "type": "[VERIFY] same display serif as INT-034 at body-copy weight, set in 4 ragged lines centred."
+      },
+      "portability": {
+        "verdict": "MEDIUM",
+        "failure_mode": "Only available to quotes containing a concrete image. An abstract quote ('discipline equals freedom') has nothing to render and the device degrades into stock-photo-with-text."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "D4 stance at hero scale",
+        "what_our_producer_fails": "Our §9b quote family (struck substitution, artifact, counter-voice) all treat the quote as an object ON a ground. None of them make the GROUND carry meaning. This is the first quote device in the corpus where removing the illustration removes an argument rather than a decoration, so it is the only one that clearly passes the §0 strip test."
+      }
+    },
+    {
+      "id": "INT-036",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "wins.png",
+      "px": "1604x3178",
+      "aspect": 0.51,
+      "text_verbatim": [
+        "Deal closed",
+        "Purchase agreement",
+        "LOI accepted",
+        "Deal closed",
+        "Deal closed",
+        "So cool!! Thank you contrarian team!",
+        "$850,000"
+      ],
+      "job": {
+        "intent": "D3 proof",
+        "classification": "fit",
+        "surface": "S1 inline (tall, scroll-native)",
+        "producer": "B (composite of real screenshots)",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE receipt-stack-with-outcome-rules: five unretouched community screenshots stacked vertically, each with a short horizontal rule reaching right to a two-word OUTCOME label set in clean type ('Deal closed', 'LOI accepted').",
+        "The screenshots keep every native artifact: avatars, timestamps, emoji reaction pills with counts, '17 replies', 'Last reply 14 days ago'. The mess is the evidence. Cleaning it would destroy the claim.",
+        "Redaction bars are left VISIBLE over names and company details. Redaction is doing double duty: it protects the member and it signals that the underlying record is real enough to need protecting.",
+        "The typeset labels are the ONLY authored layer. The author's voice appears solely as a two-word verdict, never as a sentence, so the reader concludes rather than being told.",
+        "The final tile escalates from text to a PHOTOGRAPH of a physical plaque with a dollar figure. The stack moves from screen evidence to object evidence."
+      ],
+      "skin": {
+        "ground": "#FFFFFF",
+        "ink": "#262322",
+        "ink_ground_contrast": 15.6,
+        "accent": null,
+        "accent_coverage": "0%",
+        "note": "Achromatic only in the authored layer. The screenshots bring their own platform blues and emoji colour, which is unavoidable and is part of the authenticity signal.",
+        "type": "[VERIFY] labels in a neutral grotesk, regular weight, sentence case, deliberately quiet."
+      },
+      "portability": {
+        "verdict": "HIGH, but gated on having real receipts",
+        "failure_mode": "Zero tolerance for fabrication. A single invented screenshot voids the entire device, and the device's whole value is that it is checkable. Under the OS grounding law this is only usable with real, consented material."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "D3 proof",
+        "what_our_producer_fails": "We hold D3 as a provenance tree. That shows where a claim CAME from. This shows what a claim DID, in other people's words, which is a different and stronger proof shape. The two-word outcome rule is the transferable part and we have no equivalent."
+      }
+    },
+    {
+      "id": "INT-037",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "ChatGPT_Image_Aug_13__2026__02_30_50_PM.jpeg",
+      "px": "1672x941",
+      "aspect": 1.78,
+      "text_verbatim": [
+        "CHASING VOLUME",
+        "GOING DEEP",
+        "LOW MARGINS",
+        "HIGH MARGINS"
+      ],
+      "job": {
+        "intent": "A1 contrast + C-family dynamic",
+        "classification": "variant",
+        "variant_of": "A1",
+        "what_makes_it_distinct": "The contrast is carried by ARROW DIRECTION, not by texture, position or scale alone.",
+        "surface": "S1 inline",
+        "producer": "A-generated but text-bearing (see cross-cutting finding 3)",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE pressure-vs-expansion pair: two circles side by side. The small one is ringed by eight arrows pointing INWARD (compression, being squeezed). The large one is ringed by eight arrows pointing OUTWARD (expansion, radiating).",
+        "Direction encodes the DYNAMIC, size encodes the RESULT. Two independent encodings on one simple form, which is why it reads instantly with no legend.",
+        "The cause sits inside the circle ('CHASING VOLUME' / 'GOING DEEP'), the consequence sits underneath it ('LOW MARGINS' / 'HIGH MARGINS'). Inside = what you do, outside = what you get.",
+        "Everything is hand-lettered in a single marker weight, so no element can claim hierarchy through weight; hierarchy comes only from size and position."
+      ],
+      "skin": {
+        "ground": "#FEFEFE",
+        "ink": "#DC0525",
+        "accent": "#DC0525",
+        "accent_coverage": "5.0%",
+        "accent_ground_contrast": 5.09,
+        "note": "Monochrome by construction: ink and accent are the same colour. There is no second ink.",
+        "type": "[VERIFY] hand-lettered all-caps marker, single weight, irregular baseline."
+      },
+      "portability": {
+        "verdict": "HIGH",
+        "failure_mode": "Both circles must be the same shape or the arrow encoding gets confounded with a shape encoding and the reader stops trusting either."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "A1 contrast between two DYNAMICS rather than two states",
+        "what_our_producer_fails": "Every A1 device we hold contrasts static things. We have nothing that shows a force acting ON a thing, and 'the market squeezes you / you expand' is an argument shape Simi reaches for constantly."
+      }
+    },
+    {
+      "id": "INT-038",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "ChatGPT_Image_Aug_13__2026__02_25_25_PM.jpeg",
+      "px": "1448x1086",
+      "aspect": 1.33,
+      "text_verbatim": [
+        "Average Store Revenue",
+        "Chick-fil-A vs. McDonald's (U.S. AUV)",
+        "$7.5M",
+        "$4.0M",
+        "Chick-fil-A",
+        "McDonald's"
+      ],
+      "job": {
+        "intent": "B-family comparison of two quantities",
+        "classification": "fit",
+        "surface": "S1 inline",
+        "producer": "A-generated, which is a DEFECT here — see law_17b",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE subject-coloured / comparator-grey: in a two-bar comparison the SUBJECT bar takes the brand accent and the comparator takes neutral grey. Colour carries the role, not the category.",
+        "Values are set above each bar at display weight, larger than the axis labels, so the number is read before the bar. The bar is the feeling, the number is the fact.",
+        "One baseline rule, no gridlines, no y-axis, no ticks. Everything not load-bearing is deleted."
+      ],
+      "skin": {
+        "ground": "#FEF9F3",
+        "ink": "#87121D",
+        "accent": "#A11623",
+        "accent_coverage": "14.7%",
+        "accent_ground_contrast": 7.56,
+        "type": "[VERIFY] bold grotesk throughout."
+      },
+      "portability": {
+        "verdict": "LOW as executed, HIGH as a rule",
+        "failure_mode": "The rule (subject accent, comparator grey) is sound and portable. This EXECUTION is not reusable because it was produced by an image model."
+      },
+      "anti_pattern": {
+        "flag": true,
+        "reason": "An image model rendered the numerals and labels. The glyphs are visibly degraded on inspection ('$7.5M', 'AUV', the terminal M). Measured bar heights give a ratio of about 1.95 against a stated ratio of 1.875, so the bars do not encode the numbers they are labelled with either. This is the exact failure Simi's producer-routing law (visuals.md §10: image-gen may never render text or numbers) already forbids. Recorded as external corroboration of that law, not as a device to adopt."
+      },
+      "law_17b": {
+        "passes": false,
+        "intent_served": "n/a",
+        "reason_rejected": "The role-colour rule is already ours (§14 role contract, colour carries the role). Nothing new crosses. Value of this record is the anti-pattern, not the device."
+      }
+    },
+    {
+      "id": "INT-039",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "ChatGPT_Image_Aug_13__2026__02_39_13_PM.jpeg",
+      "px": "1448x1086",
+      "aspect": 1.33,
+      "text_verbatim": [
+        "VALUE YOU CREATE",
+        "PRICE YOU CHARGE"
+      ],
+      "job": {
+        "intent": "B2 proportion",
+        "classification": "variant",
+        "variant_of": "B2",
+        "what_makes_it_distinct": "The part-of-whole is filled with repeated semantic glyphs rather than flat colour.",
+        "surface": "S1 inline",
+        "producer": "A-generated",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE unit-filled part-of-whole: a hand-drawn circle is cut into a large remainder and one small exploded slice, and BOTH regions are filled with repeated currency glyphs instead of flat fill.",
+        "The exploded slice is pulled out and tilted, which does the work a legend would otherwise do.",
+        "Two curved marker arrows label the regions from outside the form, entering from opposite corners so neither crosses the shape."
+      ],
+      "skin": {
+        "ground": "#FEFEFE",
+        "ink": "#DF0526",
+        "accent": "#DF0526",
+        "accent_coverage": "5.8%",
+        "accent_ground_contrast": 4.97,
+        "type": "[VERIFY] hand-lettered all-caps marker."
+      },
+      "portability": {
+        "verdict": "MEDIUM, and only under a stated condition",
+        "failure_mode": "Reads as a data chart while encoding nothing."
+      },
+      "anti_pattern": {
+        "flag": true,
+        "reason": "The repeated units are drawn at visibly UNEQUAL sizes, and their count does not agree with the slice angles. Under the ISOTYPE law already adopted in visuals.md §9c, quantity must be shown by more units at the SAME size; unequal units make the eye read the wrong number. So this device may never carry a quantity claim. It is legal only as an intensity or texture cue with no numeric reading, and if adopted it must fire data-quantity=false explicitly."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "B2 proportion where the SUBSTANCE of the whole matters, not just its split",
+        "what_our_producer_fails": "Our unit-grid archetype tiles neutral squares. Nothing in our set makes the unit itself carry meaning (dollars, hours, people). But it crosses ONLY in ISOTYPE-compliant form: equal units, true count, declared key."
+      }
+    },
+    {
+      "id": "INT-040",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "ChatGPT_Image_Aug_13__2026__03_11_3x.jpeg",
+      "px": "1536x1024",
+      "aspect": 1.5,
+      "text_verbatim": [
+        "1 BAGEL",
+        "$4",
+        "BAG OF BAGELS",
+        "$24"
+      ],
+      "job": {
+        "intent": "A1 contrast + B1 magnitude",
+        "classification": "fit",
+        "surface": "S1 inline",
+        "producer": "A-generated",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE split-frame price ladder: one thin vertical rule divides the frame into two equal halves. Each half carries the same three-part stack in the same order: hand-lettered label with an underline, then the price with its own underline, then the object drawn beneath.",
+        "The identical stack on both sides is what makes the difference legible. Rigid parallelism is the device; any asymmetry in the stack would read as emphasis and corrupt the comparison.",
+        "Quantity is carried by COUNT, not by scaling: one bagel on the left, roughly nine bagels of the same drawn size bagged on the right. This is ISOTYPE-compliant behaviour arrived at independently.",
+        "The arithmetic is left for the reader. Neither the unit price nor the word 'cheaper' appears anywhere; the reader divides and gets the payoff."
+      ],
+      "skin": {
+        "ground": "#FEFEFE",
+        "ink": "#DF031F",
+        "accent": "#DF031F",
+        "accent_coverage": "4.0%",
+        "accent_ground_contrast": 4.99,
+        "type": "[VERIFY] hand-lettered all-caps marker with hand-drawn underlines; drawing in the same marker with cross-hatch shading."
+      },
+      "portability": {
+        "verdict": "HIGH",
+        "failure_mode": "The two halves must hold the same object type at different counts. Comparing unlike objects turns the count encoding into a category difference."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "A1 contrast where the reader must do one step of arithmetic",
+        "what_our_producer_fails": "Our A1 recipe hands the reader a finished verdict. This withholds it. The withheld-arithmetic move is a retention mechanic, not just a layout, and we have no visual device that uses it."
+      }
+    },
+    {
+      "id": "INT-041",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "ChatGPT_Image_Aug_13__2026__02_52_0x.jpeg",
+      "px": "1448x1086",
+      "aspect": 1.33,
+      "text_verbatim": [
+        "The Subtraction Premium",
+        "Make more by doing less.",
+        "Addition",
+        "Subtraction",
+        "More services",
+        "Discounts",
+        "More hours",
+        "Lower margins",
+        "vs.",
+        "Fewer things",
+        "No discounts",
+        "Limited access",
+        "Premium",
+        "Better result",
+        "Better margins",
+        "Do fewer things better, and customers see you as premium."
+      ],
+      "job": {
+        "intent": "C-family two-path structure",
+        "classification": "variant",
+        "variant_of": "C3",
+        "what_makes_it_distinct": "Line STYLE, not position or colour alone, carries the valence of each path.",
+        "surface": "S1 inline",
+        "producer": "A-generated",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE valence-encoded path pair: two flows run side by side. The losing path uses DASHED grey connectors; the winning path uses SOLID accent connectors. A reader gets the verdict from line style before reading a single label.",
+        "Both paths converge: three inputs collapse into one outcome box. The losing path's convergence is downward into a dead end; the winning path's convergence is downward into a node that then FANS OUT again into two outcomes. Fan-out after convergence is the visual form of compounding.",
+        "A thesis sentence sits under a full-width hairline rule at the foot, in the same weight as the deck at the top. The graphic opens and closes with a sentence and argues in the middle.",
+        "The central 'vs.' is set in a filled accent disc on the dividing axis, doing the job of a divider rule without drawing one."
+      ],
+      "skin": {
+        "ground": "#F8F2E4",
+        "ink": "#3A342E",
+        "accent": "#A11623 family (probe reported no accent above floor at this sampling)",
+        "accent_coverage": "below 0.15% floor",
+        "type": "[VERIFY] bold grotesk display, regular grotesk labels."
+      },
+      "portability": {
+        "verdict": "MECHANIC yes, EXECUTION no",
+        "failure_mode": "As drawn this is generic template infographic: icons in rounded boxes, soft shadows, a colour-coded key. That surface is the AI-slop register Simi rejects on sight."
+      },
+      "law_17b": {
+        "passes": "PARTIAL — mechanic crosses, skin is refused",
+        "intent_served": "C3 decision / two-path structure",
+        "what_our_producer_fails": "We encode valence with position or with the struck mark. We have nothing that encodes it in the CONNECTOR. Dashed-equals-doomed is free (it costs no colour, no icon, no label) and it survives achromatic, which matters because Simi's illustration register has no accent. This is the clean example of §17b in action: the mechanic is a device, the rounded-box icon set is a look and stays in the SKIN layer."
+      }
+    },
+    {
+      "id": "INT-042",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "Real Estate Investor Bought a Business.png",
+      "px": "1200x675",
+      "aspect": 1.78,
+      "text_verbatim": [],
+      "job": {
+        "intent": "D1 relatability",
+        "classification": "fit",
+        "surface": "S2 hero / article cover",
+        "producer": "A-generated illustration",
+        "text_bearing": false
+      },
+      "strategy": [
+        "DEVICE single-red-payload (instance 1 of 2 in this batch): an entirely achromatic engraving-style scene with exactly ONE element in the accent colour. Here it is the string of lights along the roofline of an otherwise grey house.",
+        "The coloured element is the SUBJECT OF THE SENTENCE the graphic is attached to. Colour is not decoration and not branding; it is a pointer.",
+        "Zero text. The image carries no argument alone and depends entirely on the adjacent prose to name what the red thing means. This is a deliberate dependency, not an omission.",
+        "Workers appear in the scene but are occupied and faceless. They are labour, not protagonists; the house is the subject."
+      ],
+      "skin": {
+        "ground": "#FEF9F3",
+        "ink": "#6D4745",
+        "accent": "red, below the 0.15% area floor",
+        "accent_coverage": "under floor — salience is not area",
+        "note": "The probe reports no accent because the red occupies well under 0.15% of pixels. It is nonetheless the most salient thing in the frame. This is the salience-is-not-area finding from the 2026-08-19 batch reproducing exactly.",
+        "type": "none"
+      },
+      "portability": {
+        "verdict": "HIGH",
+        "failure_mode": "Exactly one element may be coloured. A second breaks the pointer and the frame becomes a colouring book."
+      },
+      "law_17b": {
+        "passes": "BLOCKED BY OUR OWN RULE — needs Simi's ruling",
+        "intent_served": "D1 relatability with a directed read",
+        "what_our_producer_fails": "We have no way to direct the eye inside an illustration. §13's ground-flip law and the §14 fidelity dial handle emphasis by weight and detail, which is slower to read than a colour pointer. BUT Simi's approved illustration register (2026-08-18) forbids accent colour in illustrations outright, specifically to avoid imitating CT. So the most recurrent device in this corpus is the one device her own register bans. Escalated as an open decision, not adopted."
+      }
+    },
+    {
+      "id": "INT-043",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "ChatGPT_Image_Aug_18__2026__04_34_0x.jpeg",
+      "px": "1536x1024",
+      "aspect": 1.5,
+      "text_verbatim": [
+        "MAKE IT WORK",
+        "PERFECT IT LATER",
+        "569",
+        "1"
+      ],
+      "job": {
+        "intent": "C1 sequence / progression",
+        "classification": "variant",
+        "variant_of": "C1",
+        "what_makes_it_distinct": "The sequence is a real photographed artifact, not a drawn one, brought into the drawn register by duotone.",
+        "surface": "S1 inline",
+        "producer": "mixed: photograph + duotone + hand annotation",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE duotoned real artifact: a real photograph is duotoned entirely into the brand accent, which lets a photograph sit inside a hand-drawn monochrome system without breaking it. This solves the 'how do I use photos at all' problem without a second visual language.",
+        "The subject is three units of the SAME object at three stages of its own real evolution, complex to simple, left to right. The artifact's own history is the evidence; nothing is illustrated.",
+        "Hand-marker arrows enter from opposite top-left and bottom-right corners, each with two-word all-caps lettering. Annotation is the only authored layer.",
+        "Tonal separation within the duotone does the depth work: the middle unit is rendered lighter, so three same-coloured objects still read as three."
+      ],
+      "skin": {
+        "ground": "#FEFEFE",
+        "ink": "#E32648",
+        "accent": "#E32648",
+        "accent_coverage": "4.6%",
+        "accent_ground_contrast": 4.49,
+        "type": "[VERIFY] hand-lettered all-caps marker."
+      },
+      "portability": {
+        "verdict": "HIGH",
+        "failure_mode": "The photograph must be of something whose own change over time IS the claim. Duotoning an arbitrary stock photo gets the aesthetic and none of the argument, which is the failure mode that makes most brand duotone meaningless."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "C1 sequence with real provenance",
+        "what_our_producer_fails": "Both our C1 recipes are drawn from nothing (repeated object growing in weight and scale). Neither can carry PROOF. Duotone is the seam that lets a real artifact into an illustrated system, and we currently have no route for photography at all."
+      }
+    },
+    {
+      "id": "INT-044",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "ChatGPT_Image_Aug_18__2026__04_16_0x.jpeg",
+      "px": "1122x1402",
+      "aspect": 0.8,
+      "text_verbatim": [
+        "ANOTHER PODCAST ABOUT PODCASTS",
+        "EP. 7,462"
+      ],
+      "job": {
+        "intent": "D4 stance + D7 pattern-interrupt (humour)",
+        "classification": "variant",
+        "variant_of": "D4",
+        "what_makes_it_distinct": "The line is not SET on a ground, it is manufactured as a physical object and photographed.",
+        "surface": "S3 social card",
+        "producer": "A-generated",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE line-as-object: the joke is rendered as a framed gallery print, photographed hanging on a dark wall with real frame shadow and canvas grain. A throwaway line acquires the authority of a made, hung, owned thing, and the gap between that authority and the triviality of the joke IS the humour.",
+        "The number does the comedy. 'EP. 7,462' is absurdly precise; a round '7,000' would not land. Specificity escalation, executed typographically.",
+        "The frame's structure mimics a museum label: title block, a full-width rule, a short centred dash, then the catalogue line. Institutional grammar applied to nonsense.",
+        "Near-black on near-black. The type sits only about 3 to 4 stops off the ground, which forces a slow read and makes the frame feel expensive rather than loud."
+      ],
+      "skin": {
+        "ground": "#010101",
+        "ink": "#010101",
+        "ink_ground_contrast": 1.0,
+        "note": "The probe reports 1.0:1 because ground and frame are both near-black; the legible type is a mid-grey against them. Treat the reported contrast as an artifact of a near-monochrome dark frame, not as a legibility measurement.",
+        "type": "[VERIFY] condensed grotesk, heavy, all-caps, tight leading, centred."
+      },
+      "portability": {
+        "verdict": "HIGH",
+        "failure_mode": "Only funny once per audience per format. The device is a pattern-interrupt and pattern-interrupts decay with repetition faster than any other device in this batch."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "D4 stance delivered as humour",
+        "what_our_producer_fails": "Our §9b quote-b-artifact puts the quote on a torn taped scrap, which reads as informal and cheap-on-purpose. This is the opposite move: EXPENSIVE-on-purpose. The mismatch between the gravity of the object and the triviality of the content is a comic mechanic we have no visual form for, and it connects directly to the humour engine's specificity-escalation move."
+      }
+    },
+    {
+      "id": "INT-045",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "biz_meme_crowder.jpeg",
+      "px": "578x433",
+      "aspect": 1.33,
+      "text_verbatim": [
+        "Buying a business without due diligence is stupid",
+        "CHANGE MY MIND"
+      ],
+      "job": {
+        "intent": "tonal, not argumentative — see class note",
+        "classification": "unmatched — different CLASS, not a missing intent",
+        "surface": "S1 inline",
+        "producer": "none (borrowed template, caption swapped)",
+        "text_bearing": true
+      },
+      "strategy": [
+        "CLASS EVIDENCE, not a device. An unmodified internet meme template with a swapped caption. Nothing here is authored except the sentence.",
+        "The borrowed template is the point: recognition of the format does the work, and any restyling toward brand would destroy the recognition and therefore the function.",
+        "Deliberately low fidelity. At 578x433 this is roughly one twentieth the pixel area of the purpose-made graphics in the same batch. It is not a production miss; low fidelity is the native register of the form and polishing it would read as trying too hard."
+      ],
+      "skin": {
+        "ground": "#97836E",
+        "ink": "#141415",
+        "accent": null,
+        "note": "Photographic ground; no brand register present at all. Correctly so.",
+        "type": "the meme format's own default sans, untouched"
+      },
+      "portability": {
+        "verdict": "N/A as a device",
+        "failure_mode": "Restyling kills it. Brand-styling a meme is the single most common way this form fails."
+      },
+      "law_17b": {
+        "passes": false,
+        "intent_served": "n/a",
+        "reason_rejected": "Not a device and never crosses to the register. Recorded because it is the empirical proof of the meme/graphic split: a MEME buys relief and resets reader tolerance, a GRAPHIC buys belief and carries a claim. In this corpus they are separable on measurement alone — the meme is the only sub-600px file in the batch and the only one carrying no authored visual layer. This is why the newsletter visual census must count them in two columns."
+      }
+    },
+    {
+      "id": "INT-046",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "ChatGPT_Image_Aug_18__2026__04_29_5x.jpeg",
+      "px": "1536x1024",
+      "aspect": 1.5,
+      "text_verbatim": [
+        "YOUR WALK-AWAY LINE",
+        "ACCEPTABLE",
+        "NOT ACCEPTABLE",
+        "What you'll accept",
+        "What you won't accept",
+        "Beyond this point, you walk away."
+      ],
+      "job": {
+        "intent": "THRESHOLD — proposed new intent, see proposed_intents",
+        "classification": "unmatched",
+        "surface": "S1 inline",
+        "producer": "A-generated",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE threshold line: a single horizontal axis whose two halves are coloured differently, with a HOLLOW circle marking the boundary. The hollow marker is the whole device — it is the only unfilled node on the line, so the eye goes to the decision point rather than to either region.",
+        "Each region is labelled twice: once in the accent above the line (the verdict, all-caps) and once in neutral below (the plain-English gloss). Verdict above, translation below.",
+        "A callout box hangs off the boundary on a dashed vertical leader, carrying the CONSEQUENCE rather than the definition.",
+        "Both ends terminate in filled dots, which closes the axis and stops it reading as a continuum that extends forever."
+      ],
+      "skin": {
+        "ground": "#FEFDF9",
+        "ink": "#93806E",
+        "accent": "green + red (two accents)",
+        "accent_coverage": "below floor",
+        "note": "Off-register for CT: this is the only file in the batch using a green, and it uses two accents at once. Reads as generic charting rather than house style.",
+        "type": "[VERIFY] neutral grotesk, bold for verdicts, regular for glosses."
+      },
+      "portability": {
+        "verdict": "MECHANIC yes, SKIN no",
+        "failure_mode": "Red/green as the valence encoding is both colour-blind-hostile and, for Simi, off-register twice over (red is banned, and her illustration register has no accent). The mechanic survives achromatic: the hollow-versus-filled marker distinction is what does the work, and that is a fidelity encoding, not a colour one."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "a decision BOUNDARY, which the 25-intent catalogue does not currently name",
+        "what_our_producer_fails": "A1 contrast puts two things side by side. A4 tradeoff shows exchange along a frontier. C3 decision branches. None of them says 'there is a line and here is which side you are on', which is the shape of every standard, every price floor, every non-negotiable. Proposed as a new intent."
+      }
+    },
+    {
+      "id": "INT-047",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "ChatGPT_Image_Jul_15__2026__03_43_5x.jpeg",
+      "px": "1448x1086",
+      "aspect": 1.33,
+      "text_verbatim": [
+        "OVERCONFIDENCE vs SUCCESS",
+        "PROBABILITY OF SUCCESS",
+        "the money lives here",
+        "never swing",
+        "swing at trash",
+        "LOW",
+        "MODERATE",
+        "HIGH"
+      ],
+      "job": {
+        "intent": "NON-MONOTONIC OPTIMUM — proposed new intent, see proposed_intents",
+        "classification": "unmatched",
+        "surface": "S1 inline",
+        "producer": "A-generated",
+        "text_bearing": true
+      },
+      "strategy": [
+        "DEVICE unnumbered inverted-U: a single smooth curve rising and falling, with BOTH failure regions annotated and the peak claimed. The argument is that both extremes lose, which no side-by-side contrast can express.",
+        "THE AXES CARRY NO NUMBERS AND NO TICKS. The y-axis is named ('PROBABILITY OF SUCCESS'), the x-axis is unnamed and marked only by three labelled dots beneath it. This buys the authority of a chart while making no data claim, which under the OS grounding law is the honest way to draw a relationship you believe but cannot measure.",
+        "Three dot markers sit below the axis and only the winning one is FILLED SOLID; the two losing ones are hollow rings. Fidelity, not colour, carries the verdict — the same encoding as §14's role contract, arrived at independently.",
+        "Failure-region annotations are set in ITALIC on hairline dashed leaders that touch the curve exactly at the region they name. The peak annotation is upright roman with a solid arrow. Italic equals aside, roman equals claim.",
+        "The two failure labels are written in the reader's voice as behaviours ('never swing', 'swing at trash'), not as abstractions ('excessive caution', 'recklessness'). The curve is conceptual; the labels are concrete."
+      ],
+      "skin": {
+        "ground": "#FDF7EB",
+        "ink": "#171716",
+        "accent": "#6E1120",
+        "accent_coverage": "1.4%",
+        "accent_ground_contrast": 11.16,
+        "note": "The strongest accent-to-ground value in the whole batch at 11.16:1, and the smallest coverage at 1.4%. Salience from VALUE, not from area. This is a direct numerical confirmation of the §6 value law from an outside corpus.",
+        "type": "[VERIFY] condensed heavy grotesk for the title, regular grotesk small-caps for the axis, italic serif-adjacent for the annotations."
+      },
+      "portability": {
+        "verdict": "HIGH",
+        "failure_mode": "Only honest when the relationship really is non-monotonic. Drawing an inverted U over a monotonic relationship because the shape is pleasing is a fabricated claim wearing a chart's clothes."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "'both extremes fail, the optimum is interior'",
+        "what_our_producer_fails": "Nothing in the 25 can say this. A4 tradeoff is the nearest and it is wrong: a tradeoff is a monotonic exchange along a frontier where more of one buys less of the other. This is a peak. Simi's arguments are frequently 'the extreme on BOTH sides is wrong', and she currently has no visual form for it at all. Strongest single find in the batch."
+      }
+    },
+    {
+      "id": "INT-048",
+      "batch": "2026-08-20",
+      "creator": "Codie Sanchez",
+      "file": "hire-and-keep-A-players-contrarian.png",
+      "px": "2796x1564",
+      "aspect": 1.79,
+      "text_verbatim": [],
+      "job": {
+        "intent": "A1 contrast + D1 relatability",
+        "classification": "fit",
+        "surface": "S2 hero / article cover",
+        "producer": "B-style drawn illustration",
+        "text_bearing": false
+      },
+      "strategy": [
+        "DEVICE many-vs-one depth composition: nine identical folding chairs cluster at left, drawn smaller and set back in the picture plane with hatched ground shadow; one chair sits alone at right, drawn much larger and nearer.",
+        "Importance is encoded by DEPTH, not by literal size. Because the chairs are demonstrably identical objects, the size difference reads as 'closer and therefore mattering', which sidesteps the ISOTYPE trap entirely — no quantity claim is being made by scaling.",
+        "DEVICE single-red-payload (instance 2 of 2): one small red key rests on the seat of the single chair. It is the only chromatic pixel in a fully achromatic frame, it is small, and it is the payload of the argument.",
+        "Zero text and zero people. Nine empty chairs carry 'candidates' with no figure drawn, which is the objects-over-people law holding for a third independent source.",
+        "The empty band of ground between the group and the single chair is roughly a fifth of the frame width and is left completely undrawn. The separation is a stated quantity."
+      ],
+      "skin": {
+        "ground": "#F0EDE4",
+        "ink": "#615E5C",
+        "accent": "red key, below area floor",
+        "accent_coverage": "under floor",
+        "note": "Salience-is-not-area again: the key is the argument and does not register in an area-ranked palette.",
+        "type": "none"
+      },
+      "portability": {
+        "verdict": "HIGH",
+        "failure_mode": "The many must be genuinely IDENTICAL. Any variation among the group turns 'interchangeable' into 'a range of options' and reverses the meaning."
+      },
+      "law_17b": {
+        "passes": true,
+        "intent_served": "A1 contrast between a commodity many and a singular one",
+        "what_our_producer_fails": "Our A1 recipe splits the frame with a rule, so both halves are equally present. Depth staging says 'one of these matters' without a divider, without a label, and without defacing the losing side. Fuses naturally with Urban's unit grid: the grid supplies the many, the depth staging supplies the one."
+      }
+    }
+  ],
+  "proposed_intents": [
+    {
+      "code": "P1",
+      "working_name": "Borrowed authority / the credibility stack",
+      "group": "D — RECOGNITION",
+      "job": "Make a claim believable by showing WHO holds it and how many of them agree, rather than by evidencing it.",
+      "why_not_existing": "D3 Proof/evidence is about the evidence itself — data, a receipt, a result. This carries no evidence at all. Its entire payload is the identity of the speakers. D4 Stance is one sticky line from the author, not a chorus of others.",
+      "evidence": [
+        "INT-007"
+      ],
+      "adjacent": [
+        "D3",
+        "D4"
+      ],
+      "status": "ADOPTED 2026-08-20 as D8",
+      "batch": "2026-08-19",
+      "adopted_code": "D8"
+    },
+    {
+      "code": "P2",
+      "working_name": "The annotated specimen",
+      "group": "C — TOPOLOGY (or a new group)",
+      "job": "Teach a made artifact by leaving it whole and marking up the FUNCTION of its parts from outside the frame.",
+      "why_not_existing": "C2 Process is a mechanism in the world unfolding over time. This is a static, human-authored object — a prompt, a contract, a page — being taught by dissection. Its subject is craft, not causation.",
+      "evidence": [
+        "INT-011",
+        "INT-009"
+      ],
+      "adjacent": [
+        "C2",
+        "D6"
+      ],
+      "note": "Directly relevant to Simi: teaching from her own artifacts is a native move for build-in-public.",
+      "status": "ADOPTED 2026-08-20 as C11",
+      "batch": "2026-08-19",
+      "adopted_code": "C11"
+    },
+    {
+      "code": "P3",
+      "working_name": "Text as texture / the artifact signal",
+      "group": "D — RECOGNITION",
+      "job": "Signal that a substantial written thing EXISTS, and show its shape, without delivering any of it.",
+      "why_not_existing": "Every one of the 25 codes is organised around comprehension. This one is deliberately non-comprehensible — its content is unreadable by design. Same structural hole the Bible already flagged with its candidate 26th intent (visuals made to be USED rather than understood): both are visuals whose job is not understanding.",
+      "evidence": [
+        "INT-022"
+      ],
+      "adjacent": [
+        "D5",
+        "B1"
+      ],
+      "note": "Should be ruled on TOGETHER with the existing candidate 26th intent. They may be one code ('visuals whose job is not comprehension') or two.",
+      "status": "ADOPTED 2026-08-20 as D10",
+      "batch": "2026-08-19",
+      "adopted_code": "D10"
+    },
+    {
+      "code": "P4",
+      "batch": "2026-08-20",
+      "working_name": "Threshold / the line",
+      "group": "A — SIMULTANEITY (candidate) or C — TOPOLOGY",
+      "job": "Say that a BOUNDARY exists and show which side a thing falls on. The payload is the line itself and the consequence of crossing it, not the two regions.",
+      "why_not_existing": "A1 contrast sets two things beside each other as peers; neither is a threshold. A4 tradeoff is a monotonic exchange along a frontier. A5 categorisation sorts into bins with no ordering. C3 decision branches into paths. None of them names the shape of a standard, a price floor, a walk-away point or a non-negotiable, which is a shape Simi argues in constantly.",
+      "evidence": [
+        "INT-046"
+      ],
+      "device": "One axis, two labelled regions, a HOLLOW marker at the boundary as the only unfilled node on the line, filled dots closing both ends, and a callout on a dashed leader carrying the CONSEQUENCE of crossing rather than a definition.",
+      "achromatic_route": "The hollow-versus-filled marker carries it with no colour at all, so this survives Simi's no-accent illustration register. The red/green in the source is off-register and is not required by the mechanic.",
+      "status": "RULED 2026-08-20 — NOT a new intent. CORRECTION: C7 in visuals.md §1 is literally named 'Threshold / tipping point' and already listed 'marked axis crossing' as a form. The decode checked A1, A4, A5 and C3 and failed to check the code named Threshold, so 'the catalogue does not name it' was wrong. C7 has been WIDENED to cover its normative reading (the line you SET, not only the point where a system flips) and the walk-away line is registered as a C7 VARIANT. No duplicate code minted. Device crossed to shelf two by FUSION (INT-046 + our own §14 fidelity encoding, which replaces the source's red/green).",
+      "resolved_as": "C7 variant — walk-away line"
+    },
+    {
+      "code": "P5",
+      "batch": "2026-08-20",
+      "working_name": "Non-monotonic optimum / both extremes fail",
+      "group": "B — MAGNITUDE (candidate)",
+      "job": "Show that the best position is INTERIOR: too little fails, too much fails, and the win is in the middle.",
+      "why_not_existing": "A4 tradeoff is the closest and it is genuinely a different shape. A tradeoff is monotonic — more of one buys less of the other along a frontier, and any point on it is defensible. This is a PEAK: both ends are simply wrong. No intent in the 25 can express a curve that rises and falls.",
+      "evidence": [
+        "INT-047"
+      ],
+      "device": "A single smooth rise-and-fall curve. BOTH failure regions annotated in italic on hairline dashed leaders touching the curve where they apply; the peak claimed in upright roman with a solid arrow. Three markers under the axis, only the winner filled solid. Axes NAMED but carrying no numbers and no ticks.",
+      "grounding_note": "The unnumbered axis is the load-bearing part for this OS. It buys the authority of a chart while making no data claim, which is the honest way to draw a believed relationship under the grounding law. Conversely, drawing this curve over a relationship that is actually monotonic is a fabricated claim wearing a chart's clothes.",
+      "status": "ADOPTED 2026-08-20 as intent C10 'Non-monotonic optimum' in visuals.md §1 Group C. Placed in Group C because §0 defines topology as 'prose has to linearize a shape, and the shape is the point', which is exactly this, and because C6 (trend) already establishes that curve-shapes live in C. Device crossed to shelf two by FUSION: INT-047 + Urban's annotation arrow + our §9b hairline dashed leader.",
+      "resolved_as": "C10"
+    }
+  ],
+  "variants_proposed": [
+    {
+      "of": "B2",
+      "name": "Logo-as-unit stack",
+      "evidence": [
+        "INT-028"
+      ],
+      "note": "Encoding channel is brand recognition, not hue.",
+      "batch": "2026-08-19"
+    },
+    {
+      "of": "B2",
+      "name": "Current-value box over a history line",
+      "evidence": [
+        "INT-030"
+      ],
+      "batch": "2026-08-19"
+    },
+    {
+      "of": "A5",
+      "name": "Capability matrix / empty-cell finding",
+      "evidence": [
+        "INT-006"
+      ],
+      "batch": "2026-08-19"
+    },
+    {
+      "of": "A1",
+      "name": "The mismatch table",
+      "evidence": [
+        "INT-012"
+      ],
+      "note": "Contrast where the disagreement itself is the subject.",
+      "batch": "2026-08-19"
+    },
+    {
+      "of": "D3",
+      "name": "The undesigned screenshot",
+      "evidence": [
+        "INT-017",
+        "INT-018"
+      ],
+      "batch": "2026-08-19"
+    },
+    {
+      "of": "D6",
+      "name": "Specimen in its native chrome",
+      "evidence": [
+        "INT-009"
+      ],
+      "batch": "2026-08-19"
+    },
+    {
+      "of": "B1",
+      "name": "Magnitude by density",
+      "evidence": [
+        "INT-024"
+      ],
+      "batch": "2026-08-19"
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "A2",
+      "name": "Tag-swap",
+      "evidence": [
+        "INT-033"
+      ],
+      "note": "The correction hangs off the rejected object as an attached tag instead of defacing it. Lets the rejected thing stay attractive."
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "A1",
+      "name": "Pressure-vs-expansion pair",
+      "evidence": [
+        "INT-037"
+      ],
+      "note": "Arrow DIRECTION encodes the dynamic, size encodes the result. Two encodings, one form, no legend."
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "A1",
+      "name": "Split-frame price ladder",
+      "evidence": [
+        "INT-040"
+      ],
+      "note": "Rigid parallel stacks; quantity by COUNT not scale (ISOTYPE-compliant, arrived at independently); the arithmetic is withheld from the reader."
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "A1",
+      "name": "Many-vs-one depth composition",
+      "evidence": [
+        "INT-048"
+      ],
+      "note": "Importance by picture-plane depth. Sidesteps the ISOTYPE trap because no quantity claim is made by scaling."
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "C1",
+      "name": "Duotoned real artifact",
+      "evidence": [
+        "INT-043"
+      ],
+      "note": "A photograph duotoned into one accent joins a hand-drawn monochrome system. The only route we have for photography."
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "C3",
+      "name": "Valence-encoded path pair",
+      "evidence": [
+        "INT-041"
+      ],
+      "note": "Dashed grey = losing path, solid = winning path. Costs no colour and survives achromatic. MECHANIC ONLY — the rounded-box icon skin is refused."
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "D4",
+      "name": "Quote-over-its-own-metaphor",
+      "evidence": [
+        "INT-035"
+      ],
+      "note": "The ground renders the quote's literal image and is composed to leave the type real negative space. The only quote device in the corpus that passes the §0 strip test."
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "D4",
+      "name": "Formula-as-headline",
+      "evidence": [
+        "INT-034"
+      ],
+      "note": "Thesis as pseudo-equation; the minus term is the payload. Carries internal structure without a diagram, so it survives S3."
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "D4",
+      "name": "Line-as-object",
+      "evidence": [
+        "INT-044"
+      ],
+      "note": "The line manufactured as a framed print and photographed. Expensive-on-purpose, the inverse of our torn-scrap artifact device. Comic mechanic: object gravity versus content triviality."
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "D3",
+      "name": "Receipt-stack-with-outcome-rules",
+      "evidence": [
+        "INT-036"
+      ],
+      "note": "Real screenshots, native mess preserved, redaction left visible, each with a two-word typeset outcome on a rule. Only usable with real consented material."
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "B1",
+      "name": "Paired-object-scale-with-label-rules",
+      "evidence": [
+        "INT-032"
+      ],
+      "note": "Two objects of the SAME KIND at extreme scale on one shared ground; each label rule doubles as a height marker. A human figure is legal here as a scale unit."
+    },
+    {
+      "batch": "2026-08-20",
+      "of": "B2",
+      "name": "Unit-filled part-of-whole",
+      "evidence": [
+        "INT-039"
+      ],
+      "note": "CONDITIONAL. Units must be equal-sized with a true count and a declared key, or it fires the ISOTYPE ban. As found in the source it is non-compliant."
+    }
+  ],
+  "cross_cutting_findings": [
+    {
+      "name": "TWO GROUNDS, TWO MEANINGS",
+      "finding": "Cream #FFF3EC carries data and reference. Peach #FDD5B5 carries covers, concepts and editorial. The ground is a channel that tells the reader what KIND of thing they are looking at before they read a word.",
+      "evidence": "All 29 Lenny's records split cleanly on this. Zero exceptions in the batch.",
+      "transfers": "Simi has one KEEL ground. A second ground that means 'this is data' is free wayfinding.",
+      "batch": "2026-08-19"
+    },
+    {
+      "name": "THE ACCENT STANDS DOWN FOR BORROWED MATERIAL",
+      "finding": "Every frame containing material from outside — logos, tweets, product screenshots — drops the house orange entirely.",
+      "evidence": "INT-028, INT-007, INT-017, INT-018, INT-022.",
+      "transfers": "A rule worth adopting verbatim: when the frame carries someone else's artifact, the brand colour leaves so the artifact reads as un-retouched. This is the visual form of not editing a quote.",
+      "batch": "2026-08-19"
+    },
+    {
+      "name": "MARKER IS RESERVED FOR THE HUMAN VOICE",
+      "finding": "The brush face NEVER carries data, headlines or body copy. It carries only commentary, conclusions, emotional lines and the reader's own questions. Two fonts, two speakers: the publication states, a person reacts.",
+      "evidence": "Consistent across all 29.",
+      "transfers": "Strongest single finding in the batch. A second typeface whose only job is the human voice, rigidly scoped.",
+      "batch": "2026-08-19"
+    },
+    {
+      "name": "THE ACCENT IS VALUE-WEAK AND SURVIVES ANYWAY",
+      "finding": "Orange on cream measures 2.27:1 — well under the Studio's 3.0 salience floor. It works because the ink around it runs 11:1 to 19:1, so the accent is the softest thing in a high-contrast frame rather than the loudest.",
+      "evidence": "Measured on every record.",
+      "transfers": "Qualifies the value law rather than contradicting it: an accent can sit below the floor IF it is never asked to carry legibility, only location. Worth raising against visuals.md section 6 as a possible amendment, not applied.",
+      "batch": "2026-08-19"
+    },
+    {
+      "name": "ONE FRAME INVERTS, AND IT IS THE DENSEST ONE",
+      "finding": "The only dark-ground frame in the batch is the four-column mismatch table — the frame with the most cells and the finest distinctions.",
+      "evidence": "INT-012, contrast 15.7:1 versus a cream-ground average near 14:1 but with far lower accent contrast.",
+      "transfers": "Invert the ground when the frame is at its densest. Matches the Studio's existing ground-flip law (section 13) and gives it a trigger condition it currently lacks.",
+      "batch": "2026-08-19"
+    },
+    {
+      "name": "A BRAND HAS TWO REGISTERS, NOT ONE",
+      "finding": "Lenny's web register (Spectral serif, #F47C55 salmon) and graphic register (grotesque + marker, #F5891E orange) are different systems. The site CSS could not answer a question about the graphics.",
+      "evidence": "Live CSS pull 2026-08-19 versus measured palettes.",
+      "transfers": "Name the split in Simi's own system. KEEL-web and KEEL-graphic are not the same register and pretending otherwise causes exactly the confusion this pull produced.",
+      "batch": "2026-08-19"
+    },
+    {
+      "name": "NINE CHARTS, THREE DEVICES",
+      "finding": "The trueup data set is nine images and yields three transferable moves plus one shared template. Volume in a scrape is not depth.",
+      "evidence": "INT-014/025/026/030/027/028/029/031/004.",
+      "transfers": "A weighting rule for future scrapes: count devices, never count files.",
+      "batch": "2026-08-19"
+    },
+    {
+      "batch": "2026-08-20",
+      "name": "CT RUNS THREE REGISTERS, NOT ONE — and the assumption behind the 2026-08-18 verdict needs revising",
+      "finding": "This batch splits cleanly into three visual systems: (1) ACHROMATIC ENGRAVING on warm bone, near-black ink, display serif, no accent at all — INT-032/033/034/035, plus 042 and 048 which are achromatic except for a single small red payload; (2) HAND-MARKER RED on pure white, all-caps lettering, monochrome by construction — INT-037/039/040/043; (3) CLEAN CORPORATE INFOGRAPHIC, grotesk, boxes, multiple accents — INT-038/041/046.",
+      "evidence": "Measured. Six files return no accent above the 0.15% area floor; four return a red at 4.0–5.8% coverage as the ONLY ink; three use grotesk-and-box charting, one of which uses green as well as red.",
+      "consequence": "The 2026-08-11 study verdict reasoned that 'CT's entire signature IS the spot colour', and Simi's no-accent illustration rule was adopted specifically to escape that. On this larger sample that premise is only partly true: her achromatic register is a substantial and separate part of her output, and it is CLOSE to the register Simi approved. The differentiation question is live again and is Simi's to rule on. Recorded, not resolved."
+    },
+    {
+      "batch": "2026-08-20",
+      "name": "MOST OF THIS BATCH IS IMAGE-GEN, AND THE FAILURE IS VISIBLE WHERE OUR LAW PREDICTS IT",
+      "finding": "Ten of seventeen files are named ChatGPT_Image_<date>. She is producing these with an image model rather than a design tool.",
+      "evidence": "INT-038 is the proof case: an image-model bar chart carrying numerals. The glyphs are degraded on inspection ('$7.5M', 'AUV', the terminal M), and measured bar heights give a ratio of about 1.95 against the labelled ratio of 1.875, so the bars do not encode the numbers printed on them.",
+      "transfers": "External corroboration of visuals.md §10 producer routing (image-gen may never render text or numbers) from a real published corpus rather than from our own testing. The law was written from our renders; it now has an independent witness."
+    },
+    {
+      "batch": "2026-08-20",
+      "name": "SALIENCE IS NOT AREA — reproduced twice, and the strongest accent is the smallest",
+      "finding": "INT-042 and INT-048 both carry a single tiny red element that IS the argument, and in both the probe reports no accent because the red falls under the 0.15% area floor. Conversely INT-047 returns the batch's highest accent-to-ground value at 11.16:1 on its SMALLEST coverage, 1.4%.",
+      "transfers": "Independent numerical confirmation of the §6 value law: salience comes from value contrast, not from area. Also a standing caveat for the probe — an area floor will always miss a payload mark, so a human pass for 'is there a pointer' remains required."
+    },
+    {
+      "batch": "2026-08-20",
+      "name": "OBJECTS OVER PEOPLE HOLDS, WITH ONE REFINEMENT: A FIGURE MAY BE A MEASURING UNIT",
+      "finding": "Third independent source confirming the law. INT-048 carries nine empty chairs standing for candidates with no person drawn. INT-033 and INT-044 are pure object frames. Where people do appear they are either occupied labour with no faces (INT-042) or backs-of-heads in a landscape (INT-035).",
+      "refinement": "INT-032 uses a human figure at about 4% of frame height with no face detail, purely so a toy tower reads as small. That is a legal use and our current statement of the law does not carve it out. Amend to: a human figure is permitted as a SCALE UNIT, never as a protagonist."
+    },
+    {
+      "batch": "2026-08-20",
+      "name": "THE UNNUMBERED AXIS IS A GROUNDING-SAFE DEVICE",
+      "finding": "INT-047 names its y-axis, leaves the x-axis unnamed, and carries no numbers and no ticks anywhere. It reads as a chart and claims no data.",
+      "transfers": "Directly useful under the OS grounding law. It is the honest visual form for 'I believe this relationship holds and I cannot measure it', which is otherwise a shape Simi has to write around or drop. The inverse is the abuse: an unnumbered curve drawn over a relationship that is actually monotonic is a fabricated claim in a chart's clothing."
+    },
+    {
+      "batch": "2026-08-20",
+      "name": "THE MEME/GRAPHIC SPLIT IS SEPARABLE ON MEASUREMENT ALONE",
+      "finding": "INT-045 is the only borrowed template in the batch and the only file with no authored visual layer. It is 578x433, roughly one twentieth the pixel area of the purpose-made graphics beside it.",
+      "transfers": "A MEME buys relief and resets reader tolerance; a GRAPHIC buys belief and carries a claim. In this corpus the two are distinguishable by resolution and authorship before anyone judges content. Confirms that the newsletter visual census must count them in two columns, and that restyling a meme toward brand destroys the recognition the form depends on."
+    },
+    {
+      "batch": "2026-08-20",
+      "name": "DEVICE-PER-FILE RATE IS HIGH HERE, AND THAT IS A PROPERTY OF THE BATCH NOT A WIN",
+      "finding": "16 distinct devices from 17 files, against the 2026-08-19 benchmark where nine charts from one source system yielded three devices.",
+      "why": "That batch was ONE chart system sampled repeatedly. This batch is one-off editorial illustrations, each solving a different problem. The rates are not comparable and this one should not be quoted as evidence that the corpus is richer.",
+      "caveat": "Also: four filenames share the token CT_NL_43026_Graphics, so INT-032/033/034/035 are probably one newsletter issue's set. Treat within-issue devices as one publication's house choices until a second issue corroborates."
+    }
+  ],
+  "studio_feed": {
+    "templates_to_build": [
+      {
+        "name": "credibility-stack",
+        "producer": "B",
+        "from": [
+          "INT-007"
+        ],
+        "intent": "P1",
+        "why": "Nothing in templates/ does borrowed authority. Simi's proof pillar needs it."
+      },
+      {
+        "name": "annotated-specimen",
+        "producer": "B",
+        "from": [
+          "INT-011"
+        ],
+        "intent": "P2",
+        "why": "The margin-bracket teach. Native to build-in-public."
+      },
+      {
+        "name": "ghost-bar",
+        "producer": "B",
+        "from": [
+          "INT-027"
+        ],
+        "intent": "B1",
+        "why": "Forecast-versus-actual by rendering. Fills a data hole; the Bible has 5 data intents with zero coverage."
+      },
+      {
+        "name": "failure-rail",
+        "producer": "B",
+        "from": [
+          "INT-010"
+        ],
+        "intent": "C2",
+        "why": "Process diagram that argues about risk. Directly reusable for anything about systems failing."
+      },
+      {
+        "name": "ranked-table-chart",
+        "producer": "B",
+        "from": [
+          "INT-029",
+          "INT-031"
+        ],
+        "intent": "B3",
+        "why": "Two variants of one template, list-mode and bar-mode."
+      },
+      {
+        "name": "loop-ring",
+        "producer": "B",
+        "from": [
+          "INT-013"
+        ],
+        "intent": "C2",
+        "why": "Title-in-the-eye cyclical process."
+      },
+      {
+        "name": "confidence-curve",
+        "producer": "B",
+        "from": [
+          "INT-015"
+        ],
+        "intent": "C1",
+        "why": "Journey with questions as annotations. Maps onto her ICP's pain-moments directly."
+      },
+      {
+        "batch": "2026-08-20",
+        "name": "threshold-line",
+        "producer": "B",
+        "from": [
+          "INT-046"
+        ],
+        "intent": "P4 (held)",
+        "why": "No device in the studio states a boundary. Achromatic route exists (hollow vs filled marker), so it fits the illustration register. BLOCKED on Simi ruling P4 into the catalogue.",
+        "status": "BUILT 2026-08-20",
+        "file": "Projects/Infographic Studio/templates/c7-walk-away-line.html",
+        "audit": "100/100, 0 hard fails"
+      },
+      {
+        "batch": "2026-08-20",
+        "name": "inverted-u-unnumbered",
+        "producer": "B",
+        "from": [
+          "INT-047"
+        ],
+        "intent": "P5 (held)",
+        "why": "Nothing in the 25 can say 'both extremes fail'. Fusion candidate: this curve + Urban's annotation arrow + our §9b hairline dashed leader. BLOCKED on Simi ruling P5.",
+        "status": "BUILT 2026-08-20",
+        "file": "Projects/Infographic Studio/templates/c10-inverted-u.html",
+        "audit": "100/100, 0 hard fails"
+      },
+      {
+        "batch": "2026-08-20",
+        "name": "dashed-doomed-path",
+        "producer": "B",
+        "from": [
+          "INT-041"
+        ],
+        "intent": "C3",
+        "why": "Valence in the CONNECTOR. Costs no colour, survives achromatic, and the icon-box skin is explicitly not taken.",
+        "status": "BUILT 2026-08-20",
+        "file": "Projects/Infographic Studio/templates/c3-dashed-doomed-path.html",
+        "audit": "100/100, 0 hard fails"
+      }
+    ],
+    "registers_to_write": [
+      {
+        "file": "registers/lennys.css",
+        "from": "source_registers.lennys_graphic",
+        "purpose": "exact recreation, and the proof the seam is real"
+      },
+      {
+        "file": "registers/keel.css",
+        "from": "existing brand/tokens.css",
+        "purpose": "Simi's version of any template above"
+      },
+      {
+        "file": "registers/apas.css",
+        "from": "STEERSMAN + forest-green",
+        "purpose": "blocked on the APAS register migration task"
+      }
+    ],
+    "enforcement": "Every template built from this decode must contain zero literal hex values and zero font-family names — role variables only. Add the check to scripts/audit.mjs. Until that check exists, 'agnostic' is an intention rather than a property.",
+    "borrowing_law_status_2026_08_20": {
+      "shelf": "ONE. Nothing from this batch has entered Simi's register.",
+      "crossing_rule": "visuals.md §17c — fusion with a second source, or a logged solo adopt.",
+      "fusion_candidates_named": [
+        "INT-047 unnumbered inverted-U + Urban annotation arrow + our §9b hairline dashed leader → the P5 device.",
+        "INT-048 many-vs-one depth staging + Urban unit grid → the grid supplies the many, depth staging supplies the one.",
+        "INT-032 paired-object-scale + Kleon's hand → A1 where the contrast IS magnitude."
+      ],
+      "blocked_by_our_own_rule": "INT-042 and INT-048 both use the single-red-payload device, making it the most recurrent device in the corpus. Simi's approved illustration register (2026-08-18) bans accent colour in illustrations outright. So the corpus's most repeated move is the one her own register forbids. Needs an explicit ruling: either a documented exception for payload-marking, or the device never crosses and eye-direction stays with the §14 fidelity dial.",
+      "rejected_outright": [
+        "INT-038 (role-colour already ours; record kept as anti-pattern)",
+        "INT-045 (a class, not a device; never crosses)"
+      ]
+    },
+    "built_2026_08_20": {
+      "c10-inverted-u.html": {
+        "intent": "C10",
+        "register": "BONE",
+        "surface": "S1",
+        "accent": "oxblood #7c1d1a (9.03:1 measured)"
+      },
+      "c7-walk-away-line.html": {
+        "intent": "C7 variant",
+        "register": "BONE",
+        "surface": "S1",
+        "accent": "NONE — achromatic on purpose; it is the proof that the hollow-vs-filled marker, not colour, carries the verdict"
+      },
+      "c3-dashed-doomed-path.html": {
+        "intent": "C3",
+        "register": "INK",
+        "surface": "S3",
+        "accent": "butter #f6e3a2 (11.52:1 measured)"
+      },
+      "new_marks": [
+        "curve()",
+        "hump() — returns its own sampling so annotations cannot drift off the drawn path",
+        "node() — filled vs hollow",
+        "aside() — dashed tether with NO arrowhead"
+      ],
+      "defects_caught_by_reading_the_png_after_a_100_score": [
+        "C10 v01 drew markers through their own labels (offsets hard-coded instead of derived from the label boxes).",
+        "node() forwarded `fill` to rough.js even when hollow, hachuring every 'empty' ring and destroying the filled-vs-hollow encoding. Fixed in the mark, not the template.",
+        "C3 v01 ended its losing path with a downward arrow into open ground, which on a stacked layout points at the next section and reversed the argument. An arrowhead always means 'goes to'; replaced with a stub closed by a cross-bar."
+      ],
+      "gate_note": "figqc.mjs scopes to '.plate svg' and reports 0 figures for every studio template. It did not validate these. audit.mjs plus the human read-back is the real gate."
+    }
+  },
+  "open_and_owed": [
+    "Type ratios are NOT measured. The record carries classification, weight, case and role, but no numeric scale. A measuring pass over the display/label/annotation cap-heights is owed before any template hard-codes a scale.",
+    "Font names are unresolved and the CSS pull could not resolve them. Any name in verify_shortlist is a hypothesis.",
+    "P1, P2, P3 are proposed, not adopted. P3 should be ruled on together with the Bible's existing candidate 26th intent.",
+    "The value-law qualification (accent below the salience floor surviving via surrounding contrast) is raised, not applied.",
+    "Codie Sanchez and Tim Urban folders were empty. The batch is 94% one creator; every finding here is one publication's house style until a second creator corroborates it.",
+    "INT-002's original source is unattributed. [VERIFY] before any use.",
+    "2026-08-20: P4 (threshold) and P5 (non-monotonic optimum) are HELD in proposed_intents and need Simi's fit/variant/reject ruling before any template is built. Nothing was auto-adopted.",
+    "2026-08-20: the single-red-payload device recurs twice and is blocked by Simi's own no-accent illustration rule. Needs an explicit exception or an explicit refusal; leaving it undecided means the corpus's most common device silently rots.",
+    "2026-08-20: the 2026-08-11 study premise that 'CT's entire signature IS the spot colour' is only partly supported at n=17. Her achromatic register is substantial and sits close to Simi's approved one. The differentiation question is reopened and unresolved.",
+    "2026-08-20: type ratios still unmeasured for this batch, same gap as 2026-08-19. Every font name in these records is [VERIFY] and is a classification, not an identification.",
+    "2026-08-20: INT-032/033/034/035 share the filename token CT_NL_43026_Graphics and are probably one issue's set. If confirmed against the live archive, this batch also becomes a PLACEMENT dataset for the newsletter format work, not only a device dataset.",
+    "2026-08-20 RULED: C10 adopted, C7 widened + walk-away variant registered, payload exception approved. All three logged in visuals.md §17d, the crossing register.",
+    "2026-08-20 OWED: the payload exception has NO render test. The living-element accent it sits beside was rejected on renders, so this is the weaker evidence in the same section. Owed test — one figure three ways (payload mark / no mark / looser-hand fidelity on the same object), read at S1 and S3, to see whether the mark beats the fidelity dial at thumbnail size. Until then do not cite it as tested.",
+    "2026-08-20 OWED: the payload mark is invisible to audit.mjs by construction (under the accent-salience area floor). A clean audit is not evidence the one-mark rule held. Either accept it as human-checked at step 3.5, or add a declare-then-enforce check on the ISOTYPE/lens-empty pattern (data-payload=\"true\" forces exactly one chromatic path of bounded area).",
+    "2026-08-20 METHOD FIX: this decode proposed a new intent without checking every existing code in the target group first. P4 duplicated C7, which is literally named Threshold. Standing rule for future batches — before writing anything to proposed_intents, read the FULL §1 table, not the codes that came to mind.",
+    "2026-08-20 REGISTERED: ct_web added to source_registers (ABC Monument Grotesk + Austin News Headline Condensed, read from the live stylesheet). This is the second creator whose WEB register is verified and whose GRAPHIC register is not — the split is now corroborated rather than a single-source finding.",
+    "2026-08-20 COVERS: two crossing candidates held on shelf one, neither adopted — (a) the SERIES-vs-ARTICLE cover split, (b) one-metaphor-object-per-title for the icon family.",
+    "2026-08-20 COVERS: per-article DATES not harvested, so the Jan-Aug 2026 window for seam 3 is not yet filterable from this corpus.",
+    "2026-08-20 METHOD: a sitemap is not an inventory — CT's missed a live, linked, indexed article. Cross-check against a second enumeration before quoting a total.",
+    "2026-08-20 COVERS hand pass DONE: F4+F6 resolved into P1 series-plate (32), P2 report mockup (2), P3 headline card (1), P4 bare photo (1); 5 teal icons recovered from the achromatic bin. 41/127 re-binned.",
+    "2026-08-20 COVERS: P3 and P4 are n=1 each — sightings, not families. Do not build on either until a second instance appears.",
+    "2026-08-20 COVERS: intent classification per cover still NOT done. _family is a DEVICE classification for P1-P4 and a SKIN classification for F1-F3; the two are not the same axis and the file says so.",
+    "2026-08-20 SEAM 3 REVERSED a premise: Codie's formats do not differ in spine or image budget. Substack Format Bible §2 now specifies ONE chassis. If a future corpus contradicts this, say so loudly — it is load-bearing for the whole bible.",
+    "2026-08-20 MEME PASS DONE: 37/593 (6.2%), vs a filename floor of 3. STANDING LESSON: a filename classifier undercounted by 12x. Never let a name-based classifier stand as a count on a visual corpus — it is a shortlist at best. Same class of error as the colour bin that could not see a device on the cover pass.",
+    "2026-08-20 MEME PASS limit: single-rater, thumbnail scale. Tier 3 (meme grammar, own art) is the soft boundary and a second rater would move some of those 13. Re-rate if the number ever becomes load-bearing.",
+    "2026-08-20 SEAM 3 COMPLETE. All passes done: titles, structure, visual census, meme image pass, CTA seating, the close. Substack Format Bible §1-§6 all written and measured.",
+    "2026-08-20 STANDING LESSON, both directions: do not believe an AGGREGATE without checking one item by eye (three classifiers failed that way), and do not generalise FROM one item without counting (the close pattern inferred from one issue was 5% across 65)."
+  ],
+  "batches": [
+    {
+      "batch": "2026-08-19",
+      "decoded_on": "2026-08-19",
+      "creators": [
+        "Lennys Newsletter",
+        "Charlie Hills",
+        "Dan Koe Substack"
+      ],
+      "n_records": 31
+    },
+    {
+      "batch": "2026-08-20",
+      "decoded_on": "2026-08-20",
+      "creators": [
+        "Codie Sanchez"
+      ],
+      "n_records": 17
+    }
+  ],
+  "_schema_note": "SHELF ONE of the borrowing law: the per-creator variant library. Multi-batch as of 2026-08-20 (was single-batch; every pre-existing record was backfilled batch='2026-08-19'). Complete by design, INCLUDING devices that will never be adopted and devices recorded as anti-patterns, because a device that looks useless in one batch must stay findable in a later one. Nothing here is in Simi's register; crossing requires fusion with a second source or a logged solo adopt.",
+  "adopted_2026_08_20": {
+    "C10": {
+      "from": "INT-047",
+      "route": "fusion",
+      "note": "New intent. The unnumbered axis is the load-bearing part under the grounding law."
+    },
+    "C7 variant (walk-away line)": {
+      "from": "INT-046",
+      "route": "fusion",
+      "note": "NOT a new code. C7 already existed and was widened. Correction logged."
+    },
+    "payload-mark": {
+      "from": [
+        "INT-042",
+        "INT-048"
+      ],
+      "route": "solo adopt",
+      "note": "Register rule, not an intent. §14 payload exception. Irreducible device, so fusion was unavailable by construction. Pigment: oxblood on bone, butter on ink. Approved on argument, NOT render-tested; not machine-enforceable because the mark sits under the palette probe's area floor by design."
+    }
+  },
+  "_provisional_label_warning": "The P-numbers in proposed_intents are SCRATCH, not identity. Two concurrent sessions used 'P4' for different concepts in Infographic-Bible_Intake-Decode_v1.json on 2026-08-20 (peer proof from INT-036, and threshold/the-line from INT-046). Always cite the evidence image ID. Once adopted, an intent has a real code and the P-number is dead."
+}

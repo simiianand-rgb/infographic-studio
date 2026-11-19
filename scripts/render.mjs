@@ -79,15 +79,15 @@ async function main() {
     });
     // hand-drawn templates set window.__drawn = true once rough.js finishes; wait for it if present
     await page.waitForFunction("window.__drawn === true", { timeout: 4000 }).catch(() => {});
-    const el = await page.$(".canvas, .hd-canvas, .tz-canvas");
-    if (!el) throw new Error("No .canvas / .hd-canvas / .tz-canvas element found in the HTML.");
+    const el = await page.$(".canvas, .hd-canvas, .tz-canvas, .mk-canvas");
+    if (!el) throw new Error("No .canvas / .hd-canvas / .tz-canvas / .mk-canvas element found in the HTML.");
 
     const pngPath = path.join(dir, `${base}.png`);
     await el.screenshot({ path: pngPath });
 
     // ---- surface: declared, else inferred from the measured aspect
     const meta = await page.evaluate(() => {
-      const c = document.querySelector(".canvas, .hd-canvas, .tz-canvas");
+      const c = document.querySelector(".canvas, .hd-canvas, .tz-canvas, .mk-canvas");
       const r = c.getBoundingClientRect();
       const declared =
         c.getAttribute("data-surface") ||

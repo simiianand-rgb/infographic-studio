@@ -1,0 +1,34 @@
+{
+  "what": "Read-only copies of the Infographic Bible data files that this studio's gates read.",
+  "why": "figqc.mjs used to reach three levels up into simi-os for the glyph floors. Outside that folder the read failed into a catch that printed a warning and passed, so the size law stopped being enforced silently. Vendoring makes the repo self-contained; these pins make the copies auditable instead of forgettable.",
+  "rule": "The Infographic Bible print in simi-os is UPSTREAM and wins on conflict. Never edit these copies. To update: re-copy from upstream, then re-pin with `python3 bible-data/repin.py`.",
+  "upstream_root": "Reference Library/Craft Studies/Infographic Bible",
+  "pinned_at": "2026-11-19",
+  "files": {
+    "Infographic-Bible_Device-Register_v1.json": {
+      "sha256": "043fa0c8bd1c9ada0f463490edd1debc7a3b2646c47882d9de70a05f186634d5",
+      "upstream": "Reference Library/Craft Studies/Infographic Bible/Infographic-Bible_Device-Register_v1.json"
+    },
+    "Infographic-Bible_Enrichment-Bank_v1.json": {
+      "sha256": "2b8b196dbe2d5fe28fafc70ff9ffdf66a55f149a3ddfe570edfec75c91a13e15",
+      "upstream": "Reference Library/Craft Studies/Infographic Bible/Infographic-Bible_Enrichment-Bank_v1.json"
+    },
+    "Infographic-Bible_Intake-Decode_v1.json": {
+      "sha256": "82a9d10f4b74a398233dc7ddb4334194ac80da30b161f52bde14718ccfaa1400",
+      "upstream": "Reference Library/Craft Studies/Infographic Bible/Infographic-Bible_Intake-Decode_v1.json"
+    },
+    "Infographic-Bible_Intents_v1.json": {
+      "sha256": "a7917b93bd2b39e1e0cf518f56269f5691247c037d52eba5cb8cfd3af6face6e",
+      "upstream": "Reference Library/Craft Studies/Infographic Bible/Infographic-Bible_Intents_v1.json"
+    },
+    "Infographic-Bible_Kleon-Extraction_v1.json": {
+      "sha256": "98a95d212095b643984c86e12c5bbf430b78e2a6db3d1337af71399dd4563c4b",
+      "upstream": "Reference Library/Craft Studies/Infographic Bible/Infographic-Bible_Kleon-Extraction_v1.json"
+    },
+    "Infographic-Bible_Surfaces_v1.json": {
+      "sha256": "8911d74ec9fefc8d336b36d2de3a5c9f6c9fcfe3ed598ef87dcc8f30c9852bf9",
+      "upstream": "Reference Library/Craft Studies/Infographic Bible/Infographic-Bible_Surfaces_v1.json"
+    }
+  },
+  "note_shelf_audit": "shelf_audit.py is vendored too (it has no path escapes). It reports the health of the device shelf, which SKILL.md step 3b reads before any template."
+}

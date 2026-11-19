@@ -1,0 +1,170 @@
+{
+ "slug": "second-clock_DRAFT_v1",
+ "piece": "the low-key panic about ai we're all hiding at work",
+ "note": "BACKFILLED 2026-08-25. This ledger should have been written across Stages 0-5 and was not; it lived in a run-state markdown file and in conversation, so Stage 6 ran blind on beat-scan and found 1 of 7. Dead candidates are kept deliberately so reconcile() drops them on the anchor rather than anyone asserting they were dropped.",
+ "candidates": [
+  {
+   "kind": "framework",
+   "armed_at": "stage-2",
+   "concept": "the laundering chain: the 1993 sentence losing its qualifier across four dates, the 1994 step marked as the cut",
+   "anchor": "unscientific estimate",
+   "location": "a guess becomes a fact by losing its hedge",
+   "id": "V01",
+   "slug": "laundering-chain",
+   "device": "annotated timeline",
+   "status": "built",
+   "standard": "v02-standard: context line + distinct device + both hands + pink-as-argument + kicker",
+   "audit": "100/100 · figqc clean · rendered 2026-08-25"
+  },
+  {
+   "kind": "artifact",
+   "armed_at": "stage-2",
+   "concept": "one 1966 computing-school ad. The reader's own feed supplies the 2026 version, which is stronger than showing both",
+   "anchor": "private computing schools",
+   "location": "every manufactured deadline starts with a named shortage",
+   "id": "V02",
+   "slug": "v02-1966-offer",
+   "device": "annotated specimen",
+   "status": "built",
+   "standard": "v02-standard: context line + distinct device + both hands + pink-as-argument + kicker",
+   "audit": "100/100 · figqc clean · rendered 2026-08-25"
+  },
+  {
+   "kind": "data-viz",
+   "armed_at": "stage-2",
+   "concept": "the real 0.4 point gap beside the version being forwarded. Its subject is a laundered number",
+   "anchor": "four tenths of a percentage point",
+   "location": "every manufactured deadline starts with a named shortage",
+   "id": "V03",
+   "slug": "v03-the-gap",
+   "device": "paired bars",
+   "status": "retired-2026-08-25",
+   "standard": "v02-standard: context line + distinct device + both hands + pink-as-argument + kicker",
+   "audit": "100/100 · figqc clean · rendered 2026-08-25",
+   "retired_because": "Its argument was the 0.4-point gap used to rebut an art-history comparison. The audit found that rebuttal switched the comparison. Section 5 now argues from the EIG error bars instead. Superseded by f06-error-bars."
+  },
+  {
+   "kind": "artifact",
+   "armed_at": "stage-3",
+   "concept": "what each option asks of the guest. Horse ride: book, walk, mount. Cooler: reach. The ask asymmetry is the insight and it is spatial",
+   "anchor": "a cooler of free drinks",
+   "location": "the moat is real. the drawbridge is fake.",
+   "id": "V04",
+   "slug": "v04-ask-cost",
+   "device": "asymmetric ask columns",
+   "status": "built",
+   "standard": "v02-standard: context line + distinct device + both hands + pink-as-argument + kicker",
+   "audit": "100/100 · figqc clean · rendered 2026-08-25"
+  },
+  {
+   "kind": "framework",
+   "armed_at": "stage-3",
+   "concept": "the credential ratchet: the requirement climbing from diploma to degree to master's while the work stays flat",
+   "anchor": "credential inflation",
+   "location": "a credential stops sorting once everyone has one",
+   "id": "V05",
+   "slug": "v05-credential-ratchet",
+   "device": "stepped ratchet",
+   "status": "built",
+   "standard": "v02-standard: context line + distinct device + both hands + pink-as-argument + kicker",
+   "audit": "100/100 · figqc clean · rendered 2026-08-25"
+  },
+  {
+   "kind": "illustration",
+   "armed_at": "stage-3",
+   "concept": "the pattern, the cloth, the offcut. Closes without explaining. BLOCKED on the brother beat's permission",
+   "anchor": "Cloth does not cut itself",
+   "location": "one exit is a verdict, two is a pattern"
+  },
+  {
+   "kind": "data-viz",
+   "armed_at": "stage-2",
+   "concept": "ATM installs against teller employment, both rising. STRIP TEST FLAG: the tellers are four sentences inside another section and may not earn a frame. Surfaced, not auto-applied",
+   "anchor": "Teller employment then rose",
+   "location": "a guess becomes a fact by losing its hedge"
+  },
+  {
+   "kind": "artifact",
+   "armed_at": "stage-6",
+   "concept": "DEAD. The search-results inventory, proposed as the cover. Its subject was an overclaim caught 2026-08-25",
+   "anchor": "Every result on the first page is selling a course"
+  },
+  {
+   "kind": "data-viz",
+   "armed_at": "stage-2",
+   "concept": "DEAD. Electricity: commercial availability against majority-of-manufacturing-power. Died when Stage 2 demoted the lag argument",
+   "anchor": "majority of American manufacturing power"
+  },
+  {
+   "kind": "framework",
+   "armed_at": "stage-2",
+   "concept": "DEAD. Group drive against unit drive. Carried the lag argument",
+   "anchor": "group drive"
+  },
+  {
+   "kind": "artifact",
+   "armed_at": "stage-2",
+   "concept": "DEAD. David 1990 against Fiszbein 2024, the disagreement card",
+   "anchor": "Fiszbein"
+  },
+  {
+   "kind": "data-viz",
+   "armed_at": "stage-2",
+   "concept": "DEAD. The Fidelity benchmark with its seven assumptions stripped. Orphaned when section 3 became the Harvard degree data",
+   "anchor": "1x your salary"
+  },
+  {
+   "kind": "artifact",
+   "armed_at": "stage-2",
+   "concept": "DEAD. Two fertility datasets. Excluded by Simi's decision 2026-08-24",
+   "anchor": "French birth records"
+  },
+  {
+   "id": "V06",
+   "slug": "v06-two-clocks",
+   "kind": "argument",
+   "status": "built",
+   "concept": "two clock faces, both Altman's: what he predicted in 2023 against what he is still doing in 2026. Travel shown as a filled wedge, compared by area",
+   "anchor": "too ambitious on timelines",
+   "location": "section 6, the Altman insert",
+   "device": "paired dials with swept-area wedges",
+   "standard": "v02-standard: context line + distinct device + both hands + pink-as-argument + kicker",
+   "sourcing": "every line is Altman first-person on record, Senra episode kG8AoExkX40, 2026-08-23",
+   "rejected_variant": "Tobi vs Altman: dropped, secondhand through Senra from auto-captions",
+   "audit": "100/100 · figqc clean · rendered 2026-08-25",
+   "reframed": "2026-08-25: relabelled from prediction-vs-receipt to capability-vs-behaviour, to match the definition the draft's runway now owns."
+  }
+ ],
+ "quote_cards": [
+  {
+   "id": "QC1",
+   "slug": "qc1-hammer",
+   "device": "pull quote",
+   "status": "standalone-share-only",
+   "source": "Michael Hammer, 1995, retracting the failure rate",
+   "verified": true,
+   "audit": "100/100",
+   "note": "Payload duplicated by f01-testimony, which carries both retractions. Do not place in the body alongside it."
+  },
+  {
+   "id": "QC2",
+   "slug": "qc2-mccarthy",
+   "device": "pull quote",
+   "status": "standalone-share-only",
+   "source": "John McCarthy, Forrester, on the 3.3M jobs projection",
+   "verified": true,
+   "audit": "100/100",
+   "note": "Payload duplicated by f01-testimony, which carries both retractions. Do not place in the body alongside it."
+  }
+ ],
+ "figures_current": [
+  "v06-two-clocks",
+  "v05-credential-ratchet",
+  "f01-testimony",
+  "v04-ask-cost",
+  "v02-1966-offer",
+  "f06-error-bars",
+  "laundering-chain",
+  "f08-atm-teller"
+ ]
+}

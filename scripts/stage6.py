@@ -43,6 +43,9 @@ INTENTS = {
     "unit-grid":   {"intent": "B1", "text_bearing": "DATA",       "surface": "S1"},
     "interrupt":   {"intent": "D7", "text_bearing": "NONE",       "surface": "S1"},
 }
+# DEFECT D1 (logged 2026-08-25, NEXT.md): none of these five template names exists in
+# templates/. Because every value is a non-empty string, the HOLD branch in dispatch()
+# never fires and the run reports clean against templates nobody built.
 TEMPLATE = {
     "data-viz": "ranked-bars | ghost-bar", "unit-grid": "ghost-bar",
     "framework": "failure-rail | loop-ring", "quote-card": "quote-a-struck",

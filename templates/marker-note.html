@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!-- ARCHETYPE: marker note. MARKER MODE (brand/marker.css) — one hand, hierarchy by size
+     and weight alone. For the surfaces that should feel handed to you: an explainer beat,
+     a personal aside, a newsletter figure that must not look designed.
+     NOT for data. A marker hand carrying a statistic reads as a claim someone made up.
+     HARD RULE: no accented characters anywhere in this mode. Walona drops the mark
+     silently. audit.mjs enforces it with `marker-no-accents`. -->
+<link rel="stylesheet" href="../brand/tokens.css">
+<link rel="stylesheet" href="../brand/marker.css">
+<style>
+  /* space-between across the whole frame, so the gap lands BETWEEN blocks rather than
+     pooling in the middle. The first marker render put a dead third under the list and
+     still measured 91% fill, because fill-ratio reads the top-to-bottom EXTENT and the
+     footer holds the bottom edge. Distribution is a thing you have to look at. */
+  .mk-canvas{width:1080px;height:1350px;padding:74px 72px 96px;display:flex;flex-direction:column;
+    justify-content:flex-start;gap:0}
+  .mk-top{flex:0 0 auto}
+  .mk-mid{flex:1 1 auto;display:flex;flex-direction:column;gap:38px;padding-top:56px}
+  .mk-list{display:flex;flex-direction:column;gap:36px;margin:0;padding:0;list-style:none}
+  .mk-item{display:flex;gap:22px;align-items:baseline}
+  .mk-n{font-weight:700;font-size:46px;line-height:1;color:var(--mk-soft);flex:0 0 60px}
+  .mk-t{font-weight:400;font-size:42px;line-height:1.24;margin:0}
+  .mk-rule{height:6px;width:110px;background:var(--mk-ink);border:0;border-radius:3px;margin:34px 0 0}
+  .mk-canvas .mk-title{font-size:112px;line-height:1.0}
+  .mk-canvas .mk-lead{font-size:44px;line-height:1.24;max-width:24ch}
+  .mk-canvas .mk-body{font-size:25px;line-height:1.5;max-width:44ch}
+  .mk-canvas .mk-label{font-size:20px}
+</style></head>
+<body>
+<div class="mk-canvas grain" data-surface="S3">
+  <div class="mk-layer mk-top">
+    <p class="mk-label mk-dim">the thing nobody says out loud</p>
+    <h1 class="mk-title">you are not behind.<br>you are <span class="mk-hi">early</span><br>and it is lonely.</h1>
+    <hr class="mk-rule">
+  </div>
+
+  <div class="mk-layer mk-mid">
+    <p class="mk-lead">Three things that look like failing and are not.</p>
+    <ul class="mk-list">
+      <li class="mk-item"><span class="mk-n">1</span><p class="mk-t">Nobody can explain what you do yet.</p></li>
+      <li class="mk-item"><span class="mk-n">2</span><p class="mk-t">The work is boring before it is impressive.</p></li>
+      <li class="mk-item"><span class="mk-n">3</span><p class="mk-t">You keep quitting the version that was working.</p></li>
+    </ul>
+    <p class="mk-body mk-dim">Early feels identical to behind from the inside. The only
+    difference is which direction the room is walking, and you cannot see that from
+    where you are standing.</p>
+  </div>
+
+  <div class="mk-foot"><b>simi anand</b> &middot; simianand.com</div>
+</div>
+</body></html>

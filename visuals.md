@@ -964,6 +964,22 @@ living element in its own group at that filter, structure in the tight filter, a
 
 ## 15 · THE CAPTION RECIPE (approved 2026-08-19)
 
+> **⚑ SCOPED DOWN 2026-08-30 by Simi's ruling, not repealed.** This recipe no longer applies to a
+> figure **embedded in a piece**. Those carry NO caption and NO source paragraph at all: the prose is
+> already on the page, so a caption restates it and the picture stops doing work. Her words: *"the
+> visual's intention is to show what the text cannot tell. The visual needs to own the room."*
+> Enforced by the hard `figure-copy-ban` check in `audit.mjs`, opt-in via `data-embedded="essay"`.
+> Law: `brand/design-rules.md` § THE FIGURE OWNS THE ROOM.
+>
+> **§15 still stands, unchanged, for a figure that travels ALONE** — an S3 share card, anything
+> screenshot out of its piece. There is no prose beside those, so the caption is still the rhetorical
+> unit this recipe was measured for. That distinction is the whole ruling: the recipe was derived from
+> 89 Hardeep captions on figures that stand by themselves, and it was being applied to figures sitting
+> six inches under the sentence they repeat.
+>
+> **Sourcing is relocated, never dropped.** When a banned caption was carrying a source, the source
+> moves to the essay's figure credit line. Grounding does not bend to a layout rule.
+
 The fourth slot in the §7 grammar. One block, fixed like the register, not rewritten per piece.
 
 §2 already names "the caption is a rhetorical unit, not a label" as shared law #5 across all four decoded
@@ -1122,6 +1138,8 @@ The audit trail. A device not listed here has not crossed, whatever else a doc s
 | 2026-08-25 | `earned-elevation` | register rule, not an intent | FUSION · port tier: **MEASURED SWAP** (see the §19 qualification it forced) | Steep (elevation given only to floating product artifacts, never to content cards) + our own §14 role contract (a non-colour channel encodes role, not importance) + our own extension of the ration to MOTION, which the source does not do. Proven on the APAS agent page v8. Steep's palette, serif, 24px radius and white canvas were all discarded; nothing but the rationing crossed. |
 | 2026-08-25 | `refusal-instrument` | **E1** (variant) | FUSION · port tier: **FREE** (absence and ruled geometry, no pigment) | Kleon KLE-030 + KLE-040 (the fill-in-the-blank form) + Steep (the floating product artifact as the surface it is served on) + our own honest-numbers refusal, which is what supplies the reason the blanks exist. Two outside sources. |
 
+| 2026-08-30 | `punched-block` | **A5** | FUSION · port tier: **MEASURED SWAP** (the block is the accent) | The scraped-library variant "capability matrix / empty-cell finding" (`Infographic-Bible_Intake-Decode_v1.json` -> `variants_proposed`) supplies the finding-as-absence; our own §13 ground-flip rule supplies the gold-inside-an-ink-stroke construction; our own ISOTYPE reading of absence-as-datum supplies the punch. Their version outlines an empty cell. Ours fills the whole column band with the accent and knocks the empty cells OUT of it, so the eye reads a hole rather than a blank, and nothing of the source's grid, palette or chrome survives. |
+
 **Rule refinements this first run forced, both worth keeping:**
 
 1. **Simi's own existing devices count as a fusion partner.** Codie + our §14 encoding is a real fusion,
@@ -1136,6 +1154,41 @@ The audit trail. A device not listed here has not crossed, whatever else a doc s
 ---
 
 ## Log
+
+- 2026-08-30 — **Five devices ORIGINATED on the India/Silicon Valley set, plus one crossing.** Recorded
+  here rather than in §17d because §17d is the crossing register and these did not cross from anywhere:
+  they were built for this argument in Simi's own register, so the fusion gate does not apply to them.
+  Only `punched-block` crossed, and it is logged in §17d above. All six are Producer B, KEEL cream,
+  surface S1, and each is written to be executable without seeing the image.
+
+  1. **`tail-extraction`** — B2 + A5. Draw two origin distributions side by side and shade the right tail
+     of each. Redraw those tails as small detached slivers standing on a THIRD, wider distribution, far
+     out on its right, with the third curve's own centre marked. Two origins, one extraction, one landing:
+     the claim is that the filter selects the tail regardless of which curve it came from. Curves are
+     schematic and must be declared as such, because a bell that looks plotted will be read as data.
+  2. **`converging-machines`** — C5. Two independent process chains run down the frame in parallel, each
+     drawn in its OWN glyph vocabulary (here a door that swings, a funnel that narrows), then both bend
+     inward onto one shared node. The separate vocabularies are load-bearing: they are what makes the two
+     chains read as unrelated systems rather than two branches of one. The node carries the single accent.
+  3. **`untouched-storey`** — C5 + D4. A floor line splits the frame. Below it, N vectors arrive from every
+     edge and converge on a cluster of plain marks. Above it, one accent object sits with ZERO vectors
+     touching it. The subject of the figure is the empty air around the accent, not the arrows. Do not draw
+     a ladder: this device is usually placed near a ladder diagram and must not repeat its geometry.
+  4. **`baseline-sort`** — B1. Bars on one shared zero-anchored scale, plus a dashed vertical rule at the
+     population share. Every bar is then read as DISTANCE FROM THAT RULE rather than as a length, which is
+     what makes over- and under-representation visible instead of asserted. The single bar falling short
+     of the rule takes the accent. Requires one source and one denominator for every bar; two sources with
+     two denominators is the failure this device was built to replace.
+  5. **`identity-marked-row`** — D1. A row naming a real entity carries that entity's own mark, sized as a
+     mark and never as a portrait: 46px for a face, 40x27 for a flag, each inside a 2px ink stroke so the
+     crop edge reads as drawn. Fixed box plus `cover`, because source assets arrive at inconsistent ratios
+     and matching on one axis alone leaves the column unaligned. Bounded by §18d.
+
+  **Two craft findings from the same build, both invisible to every gate.** A figure's text paints
+  UNDERNEATH any filled SVG shape unless it is given a z-index above `.tz-svg`, and the label simply
+  vanishes at 100/100. And an identity mark attached to a right-aligned label inherits that label's
+  ragged edge, so the marks stagger by name length and the longest row juts out alone; put the marks in
+  their own column on the page grid.
 
 - 2026-08-25 — **Two devices crossed from a Steep decode, and the decode corrected §19.** Both were built
   on the APAS agent-cohort landing page v8 before they were named, which is the wrong order but the honest
@@ -1563,6 +1616,29 @@ stays out.
 **Checkable form:** if a row, card, node or bar NAMES AN ENTITY, that entity gets a mark. A list of
 named things carrying no marks is under-enriched — the reader is being made to *read* what they could
 have *recognised*. This belongs in `scripts/audit.mjs` beside the no-literal-colour check.
+
+### 18d · THE LIMIT — an identity mark can be correct and still be wrong (2026-08-30)
+
+18a asks whether a mark is identity-bearing. That test passes too easily. A mark can name the entity
+honestly and still change what the figure argues.
+
+**The rule: a national mark is provenance ONLY where nationality is the axis. On a figure whose argument
+is structural, a national mark set beside an OUTCOME column converts it into an ethnic claim.**
+
+Worked, because it nearly shipped. The India/Silicon Valley set has a matrix, `founded-vs-runs`, whose
+rows are seven named people and whose columns are FOUNDED IT and RUNS IT NOW. Every row names an entity,
+so 18a says every row takes a mark, and the obvious mark is a flag. Four Indian flags would then have sat
+against an empty FOUNDED column and three American flags against a filled one. Every flag would have been
+factually right and the figure would have read as a chart about ethnicity, which is the exact reading the
+essay spends two thousand words dismantling.
+
+The flags went instead onto `two-machines`, where the columns ARE "the american door" and "the indian
+funnel" and nationality is the subject rather than a correlate of the outcome.
+
+**The check, before any national, racial, gendered or religious mark goes on a figure:** cover the
+argument and read the marks alone. If the marks by themselves assert a cause the figure does not claim,
+the mark is wrong however true it is. Faces were fine on that same matrix, because a face says *which
+person* and does not name a category.
 
 ### 18b · Enrichment is bounded by the surface
 

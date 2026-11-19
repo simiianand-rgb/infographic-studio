@@ -58,5 +58,5 @@ if (bare.length) {
   console.log(`  "INTENT: <code> <gloss>" comment at the top of the file:`);
   for (const r of bare) console.log(`    ${r.name.padEnd(26)} ${r.register}`);
 }
-console.log(`\n  Devices, including the 40+ with no template yet: the device_shelf block in`);
-console.log(`  Reference Library/Craft Studies/Infographic Bible/Infographic-Bible_Kleon-Extraction_v1.json\n`);
+console.log(`\n  Devices, including the 40+ with no template yet:`);
+console.log(`  bible-data/DEVICE-SHELF.md   (54 devices, 6 laws, with intent codes)\n`);

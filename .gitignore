@@ -1,4 +1,13 @@
+# === infographic-studio ===
+# Deliberately NO `*.png` rule. The parent simi-os repo excludes every image everywhere,
+# which is why covers/ and every render were backed up nowhere. Here the rendered
+# reference set IS source of truth, so images are tracked.
+
 node_modules/
-_drafts/
+
+# Working scratch. Renders are reproducible from templates/ + scripts/, so the bulk
+# does not belong in history; exemplars/ carries one proven render per template instead.
 outputs/
+_drafts/
+
 .DS_Store

@@ -1,0 +1,39 @@
+/* ============================================================
+   tokens.css — the studio's OWN design tokens.
+   SEEDED FROM KEEL v1 (About Me/Identity Infrastructure/KEEL_Design-System_v1.html).
+   This file is EDITABLE and will diverge from KEEL as the infographic look develops.
+   KEEL canon is never edited in place; keeper changes flow back to it only on Simi's sign-off.
+   ============================================================ */
+
+@import url("../assets/fonts/fonts.css"); /* self-hosted Bricolage Grotesque + Inter + Libre Caslon Text */
+
+:root{
+  /* easing (KEEL) */
+  --e-std:cubic-bezier(.4,0,.2,1); --e-expo:cubic-bezier(.22,1,.36,1); --e-dec:cubic-bezier(.625,.05,0,1);
+
+  /* cool monochrome base */
+  --bg:#f4f4f4; --card:#ffffff; --soft:#eaeaea;
+  --ink:#212121; --muted:#555555; --dim:#8c8c90;
+  --line:rgba(33,33,33,.10); --line2:rgba(33,33,33,.16); --ghost:rgba(33,33,33,.12);
+
+  /* warm-charcoal dark moment */
+  --panel-dark:#292826; --panel-dark-card:#232220; --on-dark:#f2f1ec; --on-dark-muted:#a29c91;
+
+  /* CANDY — one saturated color per section (pillar-mapped) */
+  --pink:#ffb8fc; --yellow:#fffa64; --blue:#c3dbff; --lime:#d1f48c; --lime-bright:#d1f864;
+  --ink-pink:#9a0103; --ink-blue:#0a0d27; --ink-green:#273416; --ink-yellow:#441f16;
+
+  /* status — only meaning-bearing extras, mockups only */
+  --ok:#4ac88c; --amber:#e0a64a;
+
+  /* per-section tint (each candy panel overrides) */
+  --tint:#212121;
+
+  /* type faces */
+  --display:'Bricolage Grotesque', sans-serif;
+  --body:'Inter', sans-serif;
+  --accent:'Libre Caslon Text', Georgia, serif;
+}
+
+/* Pillar -> candy wayfinding (fixed):
+   AI & Tech = blue | Money & Career = lime | Culture = pink | Body & Health = yellow */

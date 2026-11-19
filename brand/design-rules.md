@@ -47,10 +47,57 @@
 ## QA score
 Deterministic checks (`scripts/qa-check.mjs`) + this visual rubric → **≥95/100 before Simi sees it.** Deterministic hard-fails (wrong canvas size, sub-15px text, emoji, box-shadow) cap the score below pass regardless of looks.
 
-## Two modes
-The engine now has two modes, chosen per piece:
+## THREE modes (marker added 2026-08-25)
+The engine has three modes, chosen per piece:
 - **Sharp mode (KEEL posters)** — `brand/tokens.css` + `brand/infographic.css`, fixed 1080×1350. For authority/business pieces. Rules above.
 - **Hand-drawn mode (WBW-inspired explainer)** — `brand/tokens.css` + `brand/handdrawn.css`, white background, **handwriting type** (**Casual Human** titles + Shantell Sans body + Caveat marker annotations — see THE HAND below), **rough.js** wobble for diagrams/arrows, variable size/aspect (**newsletter-native**). For explainer/story pieces and inline newsletter graphics. Archetypes: `handdrawn-unit-grid` (the "one unit tiled to scale" mechanic), `handdrawn-annotated` (central object + marker callouts). Reverse-engineered from `Reference Library/Craft Studies/Tim Urban/Reference_Tim-Urban-Graphics-System_v1.md`. Same grounding gate: real or `[VERIFY]` counts only; drawn characters read as illustration, never fabricated data.
+
+## MARKER MODE — one hand does everything (2026-08-25)
+
+`brand/marker.css`, class `.mk-canvas`, face **Walona Handraw**. Simi's third licensed
+face and the studio's third mode.
+
+**The thesis, and it is the whole mode: one hand, and hierarchy from size and weight
+alone.** Hand-drawn mode is a committee — Shantell Sans sets the body, Caveat writes the
+margin note, Casual Human takes the title, rough.js wobbles the shapes. Four things, each
+doing a job the others cannot. Marker mode is one voice.
+
+**It earned a mode by capability, not by looks.** Walona is the only hand here with a real
+lowercase that still reads at 14px: monoline at 0.9:1 contrast, hairline 1.10px at 16px,
+x-height 73% of cap. It does not go sub-pixel, which is why it holds where Editorial Today
+would break and where Casual Human cannot go at all. That is what lets one face hold a
+whole surface without help — and a face that can do that is a mode, while a face that
+cannot is a token.
+
+**The constraint is the point.** There is no second face to reach for. There is 400, there
+is 700, and there is size. No italic exists, so emphasis is weight and a synthesised slant
+is banned — a slanted marker hand reads as a rendering bug. If a layout needs a fourth
+signal of hierarchy, the layout is too complicated.
+
+**Use it for** the surfaces where the argument should feel handed to you rather than
+published at you: an explainer beat, a story frame, a personal aside, a newsletter figure
+that must not look designed.
+
+**Never use it for data.** Numbers, comparisons, proof cards, anything with a citation.
+A marker hand carrying a statistic reads as a claim someone made up, which is exactly
+backwards from what a statistic has to do. That work is DATUM's.
+
+**THE ONE HARD RULE, and it is enforced.** Walona maps 40 accented characters to their
+**bare letter** — `Á` renders as a plain `A`, with no missing-glyph box and no warning.
+This is the same flaw Casual Human has and it is **much more dangerous here**, because
+this mode sets BODY COPY and body copy is where names live. `scripts/audit.mjs` carries a
+hard `marker-no-accents` check that reads the source text rather than the render, because
+the render looks fine. Negative-tested before shipping: "Beyoncé and Chloé ... naïve" drops
+the template from 100 to 55 with one hard fail and names the exact characters. **Do not
+disable it.** Write the name in another face, or keep it out of the mode.
+
+Also absent: en dash, em dash, ellipsis. The em dash is banned by the copy gate anyway.
+
+**On the site too.** `--font-tz-marker` in `layout.tsx` and a `.mk` scope in `globals.css`
+carry the same rules — but **the site has no gate**, so the accent rule there is manual.
+
+**Surface, not mode, sets the fill law.** A marker piece on S2/S3/S4 owes the poster
+fill threshold like anything else; only an S1 inline figure gets the loose one.
 
 ## THE BUY-CHECK — no face enters the register unmeasured (2026-08-25)
 
@@ -263,7 +310,129 @@ real work in any of them, that one takes `.tz-dek alt` rather than a new rule.
 ## Quote card = serif editorial (2026-08-11)
 The quote archetype was rebuilt: a whole block of rounded Shantell + double-underline read plain/AI-slop. Now **Fraunces** (expressive display serif, self-hosted, `WONK`/`SOFT` axes on) + an oversized quote mark + the key word (`#hot`) **hand-circled once** (no double underline). Eyebrow/byline are warm gray that clears WCAG AA. Fraunces is in the font set + audit allowlist. Rejected alternates kept as `_drafts/quote-display` (Bricolage statement) and `_drafts/quote-note` (Fraunces-italic legal-pad note) if we want them as modes later. **Lesson (standing):** big body text needs a display face with character (serif or Bricolage), never a rounded sans in bulk.
 
+## THE FIGURE OWNS THE ROOM (Simi's ruling, 2026-08-30) — three laws, two of them enforced
+
+Ruled after the India/Silicon Valley set. All three are **hard** and two are now machine-checked.
+The third cannot be, and that is stated rather than pretended.
+
+### 1 · FIGURE COPY BAN — no body text under a figure embedded in a piece
+A figure that sits inside an essay carries **no caption and no source paragraph**. The prose is
+already on the page; a caption under the picture restates it and the picture stops doing work.
+Simi's words: *"that's just repetitive from the piece. The visual's intention is to show what the
+text cannot tell. The visual needs to own the room."*
+
+- **Declare it:** `<div class="tz-canvas" data-embedded="essay">`. That turns on the hard check
+  `figure-copy-ban`, which fails any `.cap` / `.src` / `.dek` / `.sub` block on the canvas.
+- **Scope, and this is the part that matters.** The ban is for figures that travel WITH the prose.
+  A figure that travels ALONE — an S3 share card, anything screenshot out of context — still needs
+  its caption, because there is no prose beside it to carry the argument. Do not read this ban as
+  register-wide until Simi says so.
+- **Sourcing does not disappear, it moves.** Grounding is not negotiable, so when a figure carries a
+  number and the source paragraph is banned, the source goes into the essay's figure credit line
+  beside the image. A standalone card keeps its source ON the card. **Never drop a source to satisfy
+  this law** — relocate it.
+
+### 2 · THE PICTURE-HEADLINE LAW IS NOW MECHANICAL
+The law itself is unchanged and dates to 2026-08-10 (see the log below): the headline states the
+specific FINDING, names the entity, plain words, never a device-name, **never a vague metaphor**.
+
+**It is restated here because it was violated on 2026-08-29 while scoring 100/100.** The headline
+"the comparison was rigged before it started" carries no entity and no number and is pure metaphor.
+A written rule that cannot fail is a preference, so the law now has teeth:
+
+- **Declare it:** `data-finding="pichai,google"` on the canvas — the entity and/or the number that
+  makes this headline specific. The hard check `picture-headline-specificity` fails when the
+  attribute is absent, and fails again when the headline text does not actually contain every
+  declared token. You cannot declare a finding and then write around it.
+- Templates (`templates/`) are exempt: their headlines are demo scaffolding, not findings.
+- **What the check cannot do** is judge whether a headline that names an entity is also *clear*.
+  That stays a read-it-aloud test: read the headline alone, with the picture covered, and you must
+  know exactly what the picture proves. If you need the image to understand the headline, or the
+  headline to understand the image, they have not gelled. Treat it like a hook.
+
+### 3 · NOT EVERY FIGURE IS A METAPHOR — vary the TYPE, not just the subject
+A run of visuals for one piece must not be a run of conceptual metaphor diagrams. Ladders, doors,
+funnels and floors are one family, and shipping five of them reads as decoration with different
+props. Before building a set, spread it across **type**: quantity (ISOTYPE unit array), rank
+(ranked bars / league table), composition (part-of-whole), matrix (the empty-cell finding),
+specimen, timeline, table. The scraped library is the inventory to shop from —
+`Reference Library/Craft Studies/Infographic Bible/Infographic-Bible_Intake-Decode_v1.json`,
+`variants_proposed` (19) and `studio_feed.templates_to_build`.
+**Rule of thumb: if a piece has real numbers in it and every figure you made is a drawing of an
+idea, you skipped the data.**
+
+### 4 · NO EYEBROW. None. (Simi's ruling, restated 2026-08-30)
+No eyebrow text on a figure. Not shortened, not lowercased, not "just for orientation."
+
+The canon already said this — "eyebrows and display italic are DOCUMENT-only, never on cards", with her
+own test: *delete the eyebrow, and if you can still tell which section you are in, it was slop.* On a
+figure whose headline names the entity, you always can, so the eyebrow is always slop. **Enforced by the
+hard `no-eyebrow` check**, which matches `.eyebrow`, `.eye` and `[data-eyebrow]`. Templates are exempt
+and carry the debt; a card template with an `.eye` is already violating and should lose it when touched.
+
+## THE ENFORCEMENT REGISTER — what fires, and what does not
+
+**Why this exists.** Between 2026-08-29 and 2026-08-30, four of Simi's standing rulings were violated in
+a single set of visuals, and **every one of them was already written down**: the picture-headline law
+(ruled 2026-08-10), the eyebrow ban, the caption ban, and vary-the-type. All five figures scored 100/100
+while breaking them. Her words: *"you don't do this whenever we generate in the future because I've told
+you this before."*
+
+The lesson is not "read more carefully." It is that **a score of 100 was being read as "she will be
+happy" when it only ever meant "nothing I test for is broken."** So the register below states, for every
+standing ruling, which check enforces it — and where nothing does, it says so out loud. `audit.mjs` now
+prints the UNENFORCED rows at the end of **every** run, pass or fail, so a session cannot see a green
+score without also seeing what green does not cover.
+
+| Simi's ruling | Enforced by | Since |
+|---|---|---|
+| Headline states the specific finding, names the entity, never a vague metaphor | `picture-headline-specificity` (hard, declare-then-enforce via `data-finding`) | 2026-08-30 |
+| No eyebrow text | `no-eyebrow` (hard) | 2026-08-30 |
+| No caption or source block under an essay-embedded figure | `figure-copy-ban` (hard, via `data-embedded="essay"`) | 2026-08-30 |
+| Banned typefaces (Inter, Space Grotesk) | `font-allowlist` (hard) | 2026-08-2x |
+| No em dash, no emoji, deny-replace ≤1 | `anti-ai-language-gate` + `no-emoji` (hard) | standing |
+| Accent must beat the ground on value | `accent-salience` | standing |
+| Text ≥15px | `font-floor` (hard) | standing |
+| Marker mode takes no accented characters | `marker-no-accents` (hard) | 2026-08-25 |
+| ISOTYPE: repeat never scale, key, stated rounding | declared checks via `data-quantity` | standing |
+| Venn lens stays empty, named from outside | `lens-empty` / `lens-caption` (hard) | 2026-08-20 |
+| **Headline is CLEAR, and headline + image GEL** | **NOTHING. Read it aloud with the picture covered.** | — |
+| **Type variety across a set (not five metaphors)** | **NOTHING. Plan the set before building one.** | — |
+| **The figure READS rather than merely not-being-broken** | **NOTHING. Open the PNG.** | — |
+| **Dead space by distribution, not extent** | **NOTHING. `dead-space` is fooled by a footer.** | — |
+| **Every number real and sourced** | **NOTHING, and nothing ever will.** | — |
+
+**Adding a ruling is one row plus a check.** If a new ruling cannot be checked, it still gets a row, in
+bold, and a line in the `audit.mjs` blind-spot block. **A ruling that appears in neither place will be
+broken again**, and the evidence for that is this whole section.
+
+## CHROME NEVER PAINTS THE @page MARGIN BAND (measured 2026-08-30)
+
+A tinted reading document is not reachable with `@page` margins. This was measured, not assumed, after
+two failed attempts on the India/Silicon Valley print build.
+
+**The probe:** `html{background:#f5f0e6}`, `@page{size:Letter;margin:0.9in 1.2in}`, rendered through
+`scripts/pdf.mjs` with `printBackground:true`. Page-2 corner pixel came back **(255,255,255)**, page-2
+centre **(245,240,230)**. The canvas background paints the CONTENT box and nothing outside it.
+
+**What also does not work, so nobody re-tries them:** a `body` background (clips identically), and a
+`position:fixed` full-bleed layer with negative insets (Chrome clips fixed elements to the page content
+box in print, so the negative insets buy nothing).
+
+**The only route to a full-bleed ground is `@page{margin:0}` plus padding**, which gives correct
+horizontal insets on every page but puts body text hard against the paper edge on every continuation
+page, because block padding applies once to the flow rather than per page.
+
+**The ruling: a long-form reading PDF has a WHITE ground and the FIGURES carry the register's colour.**
+Each figure then reads as a panel set into the page, which is a better result than the half-painted page
+anyway. Do not "fix" this by re-adding a page tint. It will half-work again, and it will look like a bug.
+This is a print-only constraint; on-screen HTML documents keep `doc-modes.css` and its six grounds.
+
 ## Revision log
+- 2026-08-30 — v0.x: **CHROME NEVER PAINTS THE @page MARGIN BAND (§ above).** Measured on the India/Silicon Valley print build after two failed attempts: page-2 corner (255,255,255) against centre (245,240,230). Neither a body background nor a fixed full-bleed layer changes it. Ruling: long-form reading PDFs get a white ground and the figures carry the colour. Generator kept at `scripts/build_print_pdf.py`, which reads prose from the markdown and anchors each figure to a sentence, so the build fails rather than silently relocating a figure.
+- 2026-08-30 — v0.x: **THE ENFORCEMENT REGISTER + the `no-eyebrow` hard check**, after Simi pointed out this was the fourth repeat of a rule she had already given. Register above maps every standing ruling to its enforcing check and marks five as UNENFORCEABLE in bold. `audit.mjs` now prints those five at the end of **every** run, pass or fail, so a green score can never again be mistaken for compliance. `no-eyebrow` negative-tested (filter-tail 100 -> 55, naming `"the filter you can't see"`), then all four figures stripped, headlines moved up to reclaim the space, all back to 100/100 with the check green. **The root cause, recorded because it repeats: her rulings lived in prose spread across `design-rules.md`, `visuals.md`, `NEXT.md` and memory, and nothing read them at build time. Prose does not fire.**
+- 2026-08-30 — v0.x: **THE FIGURE OWNS THE ROOM (§ above), Simi's ruling.** Three laws: the figure copy ban, the picture-headline law made mechanical, and the vary-the-type rule. **Two new hard checks in `audit.mjs`, both negative-tested before shipping**: `figure-copy-ban` (opt-in via `data-embedded="essay"`) and `picture-headline-specificity` (declare-then-enforce via `data-finding`, templates exempt). Confirmed firing: `filter-tail` drops 100 -> 55 with one hard fail naming the missing declaration; a canvas with a matching `data-finding` returns to 100. **The first version of both checks was a silent no-op that reported PASS**, and the reason is worth keeping: the `texts` collector in `audit.mjs` drops any element with an element child ("only leaf text"), so a headline containing `<br>` and a caption containing `<b>` were both invisible to it. Structural elements are now captured directly via `querySelector` into `out.headline` and `out.figureCopy`. **Never scan `texts` for a structural element.** Supersedes `visuals.md` §15 for essay-embedded figures only; §15 stands for standalone figures and is annotated there rather than deleted.
+- 2026-08-25 — v0.x: **MARKER MODE — the third mode, `brand/marker.css`, face Walona Handraw.** One hand carries display, body and label; hierarchy is size and weight alone, because the family has no italic and no third weight. It earned a mode on CAPABILITY: it is the only hand here with a real lowercase that survives at 14px (monoline 0.9:1, hairline 1.10px at 16px, x-height 73% of cap), so it can hold a surface without a committee behind it. Wired into `audit.mjs` (mode detection on `.mk-canvas`, a one-name allowlist, and a **new hard `marker-no-accents` check**), `render.mjs`, a template at `templates/marker-note.html`, and the site (`--font-tz-marker` + a `.mk` scope). **The accent check is the important part**: Walona maps 40 accented characters to their bare letter with no missing-glyph box, and a mode that sets BODY copy is where names appear, so the failure is both silent and likely. It reads source text rather than the render, and was negative-tested (an accented sentence drops the template 100 -> 55, one hard fail, characters named). Also added: the dead-space law now follows the SURFACE for marker rather than the mode. Two craft corrections found by reading the PNG back, not by the gate — the first layout had a dead middle third that measured 91% fill, because fill-ratio reads top-to-bottom extent and a footer holds the bottom edge. **Distribution is not extent, and no current check sees it.**
 - 2026-08-25 — v0.x: **THE BUY-CHECK — `scripts/typecheck.py`, a gate on any new typeface.** Six checks (family-naming splits, coverage including accents silently mapped to the bare letter, unicase by topology, real weight ladder by ink area, stroke contrast and the hairline in px, drawn-vs-flagged italics), exits 1 on a hard finding, `--emit-css` prints a corrected single-family `@font-face` block. Written after three faces in one day each carried a defect the vendor page did not mention. **Two of its tests were rewritten after the first version failed to reproduce known defects**, which is the reason the tool exists: cmap presence does NOT prove a diacritic is drawn (Casual Human maps Á to the glyph named A, so the accent is silently gone), and unicase cannot be detected from proportions because a hand face draws its capitals twice with natural variation — it has to be read from topology, `e` and `g` against `E` and `G`. Negative-tested both ways: fires on Casual Human (unicase + 40 bare accents), fires on Editorial Today (split family, Thin claiming 100 while weighing 300), stays quiet on the real lowercase. It also caught an error of mine — I had told Simi from a screenshot that Casual Human's Bold barely differs from its Regular; measured, it carries 1.53× the ink, a stronger step than Editorial Today's Bold at 1.34×. That claim is corrected wherever it was written. Law: § THE BUY-CHECK.
 - 2026-08-25 — v0.x: **THE BODY SERIF — Editorial Today supersedes Fraunces on `--tz-body` and `--r-label`, on Simi's call ("swap it out, I like it way better"), scoped by her follow-up to BODY TEXT ONLY.** Her own licensed face (9 styles), installed to `~/Library/Fonts` and self-hosted as `assets/fonts/editorialtoday_*.woff2` with nine `@font-face` blocks in `fonts.css`. Display (Bricolage), the dek (Inter), `--tz-dek-alt` and the `handdrawn-quote` display serif were all deliberately NOT touched — the mandate was body. Added to the `sharp` / `handdrawn` / `tactile` allowlists in `audit.mjs`, to `KEEL_FAMS` in `datumqc.mjs` (a KEEL face in a DATUM artifact must fail, and that list is the only thing that catches it), and to the font-paint check in `pdf.mjs`. Fraunces kept everywhere it was: superseded, not deleted, so pre-swap artifacts still audit clean. **Three findings measured off the OTFs before wiring**: the vendor ships Thin/SemiBold/ExtraBold as separate families each declaring itself Regular, so `font-weight:600` against the vendor naming silently returns a faux-bolded Regular (fixed by re-declaring all nine under one family); Regular's hairline is 0.64px at 16px, sub-pixel on a 1× screen, which is why 15px is the floor; and the face called Thin carries the ink of a 300 and is declared 300 here. No style has an ellipsis glyph. Full template sweep re-audited after the swap. Specimen: `brand/editorialtoday_specimen.html`.
 - 2026-08-25 — v0.x: **THE HAND — Casual Human replaces Shantell Sans on hand-drawn titles and becomes the studio's handwriting source of truth.** Simi's own licensed face (TomatStudio), installed to `~/Library/Fonts` and self-hosted as `assets/fonts/casualhuman_{regular,bold}.woff2` + two `@font-face` blocks in `fonts.css`. New tokens `--hd-hand` (handdrawn.css) and `--tz-hand` (tactile.css); `.hd-title` now reads the token with Shantell Sans as fallback, so a template opts out with one inline override rather than a font-family edit. Added to the `handdrawn` and `tactile` allowlists in `audit.mjs` so it passes `font-allowlist` instead of tripping `font-loaded` as a silent fallback. **Two limits measured off the OTFs before any of this was wired**: the face is unicase (lowercase renders as small caps) and carries no diacritics at all (Á É Í Ñ Ó Ü render bare, silently). That is why the swap is scoped to titles and labels, why Caveat keeps the sentence-case margin note, and why Shantell Sans keeps hand-drawn body copy. All 6 hand-drawn templates re-audited after the change: 100/100, 0 hard, 0 soft. Renders read back at `outputs/_casualhuman-test-annotated/` and `outputs/_casualhuman-test-unitgrid/`. Specimen: `brand/casualhuman_specimen.html` (all six doc modes, fonts embedded). OTF masters + vendor readme kept beside the woff2 in `assets/fonts/`.
@@ -273,3 +442,4 @@ The quote archetype was rebuilt: a whole block of rounded Shantell + double-unde
 - 2026-08-10 — v0.2: added **hand-drawn mode** (`handdrawn.css`) as a second mode alongside sharp KEEL, per Simi. Self-hosted Shantell Sans + Caveat; vendored rough.js; two archetypes; `render.mjs` extended for variable canvas size (newsletter). Proofs: "Your Year in Weeks" unit grid + "Where AI breaks trust" annotated diagram.
 - 2026-08-10 — v0.3: **6 hand-drawn archetypes** now — unit-grid, annotated, **timeline** (progression), **escalating-bars** (things that get worse), **struck-list** (what was lost, hand strike-through), **quote card** (marker pull-quote). Built + populated from the "Gen Z Loneliness" production script (Notion). Fixed a font-timing bug: measure rough-annotation positions inside `document.fonts.ready` so strikes/underlines/rings land correctly. All 6 use grounding gate (data marked [VERIFY]).
 - 2026-08-10 — v0.4: **AUDIT ENGINE** (`scripts/audit.mjs`) replaces the old pass/fail check as the QA gate. Mode-aware design linter enforcing `references/visual-principles.md` (Tufte / Urban / Munroe / Harris + fundamentals): canvas/margins, overflow+clipping (hard), spacing scale + dead-space, font allowlist + font-loaded (hard, catches silent fallback) + 15px floor, WCAG contrast, one-candy, anti-slop, gradient budget. `npm run audit`. Packaged as the skill `simi-infographic-studio` (Reference Library/Skills/). Known WIP finding: hand-drawn register labels on candy bars flag sub-AA contrast.
+- 2026-08-10 — **PICTURE-HEADLINE LAW** (Simi's ruling; enforcing home is here, referenced from `title-factory` R7). Every infographic headline states the specific FINDING the image proves, naming the entity and the point, in plain words. Never the device-name ("two ladders" is a device, not a finding), never a vague metaphor, no fluff. Read the headline alone and you must know exactly what the picture proves. Typography: the headline is the loudest element (Bricolage 800, top-anchored, high-contrast ink), read before any label. Precedent that produced the rule: the two-ladders hero headline moved from "two ladders, one building" (device-name, refused as vague) to "the ceo runs it. someone else owns it." (the finding). Eyebrow carries the entity/orientation ("who's above the ceo of google"), the headline carries the point.

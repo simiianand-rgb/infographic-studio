@@ -16,12 +16,20 @@ const BRAND_FONTS = {
   // "Editorial Today" is Simi's own licensed serif (2026-08-25) and is now the KEEL BODY face
   // (--tz-body / --r-label), superseding Fraunces. Fraunces stays on every list it was on:
   // superseded, not deleted, so artifacts built before the swap still audit clean.
-  sharp: ["Bricolage Grotesque", "Inter", "Libre Caslon Text", "Editorial Today", "Fraunces"],
+  // BANNED 2026-08-25, Simi's call: Inter and Space Grotesk. Her words: "completely banned,
+  // a huge sign of AI slop." Removed from HER registers below rather than discouraged, so a
+  // figure using either FAILS font-allowlist instead of relying on anyone remembering.
+  // NOT removed from datum/apas: both are DEFINED as two-faces-and-no-third with Inter as the
+  // workhorse, so stripping it there leaves those registers with no body face. Needs her call.
+  sharp: ["Bricolage Grotesque", "Libre Caslon Text", "Editorial Today", "Fraunces"],
   // "Casual Human" is Simi's own licensed hand (2026-08-25) and the handwriting source of
   // truth for both hand-bearing modes. Caveat stays alongside it, not under it: Casual Human
   // is unicase with no diacritics, so the sentence-case margin note is still Caveat's job.
-  handdrawn: ["Casual Human", "Shantell Sans", "Caveat", "Bricolage Grotesque", "Inter", "Libre Caslon Text", "Editorial Today", "Fraunces"],
-  tactile: ["Bricolage Grotesque", "Editorial Today", "Fraunces", "Space Grotesk", "Casual Human", "Caveat", "Inter", "Archivo Black"],
+  handdrawn: ["Casual Human", "Shantell Sans", "Caveat", "Bricolage Grotesque", "Libre Caslon Text", "Editorial Today", "Fraunces"],
+  // MARKER mode (brand/marker.css) is ONE hand doing everything. The short list IS the
+  // mode: a second face appearing here would dissolve the only rule the mode has.
+  marker: ["Walona Handraw"],
+  tactile: ["Bricolage Grotesque", "Editorial Today", "Fraunces", "Casual Human", "Caveat", "Archivo Black"],
   // DATUM (formerly Forest Green Serif). Invariant 2: two type roles and NO third.
   // Instrument Serif for display, Inter for everything else. Mono is code-only and is
   // deliberately absent here, so a mono label trips the allowlist rather than passing quietly.
@@ -96,7 +104,7 @@ async function main() {
     await page.waitForFunction("window.__drawn === true", { timeout: 3000 }).catch(() => {});
 
     const data = await page.evaluate((GEN) => {
-      const canvas = document.querySelector(".tz-canvas") || document.querySelector(".hd-canvas") || document.querySelector(".canvas");
+      const canvas = document.querySelector(".tz-canvas") || document.querySelector(".mk-canvas") || document.querySelector(".hd-canvas") || document.querySelector(".canvas");
       // DATUM declares itself with the register class, so the mode is read rather than inferred.
       const isDatum = !!document.querySelector(".dat") || !!document.querySelector('[data-register="datum"]')
         || !!document.querySelector(".reg-datum");
@@ -109,9 +117,14 @@ async function main() {
       // check because an APAS piece built on a KEEL-structured template still
       // owes APAS's law, not the tactile poster law.
       const isApas = !!document.querySelector(".reg-apas");
+      // MARKER declares itself with .mk-canvas, read rather than inferred. It is tested
+      // before .hd-canvas because a marker piece built on a hand-drawn template still owes
+      // marker's law - one hand, and no accented characters.
+      const isMarker = !!document.querySelector(".mk-canvas");
       const mode = isApas ? "apas"
         : isDatum ? "datum"
         : (document.querySelector(".tz-canvas") || isKeelReg) ? "tactile"
+        : isMarker ? "marker"
         : (document.querySelector(".hd-canvas") ? "handdrawn" : "sharp");
       // SURFACE, declared not guessed. 1080x1350 is an S3 POSTER law. An S2
       // cover and an S1 inline figure owe different shapes entirely, and a gate
@@ -125,7 +138,7 @@ async function main() {
       const cr = canvas.getBoundingClientRect();
       out.canvas = { x: cr.left, y: cr.top, w: Math.round(cr.width), h: Math.round(cr.height) };
       const footEl = canvas.querySelector(".ig-foot") || canvas.querySelector(".hd-foot")
-        || canvas.querySelector(".tz-foot") || canvas.querySelector(".foot") || canvas.querySelector(".dat-foot");
+        || canvas.querySelector(".tz-foot") || canvas.querySelector(".mk-foot") || canvas.querySelector(".foot") || canvas.querySelector(".dat-foot");
       out.hasFooter = !!footEl;
 
       // ---- K39 · THE EMPTY LENS (declared, never inferred) ----
@@ -162,6 +175,23 @@ async function main() {
         };
       }
       out.footer = footEl ? (() => { const r = footEl.getBoundingClientRect(); return { x: r.left - cr.left, y: r.top - cr.top, w: r.width, h: r.height, right: r.right - cr.left, bottom: r.bottom - cr.top }; })() : null;
+
+      // Captured DIRECTLY, not from `texts`, and that is load-bearing. The texts collector drops any
+      // element with an element child ("only leaf text"), so a headline containing <br> and a caption
+      // containing <b> are both invisible to it — which made the first version of the two checks below
+      // a silent no-op that reported PASS. Never scan `texts` for a structural element.
+      out.headline = (() => { const h = canvas.querySelector(".h, h1");
+        return h ? (h.textContent || "").replace(/\s+/g, " ").trim().slice(0, 240) : null; })();
+      // SUBSTRING match on the class name, not an exact selector. `templates/handdrawn-quote` carried
+      // `.qeyebrow` — the same element under a different name — and a `.eyebrow, .eye` selector sailed
+      // straight past it. A ban that can be dodged by renaming the class is not a ban.
+      out.eyebrows = [...canvas.querySelectorAll("*")].filter(el => {
+        const c = String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : (el.className || ""));
+        return /eyebrow/i.test(c) || /(^|\s)eye(\s|$)/i.test(c) || el.hasAttribute("data-eyebrow");
+      }).map(el => `"${(el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40)}"`);
+      out.figureCopy = [...canvas.querySelectorAll(".cap, .src, .dek, .sub")].map(el => ({
+        cls: String(el.className || "").trim().split(/\s+/)[0],
+        text: (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 52) }));
 
       const loadedFams = new Set([...document.fonts].filter(f => f.status === "loaded").map(f => f.family.replace(/["']/g, "")));
       const rgb = (s) => {
@@ -211,6 +241,10 @@ async function main() {
         const loaded = loadedFams.has(famFirst);
         texts.push({
           text: txt.slice(0, 34), fs, famFirst,
+          // cls + textFull feed the FIGURE COPY LAW and the PICTURE-HEADLINE LAW (2026-08-30).
+          // `text` is truncated for display, so a headline check cannot use it.
+          cls: String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : (el.className || "")),
+          textFull: txt.slice(0, 240),
           isGeneric: GEN.includes(famFirst.toLowerCase()),
           loaded,
           x: r.left - cr.left, y: r.top - cr.top, w: r.width, h: r.height,
@@ -393,8 +427,30 @@ async function main() {
       // left-edge alignment of primary blocks (headline + body containers)
       const leftEdges = texts.filter(t => t.fs >= 20).map(t => Math.round(t.x));
 
+      // MARKER: find any accented character actually PAINTED in Walona. The font maps
+      // 40 of them to their bare letter, so this is invisible on screen - the only way
+      // to catch it is to read the source text, not the render.
+      const ACCENTED = /[\u00C0-\u00C5\u00C7-\u00CF\u00D1-\u00D6\u00D9-\u00DC\u00E0-\u00E5\u00E7-\u00EF\u00F1-\u00F6\u00F9-\u00FC\u00DD\u00FD\u00FF]/;
+      const accentHits = [];
+      if (isMarker) {
+        const walk = document.createTreeWalker(canvas, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = walk.nextNode())) {
+          const t = (n.nodeValue || "").trim();
+          if (!t || !ACCENTED.test(t)) continue;
+          const el = n.parentElement;
+          const fam = el ? getComputedStyle(el).fontFamily.split(",")[0].replace(/["']/g, "").trim() : "";
+          if (/walona/i.test(fam)) {
+            accentHits.push({ chars: [...new Set(t.match(new RegExp(ACCENTED, "g")) || [])].join(""),
+                              text: t.slice(0, 60) });
+          }
+        }
+      }
+
       return {
-        ...out, texts, shadowCount, gradientCount, emoji, monoCount,
+        ...out, texts, shadowCount, gradientCount, emoji, monoCount, accentHits,
+        embedded: canvas.dataset.embedded || null,
+        finding: canvas.dataset.finding || null,
         sizes: [...sizes].sort((a, b) => a - b), colors: [...colors], accents,
         gaps: [...gaps].sort((a, b) => a - b),
         contentBox: { minX, minY, maxX, maxY }, leftEdges,
@@ -498,6 +554,17 @@ async function main() {
       }
       const offPalette = data.colors.filter(c => !PALETTE.has(c));
       add("palette", "color", "info", offPalette.length <= 8, `off-palette colors: ${offPalette.join(", ") || "none"} (color-mix intermediates are expected)`);
+      // MARKER's one hard rule. Walona renders A-acute as a bare A with no missing-glyph
+      // box, so an accented name is silently wrong on a published card. This is the only
+      // thing standing between that and shipping.
+      if (mode === "marker") {
+        const hits = data.accentHits || [];
+        add("marker-no-accents", "brand", "hard", hits.length === 0,
+          hits.length
+            ? `${hits.length} text node(s) carry accents Walona will DROP silently: `
+              + hits.slice(0, 3).map(h => `${h.chars} in "${h.text}"`).join(" | ")
+            : "no accented characters set in the marker hand");
+      }
       if (mode === "sharp") { add("accent-limit", "color", "soft", data.accents.length <= 2, `${data.accents.length} accent word(s): ${data.accents.join(" / ") || "none"} (≤2)`); }
 
       // SPACING
@@ -506,7 +573,11 @@ async function main() {
       const cb = data.contentBox;
       const topGap = cb.minY, botGap = canvas.h - cb.maxY;
       const fillRatio = (cb.maxY - cb.minY) / canvas.h;
-      const deadOk = (mode === "sharp" || mode === "datum" || mode === "apas") ? fillRatio >= 0.72 : fillRatio >= 0.45;
+      // MARKER follows the SURFACE, not the mode. On a poster surface it owes the poster
+      // fill law like any other; only an S1 inline figure gets the loose threshold. Caught
+      // by rendering the first marker template and seeing a dead bottom third pass at 100.
+      const markerPoster = mode === "marker" && data.surface !== "S1";
+      const deadOk = (mode === "sharp" || mode === "datum" || mode === "apas" || markerPoster) ? fillRatio >= 0.72 : fillRatio >= 0.45;
       add("dead-space", "spacing", "soft", deadOk, `content fills ${(fillRatio * 100).toFixed(0)}% of height (top gap ${Math.round(topGap)}px, bottom gap ${Math.round(botGap)}px)${deadOk ? "" : " — large empty band, fill the frame"}`);
 
       // ALIGNMENT (primary blocks share a left edge)
@@ -586,6 +657,49 @@ async function main() {
         }
       }
 
+      // ---- FIGURE COPY LAW + PICTURE-HEADLINE LAW (Simi's rulings, brand/design-rules.md) ----
+      // Declare-then-enforce, the same pattern as ISOTYPE MODE and the venn lens, and for the same
+      // reason: a gate cannot infer intent, but it CAN refuse to let intent go undeclared.
+      //   data-embedded="essay" -> the piece's prose is right there, so the figure carries no body copy
+      //   data-finding="a,b"    -> the tokens that make the headline specific; the headline must contain them
+      //
+      // WHY MECHANICAL. The PICTURE-HEADLINE LAW has existed since 2026-08-10 and was violated anyway
+      // on 2026-08-29 ("the comparison was rigged before it started" — no entity, no number, pure
+      // metaphor), scoring 100/100 while doing it. A written rule that cannot fail is a preference.
+      // Templates are exempt: their headlines are demo scaffolding, not findings.
+      const isTemplate = /(^|[\\/])templates[\\/]/.test(htmlPath);
+      // NO EYEBROW (Simi's ruling, restated 2026-08-30 after a fourth violation).
+      // The canon already said "eyebrows are DOCUMENT-only, never on cards" and it never fired,
+      // because nothing read it. Her test: delete the eyebrow, and if you can still tell which
+      // section you are in, it was slop. On a figure whose headline names the entity, it always is.
+      if (!isTemplate) {
+        const eb = data.eyebrows || [];
+        add("no-eyebrow", "brand", "hard", eb.length === 0,
+          eb.length ? `${eb.length} eyebrow(s) present — the headline names the entity, so the eyebrow is restating orientation nobody needed`
+                    : "no eyebrow",
+          eb.slice(0, 3));
+      }
+      if (data.embedded === "essay") {
+        const body = data.figureCopy || [];
+        add("figure-copy-ban", "brand", "hard", body.length === 0,
+          body.length ? `${body.length} body-copy block(s) sit under an essay-embedded figure — the prose already says it, so the picture must carry the point alone`
+                      : "no caption or source paragraph under the figure",
+          body.map(t => `.${t.cls} "${t.text}"`).slice(0, 4));
+      }
+      if (!isTemplate && data.headline) {
+        const htxt = data.headline.toLowerCase();
+        const toks = (data.finding || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+        if (!toks.length) {
+          add("picture-headline-specificity", "brand", "hard", false,
+            'no data-finding declared on the canvas — name the entity or the number that makes this headline specific, so a vague metaphor cannot pass by default');
+        } else {
+          const missing = toks.filter(t => !htxt.includes(t));
+          add("picture-headline-specificity", "brand", "hard", missing.length === 0,
+            missing.length ? `headline does not contain its declared finding token(s): ${missing.join(", ")} — it drifted off the finding it claims to state`
+                           : `headline states the finding, naming ${toks.join(" + ")}`);
+        }
+      }
+
       // ANTI-SLOP
       add("no-emoji", "brand", "hard", !data.emoji, data.emoji ? "emoji present" : "no emoji");
       // hard offset shadows are core to tactile mode; only flag soft/blurry shadow soup in sharp/handdrawn
@@ -619,6 +733,23 @@ async function main() {
           if (!c.pass && c.targets?.length) console.log(`        → ${c.targets.join("  ·  ")}`);
         }
       }
+      // ---- THE BLIND SPOTS, printed on EVERY run, pass or fail ----
+      // Simi's standing rulings that NO check enforces. This block exists because four of her rulings
+      // in a row were written down, never read, and violated at 100/100 — the picture-headline law
+      // (2026-08-10), the eyebrow ban, the caption ban, and the type-variety rule. A score of 100
+      // was being read as "she will be happy", when it only ever meant "nothing I test for is broken".
+      // Printing the gaps makes them impossible to assume away. Move a line OUT of here only when a
+      // real check replaces it. Register: brand/design-rules.md § THE ENFORCEMENT REGISTER.
+      console.log("  \x1b[2mNOT CHECKED HERE — verify by hand before she sees it:\x1b[0m");
+      for (const b of [
+        "headline CLARITY: cover the picture, read the headline alone. Do you know what it proves?",
+        "headline and image GEL: neither should need the other to be understood.",
+        "TYPE VARIETY across the set: five metaphor diagrams is decoration with different props.",
+        "the figure READS: the gate sees broken, never unclear. Open the PNG.",
+        "text-on-stroke and label collisions inside hand-authored SVG.",
+        "dead space by DISTRIBUTION: dead-space measures extent, and a footer hides a hollow middle.",
+        "every number real and sourced. No check can know that.",
+      ]) console.log(`    \x1b[2m·\x1b[0m ${b}`);
       console.log("");
     }
     process.exit(pass ? 0 : 1);
