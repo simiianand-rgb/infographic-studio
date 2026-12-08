@@ -415,6 +415,36 @@ async function main() {
   await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "networkidle0" });
   await page.evaluate(() => document.fonts.ready);
 
+  /* ASSERT THE FACES ARRIVED, rather than trusting that they did.
+     A silent fallback is the worst failure this script can have: every frame
+     still renders, every frame still looks deliberate, and the only way to
+     catch it is to recognise a typeface across 23 stills. A renamed .woff2 or
+     a typo in fonts.css is enough to cause it. `document.fonts.ready` resolves
+     either way, so it proves nothing on its own.
+     This checks EVERY family the rail actually paints with, not just the
+     display face, because the hand and the slab fail just as quietly. Same
+     check `audit.mjs` runs as `font-loaded`, and the same one dossier_cards.mjs
+     makes before it screenshots. */
+  const missing = await page.evaluate(() => {
+    const want = [
+      ["600 96px 'Cormorant Garamond'", "display serif"],
+      ["400 46px 'Casual Human'", "the hand"],
+      ["400 96px 'Archivo Black'", "the slab"],
+      ["400 24px 'Rail Mono'", "the spec line"],
+    ];
+    // "AaBb01" rather than the default space: a space matches almost anything.
+    return want.filter(([spec]) => !document.fonts.check(spec, "AaBb01"))
+               .map(([spec, role]) => `${role} — ${spec}`);
+  });
+  if (missing.length) {
+    await browser.close();
+    throw new Error(
+      `${missing.length} face(s) did not load, so every frame would have rendered in a ` +
+        `fallback:\n  ${missing.join("\n  ")}\n` +
+        `Check assets/fonts/fonts.css and that each .woff2 is beside it.`
+    );
+  }
+
   const manifest = [];
   for (let i = 0; i < shots.length; i++) {
     const s = shots[i];
