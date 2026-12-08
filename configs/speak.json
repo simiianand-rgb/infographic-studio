@@ -1,0 +1,44 @@
+{
+  "slug": "speak-articulately",
+  "kicker": "Framework 01",
+  "title": "Speak articulately and earn instant respect",
+  "specLabel": "STEP",
+  "mode": "redact",
+  "travelFrames": 3,
+  "items": [
+    {
+      "text": "Stop asking people for permission to speak",
+      "swaps": [
+        [
+          {
+            "ins": "Instead of",
+            "quote": "I think we should try this"
+          },
+          {
+            "ins": "Say",
+            "quote": "The best path forward is ~ and here is why"
+          }
+        ]
+      ]
+    },
+    {
+      "text": "Speaking is storytelling"
+    },
+    {
+      "text": "Talk with them, not at them",
+      "swaps": [
+        {
+          "ins": "The question that changes the room",
+          "quote": "What would it take ~ to make sure this never happens again?"
+        }
+      ]
+    },
+    {
+      "text": "Hold up the mirror"
+    },
+    {
+      "text": "One sentence, then silence ~ let it land"
+    }
+  ],
+  "aspect": "16:9"
+}

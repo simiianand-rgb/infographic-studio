@@ -1,0 +1,38 @@
+{
+  "slug": "speak-articulately",
+  "aspect": "16:9",
+  "ground": "#F6F6F6",
+  "ink": "#000000",
+  "dim": "#484848",
+  "cards": [
+    {
+      "blocks": [
+        { "line": "Stop asking people for permission\nto speak" }
+      ]
+    },
+    {
+      "blocks": [
+        { "script": "Instead of", "line": "I think we should try this" },
+        { "script": "Say", "line": "The best path forward is ~ and here is why" }
+      ]
+    },
+    {
+      "blocks": [
+        { "line": "Speaking is storytelling" }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "script": "The question that changes the room",
+          "line": "What would it take ~ to make sure this never happens again?"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        { "line": "One sentence, then silence ~ let it land" }
+      ]
+    }
+  ]
+}
