@@ -29,7 +29,7 @@ const BRAND_FONTS = {
   // MARKER mode (brand/marker.css) is ONE hand doing everything. The short list IS the
   // mode: a second face appearing here would dissolve the only rule the mode has.
   marker: ["Walona Handraw"],
-  tactile: ["Bricolage Grotesque", "Editorial Today", "Fraunces", "Casual Human", "Caveat", "Archivo Black"],
+  tactile: ["Bricolage Grotesque", "Editorial Today", "Fraunces", "Casual Human", "Caveat", "Archivo Black", "Cormorant Garamond", "Instrument Serif", "Newsreader"], // Cormorant = the Natalie Dawson display serif, admitted to KEEL 2026-12-08 on Simi's ruling
   // DATUM (formerly Forest Green Serif). Invariant 2: two type roles and NO third.
   // Instrument Serif for display, Inter for everything else. Mono is code-only and is
   // deliberately absent here, so a mono label trips the allowlist rather than passing quietly.
@@ -189,6 +189,12 @@ async function main() {
         const c = String(el.className && el.className.baseVal !== undefined ? el.className.baseVal : (el.className || ""));
         return /eyebrow/i.test(c) || /(^|\s)eye(\s|$)/i.test(c) || el.hasAttribute("data-eyebrow");
       }).map(el => `"${(el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40)}"`);
+      // EMBEDDED-ON-A-PAGE (Simi's ruling, 2026-12-08): declared with data-host-bg="#rrggbb" on the canvas or body.
+      out.hostBg = canvas.getAttribute("data-host-bg") || document.body.getAttribute("data-host-bg");
+      out.allText = (canvas.innerText || "");
+      { const cb = getComputedStyle(canvas).backgroundColor, bb = getComputedStyle(document.body).backgroundColor;
+        out.groundBg = (cb && !/rgba\(0, 0, 0, 0\)|transparent/.test(cb)) ? cb : bb; }
+      out.footers = [...canvas.querySelectorAll(".ig-foot, .foot, footer, [data-footer]")].map(el => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 240));
       out.figureCopy = [...canvas.querySelectorAll(".cap, .src, .dek, .sub")].map(el => ({
         cls: String(el.className || "").trim().split(/\s+/)[0],
         text: (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 52) }));
@@ -678,6 +684,22 @@ async function main() {
           eb.length ? `${eb.length} eyebrow(s) present — the headline names the entity, so the eyebrow is restating orientation nobody needed`
                     : "no eyebrow",
           eb.slice(0, 3));
+      }
+      // ---- EMBEDDED GRAPHICS BLEND (brand/design-rules.md, 2026-12-08) — declare-then-enforce via data-host-bg ----
+      if (data.hostBg) {
+        const want = hexToRgb(data.hostBg.trim());
+        const got = (data.groundBg.match(/\d+/g) || []).slice(0, 3).map(Number);
+        const same = got.length === 3 && got.every((v, i) => Math.abs(v - want[i]) <= 3);
+        add("embed-blend", "brand", "hard", same,
+          same ? `ground matches the host page (${data.hostBg})` : `ground is ${data.groundBg} but the host page is ${data.hostBg} — it will read as a box dropped on the page`);
+        const chrome = [[/\bissue\s*0?\d+\b/i, "issue number"], [/in this (publication|issue)/i, "'in this publication'"], [/\beditor\b/i, "editor credit"],
+          [/(^|\n)\s*inside\s*:/i, "'Inside:' label"], [/[\u2192\u2794\u279C]/, "arrow glyph"], [/\b[a-z0-9-]+\.substack\.com\b/i, "URL"], [/\b20\d\d\s*\/\s*20\d\d\b/, "date range"]]
+          .filter(([re]) => re.test(data.allText)).map(([, n]) => n);
+        add("no-publication-chrome", "brand", "hard", chrome.length === 0,
+          chrome.length ? `fake publication chrome on an embedded graphic: ${chrome.join(", ")}` : "no issue numbers, dates, URLs, bylines, arrows or 'Inside' labels");
+        const bad = (data.footers || []).filter(t => /source/i.test(t) && !/^source\s*:/i.test(t));
+        add("footer-source-only", "brand", "hard", bad.length === 0,
+          bad.length ? "footer says more than the source — never restate the headline or a finding there" : "footer carries the source only (or no footer)", bad.slice(0, 2));
       }
       if (data.embedded === "essay") {
         const body = data.figureCopy || [];
