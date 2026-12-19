@@ -29,7 +29,7 @@ const BRAND_FONTS = {
   // MARKER mode (brand/marker.css) is ONE hand doing everything. The short list IS the
   // mode: a second face appearing here would dissolve the only rule the mode has.
   marker: ["Walona Handraw"],
-  tactile: ["Bricolage Grotesque", "Editorial Today", "Fraunces", "Casual Human", "Caveat", "Archivo Black", "Cormorant Garamond", "Instrument Serif", "Newsreader"], // Cormorant = the Natalie Dawson display serif, admitted to KEEL 2026-12-08 on Simi's ruling
+  tactile: ["Bricolage Grotesque", "Editorial Today", "Fraunces", "Casual Human", "Caveat", "Archivo Black", "Cormorant Garamond", "Instrument Serif", "Newsreader", "Walona Handraw"], // Walona = opt-in personality heading (h-personality), admitted 2026-12-19 on Simi's ruling. Cormorant = the Natalie Dawson display serif, admitted to KEEL 2026-12-08 on Simi's ruling
   // DATUM (formerly Forest Green Serif). Invariant 2: two type roles and NO third.
   // Instrument Serif for display, Inter for everything else. Mono is code-only and is
   // deliberately absent here, so a mono label trips the allowlist rather than passing quietly.

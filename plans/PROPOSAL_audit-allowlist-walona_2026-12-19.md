@@ -1,6 +1,6 @@
 # Proposal: admit Walona Handraw to the KEEL (tactile) font allowlist
 
-Status: STAGED, not applied. `scripts/audit.mjs` has another session's uncommitted edits, so this
+Status: APPLIED 2026-12-19 on Simi's yes ("Add Walona").
 session does not touch it. Apply after that session commits, on Simi's yes.
 
 Why: Simi picked Walona Handraw ("Heading B") on 2026-12-19 as an opt-in heading with more personality,
