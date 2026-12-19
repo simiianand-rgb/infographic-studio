@@ -54,6 +54,21 @@ source images and index, so it cannot run from here. Run it there when you care 
 **Most devices have no template yet.** That is normal: a device is a recipe, and building it into a
 template is a small job you can do inside this run.
 
+**b2. From a piece (essay, Substack, reel or video script): run the brief, not a one-off.**
+The writing session and the studio agree the beats (lesson, why a picture is owed, intent, where it sits)
+and write them as a brief; one command then selects, renders, gates and scores every beat:
+```bash
+node scripts/studio-run.mjs briefs/<piece>.json     # format in the script header; contract: Writing-Visual-Handoff_v1.md
+```
+Selection reads ONE combined list, `node scripts/device-library.mjs <intent>`: the templates' INTENT
+headers, the Kleon shelf, the Bible device register and the approved Visual MBA additions
+(`device-register/studio-devices.json`), all read-only. Only IMPLEMENTED entries are picked; GUIDANCE is
+printed with its move; CANDIDATE is never picked; the previous beat's device is skipped. Humor rules
+(`brand/design-rules.md`) load only when the brief's tone or beat asks for humor. A person's marks go in
+`outputs/runs/<brief>/judgments.json`; trace: `traces/Studio-Run_Invocation-Trace_2026-12-19.md`. Each beat gets a
+scorecard (`Visual-QA-Scorecard_v1.md`) with by-eye and cold-reader lines left UNVERIFIED: the verdict
+stays DRAFT until a person fills them. Combination rules: `Device-Combination-Rules_v1.md`.
+
 **c. Then the live template inventory:**
 ```bash
 node scripts/templates.mjs          # everything, grouped, with its intent and register

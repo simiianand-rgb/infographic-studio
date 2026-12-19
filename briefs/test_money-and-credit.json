@@ -1,0 +1,208 @@
+{
+ "source": {
+  "kind": "essay",
+  "ref": "TEST brief, invented exercise content (no real article)",
+  "full": false,
+  "note": "invented test of the handoff; no published piece behind it"
+ },
+ "surface": "S1",
+ "audience": "freelancers new to invoicing",
+ "purpose": "see where an invoice goes before it is yours, and what shapes a credit score",
+ "beats": [
+  {
+   "id": "b1",
+   "where": "after the paragraph about the first invoice",
+   "lesson": "Fees, tools, help and tax take almost half before a dollar is yours.",
+   "relation": "a running subtraction the eye can check, which prose cannot show",
+   "intent": "B2",
+   "ground": "charcoal",
+   "data": {
+    "title": "Where a $9,000 invoice actually goes",
+    "lede": "Fees, tools, help and tax take almost half before a dollar is yours.",
+    "pillar": "money",
+    "finalNote": "yours to keep",
+    "unit": "$",
+    "note": "Illustrative figures, not a real client and not tax advice. What is left is after these example costs only.",
+    "rows": [
+     {
+      "label": "Invoice",
+      "op": "start",
+      "value": 9000
+     },
+     {
+      "label": "Payment and platform fees",
+      "op": "minus",
+      "value": 270
+     },
+     {
+      "label": "Received",
+      "op": "subtotal",
+      "declared": 8730
+     },
+     {
+      "label": "Tools and subscriptions",
+      "op": "minus",
+      "value": 400
+     },
+     {
+      "label": "Contractor help",
+      "op": "minus",
+      "value": 1800
+     },
+     {
+      "label": "Before tax",
+      "op": "subtotal",
+      "declared": 6530
+     },
+     {
+      "label": "Tax set-aside, 30% of before tax",
+      "op": "minus_pct",
+      "value": 30
+     },
+     {
+      "label": "Left after these costs",
+      "op": "final",
+      "declared": 4571
+     }
+    ]
+   },
+   "heading": "casual"
+  },
+  {
+   "id": "b2",
+   "where": "section on credit",
+   "lesson": "In myFICO's published breakdown, payment history carries the largest share of the five.",
+   "relation": "five inputs feed one score; the eye sees the many-to-one shape at once",
+   "intent": "C5",
+   "producer": "converging-hub",
+   "heading": "personality"
+  },
+  {
+   "id": "b3",
+   "where": "closing section",
+   "lesson": "Compare two habits before choosing one.",
+   "relation": "a trade-off curve between two goods",
+   "intent": "A4"
+  },
+  {
+   "id": "b4-negative",
+   "where": "NEGATIVE TEST: wrong subtotal on purpose",
+   "lesson": "Fees, tools, help and tax take almost half before a dollar is yours.",
+   "relation": "a running subtraction the eye can check, which prose cannot show",
+   "intent": "B2",
+   "ground": "charcoal",
+   "data": {
+    "title": "Where a $9,000 invoice actually goes",
+    "lede": "Fees, tools, help and tax take almost half before a dollar is yours.",
+    "pillar": "money",
+    "finalNote": "yours to keep",
+    "unit": "$",
+    "note": "Illustrative figures, not a real client and not tax advice. What is left is after these example costs only.",
+    "rows": [
+     {
+      "label": "Invoice",
+      "op": "start",
+      "value": 9000
+     },
+     {
+      "label": "Payment and platform fees",
+      "op": "minus",
+      "value": 270
+     },
+     {
+      "label": "Received",
+      "op": "subtotal",
+      "declared": 8800
+     },
+     {
+      "label": "Tools and subscriptions",
+      "op": "minus",
+      "value": 400
+     },
+     {
+      "label": "Contractor help",
+      "op": "minus",
+      "value": 1800
+     },
+     {
+      "label": "Before tax",
+      "op": "subtotal",
+      "declared": 6530
+     },
+     {
+      "label": "Tax set-aside, 30% of before tax",
+      "op": "minus_pct",
+      "value": 30
+     },
+     {
+      "label": "Left after these costs",
+      "op": "final",
+      "declared": 4571
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5-humor",
+   "where": "TEST: same ledger, beat asks for humor",
+   "lesson": "Fees, tools, help and tax take almost half before a dollar is yours.",
+   "relation": "a running subtraction the eye can check, which prose cannot show",
+   "intent": "B2",
+   "ground": "charcoal",
+   "data": {
+    "title": "Where a $9,000 invoice actually goes",
+    "lede": "Fees, tools, help and tax take almost half before a dollar is yours.",
+    "pillar": "money",
+    "finalNote": "yours to keep",
+    "unit": "$",
+    "note": "Illustrative figures, not a real client and not tax advice. What is left is after these example costs only.",
+    "rows": [
+     {
+      "label": "Invoice",
+      "op": "start",
+      "value": 9000
+     },
+     {
+      "label": "Payment and platform fees",
+      "op": "minus",
+      "value": 270
+     },
+     {
+      "label": "Received",
+      "op": "subtotal",
+      "declared": 8730
+     },
+     {
+      "label": "Tools and subscriptions",
+      "op": "minus",
+      "value": 400
+     },
+     {
+      "label": "Contractor help",
+      "op": "minus",
+      "value": 1800
+     },
+     {
+      "label": "Before tax",
+      "op": "subtotal",
+      "declared": 6530
+     },
+     {
+      "label": "Tax set-aside, 30% of before tax",
+      "op": "minus_pct",
+      "value": 30
+     },
+     {
+      "label": "Left after these costs",
+      "op": "final",
+      "declared": 4571
+     }
+    ]
+   },
+   "heading": "personality",
+   "humor": true,
+   "producer": "worked-ledger"
+  }
+ ],
+ "tone": "plain"
+}

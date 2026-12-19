@@ -1,0 +1,649 @@
+{
+ "title": "Device crosswalk \u00b7 Kleon shelf \u00d7 Bible register \u00d7 templates \u00d7 Visual MBA",
+ "date": "2026-12-19",
+ "method": "Claude's read of each device's move against every template's header comment. Judgement, not measurement; a match marked TEMPLATE means a template does this move today.",
+ "status_key": {
+  "TEMPLATE": "a template does this move",
+  "PARTIAL": "a template does a near version; a mode or small change would cover it",
+  "NONE": "no template",
+  "TREATMENT": "a mark or texture used inside templates, not a device to template",
+  "IMAGE-GEN": "cover art made by image generation, served by the covers library",
+  "WEB-UI-PHOTO": "art direction for sites, apps or photos, outside infographics"
+ },
+ "kleon": {
+  "K1": {
+   "status": "TEMPLATE",
+   "where": "kleon-struck-pair"
+  },
+  "K2": {
+   "status": "TEMPLATE",
+   "where": "kleon-quadrant"
+  },
+  "K3": {
+   "status": "TEMPLATE",
+   "where": "kleon-node-map"
+  },
+  "K4": {
+   "status": "TEMPLATE",
+   "where": "kleon-flowchart"
+  },
+  "K5": {
+   "status": "TEMPLATE",
+   "where": "kleon-checklist"
+  },
+  "K6": {
+   "status": "TEMPLATE",
+   "where": "shelf says BUILT; template not named in any header [VERIFY], nearest list-a-escalating"
+  },
+  "K39": {
+   "status": "TEMPLATE",
+   "where": "kleon-venn"
+  },
+  "K42": {
+   "status": "TEMPLATE",
+   "where": "kleon-claim-page"
+  },
+  "K22": {
+   "status": "TEMPLATE",
+   "where": "handdrawn-quote / tactile-quote"
+  },
+  "K54": {
+   "status": "TEMPLATE",
+   "where": "quote-b-artifact"
+  },
+  "K17": {
+   "status": "TEMPLATE",
+   "where": "comparison / tactile-comparison"
+  },
+  "K15": {
+   "status": "PARTIAL",
+   "where": "orientation-spine marks position, not a numbered circle"
+  },
+  "K35": {
+   "status": "PARTIAL",
+   "where": "quote-a-struck strikes in place, not in the title"
+  },
+  "K37": {
+   "status": "PARTIAL",
+   "where": "handdrawn-struck is a list, not a swapped column"
+  },
+  "K45": {
+   "status": "PARTIAL",
+   "where": "quote-c-counter carries two voices, not inverted balloons"
+  },
+  "K29": {
+   "status": "PARTIAL",
+   "where": "kleon-node-map, no shared pivot"
+  },
+  "K34": {
+   "status": "PARTIAL",
+   "where": "kleon-flowchart branches; converging-hub converges"
+  },
+  "K32": {
+   "status": "PARTIAL",
+   "where": "gap-rows shows a gap on a scale, not empty ground"
+  },
+  "K46": {
+   "status": "PARTIAL",
+   "where": "comparison has two columns, not WHEN/INSTEAD/TRY"
+  },
+  "K53": {
+   "status": "PARTIAL",
+   "where": "kleon-checklist, a mode"
+  },
+  "K18": {
+   "status": "PARTIAL",
+   "where": "handdrawn-annotated, object not photo"
+  },
+  "K7": {
+   "status": "PARTIAL",
+   "where": "cover-f1-claim / marker-note"
+  },
+  "K30": {
+   "status": "PARTIAL",
+   "where": "worked-ledger does real arithmetic, not word-math"
+  },
+  "K12": {
+   "status": "PARTIAL",
+   "where": "kleon-node-map, no recombination"
+  },
+  "K25": {
+   "status": "PARTIAL",
+   "where": "hierarchy-tree, not upward lineage"
+  },
+  "K23": {
+   "status": "PARTIAL",
+   "where": "steps / numbered-list, no loop back"
+  },
+  "K10": {
+   "status": "TREATMENT",
+   "where": "hatching treatment, used inside templates"
+  },
+  "K11": {
+   "status": "TREATMENT",
+   "where": "torn-border treatment"
+  },
+  "K20": {
+   "status": "TREATMENT",
+   "where": "scribble glyph"
+  },
+  "K8": {
+   "status": "TREATMENT",
+   "where": "paper substrate"
+  },
+  "K21": {
+   "status": "TREATMENT",
+   "where": "stationery substrate"
+  },
+  "K14": {
+   "status": "TREATMENT",
+   "where": "photo treatment"
+  },
+  "K13": {
+   "status": "TREATMENT",
+   "where": "PROPOSED, not adopted"
+  },
+  "K9": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K16": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K19": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K24": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K26": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K27": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K28": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K31": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K33": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K36": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K38": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K40": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K41": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K43": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K44": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K47": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K48": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K49": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K50": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K51": {
+   "status": "NONE",
+   "where": ""
+  },
+  "K52": {
+   "status": "NONE",
+   "where": ""
+  }
+ },
+ "bible": {
+  "DEV-03": {
+   "status": "TEMPLATE",
+   "where": "peer-proof-stack"
+  },
+  "DEV-08": {
+   "status": "TEMPLATE",
+   "where": "ranked-protagonist"
+  },
+  "DEV-11": {
+   "status": "TEMPLATE",
+   "where": "comparison / tactile-comparison"
+  },
+  "DEV-24": {
+   "status": "TEMPLATE",
+   "where": "anatomy-specimen"
+  },
+  "DEV-29": {
+   "status": "TEMPLATE",
+   "where": "authority-stack"
+  },
+  "DEV-37": {
+   "status": "TEMPLATE",
+   "where": "ranked-protagonist"
+  },
+  "DEV-39": {
+   "status": "TEMPLATE",
+   "where": "c7-walk-away-line"
+  },
+  "DEV-41": {
+   "status": "TEMPLATE",
+   "where": "c10-inverted-u"
+  },
+  "DEV-45": {
+   "status": "TEMPLATE",
+   "where": "handdrawn-unit-grid / isotype-unit-array"
+  },
+  "DEV-01": {
+   "status": "PARTIAL",
+   "where": "slope-finding puts the number in the headline; no flag on a plotted series"
+  },
+  "DEV-04": {
+   "status": "PARTIAL",
+   "where": "worked-ledger cites it; no formula headline"
+  },
+  "DEV-05": {
+   "status": "PARTIAL",
+   "where": "comparison / people test"
+  },
+  "DEV-12": {
+   "status": "PARTIAL",
+   "where": "steps, no failure flags"
+  },
+  "DEV-13": {
+   "status": "PARTIAL",
+   "where": "artifact-signal"
+  },
+  "DEV-15": {
+   "status": "PARTIAL",
+   "where": "handdrawn-annotated"
+  },
+  "DEV-16": {
+   "status": "PARTIAL",
+   "where": "cover-f5-receipt"
+  },
+  "DEV-20": {
+   "status": "PARTIAL",
+   "where": "isotype-unit-array"
+  },
+  "DEV-33": {
+   "status": "PARTIAL",
+   "where": "converging-hub cites it; one circle, not a pair"
+  },
+  "DEV-34": {
+   "status": "PARTIAL",
+   "where": "range-honest"
+  },
+  "DEV-36": {
+   "status": "PARTIAL",
+   "where": "marker-note / cover-f1-claim"
+  },
+  "DEV-38": {
+   "status": "PARTIAL",
+   "where": "c3-dashed-doomed-path"
+  },
+  "DEV-40": {
+   "status": "PARTIAL",
+   "where": "gap-rows / stat"
+  },
+  "DEV-46": {
+   "status": "PARTIAL",
+   "where": "c3-dashed-doomed-path"
+  },
+  "DEV-47": {
+   "status": "PARTIAL",
+   "where": "kleon-struck-pair"
+  },
+  "DEV-06": {
+   "status": "PARTIAL",
+   "where": "orientation-spine"
+  },
+  "DEV-42": {
+   "status": "PARTIAL",
+   "where": "handdrawn-quote"
+  },
+  "DEV-27": {
+   "status": "PARTIAL",
+   "where": "cover-f5-receipt"
+  },
+  "DEV-54": {
+   "status": "PARTIAL",
+   "where": "kleon-checklist / list-c-tally"
+  },
+  "DEV-09": {
+   "status": "IMAGE-GEN",
+   "where": "engraved/drawn cover art: covers library + cover-f* templates"
+  },
+  "DEV-17": {
+   "status": "IMAGE-GEN",
+   "where": "engraved/drawn cover art: covers library + cover-f* templates"
+  },
+  "DEV-18": {
+   "status": "IMAGE-GEN",
+   "where": "engraved/drawn cover art: covers library + cover-f* templates"
+  },
+  "DEV-19": {
+   "status": "IMAGE-GEN",
+   "where": "engraved/drawn cover art: covers library + cover-f* templates"
+  },
+  "DEV-30": {
+   "status": "IMAGE-GEN",
+   "where": "engraved/drawn cover art: covers library + cover-f* templates"
+  },
+  "DEV-31": {
+   "status": "IMAGE-GEN",
+   "where": "engraved/drawn cover art: covers library + cover-f* templates"
+  },
+  "DEV-49": {
+   "status": "WEB-UI-PHOTO",
+   "where": "website/app state or photo art direction, not an infographic"
+  },
+  "DEV-50": {
+   "status": "WEB-UI-PHOTO",
+   "where": "website/app state or photo art direction, not an infographic"
+  },
+  "DEV-51": {
+   "status": "WEB-UI-PHOTO",
+   "where": "website/app state or photo art direction, not an infographic"
+  },
+  "DEV-52": {
+   "status": "WEB-UI-PHOTO",
+   "where": "website/app state or photo art direction, not an infographic"
+  },
+  "DEV-53": {
+   "status": "WEB-UI-PHOTO",
+   "where": "website/app state or photo art direction, not an infographic"
+  },
+  "DEV-55": {
+   "status": "WEB-UI-PHOTO",
+   "where": "website/app state or photo art direction, not an infographic"
+  },
+  "DEV-56": {
+   "status": "WEB-UI-PHOTO",
+   "where": "website/app state or photo art direction, not an infographic"
+  },
+  "DEV-57": {
+   "status": "WEB-UI-PHOTO",
+   "where": "website/app state or photo art direction, not an infographic"
+  },
+  "DEV-58": {
+   "status": "WEB-UI-PHOTO",
+   "where": "website/app state or photo art direction, not an infographic"
+  },
+  "DEV-59": {
+   "status": "WEB-UI-PHOTO",
+   "where": "website/app state or photo art direction, not an infographic"
+  },
+  "DEV-02": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-07": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-10": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-14": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-21": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-22": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-23": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-25": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-26": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-28": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-32": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-35": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-43": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-44": {
+   "status": "NONE",
+   "where": ""
+  },
+  "DEV-48": {
+   "status": "NONE",
+   "where": ""
+  }
+ },
+ "same_device_in_both_lists": [
+  [
+   "K26",
+   "DEV-22",
+   "annotated arc curve; DEV-06 is its threshold variant"
+  ],
+  [
+   "K16",
+   "K33",
+   "DEV-25",
+   "loops: two-node, counted, closed cycle = one family with modes"
+  ],
+  [
+   "K24",
+   "DEV-44",
+   "repetition as the point"
+  ],
+  [
+   "K17",
+   "DEV-11",
+   "comparison table (both built)"
+  ],
+  [
+   "K30",
+   "DEV-04",
+   "claim as arithmetic"
+  ],
+  [
+   "K32",
+   "DEV-21",
+   "the gap felt through size or empty ground"
+  ],
+  [
+   "K18",
+   "DEV-15",
+   "callouts into an object"
+  ],
+  [
+   "K51",
+   "DEV-29",
+   "credit by portrait / credential"
+  ],
+  [
+   "K35",
+   "K36",
+   "K37",
+   "DEV-47",
+   "strike variants: frame, reorder, column, options"
+  ]
+ ],
+ "visual_mba_candidates": {
+  "VMBA-G3": "frontier curve",
+  "VMBA-G4": "phase bands",
+  "VMBA-G5": "filter cascade",
+  "VMBA-G6": "stage drill-down",
+  "VMBA-G7": "cluster map",
+  "VMBA-G8": "reader takes the test",
+  "VMBA-G9": "depth cutaway",
+  "VMBA-P1": "meaning-bearing people"
+ },
+ "counts": {
+  "kleon": {
+   "TEMPLATE": 11,
+   "PARTIAL": 15,
+   "TREATMENT": 7,
+   "NONE": 21
+  },
+  "bible": {
+   "TEMPLATE": 9,
+   "PARTIAL": 19,
+   "IMAGE-GEN": 6,
+   "WEB-UI-PHOTO": 10,
+   "NONE": 15
+  },
+  "none_families_after_merging_overlaps": 32,
+  "plus_visual_mba_candidates": 8,
+  "distinct_in_scope_without_template": 40
+ },
+ "none_families": [
+  [
+   "K26",
+   "DEV-22"
+  ],
+  [
+   "K16",
+   "K33",
+   "DEV-25"
+  ],
+  [
+   "K24",
+   "DEV-44"
+  ],
+  [
+   "K9"
+  ],
+  [
+   "K19"
+  ],
+  [
+   "K27"
+  ],
+  [
+   "K28"
+  ],
+  [
+   "K31"
+  ],
+  [
+   "K36"
+  ],
+  [
+   "K38"
+  ],
+  [
+   "K40"
+  ],
+  [
+   "K41"
+  ],
+  [
+   "K43"
+  ],
+  [
+   "K44"
+  ],
+  [
+   "K47"
+  ],
+  [
+   "K48"
+  ],
+  [
+   "K49"
+  ],
+  [
+   "K50"
+  ],
+  [
+   "K51"
+  ],
+  [
+   "K52"
+  ],
+  [
+   "DEV-02"
+  ],
+  [
+   "DEV-07"
+  ],
+  [
+   "DEV-10"
+  ],
+  [
+   "DEV-14"
+  ],
+  [
+   "DEV-21"
+  ],
+  [
+   "DEV-23"
+  ],
+  [
+   "DEV-26"
+  ],
+  [
+   "DEV-28"
+  ],
+  [
+   "DEV-32"
+  ],
+  [
+   "DEV-35"
+  ],
+  [
+   "DEV-43"
+  ],
+  [
+   "DEV-48"
+  ]
+ ]
+}

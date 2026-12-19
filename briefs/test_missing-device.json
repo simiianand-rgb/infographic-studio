@@ -1,0 +1,9 @@
+{
+ "source": {"kind": "essay", "ref": "TEST brief, invented content", "full": false, "note": "tests what happens when no template exists"},
+ "surface": "S3", "audience": "people who keep restarting habits", "purpose": "see the restart loop at a glance", "tone": "wry",
+ "beats": [
+  {"id": "m1-stop", "lesson": "Restarting on Monday is the habit.", "relation": "repetition the eye counts", "intent": "D7", "onMissingDevice": "stop"},
+  {"id": "m2-draw", "lesson": "Restarting on Monday is the habit.", "relation": "repetition the eye counts", "intent": "D7", "device": "K24",
+   "onMissingDevice": "draw-untested", "html": "drawings/repetition-block_K24.html"}
+ ]
+}

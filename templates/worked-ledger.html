@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>worked-ledger — B2 + C2 — S1 / pdf-guide</title>
+<!-- INTENT: B2 proportion carried through C2 process. "Where the number goes."
+     DEVICE: one bar that breaks apart: each cost snaps off the end as a hatched chunk with a hand arrow to its note, the remainder drops to the next slab, the total is circled; refuses to draw if the declared subtotals do not add up.
+     PILOT, 2026-12-19. Not registered yet; see the Visual MBA ledger, gap G1.
+
+     §17c FUSION.
+     SOURCE 1 · The Visual MBA, "Forecast table - pro forma revenue to net profit":
+       a running-total ledger. Each input line is indented, each derived subtotal
+       sits under a hard rule, so the eye sees where value leaves and what survives.
+       Its figures and its styling are NOT used.
+     SOURCE 2 · DEV-04 named-equation: the identity is the headline and must
+       survive being said aloud.
+     FUSED: the headline states the equation in words; the ledger below proves it
+       line by line, and the template REFUSES to draw if the numbers do not add up.
+     ROLES (fixed inside this device, never reassigned): the frame of the SUPPLIED starting amount (the data's start row, never a fixed figure) is shared by
+       every row; the pink fill is what remains; a hatched chunk is what left. All three are sized
+       from the checked arithmetic. A tiny cost stays tiny and gets a readable callout instead.
+     v2 FORM (Simi feedback 2026-12-19: plain, boring, hard to read): one bar that
+       breaks apart. Each station is a thick slab with a hard offset shadow; each
+       cost breaks off its right end as a hatched chunk, with a hand arrow to a
+       handwritten note. The final slab is circled. Kleon hand grammar via rough.js.
+       Neither source checks its own arithmetic.
+
+     DISTINCT FROM the nearest built producers:
+       ranked-protagonist ranks rows, but no row depends on another.
+       tactile-stat / stat show one number with no derivation.
+       K30 word-math and DEV-04 are words, not checkable numbers.
+
+     DATA: edit the JSON below. Every subtotal is DECLARED by the author and
+     RECOMPUTED here. Any mismatch, negative amount, non-number or a percent
+     outside 0-100 replaces the figure with a refusal. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:30px}
+ .canvas{background:var(--r-ground);color:var(--r-ink);font-family:var(--r-label);position:relative;overflow:hidden}
+ .canvas[data-surface="S1"]{width:940px;padding:42px 46px 30px}
+ .canvas[data-surface="pdf-guide"]{width:816px;height:1056px;padding:60px 64px 52px;display:flex;flex-direction:column}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38}
+ .kicker{font-size:15px;color:var(--r-ink-soft);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;display:none}
+ [data-surface="pdf-guide"] .kicker{display:block}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);letter-spacing:var(--r-display-track);
+    text-transform:var(--r-display-case);font-size:36px;line-height:1.04;margin-bottom:8px}
+ .lede{font-size:24px;line-height:1.3;color:var(--r-ink);margin-bottom:12px} /* enlarged + full ink 2026-12-19 (charcoal audit: tiny and dim) */
+ #fig{display:block;overflow:visible}
+ /* On sand, butter and periwinkle are too light to carry a highlight alone (1.13 / 1.75:1),
+    so the swipe gets an ink keyline (VE1b cream law). */
+ .m-light.m-butter h2 mark,.m-light.m-peri h2 mark{box-shadow:inset 0 -3px 0 var(--r-ink)}
+ .t-big{font-family:var(--r-display);font-weight:var(--r-display-weight);fill:var(--r-on-accent)} /* numbers always black ink (design-rules §5.1) */
+ .t-lab{font-family:var(--r-label);font-weight:600;fill:var(--r-ink)}
+ .t-hand{font-family:var(--r-voice);fill:var(--r-ink)}
+ .t-soft{font-family:var(--r-label);fill:var(--r-ink-soft)}
+ .refuse{border:3px solid var(--r-alarm,var(--r-ink));padding:22px;font-size:17px;line-height:1.45}
+ .refuse b{display:block;font-family:var(--r-display);font-size:24px;margin-bottom:8px}
+ .foot{display:flex;justify-content:space-between;margin-top:10px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb,var(--r-ink) 20%,transparent);font-size:17px;color:var(--r-ink)}
+ [data-surface="pdf-guide"] .foot{margin-top:auto;font-size:15px}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);text-transform:var(--r-display-case);color:var(--r-ink)}
+ /* OPT-IN heading with more personality (Simi 2026-12-19 picked "Heading B"). Add body class
+    h-personality. Walona Handraw is the closest installed match to the Visual MBA marker caps,
+    an approximation, not their font. Needs the audit allowlist proposal before it can pass. */
+ .h-personality h2{font-family:'Walona Handraw',cursive;font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:44px;line-height:1.08}
+ .h-personality h2 .nc{text-transform:uppercase}
+</style></head>
+<body class="reg-keel m-pink m-light m-loose">
+<div class="canvas" data-surface="S1">
+  <div class="kicker">Guide · Pricing your work · 3</div>
+  <h2 id="title"></h2>
+  <div class="lede" id="lede"></div>
+  <div id="body"></div>
+  <div class="foot"><span id="note"></span><span><b>simi anand</b></span></div>
+</div>
+<script type="application/json" id="data">
+{
+  "title": "Where a $12,000 invoice actually goes",
+  "lede": "Fees, tools, help and tax take almost half before a dollar is yours.",
+  "pillar": "money",
+  "finalNote": "what you brag about",
+  "unit": "$",
+  "note": "Illustrative figures, not a real client and not tax advice. What is left is after these example costs only.",
+  "rows": [
+    {"label": "Invoice", "op": "start", "value": 12000},
+    {"label": "Payment and platform fees", "op": "minus", "value": 360},
+    {"label": "Received", "op": "subtotal", "declared": 11640},
+    {"label": "Tools and subscriptions", "op": "minus", "value": 540},
+    {"label": "Contractor help", "op": "minus", "value": 2400},
+    {"label": "Before tax", "op": "subtotal", "declared": 8700},
+    {"label": "Tax set-aside, 30% of before tax", "op": "minus_pct", "value": 30},
+    {"label": "Left after these costs", "op": "final", "declared": 6090}
+  ]
+}
+</script>
+<script src="../assets/js/rough.js"></script>
+<script>
+// the hand font loads only when first used, so measure nothing until it is in: otherwise notes are
+// measured in a wider fallback and wrap or shift when they did not need to (found 2026-12-19)
+document.fonts.ready.then(() => { const cs0 = getComputedStyle(document.querySelector('.canvas'));
+  return Promise.all([cs0.getPropertyValue('--r-voice'), cs0.getPropertyValue('--r-label')].map(f => document.fonts.load('30px ' + f.trim()).catch(() => null))); })
+.then(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  // ACCENT BY PILLAR (Device-Combination-Rules §6e): money -> butter, tech -> periwinkle, culture -> pink.
+  // Body class "accent-lock" keeps whatever accent the markup sets (how the pink version stays reachable).
+  if (D.pillar && !document.body.classList.contains('accent-lock')) {
+    const m = {money:'m-butter', tech:'m-peri', culture:'m-pink'}[D.pillar];
+    if (m) { document.body.classList.remove('m-pink','m-peri','m-butter'); document.body.classList.add(m); }
+  }
+  const fmt = n => (D.unit||'') + Math.round(n).toLocaleString('en-US');
+  // ---- arithmetic check (unchanged rules) ----
+  const errs = []; let run = null, start = null; const steps = [];
+  D.rows.forEach((r,i) => {
+    const at = `row ${i+1} "${r.label}"`;
+    if (r.op === 'start') {
+      if (!(typeof r.value === 'number' && r.value > 0)) errs.push(`${at}: start must be a positive number`);
+      run = start = r.value; steps.push({kind:'station', label:r.label, total:run, cuts:[]});
+    } else if (r.op === 'minus' || r.op === 'minus_pct') {
+      let amt = r.value;
+      if (r.op === 'minus' && !(typeof r.value === 'number' && r.value >= 0)) errs.push(`${at}: amount must be a number ≥ 0`);
+      if (r.op === 'minus_pct') { if (!(typeof r.value === 'number' && r.value >= 0 && r.value <= 100)) errs.push(`${at}: percent must be 0 to 100`);
+        amt = Math.round(run * r.value) / 100; }
+      const last = steps[steps.length-1]; if (last) last.cuts.push({label:r.label, amt, from:run, to:run-amt});
+      run -= amt;
+    } else if (r.op === 'subtotal' || r.op === 'final') {
+      if (typeof r.declared !== 'number') errs.push(`${at}: declare the subtotal so it can be checked`);
+      else if (Math.abs(r.declared - run) > 0.5) errs.push(`${at}: declared ${fmt(r.declared)} but the lines above give ${fmt(run)}`);
+      steps.push({kind:'station', label:r.label, total:run, cuts:[], final: r.op === 'final'});
+    } else errs.push(`${at}: unknown op "${r.op}"`);
+    if (run !== null && run < 0) errs.push(`${at}: running total went below zero`);
+  });
+  if (start === null) errs.push('no start row');
+  if (D.rows.filter(r => r.op === 'final').length !== 1) errs.push('exactly one final row is required');
+  const fin = D.rows.find(r => r.op === 'final');
+  document.getElementById('title').textContent = D.title;
+  document.getElementById('lede').textContent = D.lede || '';
+  document.getElementById('note').textContent = D.note || '';
+  const body = document.getElementById('body');
+  window.__ledgerOK = errs.length === 0; window.__ledgerErrors = errs;
+  if (errs.length) {
+    body.innerHTML = `<div class="refuse"><b>Not drawn: the numbers do not add up.</b>${errs.map(e=>'· '+e).join('<br>')}</div>`;
+    window.__drawn = true; return;
+  }
+  // ---- drawing ----
+  const cv = document.querySelector('.canvas'), cs = getComputedStyle(cv);
+  const v = k => cs.getPropertyValue(k).trim();
+  const INK = v('--r-ink'), ACC = v('--r-accent'), MARK = v('--r-mark'), GROUND = v('--r-ground');
+  const pdf = cv.dataset.surface === 'pdf-guide';
+  const loose = document.body.classList.contains('m-loose');
+  const W = cv.clientWidth - (pdf ? 128 : 92);
+  const X0 = 4, BARMAX = pdf ? 430 : 520, NOTEX = BARMAX + (pdf ? 70 : 90);
+  const SLAB = pdf ? 58 : 62, GAP = pdf ? 92 : 96, SH = 7;
+  const sx = n => n / start * BARMAX;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS,'svg'); svg.id = 'fig';
+  const H = steps.length * (SLAB + 26) + (steps.length-1) * (GAP - 26) + 40;
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('data-surface', cv.dataset.surface);
+  body.appendChild(svg);
+  const rc = rough.svg(svg);
+  const R = (o={}) => Object.assign({stroke:INK, strokeWidth:2.4, roughness: loose ? 1.3 : 0.25, bowing: loose ? 1.2 : 0, seed: 7}, o);
+  const put = n => (svg.appendChild(n), n);
+  const text = (x,y,t,cls,size,anchor='start') => { const e = document.createElementNS(NS,'text');
+    e.setAttribute('x',x); e.setAttribute('y',y); e.setAttribute('class',cls); e.setAttribute('font-size',size);
+    e.setAttribute('text-anchor',anchor); e.textContent = t; return put(e); };
+  let y = 20; const notes = [];
+  steps.forEach((st, i) => {
+    const w = sx(st.total);
+    // label above the slab
+    // the answer's label sits higher so the hand circle around the answer never runs through it
+    text(X0, y - (st.final ? 22 : 6), st.label.toUpperCase(), 't-lab', pdf ? 18 : 18);
+    // hard offset shadow (dimension), then the slab
+    // FRAME MODE "whole": every slab keeps the frame of the starting amount and is shaded only
+    // as far as what is left, so the fill shrinks inside a constant whole (Simi, 2026-12-19).
+    // DEFAULT since 2026-12-19 (Simi preferred it). Opt out with "frame": "fit" or body class frame-fit.
+    const whole = !(D.frame === 'fit' || document.body.classList.contains('frame-fit'));
+    const fw = whole ? BARMAX : w;
+    const shadow = document.createElementNS(NS,'rect');
+    Object.entries({x:X0+SH, y:y+8+SH, width:fw, height:SLAB, fill:INK, rx:3}).forEach(([k,val])=>shadow.setAttribute(k,val)); put(shadow);
+    if (whole) {
+      put(rc.rectangle(X0, y+8, fw, SLAB, R({fill: GROUND, fillStyle:'solid', strokeWidth: 2.6})));
+      put(rc.rectangle(X0, y+8, w, SLAB, R({fill: ACC, fillStyle:'solid', strokeWidth: st.final ? 3.2 : 2.2})));
+    } else
+    put(rc.rectangle(X0, y+8, w, SLAB, R({fill: st.final ? ACC : GROUND, fillStyle:'solid', strokeWidth: st.final ? 3.2 : 2.6})));
+    const big = text(X0 + 16, y + 8 + SLAB/2 + (pdf?13:14), fmt(st.total), 't-big', pdf ? 38 : 42);
+    // the number sits on the accent fill; if it runs past the fill it would land on the ground, so it takes ground ink
+    if (X0 + 16 + big.getBBox().width > X0 + w - 6) big.style.fill = INK;
+    if (st.final) {
+      put(rc.ellipse(X0 + w/2 + 4, y + 8 + SLAB/2, w + 70, SLAB + 24, R({stroke:INK, strokeWidth:3, roughness: loose ? 1.8 : 0.4})));
+      const dot = document.createElementNS(NS,'circle');
+      Object.entries({cx:X0 + w + 4, cy:y + 8, r:8, fill:MARK, stroke:INK, 'stroke-width':2.5}).forEach(([k,val])=>dot.setAttribute(k,val)); put(dot);
+      text(X0 + Math.max(w, !(D.frame === 'fit' || document.body.classList.contains('frame-fit')) ? BARMAX : 0) + 58, y + 8 + SLAB/2 + 10, D.finalNote || fin.label.toLowerCase(), 't-hand', pdf ? 28 : 32);
+    }
+    // the cuts break off the right end and drop below
+    const cy0 = y + 8 + SLAB + 22;
+    st.cuts.forEach((c, k) => {
+      const cx = X0 + sx(c.to), cw = Math.max(sx(c.amt), 6), ch = 26;
+      const tilt = loose ? (k % 2 ? 3 : -2.5) : 0;
+      const g = document.createElementNS(NS,'g');
+      g.setAttribute('transform', `rotate(${tilt} ${cx + cw/2} ${cy0 + ch/2})`);
+      const chunk = rc.rectangle(cx + 6, cy0, cw, ch, R({fill: INK, fillStyle:'hachure', hachureGap: 6, fillWeight: 1.4, strokeWidth: 2}));
+      g.appendChild(chunk); put(g);
+      const ny = cy0 + 10 + k * 62 - (st.cuts.length-1) * 14;
+      // the rightmost chunk leaves from its right end; any chunk to its left leaves from
+      // underneath, so no arrow runs through a neighbouring chunk
+      const ax = k === 0 ? cx + cw + 12 : cx + cw/2 + 6, ay = k === 0 ? cy0 + ch/2 : cy0 + ch + 8;
+      put(rc.line(ax, ay, NOTEX - 12, ny - 8, R({strokeWidth: 2, roughness: loose ? 1.6 : 0.3})));
+      const a = Math.atan2((ny-8) - ay, (NOTEX-12) - ax), hx = NOTEX-12, hy = ny-8, h = 13;
+      put(rc.line(hx,hy,hx-h*Math.cos(a-.45),hy-h*Math.sin(a-.45),R({strokeWidth:2})));
+      put(rc.line(hx,hy,hx-h*Math.cos(a+.45),hy-h*Math.sin(a+.45),R({strokeWidth:2})));
+      const n1 = text(NOTEX, ny, `−${fmt(c.amt)}`, 't-hand', pdf ? 27 : 30);
+      const n2 = text(NOTEX, ny + (pdf ? 24 : 27), c.label.split(',')[0].toLowerCase(), 't-hand', pdf ? 23 : 26);
+      // a note too long for the space wraps onto a second line instead of sliding left off its arrow
+      if (n2.getBBox().x + n2.getBBox().width > W - 6) {
+        const words = n2.textContent.split(' '); let keep = [];
+        while (words.length > 1) { keep.unshift(words.pop()); n2.textContent = words.join(' ');
+          if (n2.getBBox().x + n2.getBBox().width <= W - 6) break; }
+        notes.push(text(NOTEX, +n2.getAttribute('y') + (pdf ? 24 : 27), keep.join(' '), 't-hand', pdf ? 23 : 26));
+      }
+      notes.push(n1, n2);
+    });
+    y += SLAB + 8 + (i < steps.length-1 ? GAP : 0) + (st.cuts.length > 1 ? 52 : 0);
+  });
+  svg.setAttribute('height', y + SLAB + 40);
+  // never clip a note: measure, then pull any overflow back inside the canvas
+  const over = Math.max(0, ...notes.map(t => t.getBBox().x + t.getBBox().width - (W - 6)));
+  if (over > 0) notes.forEach(t => t.setAttribute('x', +t.getAttribute('x') - over));
+  window.__notesClipped = notes.some(t => t.getBBox().x + t.getBBox().width > W);
+  window.__drawn = true;
+});
+</script>
+</body></html>

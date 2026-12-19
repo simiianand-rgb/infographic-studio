@@ -1,0 +1,163 @@
+{
+ "title": "Studio device register \u00b7 Visual MBA integration layer",
+ "created": "2026-12-19",
+ "why": "The Bible register (bible-data/Infographic-Bible_Device-Register_v1.json) has another session's uncommitted edits, so approved Visual MBA devices land here first. scripts/studio-run.mjs reads this file at selection time. When the Bible file is committed, these entries are proposed into it (plans/PROPOSAL_bible-register-G1-G2_2026-12-19.md) and this file stays as the working layer.",
+ "status_key": {
+  "SELECTABLE": "approved by Simi AND a template declares the intent, so studio-run can pick and render it",
+  "APPROVED-MODE": "approved by Simi as a mode or extension of a SELECTABLE device; lives inside that template",
+  "GUIDANCE": "approved rule with no template of its own; studio-run prints it when the intent is asked for",
+  "CANDIDATE": "found in the captures, NOT approved by Simi; listed so it is not lost, never auto-selected"
+ },
+ "ledger": "SIMI OS/Reference Library/Craft Studies/Visual MBA/Reference_Visual-MBA-Capture-Ledger_v1.json (192 files: EXTEND 75, EVIDENCE 55, REUSE 20, REJECT 30, CANDIDATE 12)",
+ "devices": [
+  {
+   "id": "VMBA-G1",
+   "name": "Worked ledger",
+   "status": "SELECTABLE",
+   "template": "worked-ledger",
+   "intent": "B2 + C2",
+   "mechanics": "One bar per running total, all inside a frame the size of the SUPPLIED starting amount. The lead-accent fill is what remains; each cost breaks off the end as a hatched chunk sized from the arithmetic, with a hand arrow to a handwritten note. The answer is circled with the gold dot.",
+   "constraints": "Arithmetic is checked in the template and bad input is refused. A small cost stays small and keeps a legible callout. Numbers on a fill use --r-on-accent. Notes wrap instead of sliding off their arrows.",
+   "approved": "Simi 2026-12-19: shaded version 'better'; brighter subtitle on charcoal 'much better'",
+   "provenance": "Visual MBA forecast-table and worked-equation captures (ledger G1), fused with Kleon hand marks"
+  },
+  {
+   "id": "VMBA-G1a",
+   "name": "Shaded whole frame",
+   "status": "APPROVED-MODE",
+   "of": "VMBA-G1",
+   "intent": "B2",
+   "mechanics": "Every row keeps the starting frame; only the fill shrinks, so the loss is visible as empty frame.",
+   "approved": "Simi 2026-12-19, default mode"
+  },
+  {
+   "id": "VMBA-G2",
+   "name": "Converging hub with declared direction",
+   "status": "SELECTABLE",
+   "template": "converging-hub",
+   "intent": "C5",
+   "mechanics": "Many inputs, one hub, every arrow points the declared way (in or out). Equal arrows; one input is highlighted as the lesson. The hub is circled.",
+   "constraints": "Arrows mean 'feeds into', never 'causes'. Shares, if shown, are approximate and sourced. No reading-instructions text.",
+   "approved": "Simi 2026-12-19: 'good'; Walona heading on this hub 'way better'",
+   "provenance": "Visual MBA radial opportunity map and causal-framework captures (ledger G2)"
+  },
+  {
+   "id": "VMBA-G2a",
+   "name": "Example glyphs inside nodes",
+   "status": "APPROVED-MODE",
+   "of": "VMBA-G2",
+   "intent": "C5",
+   "mechanics": "A node can carry small glyph examples or a mini timeline that show what its label means.",
+   "constraints": "Each glyph explains its own node and must not belong to a neighbouring node's meaning.",
+   "approved": "Simi 2026-12-19: liked the supporting visuals; made a first-draft standard"
+  },
+  {
+   "id": "VMBA-H1",
+   "name": "Heading and hand-face options (per visual)",
+   "status": "APPROVED-MODE",
+   "of": "any template with h2/h1",
+   "intent": "any",
+   "mechanics": "brief heading: 'personality' = Walona Handraw caps (body class h-personality); 'casual' = Casual Human headline; 'default' = the register's display face (KEEL: Bricolage Grotesque 800). Hand notes stay in the register's hand unless the brief says otherwise.",
+   "constraints": "Per visual, never a global default. No downloads: only faces in assets/fonts.",
+   "approved": "Simi 2026-12-19",
+   "options": [
+    {
+     "face": "Walona Handraw",
+     "role": "personality heading",
+     "status": "approved option",
+     "by": "Simi 2026-12-19: ledger, FICO hub ('way better')"
+    },
+    {
+     "face": "Casual Human",
+     "role": "handwritten headline/captions; KEEL --tz-hand, hand-drawn register --hd-hand",
+     "status": "approved option",
+     "by": "Simi 2026-12-19: 'I like Casual Human, so keep that as an option'"
+    },
+    {
+     "face": "Bricolage Grotesque 800",
+     "role": "KEEL display heading (--tz-display)",
+     "status": "approved option",
+     "by": "Simi 2026-12-19: liked on the quadrant"
+    },
+    {
+     "face": "Caveat",
+     "role": "KEEL script notes (--tz-script, --r-voice)",
+     "status": "in use, register default for notes"
+    },
+    {
+     "face": "Shantell Sans",
+     "role": "alternate hand for the hand-drawn register (swap --hd-hand)",
+     "status": "available, not reviewed"
+    }
+   ]
+  },
+  {
+   "id": "VMBA-R1",
+   "name": "Pillar lead accent",
+   "status": "GUIDANCE",
+   "intent": "any",
+   "mechanics": "Lead accent follows the lesson's pillar: butter = money, periwinkle = tech, pink = culture. Data-driven templates take a 'pillar' field; accent-lock keeps pink.",
+   "approved": "authorised 2026-12-19 for money visuals that pass QA"
+  },
+  {
+   "id": "VMBA-R2",
+   "name": "Ground chosen per visual (sand or charcoal)",
+   "status": "GUIDANCE",
+   "intent": "any",
+   "mechanics": "Device-Combination-Rules \u00a76d criteria; charcoal for drawn pieces where the accent must carry meaning; sand for reading matter. Neither is a default.",
+   "approved": "Simi 2026-12-19: likes charcoal on the ledger; asked for charcoal comparison on the timeline"
+  },
+  {
+   "id": "VMBA-P1",
+   "name": "Meaning-bearing people",
+   "status": "CANDIDATE",
+   "intent": "C3 / D-scenes",
+   "code": "assets/js/figure-marks.js",
+   "mechanics": "Block-torso figures; pose and contact carry the behaviour; the same object in both panels.",
+   "note": "Tested (people-leave v06), not approved. Open conflict with the Type A rule that tells characters apart by hair, tie and dress."
+  },
+  {
+   "id": "VMBA-G3",
+   "name": "Frontier curve with the gap shaded",
+   "status": "CANDIDATE",
+   "intent": "A4"
+  },
+  {
+   "id": "VMBA-G4",
+   "name": "Concurrent phase bands with a time cursor",
+   "status": "CANDIDATE",
+   "intent": "C1 / C6"
+  },
+  {
+   "id": "VMBA-G5",
+   "name": "Filter cascade as small multiples",
+   "status": "CANDIDATE",
+   "intent": "B2 + C1"
+  },
+  {
+   "id": "VMBA-G6",
+   "name": "Stage drill-down",
+   "status": "CANDIDATE",
+   "intent": "C4 + C9"
+  },
+  {
+   "id": "VMBA-G7",
+   "name": "Distribution cluster map",
+   "status": "CANDIDATE",
+   "intent": "B3"
+  },
+  {
+   "id": "VMBA-G8",
+   "name": "The reader takes the test",
+   "status": "CANDIDATE",
+   "intent": "D1 + A3"
+  },
+  {
+   "id": "VMBA-G9",
+   "name": "Depth cutaway with a stop line",
+   "status": "CANDIDATE",
+   "intent": "C7 + D2"
+  }
+ ],
+ "extension_families_not_approved": "The ledger's 12 extension families (obstacle route, fork with named alternatives, mixed-verdict bubbles, lateral channels, acronym spine, multi-criteria comparison, action bands, tree operations, quadrant move, means-end ladder, specimen performs its rule, timed steps) are CANDIDATES. None has been approved by Simi and none is written into its base template yet. Source: ledger extension_families."
+}
