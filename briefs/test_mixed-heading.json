@@ -1,0 +1,70 @@
+{
+ "source": {
+  "kind": "essay plan",
+  "ref": "plans/second-clock_DRAFT_v1_visual-plan.json + plans/2026-07-14_substack_ai-cognition_v11_draft_visual-plan.json",
+  "full": false,
+  "note": "Same three visuals with heading option \"mixed\" (Simi 2026-12-19). Copy invented, design-only."
+ },
+ "surface": "S1",
+ "audience": "Karina",
+ "purpose": "show where a claim breaks, why a habit repeats, and how far a repeated number is from the real one",
+ "tone": "plain",
+ "beats": [
+  {
+   "id": "p1",
+   "where": "second-clock V01: a guess becomes a fact by losing its hedge",
+   "lesson": "a number becomes 'fact' at the step where someone drops the hedge",
+   "relation": "a process with one break",
+   "intent": "C2",
+   "pillar": "culture",
+   "ground": "dark",
+   "data": {
+    "title": "How a rough guess turns into a fact",
+    "pillar": "culture",
+    "note": "Illustrative example, not a real study.",
+    "steps": [
+     {
+      "when": "Year 1",
+      "what": "A consultant guesses that between half and most projects fail, and says it is a guess."
+     },
+     {
+      "when": "Year 2",
+      "what": "A magazine quotes the top of the range as a single number.",
+      "break": true,
+      "fail": "the hedge gets <mark>cut</mark> here"
+     },
+     {
+      "when": "Year 3",
+      "what": "Slide decks cite the magazine, not the consultant."
+     },
+     {
+      "when": "Today",
+      "what": "The number is everywhere and nobody can find where it came from."
+     }
+    ]
+   },
+   "heading": "mixed"
+  },
+  {
+   "id": "p2",
+   "where": "ai-cognition V02: the trap is that it's good",
+   "lesson": "the habit repeats because each pass is good enough",
+   "relation": "a cycle with one trap",
+   "intent": "C2",
+   "pillar": "tech",
+   "ground": "light",
+   "heading": "mixed"
+  },
+  {
+   "id": "p3",
+   "where": "second-clock V03: the real gap beside the version being forwarded",
+   "lesson": "the repeated number is far larger than the measured one",
+   "relation": "claim versus real on one scale",
+   "intent": "B3",
+   "pillar": "money",
+   "ground": "dark",
+   "producer": "ghost-bar",
+   "heading": "mixed"
+  }
+ ]
+}

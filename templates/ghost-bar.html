@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>ghost-bar — B3 — S1</title>
+<!-- INTENT: B3 distribution / B1 magnitude, claimed versus real. "The number going round is not the number."
+     DEVICE: the ghost bar. The version people repeat is drawn as a dashed, hatched ghost; the real figure
+     is a solid bar seated inside it at its base, on the same scale. The empty part of the ghost IS the
+     exaggeration, and a hand bracket measures it. Certainty and claim are separated by how they are drawn,
+     not by a legend.
+     Built 2026-12-19 because second-clock V03/V07 dispatch to "ranked-bars | ghost-bar" ("the real 0.4
+     point gap beside the version being forwarded") and it did not exist (NEXT.md D1).
+
+     §17c FUSION.
+     SOURCE 1 · Lenny's INT-027 ghost bar (scripts/register_compare.py): a projected value as a dashed
+       outline with the actual seated at its base. Its look is NOT used; there it means FORECAST.
+     SOURCE 2 · worked-ledger (G1): the template checks its own numbers and refuses bad input, and the
+       removed span is hatched.
+     FUSED: the ghost means CLAIMED, not forecast; the gap between claim and real is bracketed and labelled
+       by hand; both values share one zero-based scale, checked. Neither source measures the gap.
+     ROLES: solid accent = real; dashed hatched ghost = the repeated claim; bracket = the gap.
+     DISTINCT FROM: ranked-protagonist (ranks a field), range-honest (an honest range, no false claim),
+       stat (one number, no comparison).
+     DATA: 1 to 4 items, each with "real" and "claimed" in the same unit, both >= 0. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:30px}
+ .canvas{background:var(--r-ground);color:var(--r-ink);font-family:var(--r-label);position:relative;overflow:hidden}
+ .canvas[data-surface="S1"]{width:940px;padding:46px 50px 34px}
+ .canvas[data-surface="S3"]{width:1080px;min-height:1350px;padding:70px 70px 50px;display:flex;flex-direction:column}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);letter-spacing:var(--r-display-track);
+    text-transform:var(--r-display-case);font-size:46px;line-height:1.04;margin-bottom:24px}
+ #fig{display:block;overflow:visible}
+ .t-big{font-family:var(--r-display);font-weight:var(--r-display-weight);fill:var(--r-ink)}
+ .t-lab{font-family:var(--r-label);font-weight:600;fill:var(--r-ink)}
+ .t-hand{font-family:var(--r-voice);fill:var(--r-ink)}
+ .t-key{fill:var(--r-ink)}
+ body:not(.h-mixed) .t-key{text-decoration:underline;text-decoration-color:var(--r-accent);text-decoration-thickness:3px}
+ .refuse{border:3px solid var(--r-alarm,var(--r-ink));padding:22px;font-size:19px;line-height:1.45}
+ .refuse b{display:block;font-family:var(--r-display);font-size:24px;margin-bottom:8px}
+ .foot{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb,var(--r-ink) 20%,transparent);font-size:17px;color:var(--r-ink)}
+ [data-surface="S3"] .foot{margin-top:auto}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);text-transform:var(--r-display-case)}
+ .h-personality h2{font-family:'Walona Handraw',cursive;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.08}
+ /* OPTION h-mixed (Simi 2026-12-19: "walona headings, casual human notes and caveat notes mixed in").
+    Heading in Walona Handraw. Hand notes in Caveat, and the ONE word or phrase the reader must catch
+    (the <mark> in the note) in Casual Human. The mix carries meaning: the louder face is the point. */
+ .h-mixed h2{font-family:'Walona Handraw',cursive;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+ .h-mixed mark,.h-mixed .t-key{font-family:'Casual Human',cursive;font-weight:700;font-size:.9em;letter-spacing:.01em}
+</style></head>
+<body class="reg-keel m-butter m-dark m-loose h-mixed">
+<div class="canvas" data-surface="S1">
+  <h2 id="title"></h2>
+  <div id="body"></div>
+  <div class="foot"><span id="note"></span><span><b>simi anand</b></span></div>
+</div>
+<script type="application/json" id="data">
+{
+  "title": "The raise everyone quotes versus the one in the offer",
+  "pillar": "money",
+  "unit": "",
+  "suffix": "%",
+  "decimals": 0,
+  "note": "Illustrative figures, not real data.",
+  "claimLabel": "what people quote",
+  "realLabel": "in the offer",
+  "gapNote": "the part that was <mark>never offered</mark>",
+  "items": [
+    {"label": "Raise for switching jobs", "real": 8, "claimed": 30}
+  ]
+}
+</script>
+<script src="../assets/js/rough.js"></script>
+<script>
+document.fonts.ready.then(() => { const cs0 = getComputedStyle(document.querySelector('.canvas'));
+  return document.fonts.load('30px ' + cs0.getPropertyValue('--r-voice').trim()).catch(() => null); })
+.then(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  if (D.pillar && !document.body.classList.contains('accent-lock')) {
+    const m = {money:'m-butter', tech:'m-peri', culture:'m-pink'}[D.pillar];
+    if (m) { document.body.classList.remove('m-pink','m-peri','m-butter'); document.body.classList.add(m); }
+  }
+  document.getElementById('title').textContent = D.title;
+  document.getElementById('note').textContent = D.note || '';
+  const body = document.getElementById('body'), I = D.items || [], errs = [];
+  if (I.length < 1 || I.length > 4) errs.push(`use 1 to 4 items (got ${I.length})`);
+  I.forEach((it, i) => {
+    const at = `item ${i+1} "${it.label}"`;
+    ['real','claimed'].forEach(k => { if (!(typeof it[k] === 'number' && isFinite(it[k]) && it[k] >= 0)) errs.push(`${at}: "${k}" must be a number ≥ 0`); });
+    if (it.real === it.claimed) errs.push(`${at}: real and claimed are equal, so there is no ghost to draw`);
+  });
+  if (errs.length) { body.innerHTML = `<div class="refuse"><b>Not drawn.</b>${errs.map(e=>'· '+e).join('<br>')}</div>`; window.__drawn = true; return; }
+  const fmt = n => (D.unit||'') + n.toFixed(D.decimals ?? 0) + (D.suffix||'');
+  const cv = document.querySelector('.canvas'), cs = getComputedStyle(cv), v = k => cs.getPropertyValue(k).trim();
+  const INK = v('--r-ink'), ACC = v('--r-accent'), GROUND = v('--r-ground');
+  const loose = document.body.classList.contains('m-loose');
+  const W = cv.clientWidth - 100, max = Math.max(...I.map(it => Math.max(it.real, it.claimed)));
+  const X0 = 300, BAR = W - X0 - 230, sx = n => n / max * BAR, ROW = 150, BH = 74;
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS,'svg'); svg.id = 'fig';
+  const H = I.length * ROW + 80; svg.setAttribute('width', W); svg.setAttribute('height', H); body.appendChild(svg);
+  const rc = rough.svg(svg);
+  const R = (o={}) => Object.assign({stroke:INK, strokeWidth:2.4, roughness: loose ? 1.1 : .25, bowing: loose ? .8 : 0, seed: 3}, o);
+  const text = (x,y,t,cls,size,anchor='start') => { const e = document.createElementNS(NS,'text');
+    Object.entries({x,y,class:cls,'font-size':size,'text-anchor':anchor}).forEach(([k,val]) => e.setAttribute(k,val));
+    // a <mark> inside a note becomes a tspan with class t-key (the phrase the reader must catch)
+    String(t).split(/(<mark>.*?<\/mark>)/).forEach(part => { if (!part) return; const ts = document.createElementNS(NS,'tspan');
+      const m = part.match(/^<mark>(.*)<\/mark>$/); ts.textContent = m ? m[1] : part; if (m) { ts.setAttribute('class','t-key'); ts.setAttribute('dx', 6); } e.appendChild(ts); });
+    svg.appendChild(e); return e; };
+  // zero line: both bars start at the same zero (checked scale)
+  svg.appendChild(rc.line(X0, 10, X0, H - 50, R({strokeWidth: 2})));
+  I.forEach((it, i) => {
+    // ROLE IS FIXED: the dashed hatched ghost is ALWAYS the claim, the solid accent bar is ALWAYS the
+    // measured figure, whichever is larger. The bracket measures the gap between them.
+    const y = 48 + i*ROW, cw = sx(it.claimed), rw = Math.max(sx(it.real), 8), over = it.claimed > it.real;
+    text(X0 - 18, y + BH/2 + 8, it.label, 't-lab', 22, 'end');
+    const ghost = rc.rectangle(X0, y, cw, BH, R({fill: INK, fillStyle:'hachure', hachureGap: 10, fillWeight: .9, strokeWidth: 2, strokeLineDash: [10, 8]}));
+    ghost.style.opacity = .6; svg.appendChild(ghost);
+    svg.appendChild(rc.rectangle(X0, y, rw, BH, R({fill: ACC, fillStyle:'solid', strokeWidth: 2.8})));
+    const far = Math.max(cw, rw), near = Math.min(cw, rw);
+    text(X0 + far + 14, y + 28, fmt(over ? it.claimed : it.real), 't-big', 30);
+    text(X0 + far + 14, y + 58, over ? (D.claimLabel || 'claimed') : (D.realLabel || 'measured'), 't-hand', 27);
+    text(X0 + near + 14, y + BH + 42, `${fmt(over ? it.real : it.claimed)} ${over ? (D.realLabel || 'measured') : (D.claimLabel || 'claimed')}`, 't-hand', 28);
+    const by = y - 14;
+    svg.appendChild(rc.line(X0 + near, by, X0 + far, by, R({strokeWidth: 2.4})));
+    svg.appendChild(rc.line(X0 + near, by, X0 + near, by + 10, R({strokeWidth: 2.4})));
+    svg.appendChild(rc.line(X0 + far, by, X0 + far, by + 10, R({strokeWidth: 2.4})));
+    if (D.gapNote && i === 0) {
+      // keep the gap note clear of the zero line and inside the canvas, whatever the hand face's width
+      const g = text((X0 + near + X0 + far)/2, by - 12, D.gapNote, 't-hand', 30, 'middle'), b = g.getBBox();
+      const shift = Math.max(0, X0 + 12 - b.x) - Math.max(0, b.x + b.width - (W - 6));
+      if (shift) g.setAttribute('x', +g.getAttribute('x') + shift);
+    }
+  });
+  // never clip: pull any label that runs past the right edge back inside
+  [...svg.querySelectorAll('text')].forEach(t => { const b = t.getBBox(); const o = b.x + b.width - (W - 4);
+    if (o > 0) t.setAttribute('x', +t.getAttribute('x') - o); });
+  window.__drawn = true;
+});
+</script>
+</body></html>

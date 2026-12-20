@@ -47,9 +47,9 @@ INTENTS = {
 # templates/. Because every value is a non-empty string, the HOLD branch in dispatch()
 # never fires and the run reports clean against templates nobody built.
 TEMPLATE = {
-    "data-viz": "ranked-bars | ghost-bar", "unit-grid": "ghost-bar",
+    "data-viz": "ranked-protagonist | ghost-bar", "unit-grid": "ghost-bar",
     "framework": "failure-rail | loop-ring", "quote-card": "quote-a-struck",
-    "artifact": "annotated-specimen", "hero": None, "illustration": None, "interrupt": None,
+    "artifact": "anatomy-specimen", "hero": None, "illustration": None, "interrupt": None,
 }
 # Two options, never one (Simi's standing rule, 2026-08-20). The pair is chosen
 # to be a REAL choice rather than two shades of the same answer, so where §16

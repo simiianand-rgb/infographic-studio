@@ -88,6 +88,18 @@
      "face": "Shantell Sans",
      "role": "alternate hand for the hand-drawn register (swap --hd-hand)",
      "status": "available, not reviewed"
+    },
+    {
+     "name": "mixed: Walona heading + Caveat notes, key phrase in Casual Human",
+     "status": "APPROVED (Simi 2026-12-19)",
+     "how": "brief heading:\"mixed\" or body class h-mixed",
+     "default_on": [
+      "failure-rail",
+      "loop-ring",
+      "ghost-bar"
+     ],
+     "rule": "the one word or phrase the reader must catch (<mark> in the note) is in Casual Human; the rest of the note is Caveat",
+     "evidence": "Simi, 2026-12-19, after comparing four pairings on three visuals: \"walona headings casual human notes and caveat notes mixed in\""
     }
    ]
   },

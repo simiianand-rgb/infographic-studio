@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>failure-rail — C2 — S1</title>
+<!-- INTENT: C2 process / mechanism. "Where it breaks."
+     DEVICE: the failure rail. The path runs down a hand-drawn spine of steps; at the one step where it
+     goes wrong the spine changes colour and a handwritten note hangs off to the right saying what broke
+     there. Everything after the break is drawn in the broken colour, so the reader sees the damage travel.
+     Built 2026-12-19 because two real visual plans dispatch to it (second-clock V01 and V05,
+     ai-cognition V02) and it did not exist (NEXT.md defect D1).
+
+     §17c FUSION.
+     SOURCE 1 · Lenny's INT-010, the failure rail (decoded in scripts/register_compare.py): happy path as a
+       spine of neutral boxes, failure modes hanging off to the right in the voice face. Its look is NOT used.
+     SOURCE 2 · Simi's own laundering-chain v09 (outputs/laundering-chain): a vertical date spine with ONE
+       filled node marking the step where the meaning was lost, and the change highlighted in the text.
+     FUSED: one break, marked once on the spine; the hand note says what broke; steps after the break
+       inherit the broken colour, which neither source does. A rail with every step failing is a list, so
+       the template REFUSES unless exactly one step is marked as the break (or "breaks" allows up to two).
+
+     ROLES (fixed): neutral ring = a step that held; filled accent node = the break; accent spine below the
+       break = carried damage; the hand note = what went wrong, in her voice.
+     DISTINCT FROM: steps (sequence, nothing breaks), handdrawn-timeline (change over time, no fault),
+       orientation-spine (you-are-here, no fault), loop-ring (cycle, no end).
+     DATA: edit the JSON. 3 to 7 steps. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:30px}
+ .canvas{background:var(--r-ground);color:var(--r-ink);font-family:var(--r-label);position:relative;overflow:hidden}
+ .canvas[data-surface="S1"]{width:940px;padding:46px 50px 34px}
+ .canvas[data-surface="S3"]{width:1080px;min-height:1350px;padding:70px 70px 50px;display:flex;flex-direction:column}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);letter-spacing:var(--r-display-track);
+    text-transform:var(--r-display-case);font-size:46px;line-height:1.04;margin-bottom:30px}
+ [data-surface="S3"] h2{font-size:62px}
+ #rail{position:relative}
+ #rail svg{position:absolute;left:0;top:0;overflow:visible}
+ .step{position:relative;padding-left:78px;min-height:64px;margin-bottom:22px}
+ .step .when{font-family:var(--r-display);font-weight:var(--r-display-weight);font-size:26px;line-height:1.1}
+ .step .what{font-size:22px;line-height:1.38;color:var(--r-ink);max-width:470px;margin-top:3px}
+ [data-surface="S3"] .step .what{font-size:26px;max-width:560px}
+ .step.broken .what{color:var(--r-ink)}
+ .step.after .when{color:var(--r-ink-soft)}
+ .fail{position:absolute;left:600px;top:2px;width:260px;font-family:var(--r-voice);font-size:30px;line-height:1.08;color:var(--r-ink)}
+ [data-surface="S3"] .fail{left:690px;width:300px;font-size:34px}
+ .fail mark{background:none;box-shadow:0 .1em 0 var(--r-accent);color:inherit;padding-bottom:0} /* underline under the word, never a fill behind it: text-on-accent contrast fails on dark grounds */
+ .refuse{border:3px solid var(--r-alarm,var(--r-ink));padding:22px;font-size:19px;line-height:1.45}
+ .refuse b{display:block;font-family:var(--r-display);font-size:24px;margin-bottom:8px}
+ .foot{display:flex;justify-content:space-between;margin-top:18px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb,var(--r-ink) 20%,transparent);font-size:17px;color:var(--r-ink)}
+ [data-surface="S3"] .foot{margin-top:auto}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);text-transform:var(--r-display-case)}
+ .h-personality h2{font-family:'Walona Handraw',cursive;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.08}
+ /* OPTION h-mixed (Simi 2026-12-19: "walona headings, casual human notes and caveat notes mixed in").
+    Heading in Walona Handraw. Hand notes in Caveat, and the ONE word or phrase the reader must catch
+    (the <mark> in the note) in Casual Human. The mix carries meaning: the louder face is the point. */
+ .h-mixed h2{font-family:'Walona Handraw',cursive;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+ .h-mixed mark,.h-mixed .t-key{font-family:'Casual Human',cursive;font-weight:700;font-size:.9em;letter-spacing:.01em}
+</style></head>
+<body class="reg-keel m-pink m-dark m-loose h-mixed">
+<div class="canvas" data-surface="S1">
+  <h2 id="title"></h2>
+  <div id="rail"></div>
+  <div class="foot"><span id="note"></span><span><b>simi anand</b></span></div>
+</div>
+<script type="application/json" id="data">
+{
+  "title": "How a rough guess turns into a fact",
+  "pillar": "culture",
+  "note": "Illustrative example, not a real study.",
+  "steps": [
+    {"when": "Year 1", "what": "A consultant guesses that between half and most projects fail, and says it is a guess."},
+    {"when": "Year 2", "what": "A magazine quotes the top of the range as a single number.", "break": true, "fail": "the hedge gets <mark>cut</mark> here"},
+    {"when": "Year 3", "what": "Slide decks cite the magazine, not the consultant."},
+    {"when": "Today", "what": "The number is everywhere and nobody can find where it came from."}
+  ]
+}
+</script>
+<script src="../assets/js/rough.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  if (D.pillar && !document.body.classList.contains('accent-lock')) {
+    const m = {money:'m-butter', tech:'m-peri', culture:'m-pink'}[D.pillar];
+    if (m) { document.body.classList.remove('m-pink','m-peri','m-butter'); document.body.classList.add(m); }
+  }
+  document.getElementById('title').textContent = D.title;
+  document.getElementById('note').textContent = D.note || '';
+  const rail = document.getElementById('rail');
+  const steps = D.steps || [], errs = [];
+  const nb = steps.filter(s => s.break).length, maxB = D.breaks || 1;
+  if (steps.length < 3 || steps.length > 7) errs.push(`use 3 to 7 steps (got ${steps.length})`);
+  if (nb < 1) errs.push('mark the step where it breaks with "break": true — a rail with no break is just steps');
+  if (nb > maxB) errs.push(`${nb} breaks marked; a rail argues ONE break (set "breaks": 2 only if two are the point)`);
+  steps.forEach((s,i) => { if (s.break && !s.fail) errs.push(`step ${i+1}: a break needs a "fail" note saying what broke`); });
+  if (errs.length) { rail.innerHTML = `<div class="refuse"><b>Not drawn.</b>${errs.map(e=>'· '+e).join('<br>')}</div>`; window.__drawn = true; return; }
+  let broken = false;
+  steps.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'step' + (s.break ? ' broken' : '') + (broken && !s.break ? ' after' : '');
+    el.innerHTML = `<div class="when"></div><div class="what"></div>` + (s.break ? `<div class="fail">${s.fail}</div>` : '');
+    el.querySelector('.when').textContent = s.when; el.querySelector('.what').textContent = s.what;
+    rail.appendChild(el); s._after = broken && !s.break; if (s.break) broken = true;
+  });
+  const cs = getComputedStyle(document.querySelector('.canvas')), v = k => cs.getPropertyValue(k).trim();
+  const INK = v('--r-ink'), ACC = v('--r-accent'), GROUND = v('--r-ground');
+  const loose = document.body.classList.contains('m-loose');
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS,'svg');
+  svg.setAttribute('width', rail.clientWidth); svg.setAttribute('height', rail.clientHeight); rail.prepend(svg);
+  const rc = rough.svg(svg);
+  const R = (o={}) => Object.assign({stroke:INK, strokeWidth:2.6, roughness: loose ? 1.2 : .25, bowing: loose ? 1 : 0, seed: 11}, o);
+  const els = [...rail.querySelectorAll('.step')], X = 26;
+  const cy = el => el.offsetTop + 17;
+  els.forEach((el, i) => {
+    const s = steps[i], y = cy(el);
+    if (i < els.length - 1) {
+      const y2 = cy(els[i+1]);
+      const hurt = s.break || s._after;
+      svg.appendChild(rc.line(X, y + 18, X, y2 - 18, R({stroke: hurt ? ACC : INK, strokeWidth: hurt ? 5 : 2.4})));
+    }
+    svg.appendChild(rc.circle(X, y, s.break ? 34 : 26, R(s.break ? {fill: ACC, fillStyle:'solid', stroke: ACC} : {fill: GROUND, fillStyle:'solid'})));
+    if (s.break) {
+      const f = el.querySelector('.fail'), w = el.querySelector('.when');
+      const fx = f.offsetLeft - 12, fy = el.offsetTop + f.offsetTop + 20;
+      const rg = document.createRange(); rg.selectNodeContents(w); const wr = rg.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+      const tx = wr.right - rr.left + 20, ty = el.offsetTop + 17;
+      svg.appendChild(rc.curve([[fx, fy], [(fx+tx)/2, fy + 14], [tx, ty]], R({strokeWidth: 2.2})));
+      const d = Math.atan2(ty - (fy + 14), tx - (fx+tx)/2), h = 14;
+      svg.appendChild(rc.line(tx, ty, tx - h*Math.cos(d-.5), ty - h*Math.sin(d-.5), R({strokeWidth: 2.2})));
+      svg.appendChild(rc.line(tx, ty, tx - h*Math.cos(d+.5), ty - h*Math.sin(d+.5), R({strokeWidth: 2.2})));
+    }
+  });
+  window.__drawn = true;
+});
+</script>
+</body></html>

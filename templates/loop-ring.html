@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>loop-ring — C2 — S1</title>
+<!-- INTENT: C2 process / mechanism, cyclic. "It never ends."
+     DEVICE: title in the eye of the loop. The name of the cycle sits in the middle; the steps orbit it on
+     hand-drawn arcs whose arrows point AT the next step. One step is the trap and is filled; a hand note
+     outside the ring says why the loop keeps going. A list of the same steps would not say "this repeats".
+     Built 2026-12-19 because real visual plans dispatch to it (ai-cognition V02 "the trap is that it's
+     good", second-clock V01/V05 as the alternative to failure-rail) and it did not exist (NEXT.md D1).
+
+     §17c FUSION.
+     SOURCE 1 · Lenny's INT-013 loop ring (scripts/register_compare.py): steps evenly spaced on a ring,
+       arcs with gaps so arrows point at each step, title dead centre. Its look and icons are NOT used.
+     SOURCE 2 · Kleon shelf K34-style hand arrows and Simi's rationed-mark rule (§18): one filled node.
+     FUSED: the loop carries an argument, not a diagram: exactly one step is the trap (filled), and the
+       hand note names the pull that brings you back round. Neither source marks a trap.
+     ROLES: hollow node = a step; filled accent node = the trap; arcs = the direction; hand note = the pull.
+     DISTINCT FROM: steps / failure-rail (they end), converging-hub (many feed one, no cycle).
+     DATA: 3 to 6 steps; exactly one "trap": true. -->
+<link rel="stylesheet" href="../registers/keel.css">
+<link rel="stylesheet" href="../registers/datum.css">
+<link rel="stylesheet" href="../registers/modes.css">
+<style>
+ @import url("../assets/fonts/fonts.css");
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:#1a1918;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:30px}
+ .canvas{background:var(--r-ground);color:var(--r-ink);font-family:var(--r-label);position:relative;overflow:hidden}
+ .canvas[data-surface="S1"]{width:940px;padding:46px 50px 34px}
+ .canvas[data-surface="S3"]{width:1080px;min-height:1350px;padding:70px 70px 50px;display:flex;flex-direction:column}
+ .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--r-texture);mix-blend-mode:multiply;opacity:.38}
+ h2{font-family:var(--r-display);font-weight:var(--r-display-weight);letter-spacing:var(--r-display-track);
+    text-transform:var(--r-display-case);font-size:46px;line-height:1.04;margin-bottom:6px}
+ #ring{position:relative;height:640px;margin-top:6px}
+ #ring svg{position:absolute;left:0;top:0;overflow:visible}
+ .loop-eye{position:absolute;transform:translate(-50%,-50%);width:250px;text-align:center;font-family:var(--r-display);
+   font-weight:var(--r-display-weight);text-transform:var(--r-display-case);font-size:30px;line-height:1.05}
+ .node{position:absolute;width:180px;text-align:center;font-size:22px;line-height:1.22;font-weight:600}
+ .pull{position:absolute;width:230px;font-family:var(--r-voice);font-size:30px;line-height:1.08}
+ .pull mark{background:none;box-shadow:0 .1em 0 var(--r-accent);color:inherit;padding-bottom:0} /* underline under the word, never a fill behind it: text-on-accent contrast fails on dark grounds */
+ .refuse{border:3px solid var(--r-alarm,var(--r-ink));padding:22px;font-size:19px;line-height:1.45}
+ .refuse b{display:block;font-family:var(--r-display);font-size:24px;margin-bottom:8px}
+ .foot{display:flex;justify-content:space-between;margin-top:10px;padding-top:12px;
+   border-top:1px solid color-mix(in srgb,var(--r-ink) 20%,transparent);font-size:17px;color:var(--r-ink)}
+ [data-surface="S3"] .foot{margin-top:auto}
+ .foot b{font-family:var(--r-display);font-weight:var(--r-display-weight);text-transform:var(--r-display-case)}
+ .h-personality h2{font-family:'Walona Handraw',cursive;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.08}
+ /* OPTION h-mixed (Simi 2026-12-19: "walona headings, casual human notes and caveat notes mixed in").
+    Heading in Walona Handraw. Hand notes in Caveat, and the ONE word or phrase the reader must catch
+    (the <mark> in the note) in Casual Human. The mix carries meaning: the louder face is the point. */
+ .h-mixed h2{font-family:'Walona Handraw',cursive;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+ .h-mixed mark,.h-mixed .t-key{font-family:'Casual Human',cursive;font-weight:700;font-size:.9em;letter-spacing:.01em}
+</style></head>
+<body class="reg-keel m-peri m-light m-loose h-mixed">
+<div class="canvas" data-surface="S1">
+  <h2 id="title"></h2>
+  <div id="ring"></div>
+  <div class="foot"><span id="note"></span><span><b>simi anand</b></span></div>
+</div>
+<script type="application/json" id="data">
+{
+  "title": "Why you stop writing your own first drafts",
+  "center": "the easy-draft loop",
+  "pillar": "tech",
+  "note": "Illustrative example.",
+  "pull": "the draft is <mark>good enough</mark>, so you never go back",
+  "steps": [
+    {"label": "You ask the tool for a first draft"},
+    {"label": "It's good, so you only edit", "trap": true},
+    {"label": "Starting from blank feels slower"},
+    {"label": "You ask again next time"}
+  ]
+}
+</script>
+<script src="../assets/js/rough.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  if (D.pillar && !document.body.classList.contains('accent-lock')) {
+    const m = {money:'m-butter', tech:'m-peri', culture:'m-pink'}[D.pillar];
+    if (m) { document.body.classList.remove('m-pink','m-peri','m-butter'); document.body.classList.add(m); }
+  }
+  document.getElementById('title').textContent = D.title;
+  document.getElementById('note').textContent = D.note || '';
+  const ring = document.getElementById('ring'), S = D.steps || [], errs = [];
+  if (S.length < 3 || S.length > 6) errs.push(`use 3 to 6 steps (got ${S.length})`);
+  const nt = S.filter(s => s.trap).length;
+  if (nt !== 1) errs.push(`mark exactly one step "trap": true (got ${nt}) — the loop has to say where it catches you`);
+  if (!D.center) errs.push('name the loop in "center"');
+  if (errs.length) { ring.innerHTML = `<div class="refuse"><b>Not drawn.</b>${errs.map(e=>'· '+e).join('<br>')}</div>`; window.__drawn = true; return; }
+  const W = ring.clientWidth, H = ring.clientHeight, cx = W/2 - 30, cy = H/2 + 10, r = 175;
+  const cs = getComputedStyle(document.querySelector('.canvas')), v = k => cs.getPropertyValue(k).trim();
+  const INK = v('--r-ink'), ACC = v('--r-accent'), GROUND = v('--r-ground');
+  const loose = document.body.classList.contains('m-loose');
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS,'svg');
+  svg.setAttribute('width', W); svg.setAttribute('height', H); ring.appendChild(svg);
+  const rc = rough.svg(svg);
+  const R = (o={}) => Object.assign({stroke:INK, strokeWidth:2.6, roughness: loose ? 1.1 : .25, bowing: loose ? .8 : 0, seed: 5}, o);
+  const n = S.length, step = 2*Math.PI/n, gap = step*.24, ang = i => -Math.PI/2 + i*step;
+  for (let i = 0; i < n; i++) {
+    const a0 = ang(i) + gap, a1 = ang(i+1) - gap, pts = [];
+    for (let t = 0; t <= 16; t++) { const a = a0 + (a1-a0)*t/16; pts.push([cx + r*Math.cos(a), cy + r*Math.sin(a)]); }
+    svg.appendChild(rc.curve(pts, R({strokeWidth: 3.2})));
+    const [hx, hy] = pts[pts.length-1], [px, py] = pts[pts.length-3], d = Math.atan2(hy-py, hx-px), h = 16;
+    svg.appendChild(rc.line(hx, hy, hx - h*Math.cos(d-.5), hy - h*Math.sin(d-.5), R({strokeWidth:3})));
+    svg.appendChild(rc.line(hx, hy, hx - h*Math.cos(d+.5), hy - h*Math.sin(d+.5), R({strokeWidth:3})));
+  }
+  const nodes = [];
+  S.forEach((s, i) => {
+    const a = ang(i), x = cx + r*Math.cos(a), y = cy + r*Math.sin(a);
+    svg.appendChild(rc.circle(x, y, s.trap ? 40 : 30, R(s.trap ? {fill: ACC, fillStyle:'solid'} : {fill: GROUND, fillStyle:'solid'})));
+    const el = document.createElement('div'); el.className = 'node'; el.textContent = s.label; ring.appendChild(el);
+    // label sits outside the ring, on the side the node faces
+    const ox = Math.cos(a), oy = Math.sin(a), lw = 180, lh = el.offsetHeight;
+    // top and bottom nodes: label beyond the node; side nodes: label centred under the node,
+    // so a label never has to squeeze between the ring and the canvas edge
+    let lx = x - lw/2, ly = y + oy*34 - lh/2 + oy*(lh/2 + 4);
+    if (Math.abs(ox) >= .3) { ly = y - lh/2; lx = ox > 0 ? x + 34 : x - 34 - lw; el.style.textAlign = ox > 0 ? 'left' : 'right'; }
+    lx = Math.max(0, Math.min(W - lw, lx));
+    el.style.left = lx + 'px'; el.style.top = ly + 'px'; nodes.push({el, s, x, y, a});
+  });
+  const eye = document.createElement('div'); eye.className = 'loop-eye'; eye.textContent = D.center;
+  eye.style.left = cx + 'px'; eye.style.top = cy + 'px'; ring.appendChild(eye);
+  if (D.pull) {
+    // the pull note sits BELOW the trap's label and points up at it, so the arrow never crosses words
+    const t = nodes.find(o => o.s.trap), p = document.createElement('div'); p.className = 'pull'; p.innerHTML = D.pull;
+    ring.appendChild(p);
+    const lb = t.el.getBoundingClientRect(), rb = ring.getBoundingClientRect();
+    const lx = lb.left - rb.left, lyB = lb.bottom - rb.top;
+    const px = Math.max(0, Math.min(W - 240, lx)), py = Math.min(H - p.offsetHeight - 4, lyB + 64);
+    p.style.left = px + 'px'; p.style.top = py + 'px';
+    const sx = px + 50, sy = py - 6, ex = px + 50, ey = lyB + 8;
+    svg.appendChild(rc.line(sx, sy, ex, ey, R({strokeWidth: 2.2})));
+    const d = Math.atan2(ey-sy, ex-sx), h = 13;
+    svg.appendChild(rc.line(ex, ey, ex - h*Math.cos(d-.45), ey - h*Math.sin(d-.45), R({strokeWidth:2.2})));
+    svg.appendChild(rc.line(ex, ey, ex - h*Math.cos(d+.45), ey - h*Math.sin(d+.45), R({strokeWidth:2.2})));
+  }
+  window.__drawn = true;
+});
+</script>
+</body></html>

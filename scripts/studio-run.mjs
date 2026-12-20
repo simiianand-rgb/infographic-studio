@@ -6,7 +6,7 @@
    THE BRIEF
    { "source": {kind, ref, full, note}, "surface", "audience", "purpose", "tone": "plain|wry|joke-led",
      "beats": [ { id, where, lesson, relation, intent, producer?, data?, html?,
-                  ground?: sand|charcoal, pillar?: money|tech|culture, heading?: default|personality,
+                  ground?: sand|charcoal, pillar?: money|tech|culture, heading?: default|personality|casual|mixed,
                   humor?: true|false } ] }
 
    PER BEAT
@@ -97,15 +97,35 @@ for (const bt of beats) {
   if (!pick) {
     const base = n => (n || "").replace(/-(dark|bone|ink|b|forest|graphite)$/, "");
     const fresh = impl.filter(n => base(n) !== base(prev));
-    const usable = fresh.filter(n => !isData(n) || bt.data || true);
-    pick = usable[0] || impl[0] || null;
-    why = pick ? (fresh.length < impl.length ? "first IMPLEMENTED match after skipping the previous beat's device" : "first IMPLEMENTED match (Visual-MBA-registered templates rank first)") : "";
+    // FIT, not just intent (2026-12-19: a "process with one break" picked the ledger because both carry C2).
+    // Score each IMPLEMENTED template by (a) data shape: the beat's data keys found in the template's own
+    // example JSON, and (b) words from the beat's relation + lesson found in the template's INTENT/DEVICE
+    // header. Ties keep the library order (past choices, then Visual-MBA-registered, then the rest).
+    const words = t => new Set(String(t || "").toLowerCase().match(/[a-z]{4,}/g) || []);
+    const want_w = words(`${bt.relation || ""} ${bt.lesson || ""}`);
+    const fit = n => {
+      const src = tplSrc(n); let sc = 0, notes = [];
+      if (bt.data) { const m = src.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/);
+        let ex = {}; try { ex = m ? JSON.parse(m[1]) : {}; } catch {}
+        const k = Object.keys(bt.data).filter(x => !["title","note","pillar","lede"].includes(x));
+        const hit = k.filter(x => x in ex).length; if (k.length) { sc += 10 * hit / k.length; notes.push(`data keys ${hit}/${k.length}`); }
+        if (!m) { sc -= 20; notes.push("not data-driven"); } }
+      const head = (src.match(/<!--[\s\S]*?-->/g) || []).slice(0, 2).join(" ").match(/(INTENT|DEVICE):[^\n]*(\n[^\n]*){0,3}/g) || [];
+      const hw = words(head.join(" ")); const wh = [...want_w].filter(x => hw.has(x));
+      sc += wh.length; if (wh.length) notes.push(`words: ${wh.slice(0, 5).join(", ")}`);
+      return { n, sc, notes };
+    };
+    const scored = fresh.map(fit).sort((a, b) => b.sc - a.sc);
+    if (scored.length > 1) bt._fit = (`- fit scores: ${scored.map(x => `${x.n} ${x.sc.toFixed(1)}${x.notes.length ? " (" + x.notes.join("; ") + ")" : ""}`).join(" · ")}`);
+    pick = (scored[0] && scored[0].n) || impl[0] || null;
+    why = pick ? `best fit among ${scored.length} IMPLEMENTED for this intent${fresh.length < impl.length ? ", after skipping the previous beat's device" : ""}` : "";
   }
   log.push(`## ${bt.id} · ${bt.lesson}`, `- where: ${bt.where || "?"}`, `- owed because: ${bt.relation || "NOT STATED (P3 fails)"}`,
     ...(bt.altOf ? [`- ALTERNATIVE to ${bt.altOf}: rendered so Simi can choose; record "choice" in judgments.json`] : []),
     ...(prefs.length ? [`- past choices for this intent: ${prefs.join(", ")} (ranked first)`] : []),
     `- intent ${bt.intent} → library hits: ${hits.length} (${["IMPLEMENTED", "GUIDANCE", "CANDIDATE"].map(s => s + " " + hits.filter(h => h.status.startsWith(s)).length).join(", ")})`);
   for (const h of hits) log.push(`  - ${h.status} · ${h.source} · ${h.id} · ${h.name}${h.template ? " → templates/" + h.template + ".html" : ""}${h.status === "CANDIDATE" ? " (not approved, never picked)" : ""}${h.status.startsWith("GUIDANCE") && h.move ? " · move: " + h.move.slice(0, 110) : ""}`);
+  if (bt._fit) log.push(bt._fit);
   log.push(`- picked: ${pick || "NONE"} (${why})`);
   // no template for this intent: the brief chooses what happens (Simi, 2026-12-19: build both, she decides)
   //   onMissingDevice "stop"          → flag the gap and draw nothing
@@ -138,6 +158,7 @@ for (const bt of beats) {
     if (bt.ground === "charcoal") cls = cls.filter(c => c !== "m-light").concat("m-dark");
     if (bt.ground === "sand") cls = cls.filter(c => c !== "m-dark").concat("m-light");
     if (bt.heading === "personality") cls.push("h-personality");
+    if (bt.heading === "mixed") cls.push("h-mixed"); // Walona heading + Caveat notes with the key phrase in Casual Human (templates that support it)
     if (bt.heading === "casual") html = html.replace("</head>", `<style>h1,h2,.h,.hd-title,.tz-title,.title{font-family:'Casual Human',cursive!important;letter-spacing:0!important}</style></head>`);
     html = html.replace(body[0], `<body class="${[...new Set(cls)].join(" ")}"`);
   }
